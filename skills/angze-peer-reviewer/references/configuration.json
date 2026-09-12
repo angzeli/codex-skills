@@ -1,0 +1,22 @@
+{
+  "enums": {
+    "manuscript_type": ["auto", "review", "perspective", "original-research", "proposal"],
+    "severity": ["mild", "standard", "harsh", "adversarial"],
+    "scope": ["argument-only", "evidence-aware", "full-scientific"],
+    "reviewer_lens": ["domain", "methods", "editor", "skeptical-generalist"],
+    "revision_budget": ["text-only", "literature+analysis", "new-work-allowed"],
+    "mode": ["review", "revision-audit", "panel"]
+  },
+  "defaults": {
+    "mode": "review", "manuscript_type": "auto", "severity": "standard",
+    "scope": "evidence-aware", "reviewer_lens": "domain", "revision_budget": "literature+analysis"
+  },
+  "presets": {
+    "mild": {"manuscript_type": "auto", "severity": "mild", "scope": "argument-only", "reviewer_lens": "domain", "revision_budget": "text-only"},
+    "standard": {"manuscript_type": "auto", "severity": "standard", "scope": "evidence-aware", "reviewer_lens": "domain", "revision_budget": "literature+analysis"},
+    "harsh": {"manuscript_type": "auto", "severity": "harsh", "scope": "evidence-aware", "reviewer_lens": "domain", "revision_budget": "literature+analysis"},
+    "reviewer-2": {"manuscript_type": "auto", "severity": "adversarial", "scope": "full-scientific", "reviewer_lens": "domain", "revision_budget": "new-work-allowed"},
+    "editor": {"manuscript_type": "auto", "severity": "harsh", "scope": "argument-only", "reviewer_lens": "editor", "revision_budget": "text-only"},
+    "methods": {"manuscript_type": "auto", "severity": "harsh", "scope": "full-scientific", "reviewer_lens": "methods", "revision_budget": "new-work-allowed"}
+  }
+}

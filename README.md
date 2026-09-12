@@ -1,6 +1,6 @@
 # Codex skills collection
 
-A collection of independently installable Codex skills for scientific code, plotting, web design, and task execution. Each skill defines a focused workflow and carries its own instructions and supporting resources.
+A collection of independently installable Codex skills for scientific code, manuscript peer review, plotting, web design, and task execution. Each skill defines a focused workflow and carries its own instructions and supporting resources.
 
 This repository is the source of truth for the collection. Start with the catalogue below, install the skills relevant to your work, and use each skill's `SKILL.md` for its full scope and conventions.
 
@@ -9,6 +9,7 @@ This repository is the source of truth for the collection. Start with the catalo
 | Skill | Use it for | Scope |
 | --- | --- | --- |
 | [angze-code-style](skills/angze-code-style/SKILL.md) | Reviewing, documenting, pruning, and improving the readability of scientific code and Jupyter notebooks | Preserve calculations, data and interface contracts, and notebook execution state; ground scientific explanations in available evidence. |
+| [angze-peer-reviewer](skills/angze-peer-reviewer/SKILL.md) | Configurable scientific manuscript review, submission stress testing, revision audits, and panel simulation | Experimental v0.1.0; grounded, fair concerns with separate diagnostic scope, revision budget, and execution authorization. A/B testing deferred; real-manuscript calibration pending. |
 | [angze-plot-style](skills/angze-plot-style/SKILL.md) | Creating, restyling, reviewing, and exporting Matplotlib scientific figures | Apply Angze's plotting conventions to ordinary figures, manuscript outputs, and compact diagnostics using self-contained plotting code. |
 | [angze-task-grader](skills/angze-task-grader/SKILL.md) | Choosing an appropriate level of effort before a codebase or scientific-computing task | Match inspection, implementation, validation, and review to the task's scope and risk. |
 | [angze-web-style](skills/angze-web-style/SKILL.md) | Building and refining research sites, technical documentation, portfolios, and writing archives | Apply Angze's web design conventions, including responsive layouts and Day/Night themes, while respecting the site's purpose and structure. |
@@ -123,7 +124,7 @@ Run shared commands from the repository root:
 
 Replace `angze-plot-style` with the skill being changed. Structural checks establish package consistency; they do not establish usefulness or scientific correctness. Fixture checks and recorded evaluations provide evidence only for the cases and runtime versions they cover.
 
-Evaluation material is maintained separately for [code style](evals/angze-code-style/), [plot style](evals/angze-plot-style/), [task grading](evals/angze-task-grader/), and [web style](evals/angze-web-style/). Consult [evaluation summaries](docs/evaluations/), [release records](docs/releases/), and the [changelog](CHANGELOG.md) for version-specific results and limitations.
+Evaluation material is maintained separately for [code style](evals/angze-code-style/), [peer review](evals/angze-peer-reviewer/), [plot style](evals/angze-plot-style/), [task grading](evals/angze-task-grader/), and [web style](evals/angze-web-style/). Consult [evaluation summaries](docs/evaluations/), [release records](docs/releases/), and the [changelog](CHANGELOG.md) for version-specific results and limitations.
 
 ## Contributing
 

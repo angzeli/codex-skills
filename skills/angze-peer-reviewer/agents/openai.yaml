@@ -1,0 +1,7 @@
+interface:
+  display_name: "Angze Peer Reviewer"
+  short_description: "Configurable, grounded scientific peer review"
+  default_prompt: "Use $angze-peer-reviewer to review this scientific manuscript with transparent settings, grounded concerns, and budget-aware revisions."
+
+policy:
+  allow_implicit_invocation: true

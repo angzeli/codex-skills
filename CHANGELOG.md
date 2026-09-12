@@ -6,6 +6,8 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
+- Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
 - Experimental `angze-task-grader` v0.1.0rc1 runtime with T0-T4 execution contracts, validation floors and ceilings, scientific-computing overrides, scope-expansion gates, controlled JSON evaluation mode, and an explicit composition boundary for artifact/domain skills.
 - Synthetic grading, routing, implementation, and one dual-skill composition case; eight public-safe fixture repositories; and a standard-library evaluation harness.
 - Deterministic task-grader fixture validation in repository CI.
@@ -27,6 +29,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Known limitations
 
+- Peer-review A/B testing deferred; real-manuscript calibration pending. Structural integration does not establish scientific judgment, trigger accuracy, reviewer realism, or effectiveness; see [the v0.1.0 validation record](docs/evaluations/angze-peer-reviewer-v0.1.0.md).
 - Synthetic evidence supports correctness and scope restraint but does not establish stable wall-time, command-count, or token savings.
 - Routing evidence measures skill-file reads in the current Codex JSON event stream, not general production routing performance.
 - The full routing execution spans a preserved five-prompt segment and an eleven-prompt resumed segment because the app was interrupted between prompts; every counted prompt has a completed raw event trace.
