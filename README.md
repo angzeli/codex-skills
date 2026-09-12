@@ -1,132 +1,140 @@
 # Codex skills collection
 
-This repository is the editable source of truth for a growing collection of custom Codex skills. Each direct child of `skills/` is an independent runtime package; collection documentation, evaluation suites, and shared tooling stay outside those packages.
+A collection of independently installable Codex skills for scientific code, plotting, web design, and task execution. Each skill defines a focused workflow and carries its own instructions and supporting resources.
 
-New to Codex skills? Follow [Getting started](GETTING_STARTED.md) to install and use `angze-code-style`.
-
-## Source and runtime installations
-
-Edit skills in this repository. Runtime discovery uses one symbolic link per skill under `$HOME/.agents/skills/<name>`, pointing to `skills/<name>/`. Do not link or copy the repository root into the runtime skills directory.
-
-```text
-codex_skills/
-├── skills/
-│   ├── README.md
-│   └── angze-code-style/
-│       ├── SKILL.md
-│       ├── agents/openai.yaml
-│       └── references/
-│           ├── comment-examples.md
-│           ├── jupyter-notebooks.md
-│           └── scientific-contracts.md
-├── evals/
-│   ├── README.md
-│   └── angze-code-style/
-│       ├── fixtures/
-│       ├── results/
-│       ├── checks.sh
-│       ├── prompts.yaml
-│       └── rubric.md
-├── scripts/             # Shared discovery, validation, fixture, and installation tools
-├── AGENTS.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── GETTING_STARTED.md
-├── LICENSE
-└── README.md
-```
+This repository is the source of truth for the collection. Start with the catalogue below, install the skills relevant to your work, and use each skill's `SKILL.md` for its full scope and conventions.
 
 ## Skill catalogue
 
-| Skill | Purpose | Status |
+| Skill | Use it for | Scope |
 | --- | --- | --- |
-| `angze-code-style` | Document and prune scientific code and Jupyter notebooks using explicit contract inventory, evidence classes, and risk grading | Experimental v0.4.0 release candidate; synthetic and authorized real-notebook acceptance plus controlled Python, Shell, LaTeX, HTML, trigger, restraint, and idempotence gates pass |
-| `angze-task-grader` | Grade codebase and scientific-computing tasks and apply the minimum sufficient execution contract | Experimental v0.1.0rc1-ready; fresh 25/25 grading, 16/16 observed routing, dual-skill preservation, and deterministic CI gates pass, while stable speed and token savings remain unproven |
+| [angze-code-style](skills/angze-code-style/SKILL.md) | Reviewing, documenting, pruning, and improving the readability of scientific code and Jupyter notebooks | Preserve calculations, data and interface contracts, and notebook execution state; ground scientific explanations in available evidence. |
+| [angze-plot-style](skills/angze-plot-style/SKILL.md) | Creating, restyling, reviewing, and exporting Matplotlib scientific figures | Apply Angze's plotting conventions to ordinary figures, manuscript outputs, and compact diagnostics using self-contained plotting code. |
+| [angze-task-grader](skills/angze-task-grader/SKILL.md) | Choosing an appropriate level of effort before a codebase or scientific-computing task | Match inspection, implementation, validation, and review to the task's scope and risk. |
+| [angze-web-style](skills/angze-web-style/SKILL.md) | Building and refining research sites, technical documentation, portfolios, and writing archives | Apply Angze's web design conventions, including responsive layouts and Day/Night themes, while respecting the site's purpose and structure. |
 
-## Validate and install
+Skills can be used individually or together. For example, `angze-task-grader` can guide how much work a task needs while `angze-code-style` governs preservation and documentation. Each skill's instructions define its boundaries; the collection does not require installing every skill.
 
-The collection-level commands work from any checkout path:
+## Installation
+
+### Install through Codex
+
+Ask Codex to install a skill from its GitHub directory. For example:
+
+```text
+$skill-installer
+Install https://github.com/angzeli/codex-skills/tree/main/skills/angze-plot-style
+```
+
+Replace `angze-plot-style` with any name from the catalogue. Install the individual `skills/<name>/` directory. The repository root contains collection documentation and tooling and is not itself a skill.
+
+The installed skill should be available on your next turn. If it does not appear, start a new task or restart Codex. For a more detailed walkthrough using `angze-code-style`, see [Getting started](GETTING_STARTED.md).
+
+### Install from a local clone
+
+Use this option when you want runtime skills to follow the contents of a local checkout. It requires Git and a Bash-compatible shell.
 
 ```sh
+git clone https://github.com/angzeli/codex-skills.git
+cd codex-skills
 ./scripts/list_skills.sh
-./scripts/check_skill.sh angze-code-style
-./scripts/check_all_skills.sh
-./scripts/run_fixture_checks.sh angze-code-style
 
-./scripts/install_skill.sh --dry-run angze-code-style
-./scripts/install_skill.sh angze-code-style
+# Preview and install one skill.
+./scripts/install_skill.sh --dry-run angze-plot-style
+./scripts/install_skill.sh angze-plot-style
+```
+
+To install the whole collection:
+
+```sh
 ./scripts/install_all_skills.sh --dry-run
 ./scripts/install_all_skills.sh
 ```
 
-Use placeholders for future skills:
+The shared installers validate each skill and create one symbolic link per skill under `$HOME/.agents/skills/`. They locate the repository dynamically. An existing conflicting installation is preserved as a timestamped backup before the link is created. Set `CODEX_SKILLS_INSTALL_ROOT` to use a different installation directory.
+
+Keep the clone in place: the links refer to its skill directories, and updates to those directories become the runtime contents. Start a new Codex task after the first installation.
+
+## Using the skills
+
+Name a skill explicitly with `$<skill-name>` and describe the task, relevant files, and constraints. Codex may also select a skill when the request matches its description.
+
+**Scientific code review**
+
+```text
+$angze-code-style
+Review this notebook's documentation and scientific contracts. Do not modify or execute it.
+```
+
+**Scientific plotting**
+
+```text
+$angze-plot-style
+Create a manuscript figure from this table. Label the axes with units and export PDF and PNG versions.
+```
+
+**Task execution**
+
+```text
+$angze-task-grader
+Fix this parser bug. Choose inspection and validation appropriate to the risk and keep the change focused.
+```
+
+**Web design**
+
+```text
+$angze-web-style
+Update this research website to match Angze's design conventions, with responsive layouts and Day/Night themes.
+```
+
+Provide the data, files, or repository context each request needs. State review-only instructions, protected outputs, and other constraints explicitly. Review generated work before accepting it, especially where scientific meaning or stored analysis state is involved.
+
+## Repository layout
+
+```text
+skills/<name>/           Independently installable runtime package
+  SKILL.md              Entry point, scope, and workflow
+  ...                   Supporting resources required by that skill
+evals/<name>/            Matching prompts, fixtures, rubrics, and evaluation records
+scripts/                 Shared discovery, validation, fixture, and installation tools
+docs/                    Evaluation summaries and release documentation
+GETTING_STARTED.md       Installation walkthrough using angze-code-style
+CONTRIBUTING.md          Contribution workflow and required checks
+CHANGELOG.md             Recorded changes across the collection
+```
+
+Runtime resources stay with their skill. Evaluation material and collection tooling stay outside runtime packages. See the [runtime directory conventions](skills/README.md) and [evaluation guide](evals/README.md) for details.
+
+## Validation and evaluation
+
+Run shared commands from the repository root:
 
 ```sh
-./scripts/check_skill.sh <name>
-./scripts/run_fixture_checks.sh <name>
-./scripts/install_skill.sh <name>
+# Validate all skill packages, including frontmatter and local references.
+./scripts/check_all_skills.sh
+
+# Validate one package and run its available fixture checks.
+./scripts/check_skill.sh angze-plot-style
+./scripts/run_fixture_checks.sh angze-plot-style
+
+# Run all available fixture suites.
+./scripts/run_fixture_checks.sh
 ```
 
-Installers derive the repository root from their own location and create individual links under `$HOME/.agents/skills`. A conflicting file, directory, or link is moved to `<name>.backup-<timestamp>` before installation; it is never deleted silently. Open a new Codex session after the first installation so skill discovery refreshes, then check that the skill appears in `/skills`.
+Replace `angze-plot-style` with the skill being changed. Structural checks establish package consistency; they do not establish usefulness or scientific correctness. Fixture checks and recorded evaluations provide evidence only for the cases and runtime versions they cover.
 
-## Invoke a skill
+Evaluation material is maintained separately for [code style](evals/angze-code-style/), [plot style](evals/angze-plot-style/), [task grading](evals/angze-task-grader/), and [web style](evals/angze-web-style/). Consult [evaluation summaries](docs/evaluations/), [release records](docs/releases/), and the [changelog](CHANGELOG.md) for version-specific results and limitations.
 
-Use `angze-code-style` for review-only documentation assessments, focused docstring and comment work, or behavior-preserving readability improvements. Invoke it explicitly for a review-only request:
+## Contributing
 
-```text
-$angze-code-style
-Review this file for readability and documentation quality. Do not modify it.
-```
+To add a skill, create `skills/<name>/SKILL.md` with a kebab-case directory name and matching frontmatter `name`. Include only resources needed at runtime, place evaluation material under `evals/<name>/`, and reuse the collection's shared scripts. Update this catalogue and the changelog as part of the contribution.
 
-Codex may also select it implicitly for requests such as:
+Use synthetic, public-safe fixtures and examples. Check changes for credentials, personal paths, private research, and publication rights before sharing them. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for the complete workflow and required validation.
 
-- “Add concise docstrings and document the units and NumPy array shapes without changing calculations.”
-- “Replace these repetitive AI-like comments with explanations of the non-obvious data-ordering constraints.”
-- “Clarify this Shell workflow's aggregate-error behavior without changing its exit codes.”
-- “Organize these LaTeX macros while preserving labels, rendered content, and the template workaround.”
-- “Make this scientific dashboard easier to maintain without changing its DOM or CSV contracts.”
-- “Document this notebook's cell inputs, missing-value rules, ordering, and stored-output state without executing it.”
-- “Prune syntax-narrating notebook comments while preserving outputs, metadata, execution counts, and cell identity.”
+## Licence
 
-For an editing-mode request:
+This collection is available under the [MIT License](LICENSE).
 
-```text
-$angze-code-style
-Apply only high-confidence documentation and readability improvements to this file. Preserve calculations, public interfaces, file formats, and numerical behaviour.
-```
+## Author
 
-Units, shapes, conventions, physical roles, and numerical context should be documented precisely only when supported by code, tests, configuration, repository documentation, or user-provided evidence. Directly observable operations may be described neutrally; unknown scientific meaning stays unresolved. A review-only or “do not edit” instruction takes precedence over opportunities to fix stale comments or improve code.
-
-Jupyter notebooks are treated as structured artifacts. The skill classifies notebook role and risk before editing, preserves cell identity, metadata, execution counts, attachments, and stored outputs by default, and does not execute notebooks merely to refresh state. Generated, unknown-role, and protected analysis notebooks normally remain review-only.
-
-Ordinary debugging, dependency upgrades, test execution, and unrelated feature work should not trigger the skill merely because code is present.
-
-## Add another skill
-
-1. Create `skills/<name>/SKILL.md` using a kebab-case directory and matching frontmatter name.
-2. Add only runtime-required references, scripts, templates, or assets beside the skill file.
-3. Create `evals/<name>/` with trigger prompts, synthetic fixtures, a rubric, and result-recording instructions.
-4. Add an executable `evals/<name>/checks.sh` when fixtures support deterministic checks.
-5. Run the shared validation and fixture checks.
-6. Dry-run and then perform the individual installation.
-7. Update this catalogue and `CHANGELOG.md`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete workflow.
-
-## Evaluation and status
-
-Structural validation proves that a skill can be discovered and parsed; it does not prove usefulness. Evaluation therefore combines controlled A/B runs, trigger and scope-boundary measurements, independent behavior checks, adversarial fixtures, and authorized real-repository acceptance.
-
-`angze-code-style` v0.4.0 changes runtime behavior and completes a clean-break rename from `scientific-code-documenter`. It adds scientific/artifact contract inventory, `evidence-backed` / `observable-only` / `unknown` classification, Tier 0–3 risk grading, structured review findings, conservative notebook policy, comment pruning, and repeated-pass stability.
-
-Controlled synthetic evaluation covered an editable notebook, review-only stale claim, over-commented notebook, generated notebook, and representative Python, Shell, LaTeX, and HTML fixtures. The accepted skill candidates averaged 17.5/18, won all six editing comparisons, passed every behavior and notebook hard gate, and were byte-stable on fresh second passes. The initial trigger matrix scored 10/10 positives with one false trigger; the full post-rename rerun scored 10/10 positives and 0/10 negatives. A separately authorized real tutorial-notebook snapshot passed zero-edit review, controlled A/B editing, strict preservation validation, behavior-preservation, and fresh-session idempotence. Scoring was manual rather than independently blind. ShellCheck and `pdflatex` were unavailable in the original local acceptance environment, so Shell syntax/dynamic contracts and static LaTeX contracts were used. ShellCheck subsequently ran and passed under the existing policy in remote CI on Ubuntu for Python 3.11 and 3.12; rendered `pdflatex` compilation remains unavailable. See the [sanitized v0.4.0 evaluation summary](docs/evaluations/angze-code-style-v0.4.0.md), [real-notebook acceptance record](docs/evaluations/angze-code-style-v0.4.0-real-notebook.md), and [integrity manifest](docs/evaluations/angze-code-style-v0.4.0.manifest.json).
-
-Historical v0.1–v0.3 scientific Python and ORCA Shell evidence remains useful predecessor evidence, but it is not accepted as proof for the changed v0.4 runtime. The real-notebook acceptance established bounded Markdown-only preservation, not general notebook equivalence or scientific correctness. The skill remains experimental, and human scientific review remains mandatory.
-
-## Privacy and publication
-
-Use synthetic, public-safe fixtures. Before sharing changes, inspect staged and tracked files for credentials, personal absolute paths, private server details, proprietary names, unpublished research, copied third-party code, and generated artifacts. Confirm publication rights separately from technical validation.
-
-## Contributing and licence
-
-Keep commits coherent and reviewable, preserve unrelated work, and update evaluations alongside behavior changes. This collection is available under the [MIT License](LICENSE).
+Angze Li
