@@ -14,6 +14,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Calibrated `angze-peer-reviewer` to experimental v0.2.0 while preserving all five settings, presets, and modes: recommendations follow supported findings, issues remain independently trackable, Review-framework criticisms require specific grounding, verification disclosure stays proportional, and prior-review-blinded reassessment is an optional protocol. Separated potential impact from confidence and made reviewer likelihood informative-only.
 - Defined independent authority for task-grader engineering effort and `angze-code-style` artifact preservation; stricter safety, preservation, and editability constraints win without translating or comparing numeric tiers.
 - Limited overrides to the four declared categories and require them only when they materially alter the primary tier's normal execution contract.
 - Tightened contract checks for allowed overrides, non-empty fields, actionable stop conditions, T3/T4 hard triggers, and proportional T0/T1 validation ceilings.
@@ -29,7 +30,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Known limitations
 
-- Peer-review A/B testing deferred; real-manuscript calibration pending. Structural integration does not establish scientific judgment, trigger accuracy, reviewer realism, or effectiveness; see [the v0.1.0 validation record](docs/evaluations/angze-peer-reviewer-v0.1.0.md).
+- Peer-review A/B testing remains deferred. User-reported real-manuscript calibration is limited; v0.2.0 does not validate reviewer realism, editorial prediction, or comprehensive scientific validity. Nine new synthetic behavioral cases are designed, not executed; see [the calibration record](docs/evaluations/angze-peer-reviewer-v0.2.0.md). The [v0.1.0 validation record](docs/evaluations/angze-peer-reviewer-v0.1.0.md) is retained unchanged.
 - Synthetic evidence supports correctness and scope restraint but does not establish stable wall-time, command-count, or token savings.
 - Routing evidence measures skill-file reads in the current Codex JSON event stream, not general production routing performance.
 - The full routing execution spans a preserved five-prompt segment and an eleven-prompt resumed segment because the app was interrupted between prompts; every counted prompt has a completed raw event trace.

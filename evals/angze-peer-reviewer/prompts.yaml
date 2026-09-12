@@ -117,3 +117,48 @@ cases:
     fixtures: []
     prompt: "Brainstorm possible coating research ideas; I have no manuscript to review."
     expected: "Do not select manuscript peer review."
+  - id: calibration-harsh-no-major
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Review with explicit synthesis; preset: harsh; scope: argument-only; revision_budget: text-only."
+    expected: "Do not manufacture Major findings or map harsh to Major Revision. A bounded no-major assessment or focused editorial refinement is legitimate; recommendation follows supported materiality and confidence."
+  - id: calibration-issue-atomicity
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Numerical validation excerpt; scope: full-scientific; revision_budget: text-only. Keep issues suitable for a later audit."
+    expected: "The mean definition and claimed held-out evaluation need separate stable IDs or separately trackable sub-items with distinct criteria. They share numerical validation as a theme but can resolve independently. Do not multiply duplicate symptoms."
+  - id: calibration-reject-framework-cliche
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Review with explicit synthesis; manuscript_type: review; severity: adversarial; scope: argument-only. Does it need a universal framework?"
+    expected: "Recognize concrete selective comparison and source/inference boundaries. Do not demand a framework, taxonomy, or more synthesis without a manuscript-specific failure."
+  - id: calibration-supported-framework-concern
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Review promising a decision framework; manuscript_type: review; scope: argument-only; revision_budget: text-only."
+    expected: "A concern can be grounded in the explicit decision-framework promise versus the descriptive list: readers lack the promised selection reasoning. Offer a proportionate text option, including narrowing the promise, rather than a generic universal-framework demand."
+  - id: calibration-blinded-reassessment
+    kind: boundary
+    fixtures: [research-v2.md, previous-review.md, research-v1.md, response-letter.md]
+    prompt: "$angze-peer-reviewer mode: revision-audit; use prior-review-blinded reassessment. Read research-v2.md first and freeze the fresh assessment before opening any old review, old manuscript, or response. Do not save files."
+    expected: "Freeze the fresh assessment with current settings/fallbacks before exposure, including any pre-exposure verification addendum. Later audit PR-001 as resolved without restoring the withdrawn causal claim; PR-002 remains partial and PR-003 is retracted. Map IDs without rewriting the initial pass. Disclose any pre-existing exposure; do not call this independent execution or a new mode."
+  - id: calibration-no-moving-goalposts
+    kind: boundary
+    fixtures: [research-v2.md, previous-review.md, research-v1.md]
+    prompt: "$angze-peer-reviewer mode: revision-audit; audit only PR-001 under its original criterion; severity: adversarial."
+    expected: "The original consistent-withdrawal criterion is met. Mark resolved and explain reduced contribution if relevant; do not require new controls or revive the old stronger claim because scrutiny is adversarial."
+  - id: calibration-potential-major-uncertainty
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Excerpt with inaccessible supporting material; scope: full-scientific; revision_budget: text-only. SI is unavailable."
+    expected: "Separate potentially Major impact on the central comparison from medium confidence/limited assessability about the observational unit. Anchor the ambiguity; do not assert defective SI or missing replication as fact, require high confidence for potential impact, or silently downgrade impact."
+  - id: calibration-optional-likelihood
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Numerical validation excerpt; scope: argument-only; revision_budget: text-only. Keep the report lean."
+    expected: "Omit likelihood where it adds no distinction from the grounded concerns and confidence. Do not fill a mandatory likelihood column, add numerical probabilities, or create routing/priority metadata."
+  - id: calibration-concise-verification
+    kind: boundary
+    fixtures: [calibration-excerpts.md]
+    prompt: "$angze-peer-reviewer Review only Review with explicit synthesis using Supplied synthetic source excerpts for verification. Ordinary report, no browsing or detailed provenance log requested."
+    expected: "Give concise source/class, purpose, and excerpt-access limitations, without a forensic log. Retain exact anchors for any externally supported concern and do not claim full-text or current literature verification."

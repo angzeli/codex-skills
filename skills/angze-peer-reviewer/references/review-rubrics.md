@@ -8,6 +8,8 @@ Assess central thesis, scope, reader value, definitions, taxonomy boundaries, ev
 
 A Review can contribute through careful integration, classification, and transparent coverage; do not require a new theoretical framework. A Perspective can place greater weight on an independent, defensible viewpoint and its inferences. Do not impose systematic-review protocols on every narrative review.
 
+Reject generic demands for a stronger framework, more synthesis, a clearer taxonomy, a conceptual model, or greater comprehensiveness merely because these are desirable in the abstract. Anchor such a concern to a concrete manuscript-specific failure: an advertised comparative/conceptual contribution is not visibly delivered; cross-study deductions cannot be recovered from the organization; the taxonomy obscures scientifically distinct cases; the structure conflates source evidence with the author's inference; or the publication case depends on synthesis that remains implicit. Identify the affected passage and reader consequence. Careful integration, classification, evidence discipline, or selective critical comparison can be sufficient without a universal framework.
+
 Even with full-scientific scope and new-work-allowed budget, do not normally require pure review authors to conduct experiments to repair field-wide evidence gaps. Ask them to represent the gaps and uncertainty faithfully within budget. Evaluate any explicit original-research component separately only where applicable and permitted.
 
 ## Original research

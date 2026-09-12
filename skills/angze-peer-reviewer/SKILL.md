@@ -5,7 +5,7 @@ description: Grounded, configurable scientific manuscript peer review of Review,
 
 # Angze Peer Reviewer
 
-Experimental v0.1.0. Provide professional simulated peer review and a usable revision map. A/B effectiveness, reviewer realism, and real-manuscript calibration are unverified. Advisory assessments do not predict editorial decisions or replace human scientific judgment.
+Experimental v0.2.0, an evidence-driven calibration of the existing architecture. Provide professional simulated peer review and a usable revision map. Real-manuscript calibration remains limited; A/B effectiveness and reviewer realism are unverified. Advisory assessments do not predict editorial decisions or replace human scientific judgment.
 
 ## Non-negotiable boundaries
 
@@ -18,11 +18,11 @@ Experimental v0.1.0. Provide professional simulated peer review and a usable rev
 
 ## Workflow and reference loading
 
-1. Read [configuration](references/configuration.md) and its linked canonical configuration data. Resolve settings and explicit prohibitions before reviewing. Classify `auto` from readable content. If no manuscript is readable, state that a review cannot be performed and request the missing manuscript; do not invent an assessment.
+1. Read [configuration](references/configuration.md) and its linked canonical configuration data. If a fresh assessment before prior-review comparison is requested, first read the optional protocol in [revision audit](references/revision-audit.md); it controls when prior material may be opened, including inherited configuration. Otherwise resolve settings and explicit prohibitions normally. Classify `auto` from readable content. If no manuscript is readable, state that a review cannot be performed and request the missing manuscript; do not invent an assessment.
 2. Record manuscript identity/version and actual coverage, including unread sections, SI, unviewable figures, and external verification limits. Build a short central-claims/evidence map.
 3. Read [evidence and fairness](references/evidence-and-fairness.md) before forming concerns. Read the applicable genre and lens sections of [review rubrics](references/review-rubrics.md); diagnostic depth stays inside scope. Verify pivotal external claims only as needed and permitted.
 4. For `revision-audit`, read [revision audit](references/revision-audit.md) before assessing old issues. For `panel`, read [panel](references/panel.md). Otherwise conduct one review with the selected lens.
-5. Check each major concern against the strongest author defense and the rest of the accessible manuscript. Merge root-cause duplicates, distinguish valid criticism from misread risk, and prioritize minimal sufficient revisions within budget. Mark scientific problems that remain **unresolved within current budget**; a limitation sentence does not necessarily rescue a central claim.
+5. Check each major concern against the strongest author defense and the rest of the accessible manuscript. Apply the evidence-and-fairness issue-atomicity rule when merging genuine duplicates, distinguish valid criticism from misread risk, and prioritize minimal sufficient revisions within budget. Derive the advisory recommendation from supported findings and confidence, never from configured severity. Mark scientific problems that remain **unresolved within current budget**; a limitation sentence does not necessarily rescue a central claim.
 6. Adapt [the report template](assets/review-report.md) to deliver reviewer prose plus a compact revision map. Do not emit unfilled placeholders. Include no more than five priorities and do not pad comments. Keep stable issue IDs independent of major/minor classification.
 
 Use the user's language for the report; Chinese output must use Traditional Chinese. Accurate original quotations and proposed replacement sentences stay in the manuscript's language. Label proposed wording separately and never add unsupported results.
