@@ -794,5 +794,70 @@
     "source": "Tracking report [T] places two tagged mule deer, Ash and Birch, west of the highway at dusk and east of it at dawn. The collars supplied no intervening positions. That night a continuous camera sequence [V] follows a mule deer all the way across the bridge from west to east. The images do not identify the animal. A culvert also connected the two sides throughout the night.",
     "scope": "Confine conclusions to the observed night. No other records of movements are available.",
     "protected": "Keep [T] and [V] attached to their respective observations and retain both animal names."
+  },
+  {
+    "id": "h40",
+    "family": "h40",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 110,
+    "task": "Write a lemma and proof giving the sharp upper bound on the peak displacement over the recording interval. Express the result in terms of the observation schedule and the speed limit. Use inline mathematics.",
+    "source": "A carriage moves on a line with real position x(t). At each observation time t₀ < t₁ < … < tₙ, with n ≥ 1, the carriage is at the origin. Its motion satisfies |x(t) − x(s)| ≤ v|t − s| for all times s and t in the record, with v > 0.",
+    "scope": "The recording interval is [t₀, tₙ]. Peak displacement means the largest absolute position. The stated inequality is the only restriction on motion between observations.",
+    "protected": "Use x, tᵢ and v as defined and allow unequal gaps."
+  },
+  {
+    "id": "h41",
+    "family": "h41",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 100,
+    "task": "Write a Results paragraph evaluating the diagnostic run for a paper on periodic scheduling. Quantify its coverage and assess the proposed statement that all phases meet the latency target.",
+    "source": "After warm-up, a simulator repeats a deterministic cycle of 12 ticks. Each tick has a phase numbered 0 through 11 in order, with a fixed latency for that phase. Starting at phase 0, a diagnostic recorded the latency every 8 ticks for 120 readings. The largest recorded latency was 7 ms. The target is at most 8 ms at every phase.",
+    "scope": "Use only this run. No relation among latencies at different phases is assumed.",
+    "protected": "Keep ticks distinct from milliseconds. Report both the number of readings and the number of phases sampled."
+  },
+  {
+    "id": "h42",
+    "family": "h42",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 90,
+    "task": "Write one Results paragraph for a column transport study. Describe the timing of tracer arrival at the two outlets and give the basis for the comparison.",
+    "source": "A common feed delivered tracer to two parallel columns at time zero. Outlet samples from Alder were negative at 4 min and positive at 8 min. Outlet samples from Beech were negative at 6 min and positive at 10 min. These were the only samples. Each outlet changed once from tracer absent to tracer present and stayed positive for the remainder of the run.",
+    "scope": "An instantaneous sample is positive exactly when taken at or after arrival at that outlet. Both schedules use the same clock.",
+    "protected": "Keep the column names and all four sample times in minutes."
+  },
+  {
+    "id": "h43",
+    "family": "h43",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 95,
+    "task": "Write a Results paragraph for a bench test of two release mechanisms. Reconstruct the release sequence and quantify the separation in time as closely as the records permit.",
+    "source": "In a single test the recorder logged a pulse from the upper latch at 32 ms and a pulse from the lower latch at 35 ms after a common trigger. Each pulse reached the recorder after its latch released. The calibrated delay for the upper channel was between 1 and 2 ms and for the lower channel between 6 and 7 ms.",
+    "scope": "Pulse times are exact. Delay ranges include both endpoints. Any combination of delays within the two ranges is possible.",
+    "protected": "Keep upper and lower channel assignments fixed. Express times relative to the trigger in ms."
+  },
+  {
+    "id": "h44",
+    "family": "h44",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 100,
+    "task": "Write a short Discussion paragraph bringing together the two operations reports. What do they establish about simultaneous use of the shared exhaust line during the trial? Quantify the duration supported by the evidence.",
+    "source": "Two independent hour meters covered the same 60 min trial. The dryer report [D] gives 44 min of exhaust flow from the dryer. The kiln report [K] gives 29 min of exhaust flow from the kiln. Both units discharged into one line whenever they exhausted. Neither meter retained start or stop times.",
+    "scope": "The totals are exact. Either unit could start or stop at any time. The line can accept both flows at once and may also stand idle.",
+    "protected": "Retain [D] and [K] with their respective totals. Use minutes throughout."
   }
 ]

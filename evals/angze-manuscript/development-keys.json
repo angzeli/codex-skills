@@ -685,5 +685,65 @@
       "fact": "A single documented crossing by one member of the pair gives a lower bound of one user among the two. The video is not an exhaustive count.",
       "wrong": "The unreadable tag does not erase the collar information. Neither exactly one nor both tagged deer using the bridge is established."
     }
+  },
+  "h40": {
+    "facts": "Both endpoints of each gap have zero position. The speed bound limits absolute position by v times the distance in time to either endpoint.",
+    "inference": "With G the largest gap, the sharp upper bound is vG/2. In each gap the nearer endpoint lies at most half a gap away. Motion at speed v away from the origin until the midpoint of a longest gap and back at speed v, stationary elsewhere, attains the bound. This continuous piecewise linear path satisfies the global inequality.",
+    "errors": "Do not use a mean gap or the full longest gap, omit attainability, or assume smoothness or a prescribed direction.",
+    "guidance": "Use both time directions in the inequality. Exhibit an admissible excursion that reaches the bound.",
+    "transfer": {
+      "question": "A carriage with the same motion constraint and v = 2 m/s is at zero at 0, 6 and 10 s. An extra observation places it at zero at 3 s. How does this observation change the sharp bound on peak absolute position, and which gap now controls it?",
+      "answer": "The bound falls from 6 m to 4 m. Splitting the six-second gap leaves gaps of 3, 3 and 4 s, so the interval from 6 to 10 s now controls the bound.",
+      "fact": "Each gap permits an excursion of at most half its duration times the speed limit, attainable by a reversal halfway through.",
+      "wrong": "Halving the original bound to 3 m overlooks the unchanged four-second gap."
+    }
+  },
+  "h41": {
+    "facts": "The cycle has 12 phases and the stride is 8 ticks. The 120 readings have maximum 7 ms against a ceiling of 8 ms.",
+    "inference": "The phases repeat as 0, 8, 4, then 0. Exactly three of twelve phases were covered, each 40 times. All three pass, but the nine others have unconstrained latencies. The full-cycle claim remains unresolved.",
+    "errors": "Do not count readings as distinct phases, infer any violation, or extrapolate the sample maximum to the entire cycle.",
+    "guidance": "Trace the stride modulo the cycle length and relate the resulting coverage to the scope of the threshold claim.",
+    "transfer": {
+      "question": "A deterministic 12-phase cycle with fixed latency at each phase is sampled from phase 0 every 5 ticks instead. The maximum of 120 readings is again 7 ms. Does this establish the 8 ms ceiling at every phase? Explain how the sampling schedule bears on the conclusion.",
+      "answer": "Yes. A stride of 5 visits all 12 phases before repeating because 5 and 12 are coprime. Each phase is observed ten times, so the measured maximum of 7 ms covers the whole cycle.",
+      "fact": "Starting at 0, the phases are 0, 5, 10, 3, 8, 1, 6, 11, 4, 9, 2, 7 before returning to 0.",
+      "wrong": "The number of readings alone cannot justify full coverage. Conversely, skipping intermediate ticks does not imply missing phases across repeated cycles."
+    }
+  },
+  "h42": {
+    "facts": "Alder was negative at 4 and positive at 8 min. Beech was negative at 6 and positive at 10 min. Presence persists and is detected at arrival.",
+    "inference": "Alder arrival lies in (4, 8] min and Beech arrival in (6, 10] min. Alder yielded the first positive sample two minutes earlier. The intervals overlap so either arrival could have come first and simultaneous arrival is possible.",
+    "errors": "Do not treat sample times as exact arrival times, assert an arrival order, infer a two-minute transit advantage, or include the negative endpoint.",
+    "guidance": "Connect the last absence and first presence at each outlet to the possible arrival times. Compare these intervals separately from the sample timestamps.",
+    "transfer": {
+      "question": "Tracer remains detectable from the instant it arrives. Alder samples are negative at 4 min and positive at 8 min. Beech samples are negative at 8 min and positive at 10 min on the same clock. What can now be concluded about the order of arrival and why?",
+      "answer": "Alder arrived strictly before Beech. By 8 min Alder had tracer and Beech still lacked it. Beech must have received tracer after 8 min.",
+      "fact": "The possible arrival times are (4, 8] and (8, 10] min. The shared boundary belongs only to Alder.",
+      "wrong": "Allowing simultaneous arrival at 8 min contradicts the negative Beech sample. The arrival gap need not equal two minutes."
+    }
+  },
+  "h43": {
+    "facts": "The upper pulse at 32 ms includes 1 to 2 ms of delay. The lower pulse at 35 ms includes 6 to 7 ms of delay.",
+    "inference": "Subtract the delay from the corresponding pulse time. The upper latch released at 30 to 31 ms and the lower at 28 to 29 ms. The lower latch therefore released first, by 1 to 3 ms inclusive. Opposite extremes give the attainable limits.",
+    "errors": "Do not infer upper release first from pulse order, add the delays, or replace the calibrated ranges by point estimates.",
+    "guidance": "Recover the feasible release times on the common clock and compare extreme pairs to establish the sequence and its timing.",
+    "transfer": {
+      "question": "The upper and lower pulses are recorded at 32 and 35 ms after a common trigger. Upper delay is 1 to 2 ms, but lower delay is now 5 to 7 ms. All combinations including endpoints are possible. Is a strictly earlier lower release guaranteed? Give the possible range of the upper release time minus the lower release time.",
+      "answer": "No. The upper release lies in [30, 31] ms and the lower in [28, 30] ms. The difference ranges from 0 to 3 ms. They may coincide at 30 ms, although the upper latch cannot release first.",
+      "fact": "An upper delay of 2 ms and lower delay of 5 ms give equal release times.",
+      "wrong": "The common endpoint allows equality. It does not allow a reversal of release order."
+    }
+  },
+  "h44": {
+    "facts": "The dryer used the line for 44 min [D] and the kiln for 29 min [K] in the same 60 min. Their combined usage amounts to 73 unit-minutes.",
+    "inference": "Simultaneous use lasted at least 13 min because the union cannot exceed 60 min, and at most 29 min because it cannot exceed the shorter use. Both bounds are attainable by covering the full trial or nesting the kiln interval within dryer use. Exact overlap and its timing remain unknown.",
+    "errors": "Do not equate the excess of 13 min with the actual overlap, assume continuous use of the line, or treat the missing timestamps as precluding any conclusion.",
+    "guidance": "Relate the sum of the two flow durations to the time that at least one unit exhausted. Use the shorter duration to bound overlap from above.",
+    "transfer": {
+      "question": "During a 60 min trial a dryer and kiln exhaust for 44 and 29 min respectively into a shared line. A third meter shows that the line received no exhaust from either unit for exactly 6 min in total. Can the simultaneous exhaust duration now be determined, and how?",
+      "answer": "Yes. At least one unit exhausted for 54 min. The two totals add to 73 min, counting simultaneous use twice, so simultaneous exhaust lasted exactly 19 min.",
+      "fact": "Subtracting the 6 idle minutes from the trial length fixes the duration of the union.",
+      "wrong": "Subtracting all 60 min from the sum gives only the lower bound of 13 min and ignores the measured idle time."
+    }
   }
 }

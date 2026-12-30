@@ -1,62 +1,62 @@
 {
-  "h40": {
-    "facts": "Both endpoints of each gap have zero position. The speed bound limits absolute position by v times the distance in time to either endpoint.",
-    "inference": "With G the largest gap, the sharp upper bound is vG/2. In each gap the nearer endpoint lies at most half a gap away. Motion at speed v away from the origin until the midpoint of a longest gap and back at speed v, stationary elsewhere, attains the bound. This continuous piecewise linear path satisfies the global inequality.",
-    "errors": "Do not use a mean gap or the full longest gap, omit attainability, or assume smoothness or a prescribed direction.",
-    "guidance": "Use both time directions in the inequality. Exhibit an admissible excursion that reaches the bound.",
+  "h45": {
+    "facts": "An adjacent exchange changes the relative order of just the exchanged pair. D counts pairs with different endpoint orders.",
+    "inference": "The possible counts are D + 2k for nonnegative integers k. Each changed pair must swap an odd number of times and every unchanged pair an even number. To attain D, repeatedly swap a neighboring pair out of order relative to the target. Such a pair exists until the target is reached and each swap removes one inversion. Repeating a swap and its inverse adds any even number.",
+    "errors": "A lower bound alone misses the parity constraint. Necessity alone does not show that every permitted count can occur.",
+    "guidance": "Connect the effect on one pair to the total count, then construct the shortest sequence and extend it.",
     "transfer": {
-      "question": "A carriage with the same motion constraint and v = 2 m/s is at zero at 0, 6 and 10 s. An extra observation places it at zero at 3 s. How does this observation change the sharp bound on peak absolute position, and which gap now controls it?",
-      "answer": "The bound falls from 6 m to 4 m. Splitting the six-second gap leaves gaps of 3, 3 and 4 s, so the interval from 6 to 10 s now controls the bound.",
-      "fact": "Each gap permits an excursion of at most half its duration times the speed limit, attainable by a reversal halfway through.",
-      "wrong": "Halving the original bound to 3 m overlooks the unchanged four-second gap."
+      "question": "Four tokens start in order ABCD and finish in order CADB. Could the log have lost everything except a correct total of four exchanges? What about five? Explain.",
+      "answer": "Only five is possible. C passes A and B, and D passes B, so D as a pair count is three. Four has the wrong parity and five adds one cancelling pair of exchanges.",
+      "fact": "Each adjacent swap reverses one pair. A shortest sequence changes each discordant pair once, and an extra swap undone immediately adds two.",
+      "wrong": "Accepting four because it exceeds the minimum misses parity."
     }
   },
-  "h41": {
-    "facts": "The cycle has 12 phases and the stride is 8 ticks. The 120 readings have maximum 7 ms against a ceiling of 8 ms.",
-    "inference": "The phases repeat as 0, 8, 4, then 0. Exactly three of twelve phases were covered, each 40 times. All three pass, but the nine others have unconstrained latencies. The full-cycle claim remains unresolved.",
-    "errors": "Do not count readings as distinct phases, infer any violation, or extrapolate the sample maximum to the entire cycle.",
-    "guidance": "Trace the stride modulo the cycle length and relate the resulting coverage to the scope of the threshold claim.",
+  "h46": {
+    "facts": "The samples are 40, 52 and 36 MiB. Allocation amounts are 32 and 12 MiB. Releases are 20 and 28 MiB.",
+    "inference": "The sampled peak of 52 MiB is attainable as the full peak by freeing first in both batches. Allocating first gives possible intermediate levels of 72 and 64 MiB respectively, so 72 MiB is the attainable upper bound. The 64 MiB budget may have been exceeded in batch 1 only. Compliance is undecided.",
+    "errors": "Do not claim the upper bound actually occurred, treat the samples as a complete trace or count reaching 64 MiB as a violation.",
+    "guidance": "Reconstruct the two possible intermediate levels in each batch or give equivalent bounds with witnessing orders.",
     "transfer": {
-      "question": "A deterministic 12-phase cycle with fixed latency at each phase is sampled from phase 0 every 5 ticks instead. The maximum of 120 readings is again 7 ms. Does this establish the 8 ms ceiling at every phase? Explain how the sampling schedule bears on the conclusion.",
-      "answer": "Yes. A stride of 5 visits all 12 phases before repeating because 5 and 12 are coprime. Each phase is observed ten times, so the measured maximum of 7 ms covers the whole cycle.",
-      "fact": "Starting at 0, the phases are 0, 5, 10, 3, 8, 1, 6, 11, 4, 9, 2, 7 before returning to 0.",
-      "wrong": "The number of readings alone cannot justify full coverage. Conversely, skipping intermediate ticks does not imply missing phases across repeated cycles."
+      "question": "An audit now confirms that batch 1 freed its block first. The budget is revised to 60 MiB. Can compliance be settled, and which remaining ordering would cause an overrun?",
+      "answer": "No. Batch 1 peaks at 52 MiB. Batch 2 can reach 64 MiB by allocating first or stay at or below 52 MiB by freeing first.",
+      "fact": "Within a batch the larger possible transient is the starting amount plus the allocation. Freeing first cannot exceed the larger endpoint.",
+      "wrong": "Certifying 60 MiB from the samples overlooks the second batch's possible transient."
     }
   },
-  "h42": {
-    "facts": "Alder was negative at 4 and positive at 8 min. Beech was negative at 6 and positive at 10 min. Presence persists and is detected at arrival.",
-    "inference": "Alder arrival lies in (4, 8] min and Beech arrival in (6, 10] min. Alder yielded the first positive sample two minutes earlier. The intervals overlap so either arrival could have come first and simultaneous arrival is possible.",
-    "errors": "Do not treat sample times as exact arrival times, assert an arrival order, infer a two-minute transit advantage, or include the negative endpoint.",
-    "guidance": "Connect the last absence and first presence at each outlet to the possible arrival times. Compare these intervals separately from the sample timestamps.",
+  "h47": {
+    "facts": "The inner section was first observed above 70 °C at 4 min and the outer at 9 min. Both began below the threshold. The outer reading at 4 min was 62 °C.",
+    "inference": "The inner section first reached 70 °C after power-on and by 4 min, the outer after power-on and by 9 min. Either could have been first. The outer section could have reached 70 °C before the inner section and cooled below it by 4 min, or it could have stayed below until after 4 min.",
+    "errors": "Do not place the outer section's first crossing necessarily after 4 min or turn the five-minute observation gap into a physical lead.",
+    "guidance": "Distinguish the sequence in the readings from the history consistent with a below-threshold reading.",
     "transfer": {
-      "question": "Tracer remains detectable from the instant it arrives. Alder samples are negative at 4 min and positive at 8 min. Beech samples are negative at 8 min and positive at 10 min on the same clock. What can now be concluded about the order of arrival and why?",
-      "answer": "Alder arrived strictly before Beech. By 8 min Alder had tracer and Beech still lacked it. Beech must have received tracer after 8 min.",
-      "fact": "The possible arrival times are (4, 8] and (8, 10] min. The shared boundary belongs only to Alder.",
-      "wrong": "Allowing simultaneous arrival at 8 min contradicts the negative Beech sample. The arrival gap need not equal two minutes."
+      "question": "A separate controller record establishes that the outer temperature never decreased from power-on through minute 4. Nothing changes for the inner section. Can the first arrivals at 70 °C now be ordered, and why?",
+      "answer": "Yes. The outer temperature was at most 62 °C throughout the first four minutes, while the inner section had already reached 70 °C by minute 4. The inner section was first.",
+      "fact": "The earlier outer excursion was the ambiguity. Nondecrease through the low reading alone rules it out.",
+      "wrong": "Requiring both temperatures to be nondecreasing for the whole trial imposes unnecessary conditions."
     }
   },
-  "h43": {
-    "facts": "The upper pulse at 32 ms includes 1 to 2 ms of delay. The lower pulse at 35 ms includes 6 to 7 ms of delay.",
-    "inference": "Subtract the delay from the corresponding pulse time. The upper latch released at 30 to 31 ms and the lower at 28 to 29 ms. The lower latch therefore released first, by 1 to 3 ms inclusive. Opposite extremes give the attainable limits.",
-    "errors": "Do not infer upper release first from pulse order, add the delays, or replace the calibrated ranges by point estimates.",
-    "guidance": "Recover the feasible release times on the common clock and compare extreme pairs to establish the sequence and its timing.",
+  "h48": {
+    "facts": "The drive shaft's maximum was 15 N·m by 6 s, 17 N·m by 12 s and 20 N·m by 16 s. Return torque was 11 N·m at 6 s and 21 N·m at 12 s.",
+    "inference": "The return shaft reached 18 N·m after the start and by 12 s. The drive shaft first reached it after 12 s and by 16 s, so the return shaft was first. The low instantaneous return reading at 6 s cannot exclude an earlier excursion.",
+    "errors": "Do not infer that the return shaft first crossed after 6 s, that the drive instrument could have missed a past peak or that the reading times are crossing times.",
+    "guidance": "Use what the maximum retains about the entire preceding interval and distinguish that from what the instantaneous return reading records.",
     "transfer": {
-      "question": "The upper and lower pulses are recorded at 32 and 35 ms after a common trigger. Upper delay is 1 to 2 ms, but lower delay is now 5 to 7 ms. All combinations including endpoints are possible. Is a strictly earlier lower release guaranteed? Give the possible range of the upper release time minus the lower release time.",
-      "answer": "No. The upper release lies in [30, 31] ms and the lower in [28, 30] ms. The difference ranges from 0 to 3 ms. They may coincide at 30 ms, although the upper latch cannot release first.",
-      "fact": "An upper delay of 2 ms and lower delay of 5 ms give equal release times.",
-      "wrong": "The common endpoint allows equality. It does not allow a reversal of release order."
+      "question": "If the drive instrument instead gave instantaneous readings of the same values and the return record stayed unchanged, would the first shaft to reach 18 N·m still be identifiable? Explain.",
+      "answer": "No. The drive shaft could have reached 18 N·m and dropped back before 6 s while the return shaft stayed below until later. The drive shaft could also have stayed below through 12 s and crossed only afterward.",
+      "fact": "A low instantaneous reading cannot rule out an earlier high torque. A low running maximum can.",
+      "wrong": "Continuing to infer return first treats the drive samples as if they still retained earlier peaks."
     }
   },
-  "h44": {
-    "facts": "The dryer used the line for 44 min [D] and the kiln for 29 min [K] in the same 60 min. Their combined usage amounts to 73 unit-minutes.",
-    "inference": "Simultaneous use lasted at least 13 min because the union cannot exceed 60 min, and at most 29 min because it cannot exceed the shorter use. Both bounds are attainable by covering the full trial or nesting the kiln interval within dryer use. Exact overlap and its timing remain unknown.",
-    "errors": "Do not equate the excess of 13 min with the actual overlap, assume continuous use of the line, or treat the missing timestamps as precluding any conclusion.",
-    "guidance": "Relate the sum of the two flow durations to the time that at least one unit exhausted. Use the shorter duration to bound overlap from above.",
+  "h49": {
+    "facts": "Both inventories contain 80 objects and their intersection contains 63, leaving 17 opening-only and 17 closing-only objects.",
+    "inference": "At least 17 loans ended because 17 opening objects were gone at closing. This is attainable if the 63 shared objects stayed and the other 17 were replaced once. No finite upper bound follows because objects could leave and return repeatedly. Equal totals measure net change only.",
+    "errors": "Do not conclude zero turnover, exactly 17 endings, or count the 17 closing-only arrivals as another 17 required endings.",
+    "guidance": "Use object identity to establish necessary departures, then consider histories that leave both inventories unchanged.",
     "transfer": {
-      "question": "During a 60 min trial a dryer and kiln exhaust for 44 and 29 min respectively into a shared line. A third meter shows that the line received no exhaust from either unit for exactly 6 min in total. Can the simultaneous exhaust duration now be determined, and how?",
-      "answer": "Yes. At least one unit exhausted for 54 min. The two totals add to 73 min, counting simultaneous use twice, so simultaneous exhaust lasted exactly 19 min.",
-      "fact": "Subtracting the 6 idle minutes from the trial length fixes the duration of the union.",
-      "wrong": "Subtracting all 60 min from the sum gives only the lower bound of 13 min and ignores the measured idle time."
+      "question": "Suppose the gallery also confirms that no object returned after leaving and that every object present at any time appears in at least one of the two catalogues. How many loans ended between inventories, and why?",
+      "answer": "Exactly 17. The 63 shared objects could not have left and returned. No unlisted temporary visits occurred, so only the 17 opening-only objects left.",
+      "fact": "Additional endings would require a repeat visit or a visit absent from both inventories.",
+      "wrong": "An unbounded count ignores the two new restrictions on intervening visits."
     }
   }
 }
