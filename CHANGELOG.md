@@ -19,6 +19,7 @@ All notable changes to this collection are documented here. No remote release ha
 - Defined independent authority for task-grader engineering effort and `angze-code-style` artifact preservation; stricter safety, preservation, and editability constraints win without translating or comparing numeric tiers.
 - Limited overrides to the four declared categories and require them only when they materially alter the primary tier's normal execution contract.
 - Tightened contract checks for allowed overrides, non-empty fields, actionable stop conditions, T3/T4 hard triggers, and proportional T0/T1 validation ceilings.
+- Treat the scoped-edit and repeat-validation changes in `angze-code-style` at `8ab5dce` as unreleased. CI checks the active runtime separately from the v0.4.0 files and manifest at `a2ef1ef`. The v0.4.0 notebook acceptance applies only to the frozen release.
 
 ### Validated
 
