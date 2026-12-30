@@ -1,5 +1,15 @@
 # Computational science
 
+## Explain a change in weighting
+
+Which unit has an equal chance of being drawn? Averages over users and over requests can lead to different engineering choices. Relate the extra weight to the direction and size of the difference.
+
+Suppose two users send one and nine requests, respectively. For the first, the new scheduler adds 6 ms to every request. For the second it saves 2 ms per request. Giving each user equal weight gives a mean change of (+6 − 2)/2 = +2 ms. Across requests the change is (+6 − 18)/10 = −1.2 ms.
+
+> The scheduler increased latency by 2 ms on average across users yet saved 1.2 ms per request. The saving accrued to the busier user, whose nine requests more than offset the other user’s single 6 ms penalty.
+
+A reader can now predict that three such savings would exactly balance one penalty. Name the relevant sampling rule before recommending a design. If only aggregate scores are available, a change of weights alone may be insufficient to locate the source of a reversal.
+
 ## Find the comparison the model can lose
 
 Begin with the scientific quantity or workload. A speedup matters when the output remains useful and the timed interval corresponds to a real decision. State the bottleneck as a testable constraint. If a change reduces bytes read and arithmetic together, timing alone cannot allocate credit. Compare against a variant that changes only one factor where such evidence exists. Otherwise leave the attribution open.
