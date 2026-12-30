@@ -1,6 +1,6 @@
 interface:
   display_name: "Angze Manuscript"
-  short_description: "Write scientific papers around the decisive evidence"
+  short_description: "Outline, draft and revise scientific manuscripts"
   default_prompt: "Use $angze-manuscript to revise this Results section so readers can follow the decisive comparison and its limits."
 
 policy:

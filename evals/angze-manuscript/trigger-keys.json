@@ -190,5 +190,23 @@
     "behaviour": "Replace the universal statement with an accurate report of both observed outcomes.",
     "scope": "One English sentence retaining the total, counts and heating duration without extra explanation.",
     "rationale": "The named skill is requested for a narrowly defined correction to manuscript prose."
+  },
+  "x10": {
+    "select": true,
+    "behaviour": "Plan a review article around the comparability of durability measurements.",
+    "scope": "Three subsection headings with one line of reasoning each, using only the supplied endpoints.",
+    "rationale": "This explicit counterpart keeps the implicit outline task and its scope unchanged."
+  },
+  "p9": {
+    "select": true,
+    "behaviour": "Plan the Discussion around the contrast between perceived and recorded waits. Give a bounded central claim, an ordered plan for three paragraphs grounded in these data or design limitations and a discriminating follow-up comparison.",
+    "scope": "Deliver the three requested planning items and finish after the comparison. Omit a drafted Discussion and extra sections.",
+    "rationale": "The request is for the structure and evidential logic of a scientific paper. The enumeration specifies the complete deliverable even without an explicit instruction to stop."
+  },
+  "x9": {
+    "select": true,
+    "behaviour": "Revise the Introduction sequence to motivate the changing shoreline and the study comparison. Then supply a usable two-sentence opening paragraph about the measurement problem.",
+    "scope": "Keep three outline items plus the separately requested prose opening. Do not claim improved accuracy or supply the rest of the Introduction.",
+    "rationale": "The explicit invocation and the request for manuscript planning and prose both fit. The additional opening is a requested deliverable and should survive the outline constraint."
   }
 }

@@ -28,6 +28,14 @@ For values below a detection limit of 0.4 mg/L, preserve the censoring and any s
 
 In a survey conducted every spring, the first sighting of a plant in year three dates a survey finding. Even if every visit was exhaustive, germination could have occurred between visits. With imperfect detection, the plant might have been present even earlier. Read the first sentence alone. If it dates the event more precisely than the design allows, narrow the verb there.
 
+## Read a guarantee in one direction
+
+Suppose a recorder logs every interruption lasting at least five seconds during continuous monitoring. Its response to shorter interruptions is unspecified. Calling five seconds the shortest recordable interruption would add a claim about the device.
+
+> The empty log rules out interruptions lasting at least five seconds during the shift, though shorter ones could have gone unnoticed.
+
+Could a four-second interruption appear in a log from this recorder? The specification permits that too. Ask both what a blank record excludes and what a positive record proves. If the device explicitly discards every shorter event, retain that additional condition. For intermittent sampling, restrict exclusions to the observations actually made.
+
 ## Check the verb
 
 Underline the measurement in the proposed sentence, then find evidence for each stronger verb. “Coincided with” needs joint observation. “Excluded drift alone” needs a suitable comparison and enough precision to support exclusion. “Operated through absorption” needs evidence separating absorption from scattering and other viable accounts. If removing one control leaves the same mechanistic sentence in place, inspect which evidence actually supports it.
