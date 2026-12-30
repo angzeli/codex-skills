@@ -7,7 +7,7 @@ This English-only suite tests the [standalone runtime](../../skills/angze-manusc
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
 | `triggers.json` | `trigger-keys.json` | 12 implicit positives, 10 negatives, 8 boundary tasks and 10 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 104 cases in 100 families, including 84 exposed cases, four perturbations, protected source and six three-round sequences |
+| `development.json` and `assets/` | `development-keys.json` | 114 cases in 110 families, including 94 exposed cases, four perturbations, protected source and six three-round sequences |
 | `holdout.json` | `holdout-keys.json` | 5 independently authored families across four genres, including two experiments, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
@@ -115,6 +115,10 @@ For `h59` check the quantity being ranked in each shade and in the projected str
 ### Preserving an explanation through editing
 
 Compare all three `h57` drafts with `e3` and check whether the observation gap is still distinguished from the underlying delay. See the [study and replay commands](../../docs/evaluations/angze-manuscript-v0.1.0-delay.md).
+
+### Evidence in a reader quotation
+
+Give a reader only the manuscript and the assigned question. Ask for an exact passage covering all necessary premises. Check reader support separately from the quality of the prose. Use a new run name for `complete-span-v2`. Legacy runs allow summaries only on matching settings. See the [study and replay commands](../../docs/evaluations/angze-manuscript-v0.1.0-support.md).
 
 ### Replay the suite
 
