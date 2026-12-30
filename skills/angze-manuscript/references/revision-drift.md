@@ -22,6 +22,18 @@ The image of memory could work in a discussion that defines it operationally. In
 
 An accumulated version would read “We clarify that we studied eight strips. We acknowledge that some recovered. We further acknowledge that rearrangement was not measured. We reiterate that our observations end after a day.” The correspondence has displaced the observation. Delete the exchanges and reconstruct the comparison from the evidence.
 
+## Give each finding one place
+
+A reviewer asks for the number of trials and the operating conditions. A first edit adds them sentence by sentence.
+
+> We tested ten fans at each setting. We found that the high setting was louder. We measured mean sound levels of 38 dB at low speed and 51 dB at high speed.
+
+A single comparison can carry the direction and the evidence. Preserve the author's part in the work where it matters.
+
+> We tested ten fans at each setting. Mean sound level rose from 38 dB at low speed to 51 dB at high speed.
+
+This edit belongs in the substantive revision. If the next request permits only factual corrections, leave an accurate passage alone even when its rhythm could improve.
+
 ## Protect the neighbourhood of an edit
 
 If authority extends only to the second sentence of the original, narrow the day-old observation there. Flag the ambiguity of “remembers” separately. Leave the first sentence untouched. If authorised more broadly, check that the abstract no longer promises permanence, the caption identifies the measurement times, Methods specifies the resolution and the ending does not revive a causal account. Do not silently standardise an author’s voice across sections.

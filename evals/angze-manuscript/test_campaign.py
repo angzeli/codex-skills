@@ -220,6 +220,27 @@ class Campaign(unittest.TestCase):
         result = score([output], assessment, reader, True)
         self.assertEqual((result["level"], result["transfer"]), (3, "pass"))
 
+    def test_preference_and_transfer_do_not_hide_editorial_regressions(self):
+        for ident, level, preferred in (("e3", 3, "treatment"), ("e4", 4, "baseline")):
+            case = self.cases[ident]
+            labels, tokens = labels_for(42, ident)
+            rounds = len(case.get("rounds", [""]))
+            for label, arm in labels.items():
+                for index in range(1, rounds + 1):
+                    save(self.root / "raw" / ident / arm / str(index) / "record.json", record())
+                save(self.root / "judgements/reader" / (tokens[label] + ".json"),
+                     dict(kind="simulation", quote="strict test"))
+                save(self.root / "judgements/fidelity" / (tokens[label] + ".json"),
+                     grade(level=level if arm == "treatment" else 4, rounds=["checked"] * rounds))
+            save(self.root / "judgements/comparison" / (tokens["pair"] + ".json"),
+                 dict(kind="simulation", choice=next(k for k in labels if labels[k] == preferred)))
+            row = summarise(self.root, [case], self.keys, 42)["cases"][ident]
+            self.assertEqual(row["baseline"]["level"], 5)
+            self.assertEqual(row["treatment"]["transfer"], "pass")
+            self.assertEqual((row["treatment"]["level"], row["preference"]),
+                             (3, "win") if ident == "e3" else (5, "loss"))
+            self.assertTrue(row["regression"])
+
     def test_outline_scope_is_separate_from_selection(self):
         case = self.cases["p3"]
         self.assertEqual(self.cases["x10"]["prompt"].split("\n\n", 1)[1], case["prompt"])
