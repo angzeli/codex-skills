@@ -6,7 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
-- English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 74 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
+- English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 79 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
 - Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
@@ -16,6 +16,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Revised `angze-manuscript` to preserve an author’s observed finding and the scope of a repeated sequence through reviewer edits. The [English reruns](docs/evaluations/angze-manuscript-v0.1.0-sequence.md) track all three rounds and reader support separately.
 - Updated `angze-manuscript` to give first-crossing bounds for each signal and account for the full paper when working to a word limit. The [English comparisons](docs/evaluations/angze-manuscript-v0.1.0-bounds.md) separate reader answers from editorial preference.
 - Revised `angze-manuscript` to distinguish first detection from onset when reporting sampled changes. The [English timing study](docs/evaluations/angze-manuscript-v0.1.0-onset.md) compares independent readings of the same passages and tests new evidence.
 - Updated `angze-manuscript` to explain how a derived measure is calculated and when the evidence supports combining its inputs. The [English reader study](docs/evaluations/angze-manuscript-v0.1.0-transfer.md) checks whether a reader can apply the explanation to new observations.
