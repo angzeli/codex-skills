@@ -33,7 +33,9 @@ Imagine the same work completed in a different order. Which dependencies would s
 
 ## Make the argument usable
 
-Find the smallest justified explanation that lets a reader reason about a nearby case. A reader might see why a construction succeeds, which alternative a control excludes, where a scaling argument breaks down or why the observations cannot distinguish two causes. A negative result can carry the insight. Preserve real difficulty. A routine method or a clear caption may already do its job.
+Give readers enough reasoning to handle a nearby case. Show why a construction works, which alternative a control excludes or where a scaling argument fails. A negative result can carry the insight. A clear caption may already do its job.
+
+When a synthesis turns on a derived measure, state its formula alongside the condition for combining its inputs, even if the available data preclude calculation. Expand a named operation into arithmetic a reader can repeat with new values. For prose alone, express the formula in words.
 
 When a comparison reverses, give the reader the direction of the effect. Identify which group gains weight, which alternative performs better there and why that advantage now dominates. A list of weights and subgroup scores leaves the reader to make the connection. One clause can supply it.
 
@@ -45,7 +47,7 @@ Consider these two accounts of the same observations.
 
 The second account explains how both findings can hold together. It requires the same observations and an exact zero. A rounded mean alone cannot establish exact cancellation.
 
-When moving between results, identify what the first settles, what remains undecided and what the next comparison adds. State the connection only where the reader would otherwise have to supply it. Independent findings can stand separately. Give a definition or calculation a purpose by the time the reader needs it. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
+Connect results through what remains undecided and what the next comparison adds. Independent findings can stand separately. Introduce definitions where readers need them. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
 
 In a figure-led passage, name the comparison, exception or trend that bears on the claim and explain its consequence. Let the caption help the reader decode the panels. For a complete paper, read the title, abstract and conclusion together. Their claims must agree even where their levels of detail differ. Give the discussion a real consequence or unresolved distinction to explore.
 

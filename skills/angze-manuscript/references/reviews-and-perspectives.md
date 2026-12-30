@@ -35,6 +35,14 @@ These invented source labels represent only the records below. Retain the actual
 
 Here the observations belong to their records. The conversion and comparison belong to the review author. Identical observed yields do not establish equal underlying probabilities. Saying that B never counted recoveries would require evidence about what its investigators did. Say instead that the report gives no recovery count. If the records use incompatible follow-up periods, retain that further boundary close to the comparison.
 
+## Let a definition explain the limit
+
+Suppose two spray studies use the same definition of droplet span. “Neither report gives enough information to calculate the span” leaves readers guessing which measurement would help.
+
+> To obtain the span of a spray, subtract its 10th percentile diameter from its 90th and divide the difference by its median diameter. At 1 bar the authors report only the median (K). At 2 bar they report only the two outer percentiles (L). Combining the three numbers would describe neither spray.
+
+A reader who learns the median at 2 bar can now finish the calculation for that spray. If the definition is already clear in the preceding sentence, keep just the comparison. Where sources leave the operation unspecified, identify the gap and leave the choice of formula open.
+
 ## Leave a real disagreement visible
 
 Suppose fictional reports C and D measure expansion over the same nominal temperature interval with the same stated definition. C reports +2% and D reports −1%. Neither supplies sample history, replicate data or uncertainty. “Different processing histories explain the discrepancy” turns an unexamined possibility into a finding.
