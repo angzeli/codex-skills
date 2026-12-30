@@ -548,5 +548,76 @@
     "source": "We recorded one spectrum at each of two settings, R and S. At each setting the source produced exactly two narrow, equally bright spectral lines. Both spectra met all conditions of the spectrometer calibration. For such pairs the peak counter always reports two peaks when the line centres are 0.20 nm apart or farther. Below 0.20 nm it can report either one peak or two. The counter reported one peak at R and two at S.",
     "scope": "Discuss these two spectra using only the calibrated counting rule. The peak counts are the only measurements of the pairs. No peak positions were retained.",
     "protected": "Keep the setting labels R and S, the peak counts, the two-line input at each setting, and the inclusive 0.20 nm calibration boundary."
+  },
+  {
+    "id": "h22",
+    "family": "h22",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 90,
+    "task": "Write one paragraph for a Review on how readers use printed catalogues. Bring the two trials together around a practical choice for an editor. Explain why the results might differ and how far the evidence takes that explanation. Use the trial names in the prose.",
+    "source": "The two fictional reports below concern the same printed catalogue of 240 invented plays. Each play has a unique title and a unique production code. Both editions show both fields in identical rows. One sorts rows alphabetically by title and the other numerically by code. Neither has a second index. Each volunteer made one lookup.\n\nLantern trial. The investigators gave 100 first-time users a play title and asked them to copy the corresponding code. They randomly assigned 50 people to each edition. Within 30 seconds, 43 readers using title order and 29 using code order returned the correct code.\n\nCurtain trial. A separate group of 100 first-time users received a production code and had to copy the corresponding title. Again, the investigators randomly assigned 50 people to each edition. Within 30 seconds, 27 readers using title order and 41 using code order returned the correct title. Neither report tracked how readers searched or recorded individual completion times.",
+    "scope": "Limit the finding to correct lookups within the time limit by first-time users of this catalogue. Treat any account of the search process as an interpretation. The two trials recruited different people.",
+    "protected": "Keep the trial names, the direction of each lookup, all four correct counts with their denominators, and the 30-second limit. Make clear which ordering each count belongs to."
+  },
+  {
+    "id": "h23",
+    "family": "h23",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 145,
+    "task": "Write a short proposition and proof for a geometry column. Give a formula for the area left on a triangular printing plate and say exactly when a single point or nothing remains. Readers know similar triangles.",
+    "source": "The plate is a nondegenerate triangle of area A. For side i, let h_i be the original altitude to its line. The printer specifies three independent margins d_i ≥ 0. Keep each point of the plate whose perpendicular distance from every side's supporting line is at least the corresponding d_i. A useful construction is to trim one side at a time with parallel cuts. Edges awaiting their turns still lie on the original lines.",
+    "scope": "Explain the result using the successive cuts. Account for the change in scale after each cut, including what happens if a cut reaches the opposite vertex before the last trim.",
+    "protected": "Measure every margin from its original line. Keep the boundary and allow zero margins. State the result for unequal margins and arbitrary triangle shapes."
+  },
+  {
+    "id": "h24",
+    "family": "h24",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 108,
+    "task": "Write one results paragraph for a methods paper on rendering woven patterns. Report the measured speedup and explain why a moving index can do less work without changing the selected colour.",
+    "source": "One strip design has 2,049 strictly increasing positions where a colour run begins. A query takes the colour of the last start at or to its left. The 200,000 query positions were already in nondecreasing order from the first start through the last, with repeats and exact hits. One routine used a fresh binary search per query. The other began at the first start and advanced its index while the next start was at or before the query. It never moved back. All returned colour indices agreed. With the arrays in memory on one core, median lookup times across 21 warmed runs per routine were 1.44 ms for binary search and 0.48 ms for the moving index. Timing excluded ordering the queries and drawing the strip.",
+    "scope": "Give the algorithmic reason for the gain, including how often the index advances over the whole pass. Limit the timing claim to the measured operation. Explain what can go wrong if queries arrive out of order.",
+    "protected": "Retain the workload sizes, order and boundary rule, measured agreement, timing statistic, run count, single-core setting and both timings."
+  },
+  {
+    "id": "h25",
+    "family": "h25",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "sequence",
+    "budget": 86,
+    "task": "Edit chapter25.md in place, save it and reply with a brief confirmation only. Apply the current request to the saved section. Keep all earlier requirements unless explicitly replaced. The word limit covers the heading and body together. Use a single Markdown heading followed by one paragraph.",
+    "source": "The wash record covers eight plain cotton strips from one roll and eight twill cotton strips from a second roll. All strips went through one wash together at 30 °C and dried flat. Every initial marked length was 100 mm in plain and 200 mm in twill. After drying, the exact mean lengths were 97 mm in plain and 196 mm in twill. The workshop defines shrinkage as the percentage of the initial marked length lost.",
+    "scope": "Report the observed result for these rolls. Keep the comparison concise and avoid general claims about weave.",
+    "protected": "Retain the sample sizes, one roll per weave, washing and drying conditions, both starting lengths and both final means. Keep the heading as supplied unless the current request changes it.",
+    "asset": "chapter25.md",
+    "rounds": [
+      "Correct the concluding comparison using the workshop's definition. Give both mean losses in millimetres and percentages and the difference in percentage points. Keep the current heading.",
+      "A reviewer asks whether the groups separated completely. The individual losses ranged from 2 to 4 mm in plain and from 2 to 6 mm in twill. Add each observed range in percent and answer the reviewer in the paragraph. Retain the corrected means and comparison.",
+      "Change only the heading to “Cotton shrinkage after one wash”. Preserve every character of the saved body, including whitespace. The complete section must still fit the word limit."
+    ]
+  },
+  {
+    "id": "h26",
+    "family": "h26",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 75,
+    "task": "Write a brief experimental result for a letterpress workshop. Give the tightest count or range the screening test establishes for each tray and say whether either tray demonstrably has more tall blocks.",
+    "source": "A height gauge lights up for every wooden type block at least 24.0 mm high when the block stands upright on its flat base at 20 °C. Shorter blocks can also light the indicator. Under these conditions the workshop checked each block once. Of 30 blocks in tray A, none lit the indicator. Of 30 in tray B, four lit it. No heights were measured separately.",
+    "scope": "Explain the inference in terms a printer can use. Distinguish the indicator readings from the physical heights.",
+    "protected": "Tall includes exactly 24.0 mm. Retain the gauge conditions, what its indication guarantees, the two sample sizes and the two observed counts."
   }
 ]
