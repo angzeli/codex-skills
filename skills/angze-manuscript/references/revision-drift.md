@@ -46,6 +46,8 @@ Before the body is locked, check what the complete file costs, including fixed t
 
 Before compressing an earlier result, ask which details the author explicitly requested. Suppose a report must give a total and a rate. “The survey counted 60 arrivals in 3 hours” leaves the rate to the reader. “The survey counted 60 arrivals in 3 hours (20 per hour)” meets both requirements. A later request for variation across hours still leaves that obligation in place.
 
+Keep the scope of each number intact. “Every observation lasted 15 minutes” permits converting a mean count to a mean hourly rate by multiplying by four. “Observations averaged 15 minutes” only fixes total exposure for a known sample size. If durations vary, the pooled rate need not equal the mean of the individual rates. A shorter revision that drops “every” can lose the reason the calculation works.
+
 A later heading-only instruction protects every byte outside the heading. Count the proposed file before saving. If the required heading would exceed the limit and no permitted edit can fit it, explain the conflict and ask which constraint may change. Never trim protected text to make the count work.
 
 ## Reread with no new evidence

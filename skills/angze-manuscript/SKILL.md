@@ -75,7 +75,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 In the first substantive edit, let the observations carry the finding once. When a sequence already shows the contrast, cut the sentence that previews or repeats it. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
 
-Compare each revision with the previous draft before saving. Keep each required quantity and unit explicit, even when calculable from others. If the author requested totals and rates, retain both. Check the opening, both edit boundaries and related captions and references. Preserve sound wording and flag issues outside scope separately. Keep reviewer correspondence and unsupported claims out.
+Check each revision against the source and previous draft. Retain every required quantity and unit explicitly, even when calculable. Preserve what was fixed for every observation and what was averaged. With equal positive denominators, the ratio of means equals the mean of ratios. Check edit boundaries, captions and references. Preserve sound wording. Flag other issues separately. Omit correspondence and unsupported claims.
 
 ## Read back before delivery
 
