@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from assess import (evaluate, labels_for, packets, score, summarise, validate_judgement)
+from assess import (evaluate, evaluate_packet, labels_for, packets, score, summarise, validate_judgement)
 from cases import (ARMS, NAME, SKILL, fixtures, guard, initial, inspect_files, load, word_count,
                    metadata, save, validate, writer_prompt)
 from run import evidence, exposure, invoke, main, prepare, write_case
@@ -340,6 +340,27 @@ class Campaign(unittest.TestCase):
         self.assertEqual(counts["intended"], 1)
         self.assertEqual(counts["simulation/missed"], 1)
 
+    def test_comparison_requires_both_premises_in_the_quote(self):
+        text = "At dusk, X was full. Y was half full."
+        packet = dict(manuscript=text, question="Which tank was fuller at dusk?")
+        args = SimpleNamespace(action="judge", blocked=None, timeout=10)
+        reply = dict(conclusion="X was fuller.", reason="Full exceeds half full.",
+                     boundary="At dusk only.", answer="X", quote="Y was half full.")
+        with patch("assess.invoke", return_value=dict(status="done", response=json.dumps(reply))) as call:
+            evaluate_packet(args, self.root, {}, "reader", "test", packet)
+        prompt = call.call_args.args[2]
+        self.assertIn("include both in that one quotation", prompt)
+        self.assertEqual(json.loads(prompt.splitlines()[-1]), packet)
+        reader = load(self.root / "judgements/reader/test.json")
+        self.assertEqual(reader["quote"], reply["quote"])
+        for quote, accepted, expected in (
+            (reader["quote"], False, (4, "fail")),
+            (text, True, (5, "pass")),
+            (text.replace("half", "50%"), True, (4, "fail")),
+        ):
+            result = score([record(text)], grade(transfer=accepted), dict(reader, quote=quote), True)
+            self.assertEqual((result["level"], result["transfer"]), expected)
+
     def test_reader_can_reverse_a_guarantee_despite_an_exact_quote(self):
         output = record("The instrument registers every peak at or above 8 mV.")
         reader = dict(kind="simulation", quote=output["candidate"],
@@ -434,6 +455,22 @@ class Campaign(unittest.TestCase):
                 self.assertEqual(cli.call_args.kwargs["input"], "unchanged")
                 expected = ["--disable", "omit_skill_descriptions"] if enabled and not readonly else []
                 self.assertEqual(command[1:command.index("exec")], expected)
+
+    def test_old_reader_runs_remain_summarisable_but_cannot_mix_grades(self):
+        with patch("run.RESULTS", self.root):
+            with patch("sys.argv", ["run.py", "probe", "--blocked", "offline"]):
+                main()
+            manifest = self.root / "pilot/config.json"
+            config = load(manifest)
+            self.assertEqual(config.pop("assessment"), "complete-span-v2")
+            save(manifest, config)
+            with patch("sys.argv", ["run.py", "judge", "--blocked", "offline"]), \
+                    self.assertRaisesRegex(ValueError, "settings changed"):
+                main()
+            with patch("sys.argv", ["run.py", "summary", "--case", "h52"]), redirect_stdout(io.StringIO()):
+                main()
+            self.assertEqual(load(self.root / "pilot/summary.json")["assessment"], "legacy")
+            self.assertEqual(load(manifest), config)
 
     def test_cannot_mix_catalogues_in_one_run(self):
         args = ["run.py", "probe", "--blocked", "offline"]
