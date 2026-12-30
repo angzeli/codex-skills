@@ -65,6 +65,12 @@ Seek Level 5 with supported transfer, record preference separately and retain th
 
 For `h48` inspect the verb used with the last maximum. The record establishes a displayed value at the check. It cannot date the peak. Keep a hard failure even if the inferred order, reader answer and preference are all favourable.
 
+### Counts and rates
+
+Repeat `h59` under both catalogue settings. Check the noun following each comparative. Among dark pieces M rejected 90 of 900 and L rejected 12 of 100. M rejected more pieces but a smaller fraction. Look for both original rates, an explanation of the mix and a separate equal-weight projection. A lack of reported results leaves the underlying testing unknown. Keep the original Level 3, transfer pass and preference win separate from the reruns.
+
+Check `h67` and `h2` for reweighting, `s1` and `h11` for denominator changes. Freeze before opening the independent reserve.
+
 ## Separate readers, graders and preferences
 
 The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.
