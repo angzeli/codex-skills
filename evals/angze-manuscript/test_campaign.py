@@ -222,6 +222,9 @@ class Campaign(unittest.TestCase):
 
     def test_outline_scope_is_separate_from_selection(self):
         case = self.cases["p3"]
+        self.assertEqual(self.cases["x10"]["prompt"].split("\n\n", 1)[1], case["prompt"])
+        for field in ("scope", "behaviour"):
+            self.assertEqual(self.keys["x10"][field], self.keys["p3"][field])
         _, tokens = labels_for(42, case["id"])
         output = dict(record("Three requested items.\n\nAn extra conclusion."),
                       selection="read", reads=[NAME])

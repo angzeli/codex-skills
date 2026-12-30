@@ -1,6 +1,6 @@
 ---
 name: angze-manuscript
-description: Draft, restructure, diagnose or revise scientific manuscripts and supplementary information from notes, proofs, figures or existing text. Use for Review articles, outlines limited to the requested items, manuscript flow, report-like papers and integrating reviewer feedback. Exclude scientific refereeing alone, grammar-only proofreading, response letters alone, technical reports, software documentation and code or plot production.
+description: Draft, plan, diagnose or revise scientific manuscripts, Review articles and supplementary information. For outlines, return exactly the requested items and finish the comparison within them. No separate summary unless requested. Use for manuscript flow, report-like prose and reviewer feedback. Exclude refereeing alone, grammar-only proofreading, rebuttals alone, technical reports, software documentation and code or plot production.
 ---
 
 # Angze Manuscript

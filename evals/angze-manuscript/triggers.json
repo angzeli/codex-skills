@@ -190,5 +190,11 @@
     "group": "explicit",
     "language": "English",
     "prompt": "Use $angze-manuscript to correct this claim in my paper. ‘All films remained transparent.’ After one hour of heating, 10 of the 12 films were still transparent and the other two had turned cloudy. Return only the revised sentence."
+  },
+  {
+    "id": "x10",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Use $angze-manuscript and read its full instructions before responding.\n\nI'm writing a Review article on coatings for outdoor glass. The studies in my notes use three different endpoints for durability, namely haze, adhesion and mass loss. Sketch three subsection headings and a one-line argument for each so readers can follow the comparison."
   }
 ]
