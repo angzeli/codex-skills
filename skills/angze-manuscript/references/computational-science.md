@@ -8,7 +8,7 @@ Suppose a solver spends 6 of 10 s in an update and 4 s in serial preparation. A 
 
 > The update fell from 6 to 3 s on the calibration job. With 4 s outside the update, the model predicted 7 s per job. Across five new jobs the median wall time was 7.2 s (range 7.0–7.5), against 10.0 s (9.8–10.3) for the original solver. Preparation already accounts for most of the predicted time after the change.
 
-The ratio of medians is about 1.39. It need not equal the median paired speedup. If preparation had been estimated from these same measurements, call the calculation a decomposition after measurement. Retain both versions only when the earlier prediction is documented. Avoid treating proximity to a prediction as exclusion of other costs.
+Keep the measured components visible when testing the model. If a timed update took 3 s, say so separately from the prediction of 3 s. A forecast cannot supply a missing measurement. The ratio of medians is about 1.39. It need not equal the median paired speedup. If preparation had been estimated from these same measurements, call the calculation a decomposition after measurement. Retain both versions only when the earlier prediction is documented. Avoid treating proximity to a prediction as exclusion of other costs.
 
 ## Keep accuracy and coverage visible
 

@@ -24,6 +24,10 @@ Suppose a specimen produces 6 nmol in 2 h before treatment and 4 nmol in 2 h aft
 
 For values below a detection limit of 0.4 mg/L, preserve the censoring and any stated handling rule. Substituting zero changes estimates. A null comparison near that limit may simply lack resolution. If samples were retained only after passing a signal threshold, name the selection beside the estimate it affects.
 
+## Separate an event from its observation
+
+In a survey conducted every spring, the first sighting of a plant in year three dates a survey finding. Even if every visit was exhaustive, germination could have occurred between visits. With imperfect detection, the plant might have been present even earlier. Read the first sentence alone. If it dates the event more precisely than the design allows, narrow the verb there.
+
 ## Check the verb
 
 Underline the measurement in the proposed sentence, then find evidence for each stronger verb. “Coincided with” needs joint observation. “Excluded drift alone” needs a suitable comparison and enough precision to support exclusion. “Operated through absorption” needs evidence separating absorption from scattering and other viable accounts. If removing one control leaves the same mechanistic sentence in place, inspect which evidence actually supports it.

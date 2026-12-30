@@ -17,7 +17,7 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 ## Recover the science
 
-Before outlining a long paper, privately group the evidence by claim. Distil the question a reader brings, the strongest supported answer, the decisive reason, the condition that limits the answer and what remains open. Locate the source for each step. Distinguish an observation from a deduction, an interpretation from a prediction and a proposed test from one already performed.
+Before outlining a long paper, privately group the evidence by claim. Distil the question a reader brings, the strongest supported answer, the decisive reason, the condition that limits the answer and what remains open. Locate the source for each step. Keep the observation at the resolution the method permits. First detection can come after onset. A silence in a report tells you what is unavailable to the reader, leaving open what the investigators measured. Distinguish an observation from a deduction, an interpretation from a prediction and a proposed test from one already performed.
 
 Ask what obstacle made the answer uncertain. Perhaps two explanations fit the same trend, a bound lacks a witness or a convenient average conceals the effect of interest. If the materials provide no obstacle, omit it. Never supply a missing argument, motive, reference, novelty claim, mechanism or history of discovery. If sources conflict, identify exactly what cannot be decided. Continue with everything the evidence supports and keep necessary author queries outside the manuscript.
 
@@ -63,12 +63,12 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 ## Integrate revisions
 
-Translate each comment into a future reader’s scientific need. Repair the claim, evidence or transition at the point of need. Replace an inadequate sentence before adding a defence. Keep reviewer correspondence outside the paper. Decline unsupported strengthening and recognise concerns the surrounding text already answers.
+Translate each comment into a future reader’s scientific need. Check even a memorable opening against the evidence before carrying it into the first revision. Repair the claim, evidence or transition at the point of need. Replace an inadequate sentence before adding a defence. Keep reviewer correspondence outside the paper. Decline unsupported strengthening and recognise concerns the surrounding text already answers.
 
-Reread across both boundaries of the edit. Remove duplicated qualifications, preserve the author’s best lines and check affected captions, summaries and references within scope. Flag consequential issues beyond it separately. Stop when another pass would merely exchange one effective phrasing for another.
+Reread across both boundaries of the edit. Remove duplicated qualifications, preserve the author’s best lines and check affected captions, summaries and references within scope. Flag consequential issues beyond it separately. Before changing sound prose, name the misreading the change would prevent. If the adjacent sentence already prevents it, leave the passage alone.
 
 ## Read back before delivery
 
 Read first without the project notes. Can a scientist explain why the evidence answers the question and where that reasoning stops? For a long draft, privately summarise each paragraph’s contribution. If those summaries describe tasks, recover the dependencies between findings.
 
-Then compare with the records. Check quantifier order, domains, hypotheses, witnesses, mathematical notation, proof status, units, baselines, denominators, exclusions, uncertainty and causal strength. Check citations against the sentences they now support. Preserve LaTeX macros, labels, cross-references, data, protected regions and file boundaries. For source edits inspect the actual diff for collateral changes. Perform these checks silently. Return the requested artifact or prose, with material unresolved issues kept separate. Include an editorial report only when requested.
+Then compare with the records. Check quantifier order, domains, hypotheses, witnesses, mathematical notation, proof status, units, baselines, denominators, exclusions, uncertainty and causal strength. Check citations against the sentences they now support. For a strict limit, count the complete requested text, including headings and captions unless excluded. Leave room for counting conventions. Trim repeated setup before cutting the decisive comparison. Check the requested form too, including sentence counts. Preserve LaTeX macros, labels, cross-references, data, protected regions and file boundaries. For source edits inspect the actual diff for collateral changes. Perform these checks silently. Return the requested artifact or prose, with material unresolved issues kept separate. Include an editorial report only when requested.

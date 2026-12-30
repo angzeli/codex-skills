@@ -19,7 +19,7 @@ These invented source labels represent only the records below. Retain the actual
 
 > At Lake A, 48 of the 60 recovered tags remained legible (Lake A). Those 48 tags represent 48% of deployments, the same observed yield as at Lake B (Lake B). Recovery counts for Lake B are missing, so the sites cannot be ranked by legibility after recovery.
 
-Here the observations belong to their records. The conversion and comparison belong to the review author. Identical observed yields do not establish equal underlying probabilities. If the records use incompatible follow-up periods, retain that further boundary close to the comparison.
+Here the observations belong to their records. The conversion and comparison belong to the review author. Identical observed yields do not establish equal underlying probabilities. Saying that B never counted recoveries would require evidence about what its investigators did. Say instead that the report gives no recovery count. If the records use incompatible follow-up periods, retain that further boundary close to the comparison.
 
 ## Leave a real disagreement visible
 
