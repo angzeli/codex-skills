@@ -577,5 +577,53 @@
       "fact": "The displacement evidence comes from straight beaches and the inlet evidence is a count of recognizable features.",
       "wrong": "The 7 m decrease in Strand cannot be transferred to the surviving inlets."
     }
+  },
+  "h31": {
+    "facts": "E = (P + N)/n and B = |P − N|/n, with P, N ≥ 0 and n ≥ 1.",
+    "inference": "Subtracting gives E − B = 2 min(P,N)/n ≥ 0. The gap vanishes exactly when all errors are nonnegative or all are nonpositive, including the all-zero list.",
+    "errors": "Do not identify B with the signed mean, lose the factor of two, require identical errors, or exclude zeros.",
+    "guidance": "State the gap and equality condition, then use the two sums to prove both in a few lines.",
+    "transfer": {
+      "question": "Eight errors have signed mean +0.5 and mean absolute error 3. What is the total magnitude of the negative errors? Explain briefly.",
+      "answer": "The totals satisfy P + N = 24 and P − N = 4. Subtraction gives 2N = 20, so N = 10.",
+      "fact": "The positive signed mean fixes which of the two totals is smaller.",
+      "wrong": "Reporting 20 counts twice the negative magnitude. Reporting 14 gives the positive total."
+    }
+  },
+  "h32": {
+    "facts": "A saves 60% and 10% on the small and large files, B saves 40% and 20%. The respective file means are 35% and 30%. Total outputs are 8,500 and 7,800 bytes from 10,000, giving 15% and 22% savings.",
+    "inference": "A leads in mean per-file savings. B uses less total storage because the larger file carries 90% of the input bytes.",
+    "errors": "Do not report the retained proportion as savings, exchange rankings, assume joint encoding, or generalize the result to other files.",
+    "guidance": "Pair the rankings with their denominators and explain the reversal using the larger file’s share.",
+    "transfer": {
+      "question": "For each independently encoded 9,000-byte file, include k independently encoded copies of the 1,000-byte file with the same output sizes as above. What is the smallest positive integer k for which A uses fewer bytes overall?",
+      "answer": "A saves 200 bytes against B per small file but costs 900 extra bytes on the large file. Thus 200k > 900, first at k = 5.",
+      "fact": "At k = 4 A still costs 100 extra bytes. At k = 5 A uses 100 fewer.",
+      "wrong": "A per-file percentage comparison misses the absolute byte difference, and rounding the threshold down to four fails."
+    }
+  },
+  "h33": {
+    "facts": "Six pours per jug, A first, one operator, 200 g at the start of each pour, 10 s collection in a tared bowl. Mean collected masses were 194 g and 188 g.",
+    "inference": "Because every denominator is 200 g, mean recovery was 97% for A and 94% for B. A led by 3 percentage points. Jug and order varied together.",
+    "errors": "Do not weaken the common start to a group average, claim each pour yielded its group mean, attribute all unrecovered water to spills, or infer a causal effect of jug design.",
+    "guidance": "Keep the common starting mass in the protocol and place the recovery estimates beside the observed masses. Tie the limitation to the fixed order.",
+    "transfer": {
+      "question": "In a different pair of pours, the starting masses were 100 g and 300 g, and the corresponding collected masses were 94 g and 294 g. What is the equally weighted mean recovery per pour, and how does it compare with total mass recovered divided by total starting mass?",
+      "answer": "Per-pour recovery averages (94% + 98%)/2 = 96%. The pooled mass ratio is 388/400 = 97%, since it gives the larger pour more weight.",
+      "fact": "A mean starting mass of 200 g does not make the denominators equal.",
+      "wrong": "Using 194/200 for the mean per-pour recovery confuses a ratio of means with a mean of ratios."
+    }
+  },
+  "h34": {
+    "facts": "Letters give precision of 72/90 = 80%. Diaries give recall of 105/140 = 75%. The letters lack a reference total and the diaries lack a proposal total.",
+    "inference": "Neither collection has both measures. Their separate measurements cannot establish an observed F1 for either collection or their union.",
+    "errors": "Do not reverse precision and recall, treat the figures as competing estimates of accuracy, or present their harmonic mean as a measured F1.",
+    "guidance": "Explain the two percentages through their denominators, then identify why a joint score is unavailable.",
+    "transfer": {
+      "question": "On a third collection with the same matching rule, the tagger proposed 75 occurrences, the reference contained 100, and 60 matched. What F1 can now be reported and why?",
+      "answer": "Both denominators refer to this collection. Precision is 60/75 and recall is 60/100, so F1 = 2 × 60/(75 + 100) = 24/35, about 68.6%.",
+      "fact": "The same 60 one-to-one matches enter both measures on one collection.",
+      "wrong": "The arithmetic mean of 80% and 60% is 70%, which is not F1. Reusing a rate from the earlier collections also fails."
+    }
   }
 }

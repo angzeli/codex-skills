@@ -677,5 +677,57 @@
     "source": "Both studies compared the same smoothing procedure with unprocessed shoreline traces. The Strand study covered 12 straight beaches. Against independent survey lines, mean absolute shoreline displacement fell from 18 m to 11 m after smoothing. The Cove study used a separate set of rocky bays. Of 30 surveyed narrow inlets, 27 appeared as distinct inlets before smoothing and 19 afterwards. Strand did not assess inlet retention. Cove did not measure positional displacement.",
     "scope": "Weave both numerical comparisons into one argument. Explain what the evidence leaves open and what the team should measure before adopting the procedure.",
     "protected": "Keep the study names Strand and Cove and attribute each comparison to its own study."
+  },
+  {
+    "id": "h31",
+    "family": "h31",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 105,
+    "task": "Write a short lemma and proof for a methods paper. Give the exact gap E − B in terms of P and N, then characterize all cases of equality between E and B. Use inline notation only.",
+    "source": "For n ≥ 1 real signed errors e_i, let E be the mean of their absolute values and B the absolute value of their signed mean. Let P be the sum of the positive errors and N the sum of the magnitudes of the negative errors. Empty sums are zero.",
+    "scope": "The claim is deterministic and must also cover lists that contain zeros.",
+    "protected": "Keep the symbols E, B, P, N and n. N is a nonnegative magnitude."
+  },
+  {
+    "id": "h32",
+    "family": "h32",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 100,
+    "task": "Write a Results paragraph for a lossless compression benchmark. Report the percentage saved by each encoder under both summaries and explain the change in ranking. Use prose only.",
+    "source": "Both encoders round-tripped the same two synthetic files exactly. For the 1,000-byte file, A produced 400 bytes and B produced 600. For the 9,000-byte file, A produced 8,100 bytes and B produced 7,200. Output sizes include all overhead. One summary averages the two per-file percentage savings equally. The other measures the percentage saved on the combined original byte count.",
+    "scope": "Interpret only these two files encoded separately. Explain which summary answers the question of total storage.",
+    "protected": "Savings are relative to original bytes. Preserve the distinction between equal weight per file and equal weight per original byte."
+  },
+  {
+    "id": "h33",
+    "family": "h33",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 95,
+    "task": "Write one manuscript paragraph combining the pour protocol with its main result. Compare the mean percentages recovered and identify the design feature that limits attribution to jug design.",
+    "source": "One operator made six pours with jug A followed by six with jug B. Every pour began with exactly 200 g of water in the jug. A tared bowl collected the water during a 10 s pour. The mean masses collected were 194 g for A and 188 g for B. Recovery for a pour is the mass collected divided by the starting mass.",
+    "scope": "Describe the observed difference for this operator. The mass left in the jug and the mass spilled were not measured separately.",
+    "protected": "Every pour started with 200 g. Only the collected masses are group means. Give the recovery difference in percentage points."
+  },
+  {
+    "id": "h34",
+    "family": "h34",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 95,
+    "task": "Write a concise Discussion paragraph for a digital humanities paper. Synthesize the two evaluations, name and quantify what each establishes, and explain whether they support a single observed F1 score. Use prose only.",
+    "source": "Two teams evaluated the same automatic name tagger using one-to-one exact matching of name occurrences. For a set of letters, reviewers checked all 90 proposed occurrences and accepted 72. They did not search for missed names. For a separate set of diaries, the tagger found 105 of 140 reference occurrences. The diary team did not record the total number of proposals. F1 is the harmonic mean of precision and recall on the same evaluation set.",
+    "scope": "Treat each estimate as specific to its own collection. No assumption links the tagger’s error rates across collections.",
+    "protected": "Keep letters and diaries distinct. A proposed occurrence and a reference occurrence have different roles in the denominators."
   }
 ]
