@@ -48,11 +48,11 @@ Suppose a continuously varying liquid level starts at 2 cm at ten in the morning
 
 If 3 cm was the maximum since the start, the first crossing must instead lie strictly between noon and two. If the two o’clock reading were exactly 5 cm, a first crossing at two would also fit. Without continuity, a jump could skip 5 cm entirely.
 
-For a comparison, place the measured endpoints and their consequences together. Suppose the levels in two tanks varied continuously without decreasing and were both below 5 cm at noon. Either level could pause.
+For a comparison, place the measured endpoints and their consequences together. Suppose the levels in two tanks varied continuously without decreasing and were both below 5 cm at noon. Either could pause independently. No rate bound was given.
 
 > Neither level fell, so the low noon readings rule out earlier attainment. At two, the east tank measured 5 cm and could just have reached that level or plateaued there earlier, whereas the west tank measured 7 cm and by continuity had already reached 5 cm.
 
-With strictly increasing levels in the east, the west tank would have reached 5 cm first. Attribute continuity to the measured quantity. Calling the filling continuous could imply that it never stopped. Keep each bound with its evidence and avoid repeating the intervals. If first detections differ, say which came first and whether an unobserved reversal could change the order. Check whether simultaneous crossings remain possible.
+With independent pauses and no rate bound, either tank could have reached 5 cm first, or both together. If the east level increased strictly, the west tank must have reached 5 cm first. Attribute continuity to the measured quantity. Calling the filling continuous could imply that it never stopped. Keep each bound with its evidence and avoid repeating the intervals. If first detections differ, say which came first and whether an unobserved reversal could change the order. Check whether simultaneous crossings remain possible.
 
 ## Read a guarantee in one direction
 
