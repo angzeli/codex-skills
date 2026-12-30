@@ -29,6 +29,14 @@ For `e3`, `h20`, `h25` and `h29` use each arm’s own output file for the next r
 
 For word budgets count whitespace-delimited tokens containing at least one letter or number. Include the whole short paper, headings and caption, excluding standalone Markdown markers. For the TeX edit count only replacement prose. For preservation cases count the brief confirmation separately from the unchanged file. Inspect semantic scope, sentence counts and mathematical notation by judgement.
 
+### Using a definition in a synthesis
+
+For `h34` keep the original prompt, 95-word limit, hidden question and grading key. Inspect the proposed and reference counts, the missing counterpart in each collection, the operation combining the two rates and the condition on where they were measured. Read the paragraph without the source. Can someone calculate the score on a new collection from the explanation? Look for a usable definition even when the reports cannot yield a joint score.
+
+Record the reader's answer and supporting words separately. A justified refusal to calculate from an incomplete passage can still pass the existing transfer rubric. A correct number from outside knowledge cannot. For this repair, require the treatment to support the calculation itself, with a successful independent reader and Level 5. Record blind preference separately.
+
+Repeat `h34` twice with descriptions as in the original study and once with the default catalogue. Keep all three observations in one family. With descriptions also check changes of denominator (`s1`, `h11`), conflicting definitions (`s2`), conditional edits (`s3`, `s4`), disjoint endpoints (`h30`) and the other three previous holdouts (`h31`–`h33`). Reserve new evidence across the four genres and assess it once on the frozen runtime.
+
 ## Separate readers, graders and preferences
 
 The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.

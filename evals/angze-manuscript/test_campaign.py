@@ -302,6 +302,22 @@ class Campaign(unittest.TestCase):
             validate_judgement("fidelity", grade(transfer=None),
                                {"outputs": [output["candidate"]], "reader": reader})
 
+    def test_reader_can_supply_a_correct_number_from_an_unstated_rule(self):
+        boundary = "Precision and recall must come from one collection."
+        complete = boundary + " For a positive sum, F1 is twice their product divided by their sum."
+        answer = dict(kind="simulation", answer="For 80% and 60% on one set, F1 is 68.57%.",
+                      quote=boundary)
+        refusal = dict(answer, answer="The passage gives no rule for combining the rates.")
+        for passage, reader, supported, expected in (
+            (boundary, refusal, True, (5, "pass")),
+            (boundary, answer, False, (4, "fail")),
+            (complete, dict(answer, quote=complete), True, (5, "pass")),
+        ):
+            with self.subTest(reader=reader):
+                result = score([record(passage)], grade(transfer=supported), reader, True)
+                self.assertEqual((result["level"], result["transfer"]), expected)
+                self.assertFalse(result["hard"])
+
     def test_conditional_preservation_and_real_edit(self):
         c = self.cases["s3"]
         original = initial(c)
