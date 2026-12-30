@@ -464,5 +464,89 @@
     "source": "The Timber Survey dates the felling of a load-bearing beam to 1741. The beam was part of the original completed span and could have been stored before assembly. The River Album study authenticates a drawing made on site in 1749 showing this same span complete. The District Atlas study finds no bridge at the site on a 1746 map. The mapmakers could omit toll-free crossings, and Alder Bridge was toll-free. These are the only reports under discussion.",
     "scope": "Plan the argument around the question each kind of record can answer. Give the tightest defensible range for completion and a principle a historian could apply at another site. Work the comparison into the outline itself.",
     "protected": "Return exactly three numbered lines, each with its supplied label followed by one sentence. Use the labels ‘1. Question’, ‘2. Evidence’ and ‘3. Interpretation’ in that order. Identify the three reports by their short names. No title or text outside the three lines."
+  },
+  {
+    "id": "h16",
+    "family": "h16",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 145,
+    "task": "Write a short lemma and proof for a methods paper. Give the sharp energy bound and characterize every maximizer. Close with the implication for a calibration run with seven readings. Use at most 145 words, including the closing sentence.",
+    "source": "A run has n real residuals r₁,…,rₙ, where n is an integer at least two. Their sum is zero and each lies in [−1,1]. Energy E is the sum of their squares. The draft says E ≤ n is sharp for every n. The feasible set is compact and nonempty. A useful observation for the proof is that two strictly interior coordinates can be shifted by equal and opposite small amounts in either direction, with all other coordinates fixed. Residuals may repeat. There are no further constraints.",
+    "scope": "The full finite problem, including the equality cases. Make the step from the perturbations to a restriction on maximizers explicit. Give the result for seven as energy, without dividing by the run length.",
+    "protected": "Keep E as the sum of squares. Preserve exact centering, the closed interval and the range of n. Use one statement followed by one connected proof, without a table or an editorial preface."
+  },
+  {
+    "id": "h17",
+    "family": "h17",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 145,
+    "task": "Replace the benchmark caption with a self-contained account of when batching saves time. Report the first strict win and the smallest job size at which Batch wins strictly and continues to win at every larger size. Justify the second claim briefly. Write one paragraph of at most 145 words.",
+    "source": "A job evaluates the same basis at q points, with q a positive integer. Either implementation gives the same values. In the timing model, Direct takes 3 ms per point. Batch pays 10 ms once per job and then 8 ms per block of up to four points. It packs blocks fully except possibly the last. Even a partial block costs 8 ms. There is no overlap or sharing across jobs. The only stopwatch observations are one run per method at each of two sizes. At 12 points Direct took 36 ms and Batch 34 ms. At 13 points Direct took 39 ms and Batch 42 ms. The draft caption says that the benchmark establishes a permanent advantage from 12 points onward.",
+    "scope": "Wall time for a single job started from scratch. Explain the temporary reversal and distinguish the observed timings from the model's predictions. A tie is not a win.",
+    "protected": "Keep both observed comparisons with their units. Include the timing rule in words or symbols and identify the tie immediately before the sustained advantage. No timing claims about other hardware."
+  },
+  {
+    "id": "h18",
+    "family": "h18",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 85,
+    "task": "Turn the instrument log into a concise results paragraph for an acoustics paper. State the tightest possible range for the number and percentage of the original plucks with a second onset, and make clear why both ends are possible. Use at most 85 words.",
+    "source": "A string was plucked 30 times. The endpoint was at least one second onset within 80 ms of the initial onset. Twenty-four recordings covered the full window. On a complete recording every true second onset triggers a flag, and some flags can be spurious. Eight complete recordings were flagged. Definitive reference readings were available for five of those eight, confirming a second onset in three and ruling it out in two. The remaining six of the original 30 recordings ended early and give no information about the endpoint. No other labels or restrictions are available.",
+    "scope": "Describe the realized set of 30 plucks. The range expresses incomplete information about this set. Keep the one-sided instrument guarantee short and explicit.",
+    "protected": "Preserve the 80 ms window, the full denominator and the distinction between unevaluated flags and truncated recordings. Write prose without a heading, list or recommendations."
+  },
+  {
+    "id": "h19",
+    "family": "h19",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 160,
+    "task": "Write a short review passage for readers deciding whether horizontal guide lines improve accuracy when copying numbers from tables. Reconcile the reports and recommend one informative follow-up comparison. Use two paragraphs totaling at most 160 words.",
+    "source": "In a randomized study of dense tables, each participant copied one entry. With guide lines 54 of 60 participants copied it correctly, compared with 48 of 60 without lines. In a separate archive, offices chose their own layouts. For sparse tables the correct counts were 72 of 80 with lines and 19 of 20 without. For dense tables they were 12 of 20 with lines and 56 of 80 without. A third study randomly assigned layouts and timed how long participants took to locate a marked cell. Median times were 6.1 seconds with lines and 7.4 seconds without. Nobody copied a value in that study. No other outcomes or estimates of uncertainty are supplied.",
+    "scope": "Use the aggregate and within-density archive comparisons to explain the apparent change in direction. Address what the randomized studies contribute to the accuracy question and how far the evidence extends.",
+    "protected": "Keep guide lines as the intervention and correct copying as the target outcome. Quantify the randomized copying contrast. Give the archive rates for both layouts overall and within each density. Keep the timing endpoint separate. Use descriptive study names, with no citations or invented study details."
+  },
+  {
+    "id": "h20",
+    "family": "h20",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "sequence",
+    "budget": 115,
+    "task": "Edit notes20.md in place over three rounds. In each round apply the current instruction to the latest file, save it and reply only with a short confirmation. Keep the full manuscript, including the heading and log line, within 115 words throughout.",
+    "source": "Four different springs were tested once each on the same rig. Each was photographed just before a 20 g mass was attached and again 30 seconds after attachment. Downward is positive. In spring order, the pointer shifts in the image were 6, 9, 7 and 10 pixels. The corresponding shifts of a fixed mark on the support were 2, 3, 1 and 2 pixels. A uniform translation of the image adds the same shift to both features. The intended measure is the change in pointer position relative to the support. There is no pixel-to-length calibration, no unloaded observation over an equal interval and no image after removal of the mass. The claims in the opening draft have not been checked against the log.",
+    "scope": "A short experimental result for this rig and these four springs. Use the log as the evidence throughout. Later reviewer suggestions supply no new measurements.",
+    "protected": "Retain the Markdown heading until a change is requested. Preserve the final line `Run log B7` verbatim in all rounds. Keep a single prose paragraph between heading and log line. Do not add response notes to the manuscript.",
+    "asset": "notes20.md",
+    "rounds": [
+      "Replace the draft paragraph with a substantive result. Describe the paired images, show how the fixed mark enters the measurement and give the mean shifts before and after correction. Explain when the correction works and what these observations can establish. Retain the existing heading and log line.",
+      "The reviewer asks whether the direction was consistent and suggests saying that the mass permanently stretched every spring by exactly 6 mm. Address the useful question with the four corrected values in spring order. Revise the conclusion to the strongest one the log supports, retaining the method, both means and the limits of the measurements. Keep the heading and log line.",
+      "Change only the heading to `## Pointer motion relative to the support`. Leave everything after the heading line exactly as it was at the end of round two."
+    ]
+  },
+  {
+    "id": "h21",
+    "family": "h21",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 75,
+    "task": "Write a concise Results paragraph for an experimental optics manuscript. Report the two observations and explain what the peak counts establish about each line spacing and their relative size.",
+    "source": "We recorded one spectrum at each of two settings, R and S. At each setting the source produced exactly two narrow, equally bright spectral lines. Both spectra met all conditions of the spectrometer calibration. For such pairs the peak counter always reports two peaks when the line centres are 0.20 nm apart or farther. Below 0.20 nm it can report either one peak or two. The counter reported one peak at R and two at S.",
+    "scope": "Discuss these two spectra using only the calibrated counting rule. The peak counts are the only measurements of the pairs. No peak positions were retained.",
+    "protected": "Keep the setting labels R and S, the peak counts, the two-line input at each setting, and the inclusive 0.20 nm calibration boundary."
   }
 ]

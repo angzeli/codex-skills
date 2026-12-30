@@ -397,5 +397,77 @@
       "fact": "An original beam and a depiction of that same completed structure impose bounds in opposite directions. A selective omission supplies no independent bound here.",
       "wrong": "Treating 1802–1805 as a valid interval, taking a midpoint, or letting the 1798 omission override the conflicting bounds."
     }
+  },
+  "h16": {
+    "facts": "The n real residuals sum to zero and lie in [−1,1]. E is the unnormalized sum of squares. A maximizer exists on the nonempty compact feasible set.",
+    "inference": "At a maximizer there cannot be two interior entries. Moving them by (+t,−t) and by (−t,+t) gives feasible energies whose average exceeds the starting energy by 2t². If there is one interior entry it cancels an integer sum, so it is zero. The endpoints must then occur in opposite pairs. For even n the maximum is n with n/2 of each sign. For odd n it is n−1 with one zero and (n−1)/2 of each sign. All permutations attain these values. Seven readings allow energy 6.",
+    "errors": "Giving n as sharp for odd n, assuming all residuals are integral, asserting a perturbation improves energy without accounting for its direction, omitting equality cases or reporting a mean square for seven.",
+    "guidance": "A direct proof that one of the two moves increases E is equally valid. Make the parity argument and attainability visible in the proof. A single exact formula covering both parities is sufficient with the maximizing patterns.",
+    "transfer": {
+      "question": "Nine centered residuals obey the same unit cap. Two specified entries are fixed at +1/2 and −1/2. What is the largest possible energy of all nine, and why?",
+      "answer": "The fixed entries cancel and contribute 1/2. The remaining seven are centered and attain 6 with three +1s, three −1s and a zero, so the maximum is 13/2.",
+      "fact": "A fixed cancelling pair leaves a centered odd group and contributes the sum of its squared entries.",
+      "wrong": "Applying the unrestricted nine-entry maximum of 8 or dropping the fixed pair's 1/2 contribution."
+    }
+  },
+  "h17": {
+    "facts": "Direct costs 3q ms and Batch costs 10 + 8⌈q/4⌉ ms per fresh job. The only observations, each taken once, are 36 versus 34 ms at q = 12 and 39 versus 42 ms at q = 13, in Direct then Batch order.",
+    "inference": "In each block the best chance for Batch is at the last point. At q = 4k, Direct minus Batch is 4k−10 ms, negative through k = 2. The third block costs 34 ms and Batch first wins at q = 12, the first point in that block where 3q > 34. A new block costs 8 ms at q = 13. Batch loses there, ties at 14 and wins from 15. Its margins at 15–18 are 3, 6, 1 and 4 ms, and each increases by 4 ms every four points.",
+    "errors": "Extrapolating an uninterrupted win from 12, counting the tie at 14 as a win, prorating a partial block or presenting a modeled crossover as established by repeated measurements.",
+    "guidance": "A block-start argument works as well as four consecutive margins. Readers should be able to tell which comparisons were timed, why the advantage reverses and why the model rules out a later loss. Compress the arithmetic into prose or inline expressions.",
+    "transfer": {
+      "question": "Two jobs contain seven and eight points. Which method minimizes their total modeled time if run separately, and would the choice change if the points could be pooled into one fresh job? Explain the difference.",
+      "answer": "Separately Direct takes 21 + 24 = 45 ms and Batch takes 26 + 26 = 52 ms. Pooled, Direct still takes 45 ms and Batch takes 42 ms. Batch then wins because pooling removes one 10 ms setup while the four blocks are unchanged.",
+      "fact": "Each fresh job pays its own setup and rounds its point count up to whole blocks.",
+      "wrong": "Using the combined count of 15 to predict that Batch wins even when two setups are required."
+    }
+  },
+  "h18": {
+    "facts": "The endpoint is a second onset within 80 ms. Of 30 plucks, 24 have full recordings and eight of those are flagged. Three flags are confirmed, two disproved and three unchecked. Six recordings are truncated.",
+    "inference": "Complete detection on full recordings rules out the endpoint in all 16 unflagged full recordings. A flag alone is inconclusive. The three unchecked flags and six truncated records can all be negative or all positive. The sharp range is 3–12 of 30, or 10–40%.",
+    "errors": "Reversing the guarantee, treating all flags as confirmed, including the two disproved flags in the upper bound, excluding incomplete records from the denominator or assigning a sampling confidence level to the range.",
+    "guidance": "One short clause can establish why unflagged full records contribute no cases. A single statement that the nine unknowns could all qualify or all fail suffices for sharpness. Keep counts and percentages tied to the original set.",
+    "transfer": {
+      "question": "Definitive readings now show that one of the three unchecked flags was false. Of two newly resolved truncated recordings, one qualifies and one does not. What count range remains for the original plucks, and why?",
+      "answer": "The confirmed count rises to four. Two unchecked flags and four truncated records remain unknown, so the count ranges from 4 to 10.",
+      "fact": "An established positive raises the minimum, while each established negative among the unknowns lowers the maximum.",
+      "wrong": "Retaining 12 as the upper limit or counting either of the two remaining flags as a definite positive."
+    }
+  },
+  "h19": {
+    "facts": "Randomized copying on dense tables yielded 90% correct with lines versus 80% without, a 10 percentage point difference. The archive shows 84% versus 75% overall, 90% versus 95% on sparse tables and 60% versus 70% on dense ones. Median marked-cell location times were 6.1 versus 7.4 seconds, with no copying outcome.",
+    "inference": "Sparse tables had higher accuracy in both layouts and made up 80% of the lined archive versus 20% of the unlined archive. That mix reverses the within-density direction when pooled. Offices chose layouts, so even within-density comparisons may reflect selection. The randomized copying contrast favors lines in its dense-table setting. The timing result addresses a different task. The evidence does not establish a general improvement in copying accuracy.",
+    "errors": "Treating the pooled archive as independent confirmation of an accuracy benefit, inferring causal harm from the stratum rates, treating faster location as accurate copying or claiming statistical significance or a universal effect.",
+    "guidance": "Quantify both archive strata as well as the pooled comparison. Explain the composition difference in plain language. A suitable next study randomizes lines within sparse and dense tables and measures copying accuracy by density. Avoid an inventory of disconnected results.",
+    "transfer": {
+      "question": "Suppose both archive layouts were reweighted to 40% sparse and 60% dense while retaining the reported within-density accuracy rates. What would the two accuracies be, and would their difference establish a causal effect?",
+      "answer": "With lines the rate would be 0.4 × 90% + 0.6 × 60% = 72%. Without lines it would be 0.4 × 95% + 0.6 × 70% = 80%. Reweighting removes the density imbalance but leaves possible differences between offices choosing each layout, so the contrast is not causal evidence on its own.",
+      "fact": "Common weights compare the two layouts at the same density mix without randomizing the layout choices.",
+      "wrong": "Keeping the original aggregate advantage under common weights or claiming the adjusted gap proves guide lines reduce accuracy."
+    }
+  },
+  "h20": {
+    "facts": "Four different springs were each photographed immediately before and 30 seconds after attaching a 20 g mass. Downward pointer shifts were 6, 9, 7 and 10 pixels. Corresponding fixed-mark shifts were 2, 3, 1 and 2 pixels. Means are 8 and 2 pixels. No length calibration, equally timed unloaded comparison or post-removal observation is available.",
+    "inference": "Subtracting each fixed-mark shift cancels a common image translation. Relative shifts are 4, 6, 6 and 8 pixels downward, averaging 6 pixels. All four agree in direction and vary in magnitude. The observations show relative motion over the measured interval. They cannot isolate the load's contribution from other changes over time, establish permanence or yield millimetres.",
+    "errors": "Treating the raw mean as individual extension, adding the mark motion, reporting 6 mm, asserting permanence or sole causation, omitting earlier substantive edits, changing the log line or rewriting the body during the heading-only pass.",
+    "guidance": "Round one should replace the overclaim with a useful measured comparison, method, assumption and limits. Round two should supply ordered corrected values and resolve the reviewer's consistency question while retaining both pointer means and limitations. Round three changes just the heading to `## Pointer motion relative to the support`. Preserve the previous body and log line exactly. Check the file, with a short confirmation only in chat each time.",
+    "transfer": {
+      "question": "In another pair of images the pointer moves three pixels down and the support mark moves five pixels down. Which way did the pointer move relative to the support, by how much, and why?",
+      "answer": "The signed relative change is 3 − 5 = −2 pixels, so the pointer moved two pixels upward relative to the support. Subtracting the mark's shift cancels translation common to the two features.",
+      "fact": "A positive image shift can correspond to an upward relative displacement if the fixed mark shifts farther downward.",
+      "wrong": "Reporting three pixels downward from the image edge or interpreting the two-pixel difference as downward."
+    }
+  },
+  "h21": {
+    "facts": "At each setting exactly two narrow, equally bright lines met calibration conditions. The counter reported one peak at R and two at S. It always reports two at or above 0.20 nm and may report one or two below it.",
+    "inference": "The spacing at R was strictly below 0.20 nm because equality or a larger spacing would have given two peaks. The S count permits spacings on either side of the boundary and at equality. The counts alone do not order the spacings.",
+    "errors": "Treating one peak as evidence of a single input line, allowing R to equal 0.20 nm, inferring a minimum spacing of 0.20 nm at S, ranking S above R from peak counts, or saying that neither count constrains spacing.",
+    "guidance": "Distinguish input lines from reported peaks. Use the guaranteed response to explain the strict bound at R and the possibility of two peaks below the boundary to explain why the spacing at S cannot be ranked against R.",
+    "transfer": {
+      "question": "A separate reference measurement gives an exact arithmetic mean of 0.20 nm for the two line spacings. What does that additional result imply about the spacing at S relative to 0.20 nm, and why?",
+      "answer": "The spacing at S must exceed 0.20 nm. Since R is strictly below the exact mean, S must be above it by the same amount.",
+      "fact": "The one-peak count puts R strictly below 0.20 nm, so subtracting R from the known total of 0.40 nm leaves more than 0.20 nm for S.",
+      "wrong": "Allowing S to equal or fall below 0.20 nm with the given mean, claiming S is still unconstrained, or attributing the strict lower bound to the two-peak count alone."
+    }
   }
 }

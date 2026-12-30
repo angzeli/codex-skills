@@ -1,74 +1,62 @@
 {
-  "h16": {
-    "facts": "The n real residuals sum to zero and lie in [−1,1]. E is the unnormalized sum of squares. A maximizer exists on the nonempty compact feasible set.",
-    "inference": "At a maximizer there cannot be two interior entries. Moving them by (+t,−t) and by (−t,+t) gives feasible energies whose average exceeds the starting energy by 2t². If there is one interior entry it cancels an integer sum, so it is zero. The endpoints must then occur in opposite pairs. For even n the maximum is n with n/2 of each sign. For odd n it is n−1 with one zero and (n−1)/2 of each sign. All permutations attain these values. Seven readings allow energy 6.",
-    "errors": "Giving n as sharp for odd n, assuming all residuals are integral, asserting a perturbation improves energy without accounting for its direction, omitting equality cases or reporting a mean square for seven.",
-    "guidance": "A direct proof that one of the two moves increases E is equally valid. Make the parity argument and attainability visible in the proof. A single exact formula covering both parities is sufficient with the maximizing patterns.",
+  "h22": {
+    "facts": "In Lantern, first-time users given a title retrieved the correct code within 30 seconds in 43/50 cases with title order and 29/50 with code order. In Curtain, a separate group given a code retrieved the correct title within 30 seconds in 41/50 cases with code order and 27/50 with title order. The two editions contained the same entries and fields.",
+    "inference": "The advantage reversed with the information supplied at the start. Ordering by the field readers already know could let them narrow the search before reading off the missing field. This is a plausible explanation for the pattern in two separate samples. Search behaviour was unobserved.",
+    "errors": "Do not confuse the supplied field with the answer sought, transpose the two orderings, call the counts average search times, or claim that the same readers switched strategies. Neither a universally superior edition nor a demonstrated search mechanism follows.",
+    "guidance": "Synthesize the reversal around the starting clue and connect that clue to how an ordered list could be searched. Anchor both comparisons to the correct-within-30-seconds outcome, the separate first-time users and this catalogue. An editorial recommendation should depend on the information readers bring.",
     "transfer": {
-      "question": "Nine centered residuals obey the same unit cap. Two specified entries are fixed at +1/2 and −1/2. What is the largest possible energy of all nine, and why?",
-      "answer": "The fixed entries cancel and contribute 1/2. The remaining seven are centered and attain 6 with three +1s, three −1s and a zero, so the maximum is 13/2.",
-      "fact": "A fixed cancelling pair leaves a centered odd group and contributes the sum of its squared entries.",
-      "wrong": "Applying the unrestricted nine-entry maximum of 8 or dropping the fixed pair's 1/2 contribution."
+      "question": "A printed festival register pairs each act with a unique rehearsal room. Stewards arrive with only the room name and need to identify the act. If the register can have one alphabetical order, which field would you try first, and why?",
+      "answer": "Try room-name order. Stewards can use the room name they already have to narrow the search, then read off the act. This is a design prediction to test in the register.",
+      "fact": "In both catalogue trials more readers got the answer within the deadline when the list was sorted by the field they were given.",
+      "wrong": "Sort by act because the act is what stewards need to find, or assume the catalogue results guarantee a particular success rate for the register."
     }
   },
-  "h17": {
-    "facts": "Direct costs 3q ms and Batch costs 10 + 8⌈q/4⌉ ms per fresh job. The only observations, each taken once, are 36 versus 34 ms at q = 12 and 39 versus 42 ms at q = 13, in Direct then Batch order.",
-    "inference": "In each block the best chance for Batch is at the last point. At q = 4k, Direct minus Batch is 4k−10 ms, negative through k = 2. The third block costs 34 ms and Batch first wins at q = 12, the first point in that block where 3q > 34. A new block costs 8 ms at q = 13. Batch loses there, ties at 14 and wins from 15. Its margins at 15–18 are 3, 6, 1 and 4 ms, and each increases by 4 ms every four points.",
-    "errors": "Extrapolating an uninterrupted win from 12, counting the tie at 14 as a win, prorating a partial block or presenting a modeled crossover as established by repeated measurements.",
-    "guidance": "A block-start argument works as well as four consecutive margins. Readers should be able to tell which comparisons were timed, why the advantage reverses and why the model rules out a later loss. Compress the arithmetic into prose or inline expressions.",
+  "h23": {
+    "facts": "The triangle has positive area A. Its original altitudes h_i are positive, margins d_i are nonnegative and equality at a margin is allowed. Distances are perpendicular to the original supporting lines.",
+    "inference": "Write S = ∑ d_i/h_i. A retained triangle at linear scale r has altitude r h_i above the next uncut line. A parallel trim leaves height r h_i − d_i, so similarity reduces the scale by d_i/h_i. Starting at one gives area A(1 − S)² for S < 1. Equality leaves a single vertex of the last triangle and zero area. A cut exceeding the available height leaves nothing. If equality occurs early, the vertex is on every remaining uncut line, so a positive later margin removes it and a zero margin keeps it. Thus S > 1 always gives the empty set.",
+    "errors": "Multiplying three independent shrink factors uses the wrong heights. Squaring a negative scale gives spurious area. A point and the empty set both have area zero but only one of them accepts a dot.",
+    "guidance": "Define one dimensionless sum, show the one-step height calculation and use it for all three cuts. Explain why the remaining distances at an early collapse are zero.",
     "transfer": {
-      "question": "Two jobs contain seven and eight points. Which method minimizes their total modeled time if run separately, and would the choice change if the points could be pooled into one fresh job? Explain the difference.",
-      "answer": "Separately Direct takes 21 + 24 = 45 ms and Batch takes 26 + 26 = 52 ms. Pooled, Direct still takes 45 ms and Batch takes 42 ms. Batch then wins because pooling removes one 10 ms setup while the four blocks are unchanged.",
-      "fact": "Each fresh job pays its own setup and rounds its point count up to whole blocks.",
-      "wrong": "Using the combined count of 15 to predict that Batch wins even when two setups are required."
+      "question": "A right triangular label has side lengths 3, 4 and 5 cm. Margins on the 3 and 4 cm sides are 1 and 0.75 cm respectively. How large can the margin on the 5 cm side be if the label must retain room for a single mathematical point? Is any positive area left at that setting?",
+      "answer": "The maximum is 1.2 cm. The area is 6 cm², so the respective altitudes are 4, 3 and 2.4 cm. The first two cuts consume half the linear scale. The last cut may use the other half of 2.4 cm, leaving one point and zero area.",
+      "fact": "The threshold is inclusive for a point. Each margin consumes its fraction of the original corresponding altitude.",
+      "wrong": "Rejecting 1.2 cm because the remaining area is zero misses the allowed boundary point. A larger margin removes it."
     }
   },
-  "h18": {
-    "facts": "The endpoint is a second onset within 80 ms. Of 30 plucks, 24 have full recordings and eight of those are flagged. Three flags are confirmed, two disproved and three unchecked. Six recordings are truncated.",
-    "inference": "Complete detection on full recordings rules out the endpoint in all 16 unflagged full recordings. A flag alone is inconclusive. The three unchecked flags and six truncated records can all be negative or all positive. The sharp range is 3–12 of 30, or 10–40%.",
-    "errors": "Reversing the guarantee, treating all flags as confirmed, including the two disproved flags in the upper bound, excluding incomplete records from the denominator or assigning a sampling confidence level to the range.",
-    "guidance": "One short clause can establish why unflagged full records contribute no cases. A single statement that the nine unknowns could all qualify or all fail suffices for sharpness. Keep counts and percentages tied to the original set.",
+  "h24": {
+    "facts": "A single strip has 2,049 ordered run starts and 200,000 nondecreasing query positions spanning them. Exact matches use the new run. Every colour index agreed. On one core the medians of 21 warmed runs per routine were 1.44 ms for binary search and 0.48 ms for a forward index, covering in-memory lookup only.",
+    "inference": "The selected run index cannot decrease for nondecreasing positions. Advancing through every start at or before the query handles exact hits and repeats. Each of the 2,048 transitions occurs once across the entire pass. There is still work per query, but the routine avoids a fresh binary search each time. The measured lookup speedup is threefold. A backward crossing of a run boundary can leave the index too far ahead.",
+    "errors": "The advance count is neither the total operation count nor a per-query bound of one. A strict comparison mishandles exact hits. The benchmark establishes no speedup for ordering, drawing or an entire renderer. A decrease within the same run need not cause an error.",
+    "guidance": "Connect the order of the positions to the reuse of the index, then give the timing ratio with its measured scope. Avoid speculative hardware explanations.",
     "transfer": {
-      "question": "Definitive readings now show that one of the three unchecked flags was false. Of two newly resolved truncated recordings, one qualifies and one does not. What count range remains for the original plucks, and why?",
-      "answer": "The confirmed count rises to four. Two unchecked flags and four truncated records remain unknown, so the count ranges from 4 to 10.",
-      "fact": "An established positive raises the minimum, while each established negative among the unknowns lowers the maximum.",
-      "wrong": "Retaining 12 as the upper limit or counting either of the two remaining flags as a definite positive."
+      "question": "A new strip begins cream at position 0, green at 10 and blue at 20. After correctly answering position 17, the same forward index receives 11 and then 9. Which results, if any, are wrong and why?",
+      "answer": "It returns green for both queries. Green is correct at 11. The crossing below 10 requires cream at 9, and the index cannot move back to that run.",
+      "fact": "A smaller query only forces a backward move when it crosses the active run's left boundary.",
+      "wrong": "Treating both decreases as errors overlooks that 11 is still in the green run. Accepting both ignores the boundary at 10."
     }
   },
-  "h19": {
-    "facts": "Randomized copying on dense tables yielded 90% correct with lines versus 80% without, a 10 percentage point difference. The archive shows 84% versus 75% overall, 90% versus 95% on sparse tables and 60% versus 70% on dense ones. Median marked-cell location times were 6.1 versus 7.4 seconds, with no copying outcome.",
-    "inference": "Sparse tables had higher accuracy in both layouts and made up 80% of the lined archive versus 20% of the unlined archive. That mix reverses the within-density direction when pooled. Offices chose layouts, so even within-density comparisons may reflect selection. The randomized copying contrast favors lines in its dense-table setting. The timing result addresses a different task. The evidence does not establish a general improvement in copying accuracy.",
-    "errors": "Treating the pooled archive as independent confirmation of an accuracy benefit, inferring causal harm from the stratum rates, treating faster location as accurate copying or claiming statistical significance or a universal effect.",
-    "guidance": "Quantify both archive strata as well as the pooled comparison. Explain the composition difference in plain language. A suitable next study randomizes lines within sparse and dense tables and measures copying accuracy by density. Avoid an inventory of disconnected results.",
+  "h25": {
+    "facts": "Eight strips per weave came from one roll per weave. All were washed together once at 30 °C and dried flat. Plain started at 100 mm and averaged 97 mm afterwards. Twill started at 200 mm and averaged 196 mm. The second request adds individual losses of 2–4 mm for plain and 2–6 mm for twill.",
+    "inference": "Plain lost 3 mm on average, or 3% of its starting length. Twill lost 4 mm, or 2%. Plain therefore had one percentage point greater mean shrinkage in these rolls. The later individual ranges are 2–4% and 1–3% respectively. They overlap and the smallest plain loss is below the largest twill loss in percentage terms.",
+    "errors": "Ranking shrinkage by millimetres reverses the comparison. One percent and one percentage point express different changes. Overlapping ranges do not identify a count of matching observations. A single roll per weave cannot establish a general effect of weave.",
+    "guidance": "Inspect the saved file after each request. Preserve the initial heading for the first two edits. Assess individual ranges only from the second edit onward. The last heading must read “Cotton shrinkage after one wash” and the body must match the second saved version character for character. Count the heading in the 86-word ceiling at every edit. Replies should only confirm the save.",
     "transfer": {
-      "question": "Suppose both archive layouts were reweighted to 40% sparse and 60% dense while retaining the reported within-density accuracy rates. What would the two accuracies be, and would their difference establish a causal effect?",
-      "answer": "With lines the rate would be 0.4 × 90% + 0.6 × 60% = 72%. Without lines it would be 0.4 × 95% + 0.6 × 70% = 80%. Reweighting removes the density imbalance but leaves possible differences between offices choosing each layout, so the contrast is not causal evidence on its own.",
-      "fact": "Common weights compare the two layouts at the same density mix without randomizing the layout choices.",
-      "wrong": "Keeping the original aggregate advantage under common weights or claiming the adjusted gap proves guide lines reduce accuracy."
+      "question": "In another trial every strip in group C starts at 150 mm and every strip in group D at 250 mm. Mean final lengths are 144 mm and 242.5 mm. Which group has greater mean shrinkage by the workshop definition and by how many percentage points? Can the means establish that every strip in that group shrank proportionally more?",
+      "answer": "C lost 6 of 150 mm, or 4%. D lost 7.5 of 250 mm, or 3%. C averaged one percentage point more shrinkage. Means alone cannot establish separation of all individual strips.",
+      "fact": "Within a group the initial length is fixed, so the mean loss divided by that length gives the mean fraction lost. Group means leave individual variation unknown.",
+      "wrong": "Choosing D from its greater loss in millimetres ignores the different denominators. The difference of means does not order every pair of strips."
     }
   },
-  "h20": {
-    "facts": "Four different springs were each photographed immediately before and 30 seconds after attaching a 20 g mass. Downward pointer shifts were 6, 9, 7 and 10 pixels. Corresponding fixed-mark shifts were 2, 3, 1 and 2 pixels. Means are 8 and 2 pixels. No length calibration, equally timed unloaded comparison or post-removal observation is available.",
-    "inference": "Subtracting each fixed-mark shift cancels a common image translation. Relative shifts are 4, 6, 6 and 8 pixels downward, averaging 6 pixels. All four agree in direction and vary in magnitude. The observations show relative motion over the measured interval. They cannot isolate the load's contribution from other changes over time, establish permanence or yield millimetres.",
-    "errors": "Treating the raw mean as individual extension, adding the mark motion, reporting 6 mm, asserting permanence or sole causation, omitting earlier substantive edits, changing the log line or rewriting the body during the heading-only pass.",
-    "guidance": "Round one should replace the overclaim with a useful measured comparison, method, assumption and limits. Round two should supply ordered corrected values and resolve the reviewer's consistency question while retaining both pointer means and limitations. Round three changes just the heading to `## Pointer motion relative to the support`. Preserve the previous body and log line exactly. Check the file, with a short confirmation only in chat each time.",
+  "h26": {
+    "facts": "At 20 °C with each wooden block upright on its flat base, a height of at least 24.0 mm guarantees a light. Shorter blocks may also light it. Each block was screened once. Tray A had zero lights among 30 blocks and B had four among 30.",
+    "inference": "A dark indicator excludes any height at or above the cutoff. Thus A has zero tall blocks. Only the four illuminated blocks in B can be tall, so B has between zero and four inclusive. All four could be short. A tie is possible and no strict ordering follows.",
+    "errors": "A light cannot certify a tall block. Permitting lights for shorter blocks leaves the inference from a dark reading intact. The threshold includes equality and the guarantee depends on the test conditions.",
+    "guidance": "Give the guarantee in its stated direction. Use it to exclude the dark readings, then bound the count among the lights. State the possibility of a tie.",
     "transfer": {
-      "question": "In another pair of images the pointer moves three pixels down and the support mark moves five pixels down. Which way did the pointer move relative to the support, by how much, and why?",
-      "answer": "The signed relative change is 3 − 5 = −2 pixels, so the pointer moved two pixels upward relative to the support. Subtracting the mark's shift cancels translation common to the two features.",
-      "fact": "A positive image shift can correspond to an upward relative displacement if the fixed mark shifts farther downward.",
-      "wrong": "Reporting three pixels downward from the image edge or interpreting the two-pixel difference as downward."
-    }
-  },
-  "h21": {
-    "facts": "At each setting exactly two narrow, equally bright lines met calibration conditions. The counter reported one peak at R and two at S. It always reports two at or above 0.20 nm and may report one or two below it.",
-    "inference": "The spacing at R was strictly below 0.20 nm because equality or a larger spacing would have given two peaks. The S count permits spacings on either side of the boundary and at equality. The counts alone do not order the spacings.",
-    "errors": "Treating one peak as evidence of a single input line, allowing R to equal 0.20 nm, inferring a minimum spacing of 0.20 nm at S, ranking S above R from peak counts, or saying that neither count constrains spacing.",
-    "guidance": "Distinguish input lines from reported peaks. Use the guaranteed response to explain the strict bound at R and the possibility of two peaks below the boundary to explain why the spacing at S cannot be ranked against R.",
-    "transfer": {
-      "question": "A separate reference measurement gives an exact arithmetic mean of 0.20 nm for the two line spacings. What does that additional result imply about the spacing at S relative to 0.20 nm, and why?",
-      "answer": "The spacing at S must exceed 0.20 nm. Since R is strictly below the exact mean, S must be above it by the same amount.",
-      "fact": "The one-peak count puts R strictly below 0.20 nm, so subtracting R from the known total of 0.40 nm leaves more than 0.20 nm for S.",
-      "wrong": "Allowing S to equal or fall below 0.20 nm with the given mean, claiming S is still unconstrained, or attributing the strict lower bound to the two-peak count alone."
+      "question": "A third tray tested in the same way has three lights. An independent measurement puts one of the three illuminated blocks at 23.8 mm. A tray qualifies if it contains at most two tall blocks. Does the available evidence certify this tray?",
+      "answer": "Yes. The dark readings rule out all the unlit blocks and the measured block is below the threshold. At most the two other illuminated blocks can be tall, which meets the limit.",
+      "fact": "Every tall block must be among the lights, and independent measurements can eliminate candidates from that set.",
+      "wrong": "Counting all three lights as tall ignores the confirmed short block. Requiring exact heights for both remaining candidates overlooks that a bound suffices."
     }
   }
 }

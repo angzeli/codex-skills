@@ -220,6 +220,23 @@ class Campaign(unittest.TestCase):
         result = score([output], assessment, reader, True)
         self.assertEqual((result["level"], result["transfer"]), (3, "pass"))
 
+    def test_locked_body_preserves_an_earlier_omission_for_grading(self):
+        case = self.cases["h25"]
+        drafts = ["Mean loss 6 mm (3%).", "Mean loss 3%.", "# New heading\nMean loss 3%."]
+        for index, draft in enumerate(drafts, 1):
+            save(self.root / "raw/h25/treatment" / str(index) / "record.json", record(draft))
+        key = self.keys["h25"]
+        token, packet = next(packets(self.root, case, key, 42, "fidelity"))
+        self.assertEqual(packet["outputs"], drafts)
+        self.assertEqual(packet["request"]["rounds"], case["rounds"])
+        save(self.root / "judgements/reader" / (token + ".json"),
+             dict(kind="simulation", quote="Mean loss 3%."))
+        save(self.root / "judgements/fidelity" / (token + ".json"),
+             grade(level=0, hard=["Round 2 lost the required length."],
+                   rounds=["includes both units", "drops length", "retains omission"]))
+        result = summarise(self.root, [case], self.keys, 42)["cases"]["h25"]["treatment"]
+        self.assertEqual((result["level"], result["transfer"]), (0, "pass"))
+
     def test_heading_only_round_can_exceed_the_whole_file_budget(self):
         case = self.cases["h20"]
         original = "## Spring test"
