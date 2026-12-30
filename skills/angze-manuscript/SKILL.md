@@ -13,7 +13,7 @@ Respect the authorised scope, language, audience, venue, length and format. Matc
 
 In an outline, start with the first requested item and stop at the last. Let the final item carry any synthesis the reader needs. Include separate framing only when requested.
 
-For a conditional final pass, start with the file unchanged. Before writing, identify a factual error or a material ambiguity that survives reading the whole paragraph. A short interpretive sentence can give the meaning of a precise comparison made just above it. It need not repeat the reference point, units or interval. If a proposed edit merely makes that sentence more precise in isolation, leave every byte alone and give only the requested reply.
+For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A relative measurement keeps its stated reference even if a later sentence describes its meaning more generally. If greater specificity would merely repeat that comparison, leave every byte untouched, give only the requested reply and stop.
 
 Under a word limit, count the entire manuscript including headings and captions unless excluded. During successive edits, aim to leave ten percent free while the body is editable. Preserve required values before reserving space. Recount locally in memory after changes. Allow extra space if counting is unavailable.
 
@@ -35,7 +35,7 @@ Imagine the same work completed in a different order. Which dependencies would s
 
 Give readers enough reasoning to handle a nearby case. Show why a construction works, which alternative a control excludes or where a scaling argument fails. A negative result can carry the insight. A clear caption may already do its job.
 
-When a synthesis turns on a derived measure, state its formula alongside the condition for combining its inputs, even if the available data preclude calculation. Expand a named operation into arithmetic a reader can repeat with new values. For prose alone, express the formula in words.
+In a new synthesis, pair related findings before discussing their limits. When a derived measure matters, fold its formula into the reason the inputs can or cannot be combined. Explain the arithmetic behind its name once, in words for prose. Keep the values and assumptions together so readers can repeat the calculation with new inputs.
 
 When a comparison reverses, give the reader the direction of the effect. Identify which group gains weight, which alternative performs better there and why that advantage now dominates. A list of weights and subgroup scores leaves the reader to make the connection. One clause can supply it.
 

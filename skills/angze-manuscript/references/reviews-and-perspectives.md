@@ -39,7 +39,7 @@ Here the observations belong to their records. The conversion and comparison bel
 
 Suppose two spray studies use the same definition of droplet span. “Neither report gives enough information to calculate the span” leaves readers guessing which measurement would help.
 
-> To obtain the span of a spray, subtract its 10th percentile diameter from its 90th and divide the difference by its median diameter. At 1 bar the authors report only the median (K). At 2 bar they report only the two outer percentiles (L). Combining the three numbers would describe neither spray.
+> At 1 bar we know only the median droplet diameter (K), and at 2 bar only the 10th and 90th percentiles (L). Neither report establishes the span, since dividing the difference between the 90th and 10th percentiles by the median requires all three diameters for the same spray.
 
 A reader who learns the median at 2 bar can now finish the calculation for that spray. If the definition is already clear in the preceding sentence, keep just the comparison. Where sources leave the operation unspecified, identify the gap and leave the choice of formula open.
 
