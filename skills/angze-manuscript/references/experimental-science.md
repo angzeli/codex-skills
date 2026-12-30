@@ -38,11 +38,11 @@ In a survey conducted every spring, the first sighting of a plant in year three 
 
 Suppose a continuously varying liquid level starts at 2 cm at ten in the morning. A gauge reads 3 cm at noon and 7 cm at two. A paper asks when the level first reached 5 cm. “It crossed between noon and two” establishes a crossing but can mislead about the first one.
 
-> The level first reached 5 cm after 10 am and before 2 pm, when it measured 7 cm. The noon reading of 3 cm leaves open an earlier rise and fall.
+> The level first reached 5 cm after 10 am and before 2 pm, when it measured 7 cm. It could have first reached 5 cm before or after noon, but not at noon, when it measured 3 cm.
 
 If 3 cm was the maximum since the start, the first crossing must instead lie strictly between noon and two. If the two o’clock reading were exactly 5 cm, a first crossing at two would also fit. Without continuity, a jump could skip 5 cm entirely.
 
-For a comparison, read each interval alongside the observation that bounds it. Check whether the instrument records an instant or a history, and whether either endpoint is attainable. A supported sequence can be more informative than a list of possible orders.
+For a comparison, read each interval alongside the observation that bounds it. Check whether the instrument records an instant or a history, and whether either endpoint is attainable. Where intervals overlap, check whether simultaneous crossings are possible.
 
 ## Read a guarantee in one direction
 
