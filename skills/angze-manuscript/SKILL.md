@@ -27,7 +27,7 @@ For long papers, privately group evidence by claim. Identify the reader’s ques
 
 Distinguish first detection from onset. Let the sampled sequence show what was detected first. Tie each finding to its observation time. Discuss possible orders separately when onset matters. Preserve established order.
 
-For first attainment, state each interval and distinguish detection order from crossing order. Contrast paired readings in one sentence. Explain when equality permits an earlier plateau and why continuity from below requires attainment before a higher reading. A low snapshot excludes that instant. If the signal never decreases, it also excludes earlier attainment. A low running maximum excludes its whole record.
+Give first-attainment intervals and distinguish detection order from crossing order. Contrast paired readings in one sentence. Equality may permit an earlier plateau. Continuity from below forces attainment before a higher reading. A low snapshot excludes that instant and, for nondecreasing signals, earlier times. A low running maximum excludes its whole record. Report its value without dating the peak.
 
 Report each detection once alongside the instrument’s guarantee. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
 

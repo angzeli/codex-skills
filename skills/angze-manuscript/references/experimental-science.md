@@ -48,6 +48,8 @@ Suppose a continuously varying liquid level starts at 2 cm at ten in the morning
 
 If 3 cm was the maximum since the start, the first crossing must instead lie strictly between noon and two. If the two o’clock reading were exactly 5 cm, a first crossing at two would also fit. Without continuity, a jump could skip 5 cm entirely.
 
+If the gauge stores the highest level since ten, report “the maximum was 7 cm at two”. Saying the level reached 7 cm at two would assign a time to a peak that could have occurred earlier. The record can still bound the first visit to 5 cm.
+
 For a comparison, place the measured endpoints and their consequences together. Suppose the levels in two tanks varied continuously without decreasing and were both below 5 cm at noon. Either could pause independently. No rate bound was given.
 
 > Neither level fell, so the low noon readings rule out earlier attainment. At two, the east tank measured 5 cm and could just have reached that level or plateaued there earlier, whereas the west tank measured 7 cm and by continuity had already reached 5 cm.
