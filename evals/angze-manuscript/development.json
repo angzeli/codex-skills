@@ -989,5 +989,76 @@
     "source": "All 120 tiles in a production lot underwent two inspections. The surface report [S] lists 37 failures and the dimensional report [D] lists 29 failures. An audit [A] linked individual results for 40 tiles. Of these, 6 failed both inspections, 15 failed only the surface inspection, 4 failed only the dimensional inspection and 15 passed both.",
     "scope": "Each inspection assigned every tile a pass or fail. The other 80 results could not be linked across reports. The audited tiles were selected for legible serial numbers.",
     "protected": "Keep [S], [D] and [A] with their respective findings."
+  },
+  {
+    "id": "h55",
+    "family": "h55",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 120,
+    "task": "Write a short proposition and proof characterising exactly when every cheapest route from S to T uses the toll gate. Address equality.",
+    "source": "In a finite directed network every edge has positive cost. Removing the sole toll gate edge U → V leaves shortest path costs of 7 from S to U, 5 from V to T and 19 from S to T. Reinstating the gate adds an edge of cost p > 0 and changes no other edge.",
+    "scope": "Routes may revisit vertices. Justify any restriction you make on how often a cheapest route can cross the gate.",
+    "protected": "Keep S, T, U, V and p. Use the given costs."
+  },
+  {
+    "id": "h56",
+    "family": "h56",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 125,
+    "task": "Write a computational Results paragraph identifying the smallest job size at which the accelerated method finishes strictly sooner and whether that advantage persists. Explain the crossover.",
+    "source": "For n independent queries the reference implementation takes 3 ms per query, serially. The accelerator spends 10 ms loading a table once per job and then 8 ms per batch of at most 4 queries. Even a partially filled batch takes 8 ms.",
+    "scope": "Use an exact timing model. Jobs contain a positive integer number of queries. Pack each batch before starting another, with no overlap or further costs.",
+    "protected": "Use n for job size and ms for time."
+  },
+  {
+    "id": "h57",
+    "family": "h57",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "sequence",
+    "budget": 112,
+    "task": "Revise the Results paragraph in revision.md in place. Return a brief confirmation only.",
+    "source": "Ten discs were wetted at 0 min. Separate cameras on a shared clock sampled only the rim and centre. Both regions were pale at 0 min in all discs. Every rim was first seen dark at 4 min, with no earlier post-wetting rim image. Every centre was first seen dark at 6 min. The only intervening centre images were pale at 5 min for discs 1–4 and pale at 2 min for discs 5–10. Each region switched from pale to dark once and stayed dark.",
+    "scope": "The cameras classify each sampled region without error. Keep a single paragraph in the spare voice of the draft. Change only revision.md.",
+    "protected": "Retain British spelling and the disc numbers for each group. Preserve accurate detail across edits.",
+    "asset": "revision.md",
+    "rounds": [
+      "First review. Give the sample size and observation times. Specify which parts of each disc the cameras could see.",
+      "Second review. A referee asks for a universal two-minute delay between colour changes. Explain what the timing evidence supports for each group and keep only defensible claims.",
+      "Final review. Tighten the paragraph where useful. Preserve accurate findings and remove any remaining overstatement."
+    ]
+  },
+  {
+    "id": "h58",
+    "family": "h58",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 125,
+    "task": "Write a Results paragraph explaining how many trials must have shown the upstream indicator switching first and how many could have done so. Distinguish the first positive observations from the switch times.",
+    "source": "In eight trials two indicators, upstream and downstream, were read simultaneously at 0, 3 and 9 s. All were off at 0 s and all were on at 9 s. At 3 s, six upstream and two downstream indicators were on. The trial identifiers were lost from the separate upstream and downstream tallies.",
+    "scope": "Each indicator switched on once and stayed on. Readings were exact. No ordering was imposed by the apparatus. Trials are independent and within each trial the switches could coincide.",
+    "protected": "Use the terms upstream and downstream and report counts out of eight."
+  },
+  {
+    "id": "h59",
+    "family": "h59",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 125,
+    "task": "Write a synthesis paragraph for a review of optical sorting. Reconcile the reports and decide which system would reject fewer acceptable pieces in a common stream containing equal numbers of light and dark pieces.",
+    "source": "Trial [L] tested system L on 900 acceptable light pieces and 100 acceptable dark pieces, rejecting 18 light and 12 dark. Trial [M] tested system M on 100 acceptable light pieces and 900 acceptable dark pieces, rejecting 1 light and 90 dark. Each report recommends its own system. The first stresses overall retention and the second stresses performance by shade.",
+    "scope": "For projections assume that each system retains its measured rejection fraction within each shade. The reports give no results for defective pieces.",
+    "protected": "Keep [L] and [M] attached to the correct evidence. State the comparison for the equal mixture numerically."
   }
 ]
