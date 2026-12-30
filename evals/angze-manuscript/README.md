@@ -1,6 +1,6 @@
 # Angze Manuscript evaluation
 
-This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator should open the keys.
+This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator and assigned fidelity graders should open the relevant keys. The [evaluation report](../../docs/evaluations/angze-manuscript-v0.1.0.md) records the first campaign, exposure and limitations.
 
 ## What is here
 

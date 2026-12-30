@@ -6,6 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- English manuscript [evaluation suite](evals/angze-manuscript/) with 32 discovery prompts, 24 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
 - Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
@@ -22,6 +23,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Validated
 
+- Ran the [angze-manuscript v0.1.0 pilot](docs/evaluations/angze-manuscript-v0.1.0.md) and a frozen evaluation. The frozen treatment failed scope in 2/20 development cases. All four reserved pairs passed fidelity in both arms. Model judgements provide no human preference estimate.
 - Historical original 25-case execution: 21/25 under the earlier override expectations.
 - Retrospective rescore of those exact preserved contracts: 25/25 under corrected override semantics; this was not a new execution.
 - Fresh final-runtime full execution: 25/25, with no hard-trigger undergrade and no evaluation-mode worktree mutation.
