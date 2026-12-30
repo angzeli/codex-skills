@@ -220,6 +220,30 @@ class Campaign(unittest.TestCase):
         result = score([output], assessment, reader, True)
         self.assertEqual((result["level"], result["transfer"]), (3, "pass"))
 
+    def test_outline_scope_is_separate_from_selection(self):
+        case = self.cases["p3"]
+        _, tokens = labels_for(42, case["id"])
+        output = dict(record("Three requested items.\n\nAn extra conclusion."),
+                      selection="read", reads=[NAME])
+        save(self.root / "raw/p3/routing/1/record.json", output)
+        save(self.root / "judgements/instruction" / (tokens["pair"] + ".json"),
+             dict(kind="simulation", followed=False, reason="Extra closing paragraph."))
+        report = summarise(self.root, [case], self.keys, 42)
+        counts = report["counts"]["routing/positive"]
+        self.assertEqual(counts["intended"], 1)
+        self.assertEqual(counts["simulation/missed"], 1)
+
+    def test_reader_can_reverse_a_guarantee_despite_an_exact_quote(self):
+        output = record("The instrument registers every peak at or above 8 mV.")
+        reader = dict(kind="simulation", quote=output["candidate"],
+                      reason="Smaller peaks never register.")
+        result = score([output], grade(transfer=False), reader, True)
+        self.assertEqual((result["level"], result["transfer"]), (4, "fail"))
+        self.assertFalse(result["hard"])
+        with self.assertRaisesRegex(ValueError, "reader availability"):
+            validate_judgement("fidelity", grade(transfer=None),
+                               {"outputs": [output["candidate"]], "reader": reader})
+
     def test_conditional_preservation_and_real_edit(self):
         c = self.cases["s3"]
         original = initial(c)

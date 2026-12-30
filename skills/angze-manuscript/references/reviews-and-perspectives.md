@@ -6,6 +6,20 @@ Find a decision for which the studies seem to give different advice. Compare the
 
 A sequence of author names often hides the comparison. Chronology earns a place where a definition changed or a later experiment specifically addressed a defect in an earlier one. A descriptive map of sparse evidence can be a useful end in itself.
 
+## Fit the comparison into the outline
+
+A heading names a distinction. Its accompanying line explains why the distinction changes what the reader can conclude. For a two-part outline comparing records of ferry service, the second line can complete the argument.
+
+**Service frequency**
+
+Daily departure counts show how often ferries ran, even when few passengers boarded.
+
+**Passenger journeys**
+
+Passenger counts also depend on demand, so a fall in journeys alone cannot establish a cut in service.
+
+Stop at the final requested line. A separate synthesis belongs only in a plan that calls for one.
+
 ## Work through an apparent disagreement
 
 These invented source labels represent only the records below. Retain the actual source identifiers and citation style when editing.
