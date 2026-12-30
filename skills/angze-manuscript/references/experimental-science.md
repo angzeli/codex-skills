@@ -26,9 +26,13 @@ For values below a detection limit of 0.4 mg/L, preserve the censoring and any s
 
 ## Separate an event from its observation
 
-Ask whether the records would look the same if the events began in the opposite order. Consider hourly checks of two streams. Both ran clear at noon. Only the northern stream was turbid at one and both were turbid at two.
+Ask whether the records would look the same if the events began in the opposite order. Consider hourly checks of two streams. On each of five visits lasting several hours, staff recorded the same sequence. To report the observations, keep the common pattern in view.
 
-> We first recorded turbidity in the north at one and in the south at two, but either stream could have turned turbid first.
+> On all five visits we first saw turbidity in the northern stream. Both streams ran clear at noon. At one only the northern stream was turbid. At two both were.
+
+The first sentence carries the scope. An equally direct version starts “On each visit both streams ran clear at noon” and lets the next two observations show the contrast. If a reviewer asks for a transit time, keep the measured sequence intact. An hour between positive checks cannot establish an hour of travel.
+
+If the paper asks which stream turned turbid first, answer that question too. Either order remains possible.
 
 A brief southern pulse could have cleared before the one o’clock check. That possibility explains why the comparison stops at detection. No visit established that such a pulse occurred. If both streams were known to have been clear until noon and each stayed turbid once it changed, the same reliable checks would put the northern onset first. Its exact time would still be unknown.
 
