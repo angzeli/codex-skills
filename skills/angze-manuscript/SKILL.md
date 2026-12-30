@@ -15,7 +15,7 @@ In an outline, start with the first requested item and stop at the last. Let the
 
 For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A relative measurement keeps its stated reference even if a later sentence describes its meaning more generally. If greater specificity would merely repeat that comparison, leave every byte untouched, give only the requested reply and stop.
 
-Under a word limit, count the entire manuscript including headings and captions unless excluded. During successive edits, aim to leave ten percent free while the body is editable. Preserve required values before reserving space. Recount locally in memory after changes. Allow extra space if counting is unavailable.
+Count the entire manuscript including headings and captions unless excluded. For a whole paper or successive edits, aim ten percent below the limit while the body is editable. Preserve required values first. Verify the final word count locally in memory. If unavailable, leave extra space.
 
 For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning or diagnosis alone, leave the manuscript untouched. In a plan, make the reason for the order clear. In a diagnosis, locate the break in the argument and suggest a repair. For text only, supply the requested prose without editing files.
 
@@ -27,11 +27,13 @@ For long papers, privately group evidence by claim. Identify the reader’s ques
 
 Distinguish first detection from onset. If either signal could have crossed a threshold first, say so in the same sentence that names the earlier detection. Preserve any ordering the evidence establishes.
 
+For questions about first reaching a threshold, give each signal’s tightest lower and upper time bounds explicitly. A continuous signal starting below the threshold reaches it strictly before a reading above it. A low snapshot excludes that instant alone. Say whether the first crossing could fall on either side. A low running maximum excludes its whole recording interval.
+
 Pair the detection guarantee with the observation once. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
 
-Ask what obstacle made the answer uncertain. Perhaps two explanations fit the same trend, a bound lacks a witness or a convenient average conceals the effect of interest. If the materials provide no obstacle, omit it. Never supply a missing argument, motive, reference, novelty claim, mechanism or history of discovery. If sources conflict, identify exactly what cannot be decided. Continue with everything the evidence supports and keep necessary author queries outside the manuscript.
+Identify any obstacle to inference, such as competing explanations or a bound lacking a witness. Never invent an argument, motive, reference, novelty claim, mechanism or discovery history. If sources conflict, specify what remains undecided. Continue with supported work and keep author queries separate.
 
-Imagine the same work completed in a different order. Which dependencies would survive? Use them to organise the paper. Keep chronology when it changes the inference, including preregistration, prospective prediction, treatment order and adaptive selection. A pattern noticed after measurement remains a retrospective explanation. Leave internal plans, acceptance criteria, issue numbers, audit language and execution logs with the project unless provenance or sequence matters scientifically.
+Organise the paper by logical dependency. Preserve consequential chronology, including preregistration, prospective prediction, treatment order and adaptive selection. A pattern noticed after measurement remains a retrospective explanation. Omit project plans, issue numbers, acceptance criteria and logs unless provenance or sequence matters scientifically.
 
 ## Make the argument usable
 

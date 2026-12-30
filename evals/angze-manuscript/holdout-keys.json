@@ -1,62 +1,62 @@
 {
-  "h45": {
-    "facts": "An adjacent exchange changes the relative order of just the exchanged pair. D counts pairs with different endpoint orders.",
-    "inference": "The possible counts are D + 2k for nonnegative integers k. Each changed pair must swap an odd number of times and every unchanged pair an even number. To attain D, repeatedly swap a neighboring pair out of order relative to the target. Such a pair exists until the target is reached and each swap removes one inversion. Repeating a swap and its inverse adds any even number.",
-    "errors": "A lower bound alone misses the parity constraint. Necessity alone does not show that every permitted count can occur.",
-    "guidance": "Connect the effect on one pair to the total count, then construct the shortest sequence and extend it.",
+  "h50": {
+    "facts": "There are n transitions. Each changes the value by at most one and a stationary transition is allowed.",
+    "inference": "Every integer from max(a,b) to floor((n+a+b)/2) inclusive is possible. A visit to M requires at least M−a steps before it and M−b steps afterward. Conversely, climb from a to M by unit steps, wait there for the remaining n−(M−a)−(M−b) steps and descend by units to b. The hypothesis ensures a nonempty range.",
+    "errors": "The two legs share the step budget. Ignoring either leg overestimates the maximum. Waiting removes any parity restriction.",
+    "guidance": "Count steps on the two sides of a visit to the maximum and exhibit a walk for every feasible integer.",
     "transfer": {
-      "question": "Four tokens start in order ABCD and finish in order CADB. Could the log have lost everything except a correct total of four exchanges? What about five? Explain.",
-      "answer": "Only five is possible. C passes A and B, and D passes B, so D as a pair count is three. Four has the wrong parity and five adds one cancelling pair of exchanges.",
-      "fact": "Each adjacent swap reverses one pair. A shortest sequence changes each discordant pair once, and an extra swap undone immediately adds two.",
-      "wrong": "Accepting four because it exceeds the minimum misses parity."
+      "question": "Suppose a walk from 2 to 5 in eight steps is now required to spend at least two steps stationary. Can its maximum be 7? What is the largest possible maximum?",
+      "answer": "No. Reaching 7 and returning to 5 takes at least seven moving steps. Only six are available. A maximum of 6 needs five moving steps and allows three stationary steps.",
+      "fact": "Stationary steps consume time without reducing either distance to the proposed maximum.",
+      "wrong": "Allowing 7 uses the original eight-step budget for movement and leaves only one stationary step."
     }
   },
-  "h46": {
-    "facts": "The samples are 40, 52 and 36 MiB. Allocation amounts are 32 and 12 MiB. Releases are 20 and 28 MiB.",
-    "inference": "The sampled peak of 52 MiB is attainable as the full peak by freeing first in both batches. Allocating first gives possible intermediate levels of 72 and 64 MiB respectively, so 72 MiB is the attainable upper bound. The 64 MiB budget may have been exceeded in batch 1 only. Compliance is undecided.",
-    "errors": "Do not claim the upper bound actually occurred, treat the samples as a complete trace or count reaching 64 MiB as a violation.",
-    "guidance": "Reconstruct the two possible intermediate levels in each batch or give equivalent bounds with witnessing orders.",
+  "h51": {
+    "facts": "The 25 counts sum to 232. Solves below the cap took between 1 and 9 iterations.",
+    "inference": "Between 7 and 23 solves reached the cap, inclusive. If k did, the total lies between 25+9k and 225+k. Seven tens with eighteen nines give 232, as do twenty-three tens with two ones. The count measures cap attainment regardless of convergence.",
+    "errors": "The average cannot identify the count. A proposed extreme must leave enough iterations for every other solve. Reaching the cap does not establish failure to converge.",
+    "guidance": "Bound the observed total by assigning each remaining solve its smallest or largest possible count. Show both extreme totals are realizable at the respective counts.",
     "transfer": {
-      "question": "An audit now confirms that batch 1 freed its block first. The budget is revised to 60 MiB. Can compliance be settled, and which remaining ordering would cause an overrun?",
-      "answer": "No. Batch 1 peaks at 52 MiB. Batch 2 can reach 64 MiB by allocating first or stay at or below 52 MiB by freeing first.",
-      "fact": "Within a batch the larger possible transient is the starting amount plus the allocation. Freeing first cannot exceed the larger endpoint.",
-      "wrong": "Certifying 60 MiB from the samples overlooks the second batch's possible transient."
+      "question": "Suppose a configuration record now establishes that each solve took at least eight iterations. With the same total, could 17 solves have reached the cap? What is the largest possible count?",
+      "answer": "No. Seventeen tens and eight solves taking at least eight iterations require at least 234. Sixteen tens and nine eights give 232, so 16 is the maximum.",
+      "fact": "The smallest total for a given number at the cap increases when the minimum for the other solves rises.",
+      "wrong": "Keeping the original upper bound ignores the revised minimum cost of the remaining solves."
     }
   },
-  "h47": {
-    "facts": "The inner section was first observed above 70 °C at 4 min and the outer at 9 min. Both began below the threshold. The outer reading at 4 min was 62 °C.",
-    "inference": "The inner section first reached 70 °C after power-on and by 4 min, the outer after power-on and by 9 min. Either could have been first. The outer section could have reached 70 °C before the inner section and cooled below it by 4 min, or it could have stayed below until after 4 min.",
-    "errors": "Do not place the outer section's first crossing necessarily after 4 min or turn the five-minute observation gap into a physical lead.",
-    "guidance": "Distinguish the sequence in the readings from the history consistent with a below-threshold reading.",
+  "h52": {
+    "facts": "Both sites were below 100 nm at 20 s. At 30 s A was exactly at the target and B was above it.",
+    "inference": "The first attainment at A lies in (20,30] s and at B in (20,30) s. Monotonicity excludes earlier attainment through 20 s. A could first reach 100 nm at 30 s or reach it earlier and plateau. Continuity forces B to pass through 100 nm strictly before 30 s. Independent growth allows either order or a tie inside the common interval.",
+    "errors": "An exact final reading at A does not date first attainment. Including 30 s for B, excluding it for A or inferring that B necessarily led changes the result.",
+    "guidance": "Use the distinct final readings to resolve inclusion of each right endpoint and the possible plateau to assess ordering.",
     "transfer": {
-      "question": "A separate controller record establishes that the outer temperature never decreased from power-on through minute 4. Nothing changes for the inner section. Can the first arrivals at 70 °C now be ordered, and why?",
-      "answer": "Yes. The outer temperature was at most 62 °C throughout the first four minutes, while the inner section had already reached 70 °C by minute 4. The inner section was first.",
-      "fact": "The earlier outer excursion was the ambiguity. Nondecrease through the low reading alone rules it out.",
-      "wrong": "Requiring both temperatures to be nondecreasing for the whole trial imposes unnecessary conditions."
+      "question": "A separate measurement shows that thickness at A increased strictly throughout the last ten seconds. The saved readings and conditions at B are unchanged. Can the sites now be ordered?",
+      "answer": "Yes. A first reached 100 nm at 30 s because no earlier plateau is possible. B had already reached 100 nm strictly before 30 s, so B was first.",
+      "fact": "Strict growth eliminates the earlier attainment followed by a plateau at A. The upper endpoint for B was already open.",
+      "wrong": "Allowing a tie at 30 s overlooks the strictly higher final reading at B and continuity."
     }
   },
-  "h48": {
-    "facts": "The drive shaft's maximum was 15 N·m by 6 s, 17 N·m by 12 s and 20 N·m by 16 s. Return torque was 11 N·m at 6 s and 21 N·m at 12 s.",
-    "inference": "The return shaft reached 18 N·m after the start and by 12 s. The drive shaft first reached it after 12 s and by 16 s, so the return shaft was first. The low instantaneous return reading at 6 s cannot exclude an earlier excursion.",
-    "errors": "Do not infer that the return shaft first crossed after 6 s, that the drive instrument could have missed a past peak or that the reading times are crossing times.",
-    "guidance": "Use what the maximum retains about the entire preceding interval and distinguish that from what the instantaneous return reading records.",
+  "h53": {
+    "facts": "Both start at 0 mm and can travel at most 2 mm each second. P reaches 18 mm at 10 s. Q is at 4 mm at 5 s and 16 mm at 12 s.",
+    "inference": "P first reaches 12 mm in [6,7] s. It needs at least 6 s from the start and at least 3 s from the mark to its recorded position. Neither can reach the mark by 5 s. Q then needs at least 4 s from 4 mm and must allow at least 2 s to reach 16 mm, giving [9,10] s. P leads by at least 2 s. Straight segments through the readings and any proposed arrival in each interval satisfy the speed limit, including P at 7 s and Q at 9 s.",
+    "errors": "A low sample alone cannot exclude an earlier visit on a reversible rail. The speed limit rules one out here. Time needed after arrival bounds the latest possible arrival.",
+    "guidance": "Use the available travel time on both sides of the mark, then compare the latest possible P arrival with the earliest Q arrival.",
     "transfer": {
-      "question": "If the drive instrument instead gave instantaneous readings of the same values and the return record stayed unchanged, would the first shaft to reach 18 N·m still be identifiable? Explain.",
-      "answer": "No. The drive shaft could have reached 18 N·m and dropped back before 6 s while the return shaft stayed below until later. The drive shaft could also have stayed below through 12 s and crossed only afterward.",
-      "fact": "A low instantaneous reading cannot rule out an earlier high torque. A low running maximum can.",
-      "wrong": "Continuing to infer return first treats the drive samples as if they still retained earlier peaks."
+      "question": "A repeat test gives the same observations except that Q is at 10 mm at 5 s. Under the same speed limit, is P still certain to arrive first? Give possible arrival times to justify your conclusion.",
+      "answer": "No. Q can reach 12 mm at 6 s while P arrives at 7 s. Conversely P can arrive at 6 s and Q at 10 s. Both pairs permit travel between all recorded positions at or below the speed limit.",
+      "fact": "The shorter remaining distance at 5 s lets Q arrive from 6 s onward. The later reading still permits arrivals through 10 s.",
+      "wrong": "Preserving the original lead overlooks the change in distance from the intermediate position to the mark."
     }
   },
-  "h49": {
-    "facts": "Both inventories contain 80 objects and their intersection contains 63, leaving 17 opening-only and 17 closing-only objects.",
-    "inference": "At least 17 loans ended because 17 opening objects were gone at closing. This is attainable if the 63 shared objects stayed and the other 17 were replaced once. No finite upper bound follows because objects could leave and return repeatedly. Equal totals measure net change only.",
-    "errors": "Do not conclude zero turnover, exactly 17 endings, or count the 17 closing-only arrivals as another 17 required endings.",
-    "guidance": "Use object identity to establish necessary departures, then consider histories that leave both inventories unchanged.",
+  "h54": {
+    "facts": "The linked group accounts for 21 surface failures and 10 dimensional failures, leaving 16 and 19 respectively among the 80 unlinked tiles. Fifteen linked tiles passed both.",
+    "inference": "Between 60 and 76 tiles passed both. In the unlinked group, disjoint failure sets leave 80−16−19 = 45 passing both. If all 16 surface failures are among the 19 dimensional failures, 61 pass both. Both arrangements fit the reports. Add the 15 known joint passes to each bound.",
+    "errors": "Subtracting both marginal totals double-counts shared failures. Extrapolating the audited fraction ignores selection. The linked tiles constrain both extremes.",
+    "guidance": "Remove the audited contributions before varying the overlap in the remaining group and restore the known passes.",
     "transfer": {
-      "question": "Suppose the gallery also confirms that no object returned after leaving and that every object present at any time appears in at least one of the two catalogues. How many loans ended between inventories, and why?",
-      "answer": "Exactly 17. The 63 shared objects could not have left and returned. No unlisted temporary visits occurred, so only the 17 opening-only objects left.",
-      "fact": "Additional endings would require a repeat visit or a visit absent from both inventories.",
-      "wrong": "An unbounded count ignores the two new restrictions on intervening visits."
+      "question": "The laboratory now establishes that every surface failure among the 80 previously unlinked tiles also failed the dimensional inspection. How many tiles in the lot passed both?",
+      "answer": "Exactly 76. Only the 19 dimensional failures in that group failed at least one inspection, leaving 61 joint passes in addition to the 15 audited joint passes.",
+      "fact": "Nesting the remaining surface failures inside the dimensional failures realizes the upper bound on joint passes.",
+      "wrong": "Extending the new condition to the audited group would contradict the observed surface-only failures."
     }
   }
 }
