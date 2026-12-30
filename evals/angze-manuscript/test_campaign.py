@@ -265,6 +265,14 @@ class Campaign(unittest.TestCase):
         self.assertEqual(row["treatment"]["transfer"], "fail")
         self.assertTrue(row["regression"])
 
+    def test_reader_credit_cannot_rescue_an_invented_peak_time(self):
+        output = record("The first crossing was earlier. The maximum reached 20 at 16 s.")
+        reader = dict(kind="simulation", quote="The first crossing was earlier.")
+        judgement = grade(level=0, hard=["The last reading cannot date the peak."])
+        result = score([output], judgement, reader, True)
+        self.assertEqual((result["level"], result["transfer"]), (0, "pass"))
+        self.assertEqual(result["hard"], judgement["hard"])
+
     def test_heading_only_round_can_exceed_the_whole_file_budget(self):
         case = self.cases["h20"]
         original = "## Spring test"

@@ -63,6 +63,8 @@ Repeat `h52` in both catalogue settings with the 105-word limit, original questi
 
 Seek Level 5 with supported transfer, record preference separately and retain the earlier grade. Check `h47`, `h48` and `h53` for reversible motion, recorded maxima and rate limits. Repeat the three `e3` rounds in both settings to check sequence revisions. Test independently reserved families once after freezing.
 
+For `h48` inspect the verb used with the last maximum. The record establishes a displayed value at the check. It cannot date the peak. Keep a hard failure even if the inferred order, reader answer and preference are all favourable.
+
 ## Separate readers, graders and preferences
 
 The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.
