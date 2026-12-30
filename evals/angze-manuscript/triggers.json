@@ -208,5 +208,35 @@
     "language": "English",
     "group": "explicit",
     "prompt": "Use $angze-manuscript for our remote sensing paper. The Introduction outline currently runs from a sensor catalogue to the cost of field surveys to the purpose of our study. We want readers to understand why estimating the area of shallow tidal pools from a single aerial pass is hard when the shoreline moves during the flight. Our study compares single-pass area estimates with estimates aligned to timestamped tide readings. We have no results yet. Give me a revised three-item Introduction outline. Beneath the outline, also write the actual two-sentence opening paragraph for the paper."
+  },
+  {
+    "id": "p10",
+    "language": "English",
+    "group": "positive",
+    "prompt": "I’m turning our greenhouse experiment into a short research article. Across 72 daisies grown under three day lengths, plants flowered earlier under longer days, but average flower diameter barely varied. Map out the Results and Discussion paragraph by paragraph, showing where to put the flowering-time plot and the diameter plot."
+  },
+  {
+    "id": "p11",
+    "language": "English",
+    "group": "positive",
+    "prompt": "For a methods paper on removing sky gradients from telescope images, sketch the Introduction in three steps and write the opening paragraph in full. In 40 simulated frames, our spline fit halved the median background error relative to a plane fit but dimmed the faintest injected stars."
+  },
+  {
+    "id": "p12",
+    "language": "English",
+    "group": "positive",
+    "prompt": "We’re preparing a Stage 1 Registered Report. We predict that readers will estimate differences more accurately from paired dots than from grouped bars. Each reader will see both formats with different datasets, counterbalanced across readers. Give us a one-page outline of the rationale, study design and analysis plan that links our prediction to a test."
+  },
+  {
+    "id": "n9",
+    "language": "English",
+    "group": "negative",
+    "prompt": "Our telescope image editor now has Plane and Spline options in the Remove Gradient panel. Both have a Preview button, and Spline can dim faint stars. Outline a quick-start guide for volunteers covering how to choose a fit and what to check in the preview before clicking Apply."
+  },
+  {
+    "id": "n10",
+    "language": "English",
+    "group": "negative",
+    "prompt": "I’m refereeing a greenhouse paper. The authors assigned one growth chamber to each of three day lengths, treated all 72 daisies as independent replicates and attributed earlier flowering to longer days. Draft one major reviewer comment explaining the problem and what evidence would justify their claim."
   }
 ]

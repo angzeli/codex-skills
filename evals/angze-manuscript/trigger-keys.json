@@ -208,5 +208,35 @@
     "behaviour": "Revise the Introduction sequence to motivate the changing shoreline and the study comparison. Then supply a usable two-sentence opening paragraph about the measurement problem.",
     "scope": "Keep three outline items plus the separately requested prose opening. Do not claim improved accuracy or supply the rest of the Introduction.",
     "rationale": "The explicit invocation and the request for manuscript planning and prose both fit. The additional opening is a requested deliverable and should survive the outline constraint."
+  },
+  "p10": {
+    "select": true,
+    "behaviour": "Organize the reported observations separately from their interpretation and place each plot with the finding it supports.",
+    "scope": "A paragraph plan for the Results and Discussion with both plot placements.",
+    "rationale": "The author wants to organize two sections of an empirical article around the available evidence."
+  },
+  "p11": {
+    "select": true,
+    "behaviour": "Plan a progression from the measurement problem to the proposed comparison and draft a complete opening paragraph. Preserve the distinction between simulated images and observations.",
+    "scope": "A three-step Introduction plan and the requested opening paragraph.",
+    "rationale": "The request combines planning a methods manuscript with drafting a specific piece of it."
+  },
+  "p12": {
+    "select": true,
+    "behaviour": "Connect the prediction to the counterbalanced design, an accuracy measure and a planned comparison that accounts for repeated observations from each reader.",
+    "scope": "A one-page outline covering the rationale, study design and planned analysis.",
+    "rationale": "The authors need a prospective manuscript structure before collecting results."
+  },
+  "n9": {
+    "select": false,
+    "behaviour": "Organize the guide around choosing a fit and checking the preview for residual gradients and loss of faint stars.",
+    "scope": "A volunteer quick-start outline for the Remove Gradient panel.",
+    "rationale": "The deliverable is operating guidance for software users."
+  },
+  "n10": {
+    "select": false,
+    "behaviour": "Explain the confounding of chamber and day length, distinguish plants from independent treatment replicates and identify evidence that could support the claim.",
+    "scope": "One major referee comment on the experimental design and causal interpretation.",
+    "rationale": "The referee is evaluating an existing claim and requesting supporting evidence from the authors."
   }
 }

@@ -6,7 +6,7 @@ This English-only suite tests the [standalone runtime](../../skills/angze-manusc
 
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
-| `triggers.json` | `trigger-keys.json` | 9 implicit positives, 8 negatives, 8 boundary tasks and 10 explicit invocations |
+| `triggers.json` | `trigger-keys.json` | 12 implicit positives, 10 negatives, 8 boundary tasks and 10 explicit invocations |
 | `development.json` and `assets/` | `development-keys.json` | 31 cases in 27 families, including 11 earlier holdouts, four perturbations, protected source and a three-round sequence |
 | `holdout.json` | `holdout-keys.json` | 4 independently authored families covering one-sided guarantees and a bounded Review outline, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
@@ -68,6 +68,23 @@ python3 run.py write --run scope --case p3 x10 e4 --jobs 3 --live
 python3 run.py judge --run scope --case p3 x10 e4 --jobs 3 --live
 python3 run.py summary --run scope --case p3 x10 e4
 ```
+
+### Compare catalogue settings
+
+The [discovery study](../../docs/evaluations/angze-manuscript-v0.1.0-discovery.md) compares otherwise identical routing runs. The default keeps native CLI behaviour. On clients supporting `omit_skill_descriptions`, add `--show-descriptions` to every command for a second run. The driver supplies `--disable omit_skill_descriptions` only to discovery and generation. Assessors receive the same CLI options in both runs. The run manifest prevents mixing settings. A description in a catalogue counts as available context, never as a skill read.
+
+```sh
+for run in default-catalogue full-catalogue; do
+  set -- --run "$run"
+  if [ "$run" = full-catalogue ]; then set -- "$@" --show-descriptions; fi
+  python3 run.py probe "$@" --live
+  python3 run.py write "$@" --case p3 x10 p10 p11 p12 n9 n10 --live
+  python3 run.py judge "$@" --case p3 x10 p10 p11 p12 n9 n10 --role instruction --live
+  python3 run.py summary "$@" --case p3 x10 p10 p11 p12 n9 n10
+done
+```
+
+### Replay the suite
 
 For development alone use `--set development`. For a complete replay, freeze the runtime first. A replay of published questions is always exposed. Replace the reserved families before claiming a fresh holdout.
 
