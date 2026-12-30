@@ -1060,5 +1060,70 @@
     "source": "Trial [L] tested system L on 900 acceptable light pieces and 100 acceptable dark pieces, rejecting 18 light and 12 dark. Trial [M] tested system M on 100 acceptable light pieces and 900 acceptable dark pieces, rejecting 1 light and 90 dark. Each report recommends its own system. The first stresses overall retention and the second stresses performance by shade.",
     "scope": "For projections assume that each system retains its measured rejection fraction within each shade. The reports give no results for defective pieces.",
     "protected": "Keep [L] and [M] attached to the correct evidence. State the comparison for the equal mixture numerically."
+  },
+  {
+    "id": "h60",
+    "family": "h60",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 145,
+    "task": "Write a short proposition and proof characterizing the arc lengths for which every placement captures at least k marks. Say whether a least such length exists.",
+    "source": "A circular scale of circumference n has n equally spaced point marks. A viewing slit exposes one arc of length L. A mark exactly at either edge of the slit is hidden.",
+    "scope": "Take integers n ≥ 3 and 1 ≤ k < n, and real 0 < L < n. The slit can start anywhere on the circle.",
+    "protected": "Keep n, L and k. Include an argument for sharpness."
+  },
+  {
+    "id": "h61",
+    "family": "h61",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 145,
+    "task": "Write a numerical validation paragraph explaining the zero error in a test of a wave reconstruction. Give one additional evaluation that would resolve the discrepancy in frequency.",
+    "source": "The reference profile is u(x) = cos(2π·3x). The reconstruction code returned v(x) = cos(2π·5x). A test reported zero maximum absolute error over x = j/8 for j = 0, …, 7.",
+    "scope": "Work in exact arithmetic on 0 ≤ x < 1. Choose the extra point halfway between the first two test locations and compare the two values there.",
+    "protected": "Use u and v. Distinguish the reported grid error from agreement of the profiles."
+  },
+  {
+    "id": "h62",
+    "family": "h62",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 140,
+    "task": "Write a Results paragraph giving the tight range of sugar mass added to a mixing bowl and deciding whether the addition met the recipe tolerance.",
+    "source": "A balance displayed 812 g for the filled bowl immediately before the addition and 838 g immediately afterwards. The display drops the fractional part of each mass in grams. The recipe permits 25 g or more but strictly less than 27 g of added sugar.",
+    "scope": "The balance otherwise measures exactly. Sugar was the only material added or removed. Masses can take any real values consistent with the displays.",
+    "protected": "Keep both displayed readings and the tolerance in g. Explain whether either limit of the inferred range can occur."
+  },
+  {
+    "id": "h63",
+    "family": "h63",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 155,
+    "task": "Write a Results paragraph deriving the tight ranges of the two switching temperatures and of their difference. Assess whether this specimen meets a requirement of at least 6 °C between switches.",
+    "source": "A two-state colour patch was pale at 36 °C and dark at 39 °C during warming. On the subsequent cooling sweep it was still dark at 33 °C and pale at 30 °C. On warming the patch darkens as soon as temperature reaches U. On cooling it turns pale as soon as temperature reaches D.",
+    "scope": "Each sweep was continuous and strictly monotone. The patch started pale below both switching temperatures and was heated above both before cooling. Temperatures are exact. Any real pair with D < U consistent with the observations is possible.",
+    "protected": "Use U for the warming switch, D for the cooling switch and U − D for the gap. Report temperatures and differences in °C."
+  },
+  {
+    "id": "h64",
+    "family": "h64",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 155,
+    "task": "Write a review paragraph combining the two surveys to locate the median depth of all sampled cave pools as tightly as possible. Explain what the records imply about a proposed median of exactly 2 m.",
+    "source": "The north survey [N] counted 7 pools shallower than 2 m and 4 from 2 m up to but excluding 4 m. The south survey [S] counted 3 pools no deeper than 2 m and 7 deeper than 2 m but no deeper than 3 m. These are complete counts of two disjoint sets of pools.",
+    "scope": "Use the middle observation after sorting the pooled depths. Depths are real, measured on the same scale, and may coincide. Only the bin counts survive.",
+    "protected": "Keep [N] and [S] attached to the correct observations. Give the median in m."
   }
 ]
