@@ -1,62 +1,62 @@
 {
-  "h65": {
-    "facts": "The definition allows j = i and makes D nonnegative. Each fitted value is bounded below by all preceding lower limits including its own.",
-    "inference": "For any j ≤ i, yⱼ − ε ≤ xⱼ ≤ xᵢ < yᵢ + ε forces D < 2ε because a maximizing pair exists. Conversely the running maximum of yⱼ − ε through i is ordered and satisfies both limits if D < 2ε. Feasible tolerances have unattained infimum D/2 even when D = 0.",
-    "errors": "Ignoring a strict upper limit produces a false minimum. Bounding only consecutive drops misses cumulative declines.",
-    "guidance": "Use the same prefix inequalities to motivate and verify the witness. Resolve the zero-drop case explicitly or through the general proof.",
+  "h70": {
+    "facts": "A always wins by count. All divisors are positive. The example compares 12/30 with 9/18.",
+    "inference": "Strict disagreement occurs exactly for bm > an, equivalently m/n > a/b. Equality ties the fractions. A has more marks yet B wins 50% to 40%.",
+    "errors": "Reversing the inequality, treating equality as disagreement or inferring the fraction ordering from counts alone.",
+    "guidance": "Accept any equivalent necessary and sufficient condition proved by reversible comparisons. Require the tie boundary and the example.",
     "transfer": {
-      "question": "If the fit may also touch every upper limit, does a smallest tolerance exist for observations 8, 5, 2, 6? Give its value and a fit that demonstrates it.",
-      "answer": "Yes. The drop from 8 to 2 forces ε ≥ 3. At ε = 3 the constant fit 5, 5, 5, 5 satisfies all the closed limits.",
-      "fact": "Allowing the upper boundary makes equality possible for the pair imposing the largest decline across the entire prefix.",
-      "wrong": "Using only adjacent differences suggests 1.5 although no ordered fit at that tolerance can span the first and third readings."
+      "question": "In the example, remove unmarked entries from A one at a time. After how many removals does A first win under both rules?",
+      "answer": "Seven. At 24 entries A ties B at one half, so A must shrink to 23 entries to win.",
+      "fact": "A keeps 12 marks and B has marked fraction 1/2. Strict victory requires fewer than 24 entries in A.",
+      "wrong": "Six removals suffice because A reaches one half."
     }
   },
-  "h66": {
-    "facts": "A full group amortises execution to 3 μs per fragment before setup. Nine fragments require two equally costly groups.",
-    "inference": "S takes 5n and V takes 9 + 24 ceil(n/8) in μs. V wins first at 7, remains ahead at 8, loses at 9 through 11 and wins from 12 onward. In the third group range the worst case is n = 17 with V at 81 versus S at 85. Each further group start adds 40 to S and 24 to V.",
-    "errors": "Assuming a durable crossover at seven or charging partial groups by occupancy changes the comparison.",
-    "guidance": "Move from the measured reversal to the timing rule and use the first input in each group range to prove persistence.",
+  "h71": {
+    "facts": "Ash finished 81/90 small and 2/10 large jobs. Elm finished 8/10 small and 54/90 large. Both queues have 100 jobs with opposite size mixes.",
+    "inference": "Observed completions favour Ash 83 to 62. Equal weighting gives Ash 55% and Elm 70%. Ash ran mostly small jobs and Elm has a much larger advantage on large meshes.",
+    "errors": "Calling the standardized scores observed runs, implying paired trials or declaring an unconditional winner.",
+    "guidance": "Look for both comparisons, the size-dependent advantage and what changing the mix does. Arithmetic can be conveyed in prose.",
     "transfer": {
-      "question": "The same 18 fragments can be submitted as one call or two separate calls of nine each. Which routine minimizes total time under each policy, and where does the difference come from?",
-      "answer": "One call favours V at 81 μs against 90 μs. Two calls favour S at 90 μs against 114 μs. Splitting adds one group and one setup to V.",
-      "fact": "Rounding and setup apply independently to each submission. S retains the same total cost.",
-      "wrong": "Charging V for three groups across two calls assumes unused lanes can be shared across calls."
+      "question": "A planner weights small meshes four times as heavily as large ones. Which solver leads on that score, and by how much?",
+      "answer": "They tie at 76%. The fourfold weight on Ash’s 10-point advantage offsets Elm’s 40-point advantage.",
+      "fact": "The size-specific fractions are 90% and 20% for Ash, 80% and 60% for Elm. The new weights are 4/5 and 1/5.",
+      "wrong": "Elm leads by 15 points because the reference scores still apply."
     }
   },
-  "h67": {
-    "facts": "The old sample is 90% coastal and the new one 20% coastal. The observed overall rates are 85% and 55% respectively.",
-    "inference": "The new coastal rate of 95% exceeds 90% and the new inland rate of 45% exceeds 40%. Equal weighting gives 70% for the new atlas and 65% for the old, a five-point advantage despite a 30-point observed deficit. Different proportions of easier coastal labels reverse the pooled comparison. Different readers limit causal attribution.",
-    "errors": "Treating the observed drop as a within-type decline, swapping denominators or assigning the effect to typography exceeds the evidence.",
-    "guidance": "Attribute both sets of counts, connect composition to the reversal and distinguish a standardized comparison from a forecast.",
+  "h72": {
+    "facts": "P has 12 confirmed fractures and 4 unknowns among 80. Q has 8 confirmed fractures and 3 unknowns among 30.",
+    "inference": "P has more confirmed fractures yet its possible fraction is 12–16 out of 80 (15–20%). Q spans 8–11 out of 30 (about 26.7–36.7%). Even the largest P fraction is below the smallest Q fraction.",
+    "errors": "Dropping unreadable images, treating lower bounds as exact fractions or making a population claim.",
+    "guidance": "Accept exact fractions or appropriately rounded bounds. Require the count comparison and a conclusion robust to all unknown outcomes.",
     "transfer": {
-      "question": "If the publisher instead uses 30% coastal and 70% inland labels for both atlases, could the old atlas regain the lead from that change alone? Quantify the comparison.",
-      "answer": "No. The old weighted rate is 55% and the new rate is 60%. Every common mixture gives the new atlas the same five-point advantage.",
-      "fact": "Both within-type changes are equal, so any common weights summing to one preserve their difference.",
-      "wrong": "Carrying the observed 30-point deficit into a common mixture retains unequal weights from the original samples."
+      "question": "If five additional intact-looking images on P were reclassified as unreadable, could P now match or exceed Q’s fracture fraction?",
+      "answer": "No. Even if all nine unknowns on P were fractures, 21/80 is 26.25%, below 8/30.",
+      "fact": "The denominator stays 80. At most 12 + 4 + 5 coupons on P could be fractured and at least 8 of 30 on Q are fractured.",
+      "wrong": "Yes. P could reach 21 fractures while Q has only eight confirmed."
     }
   },
-  "h68": {
-    "facts": "The largest frame values are 16 mm at 5 s for A and 15 mm at 9 s for B. A has already declined by 9 s and B is still higher at 9 s than at 5 s.",
-    "inference": "The possible peak times are (0,9) s for A and (5,15) s for B. Peaks at 5 and 9 s give the recorded order. Peaks at 8 and 6 s reverse it and both can peak at 7 s. Insert higher values at interior unsampled peaks and join successive points linearly to realize the possibilities. Frame maxima bound actual heights from below.",
-    "errors": "Declaring A peaked four seconds earlier assumes the camera captured both true maxima. Restricting each peak to times after its highest frame discards valid rises and falls.",
-    "guidance": "Keep the observed comparison close to the argument from neighboring frames. Make clear why overlapping windows admit either order under the given shape constraint.",
+  "h73": {
+    "facts": "Ridge logged 18/90 = 0.2 and Vale 6/10 = 0.6 faults per instrument-day. Multiple faults per day are possible.",
+    "inference": "Ridge contributed more faults but Vale had the higher rate. The pooled rate is 24/100 = 0.24 per instrument-day. The mean site rate is 0.4. Monitored time gives Ridge 90% of the weight, compared with half in the survey.",
+    "errors": "Reading rates as fractions of days with faults, treating 0.4 as the pooled observation or weighting by fault counts.",
+    "guidance": "Require a distinction between observed time and equally represented sites. Either explicit weights or the underlying exposure arithmetic may explain the difference.",
     "transfer": {
-      "question": "A recovered frame at 7 s shows A at 14 mm and B at 12 mm. Does this establish that A peaked before B? Give compatible peak times if the reverse is possible.",
-      "answer": "Yes. A declines from 16 to 14 mm between 5 and 7 s, forcing its maximum before 7 s. B rises from 12 to 15 mm between 7 and 9 s, forcing its maximum after 7 s.",
-      "fact": "The decline of A from 5 to 7 s and the rise of B from 7 to 9 s place the maxima on opposite sides of 7 s.",
-      "wrong": "Assuming that no timing order can ever be inferred from frames overlooks the separate strict bounds supplied by the recovered frame."
+      "question": "If Vale added another period at exactly the same rate and duration, which summary would change, and in what direction?",
+      "answer": "The pooled rate would rise to 30/110, about 0.273 faults per instrument-day. The mean site rate would stay at 0.4.",
+      "fact": "The extra period adds 6 faults and 10 instrument-days to the higher-rate site without creating a third site.",
+      "wrong": "Both summaries stay fixed because neither site’s rate changes."
     }
   },
-  "h69": {
-    "facts": "The rate limit and the central sample guarantee pressure above 12 kPa throughout (5,9) s and allow exactly 12 kPa at 5 and 9 s. The start and end force pressure at most 12 kPa outside (4,10) s.",
-    "inference": "The minimum is 4 s. A trace that stays at zero through 1 s, rises at 3 kPa/s to 18 kPa at 7 s and falls symmetrically attains it. The maximum is 6 s. Rising at 3 kPa/s through 6 s, holding 18 kPa to 8 s and falling at 3 kPa/s to 14 s attains it. Compliance is possible only at the upper bound and is not assured.",
-    "errors": "Excluding the two instants at 12 kPa does not shorten a six-second interval. The sample alone does not certify compliance.",
-    "guidance": "Use the central reading to bound the shortest excursion and the two zero readings to constrain the longest. Give a feasible trace for each extreme.",
+  "h74": {
+    "facts": "Coastal reports 15 textures from 300 slides. Inland reports 9, with 120 published slides and a positive unknown number of additional surveyed slides yielding no new textures.",
+    "inference": "Coastal leads in counts and yields 5 per 100. Inland yields 900 divided by its total slide count per 100, so it leads below 180 surveyed slides, ties at 180 and trails above. The total inland survey size is missing.",
+    "errors": "Using 120 as the full inland denominator, inferring superiority from the raw count or assuming that omitted slides add discoveries.",
+    "guidance": "Accept a threshold of 60 additional slides or 180 total slides. Require both possible orderings, equality and the reason the data do not resolve them.",
     "transfer": {
-      "question": "A separate instrument now confirms exactly 12 kPa at 5 s. Is the original duration requirement still achievable? Explain the strongest resulting upper bound with a possible trace.",
-      "answer": "Yes. Six seconds remains attainable. Rise at 3 kPa/s to 13.5 kPa at 4.5 s, fall at that rate to 12 kPa at 5 s, rise at that rate to 18 kPa at 7 s, hold to 8 s and then fall at that rate to zero at 14 s. The two open intervals (4,5) and (5,10) s have total length 6 s.",
-      "fact": "An isolated touch at the reference level removes only one instant from the longest possible excursion. Both endpoint constraints still apply.",
-      "wrong": "Counting only the final uninterrupted excursion confuses total time above the threshold with a single continuous interval."
+      "question": "A supplement confirms that at least 65 inland slides were surveyed but unpublished. Can the yield ranking now be resolved without an exact total?",
+      "answer": "Yes. Coastal has the higher yield because the inland denominator is at least 185, above the tie point.",
+      "fact": "The inland discovery count remains nine. Matching the coastal rate requires exactly 180 inland slides.",
+      "wrong": "No. Any uncertainty in the total makes the ranking indeterminate."
     }
   }
 }
