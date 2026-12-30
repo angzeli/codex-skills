@@ -34,6 +34,16 @@ A brief southern pulse could have cleared before the one o’clock check. That p
 
 In a survey conducted every spring, the first sighting of a plant in year three dates a survey finding. Even if every visit was exhaustive, germination could have occurred between visits. With imperfect detection, the plant might have been present even earlier. Read the first sentence alone. If it dates the event more precisely than the design allows, narrow the verb there.
 
+## State the first crossing bounds
+
+Suppose a continuously varying liquid level starts at 2 cm at ten in the morning. A gauge reads 3 cm at noon and 7 cm at two. A paper asks when the level first reached 5 cm. “It crossed between noon and two” establishes a crossing but can mislead about the first one.
+
+> The level first reached 5 cm after 10 am and before 2 pm, when it measured 7 cm. The noon reading of 3 cm leaves open an earlier rise and fall.
+
+If 3 cm was the maximum since the start, the first crossing must instead lie strictly between noon and two. If the two o’clock reading were exactly 5 cm, a first crossing at two would also fit. Without continuity, a jump could skip 5 cm entirely.
+
+For a comparison, read each interval alongside the observation that bounds it. Check whether the instrument records an instant or a history, and whether either endpoint is attainable. A supported sequence can be more informative than a list of possible orders.
+
 ## Read a guarantee in one direction
 
 Suppose a recorder logs every interruption lasting at least five seconds during continuous monitoring. Its response to shorter interruptions is unspecified. Calling five seconds the shortest recordable interruption would add a claim about the device.

@@ -27,11 +27,13 @@ For long papers, privately group evidence by claim. Identify the reader’s ques
 
 Distinguish first detection from onset. If either signal could have crossed a threshold first, say so in the same sentence that names the earlier detection. Preserve any ordering the evidence establishes.
 
+For questions about first reaching a threshold, give each signal’s tightest lower and upper time bounds explicitly. A continuous signal starting below the threshold reaches it strictly before a reading above it. A low snapshot alone permits an earlier excursion. A running maximum below threshold rules it out over its record.
+
 Pair the detection guarantee with the observation once. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
 
-Ask what obstacle made the answer uncertain. Perhaps two explanations fit the same trend, a bound lacks a witness or a convenient average conceals the effect of interest. If the materials provide no obstacle, omit it. Never supply a missing argument, motive, reference, novelty claim, mechanism or history of discovery. If sources conflict, identify exactly what cannot be decided. Continue with everything the evidence supports and keep necessary author queries outside the manuscript.
+Identify any obstacle to inference, such as competing explanations or a bound lacking a witness. Never invent an argument, motive, reference, novelty claim, mechanism or discovery history. If sources conflict, specify what remains undecided. Continue with supported work and keep author queries separate.
 
-Imagine the same work completed in a different order. Which dependencies would survive? Use them to organise the paper. Keep chronology when it changes the inference, including preregistration, prospective prediction, treatment order and adaptive selection. A pattern noticed after measurement remains a retrospective explanation. Leave internal plans, acceptance criteria, issue numbers, audit language and execution logs with the project unless provenance or sequence matters scientifically.
+Organise the paper by logical dependency. Preserve consequential chronology, including preregistration, prospective prediction, treatment order and adaptive selection. A pattern noticed after measurement remains a retrospective explanation. Omit project plans, issue numbers, acceptance criteria and logs unless provenance or sequence matters scientifically.
 
 ## Make the argument usable
 
