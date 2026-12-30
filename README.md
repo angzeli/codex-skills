@@ -9,7 +9,7 @@ This repository is the source of truth for the collection. Start with the catalo
 | Skill | Use it for | Scope |
 | --- | --- | --- |
 | [angze-code-style](skills/angze-code-style/SKILL.md) | Reviewing, documenting, pruning, and improving the readability of scientific code and Jupyter notebooks | Preserve calculations, data and interface contracts, and notebook execution state; ground scientific explanations in available evidence. |
-| [angze-manuscript](skills/angze-manuscript/SKILL.md) | Drafting, diagnosing and revising scientific papers, Reviews and supplementary information | Experimental v0.1.0. Connect claims to decisive evidence while preserving scope, language, proof status and protected source files. The [English evaluation](docs/evaluations/angze-manuscript-v0.1.0.md#full-english-replay) covers 32 routing prompts and 31 writing cases. |
+| [angze-manuscript](skills/angze-manuscript/SKILL.md) | Drafting, diagnosing and revising scientific papers, Reviews and supplementary information | Experimental v0.1.0. Connect claims to decisive evidence while preserving scope, language, proof status and protected source files. The [English suite](evals/angze-manuscript/) includes 35 routing prompts and 35 writing cases. See [outline scope and detection guarantees](docs/evaluations/angze-manuscript-v0.1.0-scope-and-detection.md). |
 | [angze-peer-reviewer](skills/angze-peer-reviewer/SKILL.md) | Configurable scientific manuscript review, submission stress testing, revision audits, and panel simulation | Experimental v0.2.0 calibration; grounded, fair concerns with separate diagnostic scope, revision budget, and execution authorization. Limited real-manuscript calibration; A/B testing deferred and reviewer realism unvalidated. |
 | [angze-plot-style](skills/angze-plot-style/SKILL.md) | Creating, restyling, reviewing, and exporting Matplotlib scientific figures | Apply Angze's plotting conventions to ordinary figures, manuscript outputs, and compact diagnostics using self-contained plotting code. |
 | [angze-task-grader](skills/angze-task-grader/SKILL.md) | Choosing an appropriate level of effort before a codebase or scientific-computing task | Match inspection, implementation, validation, and review to the task's scope and risk. |
@@ -73,6 +73,13 @@ Review this notebook's documentation and scientific contracts. Do not modify or 
 ```text
 $angze-manuscript
 Revise only the Results paragraph below. Explain which comparison isolates the effect, keep the uncertainty and citations, and return manuscript text only.
+```
+
+For a short outline, name the skill and ask it to read the instructions. In the [English comparison](docs/evaluations/angze-manuscript-v0.1.0-scope-and-detection.md), some implicit requests received an extra paragraph.
+
+```text
+Use $angze-manuscript and read its full instructions before responding.
+Outline a Review comparing water use per farm and per tonne of produce. Give two headings and one sentence under each.
 ```
 
 **Scientific plotting**

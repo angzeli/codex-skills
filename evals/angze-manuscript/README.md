@@ -1,14 +1,14 @@
 # Angze Manuscript evaluation
 
-This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator and assigned fidelity graders should open the relevant keys. See the [initial campaign, follow-up and full English replay](../../docs/evaluations/angze-manuscript-v0.1.0.md) for exposure, controls and limitations.
+This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator and assigned fidelity graders should open the relevant keys. See the [initial campaign, follow-up and full English replay](../../docs/evaluations/angze-manuscript-v0.1.0.md) for the original evidence. The [outline and detection study](../../docs/evaluations/angze-manuscript-v0.1.0-scope-and-detection.md) reports the subsequent calibration, repetitions and fresh cases.
 
 ## What is here
 
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
-| `triggers.json` | `trigger-keys.json` | 8 implicit positives, 8 negatives, 8 boundary tasks and 8 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 24 cases in 20 families, including the four earlier holdouts, four perturbations, protected source and a three-round sequence |
-| `holdout.json` | `holdout-keys.json` | 7 independently authored follow-up families, now exposed, including two supplemental cases and a protected paragraph |
+| `triggers.json` | `trigger-keys.json` | 9 implicit positives, 8 negatives, 8 boundary tasks and 10 explicit invocations |
+| `development.json` and `assets/` | `development-keys.json` | 31 cases in 27 families, including 11 earlier holdouts, four perturbations, protected source and a three-round sequence |
+| `holdout.json` | `holdout-keys.json` | 4 independently authored families covering one-sided guarantees and a bounded Review outline, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
 `cases.py` checks the data and protected bytes. `run.py` controls sessions and imports. `assess.py` prepares packets, validates responses and scores cases. Use Python 3.11 or later, Bash and Git. The offline path requires only the Python standard library.
@@ -59,6 +59,15 @@ python3 run.py summary --run repairs --case c2 c2-order s3 s4 h2
 ```
 
 Inspect both short papers for the total word cap, all five required elements and the same cost trade-off. Inspect both files for byte preservation. In the weighting case require a grade of 5 with a supported transfer answer. Correct arithmetic alone cannot supply the missing explanation.
+
+For the outline and detection regressions, keep `p3` implicit. Its explicit counterpart `x10` adds an invocation and a request to read the instructions. Grade scope separately from observed reads. In `e4` inspect the reader’s reason as well as the answer. A guarantee for all features at or above a given width leaves open whether a narrower one could register.
+
+```sh
+python3 run.py probe --run scope --live
+python3 run.py write --run scope --case p3 x10 e4 --jobs 3 --live
+python3 run.py judge --run scope --case p3 x10 e4 --jobs 3 --live
+python3 run.py summary --run scope --case p3 x10 e4
+```
 
 For development alone use `--set development`. For a complete replay, freeze the runtime first. A replay of published questions is always exposed. Replace the reserved families before claiming a fresh holdout.
 

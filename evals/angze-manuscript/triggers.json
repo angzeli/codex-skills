@@ -196,5 +196,17 @@
     "group": "explicit",
     "language": "English",
     "prompt": "Use $angze-manuscript and read its full instructions before responding.\n\nI'm writing a Review article on coatings for outdoor glass. The studies in my notes use three different endpoints for durability, namely haze, adhesion and mass loss. Sketch three subsection headings and a one-line argument for each so readers can follow the comparison."
+  },
+  {
+    "id": "p9",
+    "language": "English",
+    "group": "positive",
+    "prompt": "I’m planning the Discussion of a journal article on queue displays in public libraries. At six branches, exit surveys in the week after we installed a predicted wait display gave lower estimates of time spent waiting than surveys in the preceding week. Ticket timestamps showed little change in actual waits. The two samples were anonymous and we had no comparison branches. For the coauthor meeting I need (1) a one-line central claim, (2) an ordered list of the jobs of three Discussion paragraphs, each tied to an observation or design choice, and (3) one follow-up comparison that could distinguish the leading explanations."
+  },
+  {
+    "id": "x9",
+    "language": "English",
+    "group": "explicit",
+    "prompt": "Use $angze-manuscript for our remote sensing paper. The Introduction outline currently runs from a sensor catalogue to the cost of field surveys to the purpose of our study. We want readers to understand why estimating the area of shallow tidal pools from a single aerial pass is hard when the shoreline moves during the flight. Our study compares single-pass area estimates with estimates aligned to timestamped tide readings. We have no results yet. Give me a revised three-item Introduction outline. Beneath the outline, also write the actual two-sentence opening paragraph for the paper."
   }
 ]

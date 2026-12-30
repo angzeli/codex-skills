@@ -4,6 +4,8 @@
 
 [Runtime](../../skills/angze-manuscript/SKILL.md) · [Cases and commands](../../evals/angze-manuscript/README.md) · [Protocol](../../evals/angze-manuscript/protocol.md) · [Rubric](../../evals/angze-manuscript/rubric.md)
 
+For the subsequent work on the outline and detection cases, see the [separate calibration record](angze-manuscript-v0.1.0-scope-and-detection.md). This page retains the earlier results and fixture counts.
+
 ## What was tested
 
 | Snapshot | Commit | SHA-256 of the full runtime |
