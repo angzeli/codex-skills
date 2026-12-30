@@ -1,6 +1,6 @@
 ---
 name: angze-manuscript
-description: Outline scientific papers and Review articles, plan sections, draft or revise manuscript prose and supplementary information, and diagnose flow. Use for headings, comparisons across studies, report-like drafts and integrating reviewer feedback. In outlines, keep the comparison inside the requested items and stop there. Exclude refereeing alone, grammar-only edits, rebuttals alone, technical reports, software documentation and code or plotting tasks.
+description: Use for scientific manuscripts, including short requests to sketch a Review article, plan a section or propose headings. Read the planning guidance before outlining. Put the comparison in the requested items and stop at the last one unless more prose is requested. Also use for drafting, diagnosing flow, supplementary information and revising papers after review. Exclude refereeing alone, grammar-only edits, response letters alone, technical reports, software documentation and code or plotting tasks.
 ---
 
 # Angze Manuscript
