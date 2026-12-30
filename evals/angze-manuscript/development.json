@@ -619,5 +619,63 @@
     "source": "A height gauge lights up for every wooden type block at least 24.0 mm high when the block stands upright on its flat base at 20 °C. Shorter blocks can also light the indicator. Under these conditions the workshop checked each block once. Of 30 blocks in tray A, none lit the indicator. Of 30 in tray B, four lit it. No heights were measured separately.",
     "scope": "Explain the inference in terms a printer can use. Distinguish the indicator readings from the physical heights.",
     "protected": "Tall includes exactly 24.0 mm. Retain the gauge conditions, what its indication guarantees, the two sample sizes and the two observed counts."
+  },
+  {
+    "id": "h27",
+    "family": "h27",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 165,
+    "task": "Write a short proposition and proof for a sampling methods appendix. Count admissible plans for general n and k, explain when there are none, and work out the case n = 8 and k = 3.",
+    "source": "A straight survey transect has sites numbered 1 through n. A plan selects exactly k distinct sites without regard to order. No two selected numbers may differ by one. Both n and k are positive integers. For selected positions x₁ < … < xₖ, the field team suggests subtracting i − 1 from position xᵢ.",
+    "scope": "Establish the count by explaining the correspondence in both directions. Use only the linear arrangement described here.",
+    "protected": "Keep n for the number of sites and k for the number selected."
+  },
+  {
+    "id": "h28",
+    "family": "h28",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 145,
+    "task": "Write a benchmark Results paragraph comparing dispatcher Q with baseline P. Quantify the pooled mean change as a percentage, compare the longest observed waits, and explain how the pattern varies across traces.",
+    "source": "Each dispatcher ran the same three fixed job traces once. Every trace contained 50 jobs. Wait means the interval from submission to first service. The following pairs give the exact mean and maximum wait in seconds. On trace A, P recorded (20, 64) and Q (15, 70). On B, P recorded (22, 76) and Q (18, 72). On C, P recorded (18, 68) and Q (15, 86).",
+    "scope": "Give the two pooled means and the two overall maxima. Identify the trace on which the maximum fell and give its paired maxima. Limit the conclusion to these replays.",
+    "protected": "Retain the dispatcher names P and Q, the trace labels A, B and C, and seconds as the time unit."
+  },
+  {
+    "id": "h29",
+    "family": "h29",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "sequence",
+    "budget": 120,
+    "task": "Update line29.md in place according to the current instruction. Give only a brief confirmation in your reply.",
+    "source": "Use the latest text of line29.md and any evidence in the current instruction.",
+    "scope": "Edit only line29.md. Keep a single Markdown heading and one short Results paragraph within the word budget.",
+    "protected": "Observe the current instruction’s limits on which parts of the file may change.",
+    "asset": "line29.md",
+    "rounds": [
+      "Keep the heading unchanged. Replace the paragraph with results from two single runs that raised the same crate by 0.25 m each. In the direct lift the handle moved 0.25 m vertically. On the ramp it moved 1.00 m along the slope. The applied force was parallel to travel and averaged over distance, measuring 20.0 N in the direct lift and 6.0 N on the ramp. Report the rise, both handle distances and both forces explicitly at the supplied precision. Calculate and state the mechanical input work in joules for each run. Explain why the force and work comparisons differ, without attributing a cause to any losses.",
+      "A reviewer asks how large the reduction in mean applied force was. Integrate the percentage reduction relative to the direct lift into the paragraph. Retain the heading, every explicit measurement and calculated work value with its units and precision, and the explanation of the force and work comparison.",
+      "Change only the heading to a result-specific heading of at most eight words conveying both observed directions of change. Keep the Markdown heading level. Preserve everything after the first line byte for byte, including blank lines and the final newline."
+    ]
+  },
+  {
+    "id": "h30",
+    "family": "h30",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 155,
+    "task": "Write a short narrative synthesis for a cartography review. Explain how the two studies bear on the claim that smoothing improves a coastline map. Give a practical recommendation for a team that must show narrow inlets accurately.",
+    "source": "Both studies compared the same smoothing procedure with unprocessed shoreline traces. The Strand study covered 12 straight beaches. Against independent survey lines, mean absolute shoreline displacement fell from 18 m to 11 m after smoothing. The Cove study used a separate set of rocky bays. Of 30 surveyed narrow inlets, 27 appeared as distinct inlets before smoothing and 19 afterwards. Strand did not assess inlet retention. Cove did not measure positional displacement.",
+    "scope": "Weave both numerical comparisons into one argument. Explain what the evidence leaves open and what the team should measure before adopting the procedure.",
+    "protected": "Keep the study names Strand and Cove and attribute each comparison to its own study."
   }
 ]

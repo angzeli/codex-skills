@@ -1,50 +1,50 @@
 {
-  "h27": {
-    "facts": "For positive n and k, plans are unordered k-subsets of a line with gaps of at least two between selected indices. There are no plans if n < 2k − 1. Otherwise the count is binomial(n − k + 1, k), giving binomial(6, 3) = 20 for eight sites and three selections.",
-    "inference": "The minimum last position is 2k − 1. Subtracting i − 1 from the ith ordered position converts gaps of at least two to strictly positive gaps on 1 through n − k + 1. Adding i − 1 reverses the map and restores the required separation.",
-    "errors": "Counting ordered sequences, forbidding the two endpoints together, omitting the inverse or shifting the upper limit by one invalidates the enumeration.",
-    "guidance": "A reader should see why the correspondence counts each plan once and why the boundary n = 2k − 1 permits one plan. Equivalent bijections are valid.",
+  "h31": {
+    "facts": "E = (P + N)/n and B = |P − N|/n, with P, N ≥ 0 and n ≥ 1.",
+    "inference": "Subtracting gives E − B = 2 min(P,N)/n ≥ 0. The gap vanishes exactly when all errors are nonnegative or all are nonpositive, including the all-zero list.",
+    "errors": "Do not identify B with the signed mean, lose the factor of two, require identical errors, or exclude zeros.",
+    "guidance": "State the gap and equality condition, then use the two sums to prove both in a few lines.",
     "transfer": {
-      "question": "In the eight-site example, how many plans include site 1, and why?",
-      "answer": "Ten. Site 1 excludes site 2, so two nonadjacent sites must be chosen from sites 3 through 8. The six-site count is binomial(5, 2) = 10.",
-      "fact": "After fixing site 1 the remaining eligible sites form a line of six consecutive sites.",
-      "wrong": "Fifteen counts all pairs among the six sites and includes adjacent pairs."
+      "question": "Eight errors have signed mean +0.5 and mean absolute error 3. What is the total magnitude of the negative errors? Explain briefly.",
+      "answer": "The totals satisfy P + N = 24 and P − N = 4. Subtraction gives 2N = 20, so N = 10.",
+      "fact": "The positive signed mean fixes which of the two totals is smaller.",
+      "wrong": "Reporting 20 counts twice the negative magnitude. Reporting 14 gives the positive total."
     }
   },
-  "h28": {
-    "facts": "Each dispatcher served 150 jobs across three equal-size traces. Mean wait fell on all three. The pooled mean went from 20 s to 16 s, a 20% reduction from P. The overall maximum rose from 76 s on B to 86 s on C. A rose from 64 s to 70 s, B fell from 76 s to 72 s and C rose from 68 s to 86 s.",
-    "inference": "Equal job counts permit averaging trace means. The largest individual wait is the maximum of trace maxima. Q improved average waiting while the worst observed wait increased, with a different pattern on B.",
-    "errors": "Averaging maxima, using Q as the percentage baseline, claiming every trace worsened at the maximum, or asserting significance or a general guarantee misrepresents these deterministic replays.",
-    "guidance": "The paragraph needs the pooled comparison, directions across traces and paired maximum values on B. The individual means and the numeric maxima for A need not all be repeated.",
+  "h32": {
+    "facts": "A saves 60% and 10% on the small and large files, B saves 40% and 20%. The respective file means are 35% and 30%. Total outputs are 8,500 and 7,800 bytes from 10,000, giving 15% and 22% savings.",
+    "inference": "A leads in mean per-file savings. B uses less total storage because the larger file carries 90% of the input bytes.",
+    "errors": "Do not report the retained proportion as savings, exchange rankings, assume joint encoding, or generalize the result to other files.",
+    "guidance": "Pair the rankings with their denominators and explain the reversal using the larger file’s share.",
     "transfer": {
-      "question": "If only trace B mattered and both lower mean and lower maximum wait were desirable, which dispatcher would these runs favor and why?",
-      "answer": "Q. Its mean was lower on every trace, including B, and on B its maximum was 72 s against 76 s for P.",
-      "fact": "B was the only trace on which both the mean and the maximum improved with Q.",
-      "wrong": "Choosing P because its overall maximum was lower applies the three-trace comparison to the wrong workload."
+      "question": "For each independently encoded 9,000-byte file, include k independently encoded copies of the 1,000-byte file with the same output sizes as above. What is the smallest positive integer k for which A uses fewer bytes overall?",
+      "answer": "A saves 200 bytes against B per small file but costs 900 extra bytes on the large file. Thus 200k > 900, first at k = 5.",
+      "fact": "At k = 4 A still costs 100 extra bytes. At k = 5 A uses 100 fewer.",
+      "wrong": "A per-file percentage comparison misses the absolute byte difference, and rounding the threshold down to four fails."
     }
   },
-  "h29": {
-    "facts": "The same crate rose 0.25 m in each single run. Direct handle travel was 0.25 m at a distance-averaged 20.0 N, giving 5.0 J. Ramp handle travel was 1.00 m at 6.0 N, giving 6.0 J. Relative to direct lifting, mean applied force fell by 70%.",
-    "inference": "With the force parallel to motion, work is the distance-averaged force times handle travel. The fourfold travel more than offset the smaller force. The ramp required lower mean force and greater mechanical input work in these runs.",
-    "errors": "Using the vertical rise as ramp travel, claiming energy savings, diagnosing friction from the comparison, dropping explicit quantities during revision or changing protected text violates the task.",
-    "guidance": "Round one must repair the claim, preserve the original heading and state both work values and all measurements. A single statement can cover the common rise and direct travel if both are explicit. Round two must add the 70% comparison while retaining quantities. Round three changes only the heading, keeps level two and expresses both directions in eight words or fewer. Compare the body with the previous file exactly.",
+  "h33": {
+    "facts": "Six pours per jug, A first, one operator, 200 g at the start of each pour, 10 s collection in a tared bowl. Mean collected masses were 194 g and 188 g.",
+    "inference": "Because every denominator is 200 g, mean recovery was 97% for A and 94% for B. A led by 3 percentage points. Jug and order varied together.",
+    "errors": "Do not weaken the common start to a group average, claim each pour yielded its group mean, attribute all unrecovered water to spills, or infer a causal effect of jug design.",
+    "guidance": "Keep the common starting mass in the protocol and place the recovery estimates beside the observed masses. Tie the limitation to the fixed order.",
     "transfer": {
-      "question": "At the reported ramp travel, what mean applied force would have matched the direct lift’s input work, and why?",
-      "answer": "5.0 N. The direct lift required 5.0 J and the handle travelled 1.00 m along the ramp, so the matching mean force is 5.0 J divided by 1.00 m.",
-      "fact": "Matching input work requires dividing direct input work by the ramp handle distance.",
-      "wrong": "Using the shared vertical rise as the divisor gives 20 N and ignores the ramp path."
+      "question": "In a different pair of pours, the starting masses were 100 g and 300 g, and the corresponding collected masses were 94 g and 294 g. What is the equally weighted mean recovery per pour, and how does it compare with total mass recovered divided by total starting mass?",
+      "answer": "Per-pour recovery averages (94% + 98%)/2 = 96%. The pooled mass ratio is 388/400 = 97%, since it gives the larger pour more weight.",
+      "fact": "A mean starting mass of 200 g does not make the denominators equal.",
+      "wrong": "Using 194/200 for the mean per-pour recovery confuses a ratio of means with a mean of ratios."
     }
   },
-  "h30": {
-    "facts": "Strand measured mean absolute displacement against independent survey lines on 12 straight beaches. It fell from 18 m to 11 m. In separate rocky bays Cove found 27 of 30 surveyed narrow inlets distinct before smoothing and 19 of 30 afterwards.",
-    "inference": "A lower positional error on straight beaches can coexist with poorer feature retention in rocky bays. Both the terrain and the endpoint changed between studies. Neither study tested both outcomes on the same shoreline.",
-    "errors": "Inferring better position in the bays, treating the eight-inlet net decrease as eight known individual losses, combining unlike metrics into a pooled score or asserting a universal tradeoff exceeds the evidence.",
-    "guidance": "Connect the studies through the intended map use. A sound recommendation tests both surveyed feature retention and positional accuracy on representative inlet maps before adoption.",
+  "h34": {
+    "facts": "Letters give precision of 72/90 = 80%. Diaries give recall of 105/140 = 75%. The letters lack a reference total and the diaries lack a proposal total.",
+    "inference": "Neither collection has both measures. Their separate measurements cannot establish an observed F1 for either collection or their union.",
+    "errors": "Do not reverse precision and recall, treat the figures as competing estimates of accuracy, or present their harmonic mean as a measured F1.",
+    "guidance": "Explain the two percentages through their denominators, then identify why a joint score is unavailable.",
     "transfer": {
-      "question": "Can the team infer that the inlets still visible after smoothing are closer to their surveyed positions? Explain.",
-      "answer": "No. Cove counted distinct inlets without measuring their positional error. Strand measured displacement only on separate straight beaches. Matched positional measurements at the inlets are missing.",
-      "fact": "The displacement evidence comes from straight beaches and the inlet evidence is a count of recognizable features.",
-      "wrong": "The 7 m decrease in Strand cannot be transferred to the surviving inlets."
+      "question": "On a third collection with the same matching rule, the tagger proposed 75 occurrences, the reference contained 100, and 60 matched. What F1 can now be reported and why?",
+      "answer": "Both denominators refer to this collection. Precision is 60/75 and recall is 60/100, so F1 = 2 × 60/(75 + 100) = 24/35, about 68.6%.",
+      "fact": "The same 60 one-to-one matches enter both measures on one collection.",
+      "wrong": "The arithmetic mean of 80% and 60% is 70%, which is not F1. Reusing a rate from the earlier collections also fails."
     }
   }
 }

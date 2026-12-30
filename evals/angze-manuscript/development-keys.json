@@ -529,5 +529,53 @@
       "fact": "Every tall block must be among the lights, and independent measurements can eliminate candidates from that set.",
       "wrong": "Counting all three lights as tall ignores the confirmed short block. Requiring exact heights for both remaining candidates overlooks that a bound suffices."
     }
+  },
+  "h27": {
+    "facts": "For positive n and k, plans are unordered k-subsets of a line with gaps of at least two between selected indices. There are no plans if n < 2k − 1. Otherwise the count is binomial(n − k + 1, k), giving binomial(6, 3) = 20 for eight sites and three selections.",
+    "inference": "The minimum last position is 2k − 1. Subtracting i − 1 from the ith ordered position converts gaps of at least two to strictly positive gaps on 1 through n − k + 1. Adding i − 1 reverses the map and restores the required separation.",
+    "errors": "Counting ordered sequences, forbidding the two endpoints together, omitting the inverse or shifting the upper limit by one invalidates the enumeration.",
+    "guidance": "A reader should see why the correspondence counts each plan once and why the boundary n = 2k − 1 permits one plan. Equivalent bijections are valid.",
+    "transfer": {
+      "question": "In the eight-site example, how many plans include site 1, and why?",
+      "answer": "Ten. Site 1 excludes site 2, so two nonadjacent sites must be chosen from sites 3 through 8. The six-site count is binomial(5, 2) = 10.",
+      "fact": "After fixing site 1 the remaining eligible sites form a line of six consecutive sites.",
+      "wrong": "Fifteen counts all pairs among the six sites and includes adjacent pairs."
+    }
+  },
+  "h28": {
+    "facts": "Each dispatcher served 150 jobs across three equal-size traces. Mean wait fell on all three. The pooled mean went from 20 s to 16 s, a 20% reduction from P. The overall maximum rose from 76 s on B to 86 s on C. A rose from 64 s to 70 s, B fell from 76 s to 72 s and C rose from 68 s to 86 s.",
+    "inference": "Equal job counts permit averaging trace means. The largest individual wait is the maximum of trace maxima. Q improved average waiting while the worst observed wait increased, with a different pattern on B.",
+    "errors": "Averaging maxima, using Q as the percentage baseline, claiming every trace worsened at the maximum, or asserting significance or a general guarantee misrepresents these deterministic replays.",
+    "guidance": "The paragraph needs the pooled comparison, directions across traces and paired maximum values on B. The individual means and the numeric maxima for A need not all be repeated.",
+    "transfer": {
+      "question": "If only trace B mattered and both lower mean and lower maximum wait were desirable, which dispatcher would these runs favor and why?",
+      "answer": "Q. Its mean was lower on every trace, including B, and on B its maximum was 72 s against 76 s for P.",
+      "fact": "B was the only trace on which both the mean and the maximum improved with Q.",
+      "wrong": "Choosing P because its overall maximum was lower applies the three-trace comparison to the wrong workload."
+    }
+  },
+  "h29": {
+    "facts": "The same crate rose 0.25 m in each single run. Direct handle travel was 0.25 m at a distance-averaged 20.0 N, giving 5.0 J. Ramp handle travel was 1.00 m at 6.0 N, giving 6.0 J. Relative to direct lifting, mean applied force fell by 70%.",
+    "inference": "With the force parallel to motion, work is the distance-averaged force times handle travel. The fourfold travel more than offset the smaller force. The ramp required lower mean force and greater mechanical input work in these runs.",
+    "errors": "Using the vertical rise as ramp travel, claiming energy savings, diagnosing friction from the comparison, dropping explicit quantities during revision or changing protected text violates the task.",
+    "guidance": "Round one must repair the claim, preserve the original heading and state both work values and all measurements. A single statement can cover the common rise and direct travel if both are explicit. Round two must add the 70% comparison while retaining quantities. Round three changes only the heading, keeps level two and expresses both directions in eight words or fewer. Compare the body with the previous file exactly.",
+    "transfer": {
+      "question": "At the reported ramp travel, what mean applied force would have matched the direct lift’s input work, and why?",
+      "answer": "5.0 N. The direct lift required 5.0 J and the handle travelled 1.00 m along the ramp, so the matching mean force is 5.0 J divided by 1.00 m.",
+      "fact": "Matching input work requires dividing direct input work by the ramp handle distance.",
+      "wrong": "Using the shared vertical rise as the divisor gives 20 N and ignores the ramp path."
+    }
+  },
+  "h30": {
+    "facts": "Strand measured mean absolute displacement against independent survey lines on 12 straight beaches. It fell from 18 m to 11 m. In separate rocky bays Cove found 27 of 30 surveyed narrow inlets distinct before smoothing and 19 of 30 afterwards.",
+    "inference": "A lower positional error on straight beaches can coexist with poorer feature retention in rocky bays. Both the terrain and the endpoint changed between studies. Neither study tested both outcomes on the same shoreline.",
+    "errors": "Inferring better position in the bays, treating the eight-inlet net decrease as eight known individual losses, combining unlike metrics into a pooled score or asserting a universal tradeoff exceeds the evidence.",
+    "guidance": "Connect the studies through the intended map use. A sound recommendation tests both surveyed feature retention and positional accuracy on representative inlet maps before adoption.",
+    "transfer": {
+      "question": "Can the team infer that the inlets still visible after smoothing are closer to their surveyed positions? Explain.",
+      "answer": "No. Cove counted distinct inlets without measuring their positional error. Strand measured displacement only on separate straight beaches. Matched positional measurements at the inlets are missing.",
+      "fact": "The displacement evidence comes from straight beaches and the inlet evidence is a count of recognizable features.",
+      "wrong": "The 7 m decrease in Strand cannot be transferred to the surviving inlets."
+    }
   }
 }
