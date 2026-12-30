@@ -53,12 +53,18 @@ jobs:
       - name: Run deterministic angze-task-grader fixtures
         run: ./scripts/run_fixture_checks.sh angze-task-grader
 
-      - name: Verify v0.4.0 release integrity
+      - name: Test release integrity checks
+        run: python3 -m unittest discover -s scripts -p test_release_integrity.py
+
+      - name: Verify v0.4.0 release integrity and unreleased code-style runtime
         run: >-
           python3 scripts/check_release_integrity.py
           docs/evaluations/angze-code-style-v0.4.0.manifest.json
+          --release-commit a2ef1efc5109cddb37b1e3d09aa3b9186f2e0488
           --expected-runtime-sha
           7f79b22c4694717963966132967b1a03b4cf5790529e6c229ef2ef31920fad84
+          --expected-current-runtime-sha
+          22bcdd6381dae0e0ee5c36f7649cf567530ad13bff3e60564f2e892752d26c5a
           --expected-skill angze-code-style
           --expected-version 0.4.0
           --forbid-invocation '$scientific-code-documenter'
