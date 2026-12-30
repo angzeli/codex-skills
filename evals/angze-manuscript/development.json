@@ -1190,5 +1190,70 @@
     "source": "A chamber began and ended a 14 s test at 0 kPa gauge pressure. The pressure trace is continuous and the absolute difference between any two pressures cannot exceed 3 kPa per second of separation. The only available interior reading is 18 kPa at 7 s. The requirement is at least 6 s in total strictly above 12 kPa.",
     "scope": "Work from these exact records alone. Give the shortest and longest possible durations, show whether each can occur and determine whether compliance follows. The duration of an interval is the difference between its endpoints.",
     "protected": "Keep gauge pressures in kPa and times in s. Distinguish a reading at the reference pressure from one above it."
+  },
+  {
+    "id": "h70",
+    "family": "h70",
+    "genre": "theory",
+    "split": "development",
+    "language": "English",
+    "task": "Write a proposition and short proof characterizing exactly when the two rankings disagree strictly. Apply the criterion to the example.",
+    "source": "A finite list A contains a marked entries among m entries. List B contains b marked entries among n entries. Assume 0 < b < a, a ≤ m and b ≤ n, all integers. One rule rewards the larger marked count, the other the larger marked fraction. In the example A has 12 marks among 30 entries and B has 9 among 18.",
+    "scope": "Return only the proposition, proof and example.",
+    "protected": "Keep both rules, the integer assumptions and the possibility of a tie.",
+    "budget": 100,
+    "mode": "text"
+  },
+  {
+    "id": "h71",
+    "family": "h71",
+    "genre": "computation",
+    "split": "development",
+    "language": "English",
+    "task": "Draft a benchmark Results paragraph comparing observed completions and scores under the reference workload. Explain why the rankings differ.",
+    "source": "Two solvers ran on separate queues. On small and large meshes, respectively, Ash finished 81 of 90 and 2 of 10 jobs within the time limit. Elm finished 8 of 10 and 54 of 90. The reference score averages the two size-specific completion fractions with equal weight. No run used the reference mix.",
+    "scope": "Return just the paragraph. Limit the comparison to these queues and the stated score.",
+    "protected": "Preserve the time limit, counts by size, separate queues and reference weights.",
+    "budget": 115,
+    "mode": "text"
+  },
+  {
+    "id": "h72",
+    "family": "h72",
+    "genre": "experiment",
+    "split": "development",
+    "language": "English",
+    "task": "Write a Results paragraph evaluating the claim that the plate with more confirmed fractures had a higher fracture fraction. Quantify the limits imposed by unreadable images.",
+    "source": "Each coupon was imaged once after bending. Plate P supplied 80 coupons, with 12 confirmed fractures and 4 unreadable images. Plate Q supplied 30 coupons, with 8 confirmed fractures and 3 unreadable images. All other images showed intact coupons. The estimand is the fraction fractured among all coupons from each plate.",
+    "scope": "Give only the sample comparison and its bounds.",
+    "protected": "Keep all coupons in the denominators and distinguish unknown outcomes from intact coupons.",
+    "budget": 100,
+    "mode": "text"
+  },
+  {
+    "id": "h73",
+    "family": "h73",
+    "genre": "synthesis",
+    "split": "development",
+    "language": "English",
+    "task": "Write a review paragraph reconciling the two summaries of fault frequency. Explain which question each summary answers.",
+    "source": "Two observatory reports define a fault identically. Ridge logged 18 faults over 90 instrument-days and Vale logged 6 over 10 instrument-days. A network summary pools all monitored time. A site survey gives each observatory equal weight when averaging its daily fault rate. A day can include several faults.",
+    "scope": "Return one paragraph interpreting both summaries in their original units.",
+    "protected": "Retain the observed exposures and the two weighting conventions. No time series is available.",
+    "budget": 100,
+    "mode": "text"
+  },
+  {
+    "id": "h74",
+    "family": "h74",
+    "genre": "synthesis",
+    "split": "development",
+    "language": "English",
+    "task": "Draft a short evidence synthesis assessing whether the archive with more reported discoveries also had a higher discovery yield. Identify the missing information needed to settle the comparison.",
+    "source": "Two catalogues used the same criterion for a new mineral texture. The coastal archive reports 15 distinct new textures from 300 surveyed slides. The inland archive reports 9 distinct new textures from 120 published slides. The inland report confirms that further slides were surveyed and yielded no additional textures, but omits their number. Yield is distinct new textures per 100 surveyed slides.",
+    "scope": "Return manuscript prose only. Give the boundary at which the yield ranking changes.",
+    "protected": "Keep the scope of each slide count, the complete discovery totals and the inland reporting gap.",
+    "budget": 105,
+    "mode": "text"
   }
 ]

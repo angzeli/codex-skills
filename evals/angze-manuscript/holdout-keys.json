@@ -1,62 +1,62 @@
 {
-  "h70": {
-    "facts": "A always wins by count. All divisors are positive. The example compares 12/30 with 9/18.",
-    "inference": "Strict disagreement occurs exactly for bm > an, equivalently m/n > a/b. Equality ties the fractions. A has more marks yet B wins 50% to 40%.",
-    "errors": "Reversing the inequality, treating equality as disagreement or inferring the fraction ordering from counts alone.",
-    "guidance": "Accept any equivalent necessary and sufficient condition proved by reversible comparisons. Require the tie boundary and the example.",
+  "h75": {
+    "facts": "Neighbouring differences between two solutions cancel in pairs. Loop closure enforces the same first difference after n changes of sign.",
+    "inference": "For odd n the initial perturbation equals its negative and must vanish. For even n every alternative adds t on odd stages and subtracts t on even ones, with −min(odd dᵢ) < t < min(even dᵢ). The open interval contains nonzero values and every allowed change preserves all pair sums. The total is half the sum of the readings in either case.",
+    "errors": "Allowing a zero delay admits invalid endpoints. An extra total cannot resolve the alternating freedom.",
+    "guidance": "Use closure to establish necessity and verify positivity and sufficiency for the entire family. Explain the redundancy of the total.",
     "transfer": {
-      "question": "In the example, remove unmarked entries from A one at a time. After how many removals does A first win under both rules?",
-      "answer": "Seven. At 24 entries A ties B at one half, so A must shrink to 23 entries to win.",
-      "fact": "A keeps 12 marks and B has marked fraction 1/2. Strict victory requires fewer than 24 entries in A.",
-      "wrong": "Six removals suffice because A reaches one half."
+      "question": "For six stages you may obtain one more time, either through the first four stages or through the first three. Which measurement, if either, would determine all six delays, and why?",
+      "answer": "Choose the first three. Their total changes by t across the family and fixes the free parameter. Over four stages the changes cancel in pairs, leaving the same time for every solution.",
+      "fact": "An odd span beginning at stage one retains one uncancelled increment. A four-stage span retains none.",
+      "wrong": "Preferring four stages because they cover more of the loop overlooks cancellation."
     }
   },
-  "h71": {
-    "facts": "Ash finished 81/90 small and 2/10 large jobs. Elm finished 8/10 small and 54/90 large. Both queues have 100 jobs with opposite size mixes.",
-    "inference": "Observed completions favour Ash 83 to 62. Equal weighting gives Ash 55% and Elm 70%. Ash ran mostly small jobs and Elm has a much larger advantage on large meshes.",
-    "errors": "Calling the standardized scores observed runs, implying paired trials or declaring an unconditional winner.",
-    "guidance": "Look for both comparisons, the size-dependent advantage and what changing the mix does. Arithmetic can be conveyed in prose.",
+  "h76": {
+    "facts": "The first tile must finish decoding before painting begins. The other five decodes fit behind earlier painting in both versions.",
+    "inference": "The sixth tile finishes at d + 10 + 5 max(d,10) ms. The reference takes 68 ms and the optimized version 65 ms. An immediate first decode lets six serial paintings finish at 60 ms, saving at most 8 ms. Every positive decoder time delays that first painting, so only zero attains the maximum.",
+    "errors": "Multiplying the three-millisecond reduction by six counts overlapping work as time on the completion path. An unchanged steady interval does not imply identical batch times.",
+    "guidance": "Explain where the one-tile gain survives and why the bound demands an immediate start. Reasoning for d ≤ 10 plus a lower bound valid for all d suffices.",
     "transfer": {
-      "question": "A planner weights small meshes four times as heavily as large ones. Which solver leads on that score, and by how much?",
-      "answer": "They tie at 76%. The fourfold weight on Ash’s 10-point advantage offsets Elm’s 40-point advantage.",
-      "fact": "The size-specific fractions are 90% and 20% for Ash, 80% and 60% for Elm. The new weights are 4/5 and 1/5.",
-      "wrong": "Elm leads by 15 points because the reference scores still apply."
+      "question": "Suppose the painter must wait until 7 ms after launch before starting any work. The decoder still starts at zero. How much sooner does the optimized version finish six tiles than the reference, and could an instantaneous decoder improve on it?",
+      "answer": "The reference finishes at 68 ms and the optimized version at 67 ms, saving 1 ms. With the painter unavailable until 7 ms the optimized version already attains the earliest possible finish.",
+      "fact": "The first start is the later of painter availability and first decode. Both decoders then keep up with painting.",
+      "wrong": "Adding the full wait to each original completion time ignores decoding during the wait."
     }
   },
-  "h72": {
-    "facts": "P has 12 confirmed fractures and 4 unknowns among 80. Q has 8 confirmed fractures and 3 unknowns among 30.",
-    "inference": "P has more confirmed fractures yet its possible fraction is 12–16 out of 80 (15–20%). Q spans 8–11 out of 30 (about 26.7–36.7%). Even the largest P fraction is below the smallest Q fraction.",
-    "errors": "Dropping unreadable images, treating lower bounds as exact fractions or making a population claim.",
-    "guidance": "Accept exact fractions or appropriately rounded bounds. Require the count comparison and a conclusion robust to all unknown outcomes.",
+  "h77": {
+    "facts": "The submission median belongs to C at 4 min and the start median to D at 7 min. The five waits in job order are 20, 1, 1, 1 and 11 min.",
+    "inference": "The median individual wait is 1 min. The difference of medians mixes jobs and gives 3 min, a wait experienced by none. Both mean calculations give 34/5 = 6.8 min because sums distribute over paired differences on the same complete list.",
+    "errors": "Subtracting separately ranked middle values does not preserve pairing. The 3 min figure is arithmetically correct for its own definition.",
+    "guidance": "Connect each report to its estimand and use the identity for means to clarify why the median discrepancy arises.",
     "transfer": {
-      "question": "If five additional intact-looking images on P were reclassified as unreadable, could P now match or exceed Q’s fracture fraction?",
-      "answer": "No. Even if all nine unknowns on P were fractures, 21/80 is 26.25%, below 8/30.",
-      "fact": "The denominator stays 80. At most 12 + 4 + 5 coupons on P could be fractured and at least 8 of 30 on Q are fractured.",
-      "wrong": "Yes. P could reach 21 fractures while Q has only eight confirmed."
+      "question": "Suppose an archive keeps the two lists of times but drops the job labels. Could another feasible pairing change the median individual wait while preserving the mean? Give a pairing or justify why none exists.",
+      "answer": "Yes. In submission order assign starts 3, 5, 7, 19 and 20 min. The waits are 3, 3, 3, 13 and 12 min, with median 3 min and the same mean of 6.8 min.",
+      "fact": "Each start must follow its own submission. Reassigning the same start list preserves its sum but can change the middle paired difference.",
+      "wrong": "Forcing the earliest start to belong to the earliest submission assumes a service order the reports do not impose."
     }
   },
-  "h73": {
-    "facts": "Ridge logged 18/90 = 0.2 and Vale 6/10 = 0.6 faults per instrument-day. Multiple faults per day are possible.",
-    "inference": "Ridge contributed more faults but Vale had the higher rate. The pooled rate is 24/100 = 0.24 per instrument-day. The mean site rate is 0.4. Monitored time gives Ridge 90% of the weight, compared with half in the survey.",
-    "errors": "Reading rates as fractions of days with faults, treating 0.4 as the pooled observation or weighting by fault counts.",
-    "guidance": "Require a distinction between observed time and equally represented sites. Either explicit weights or the underlying exposure arithmetic may explain the difference.",
+  "h78": {
+    "facts": "At 10 units the accumulation periods are 5 ms for A and 2 ms for B. The shutters therefore open at 4 and 6 ms respectively. End totals are 16 and 30 units.",
+    "inference": "A opens 2 ms sooner even though B registers 1 ms sooner. For a threshold q in (0,16], the readings are 4 + q/2 and 6 + q/5 ms. A registers first below 20/3 units, they tie there and B registers first above it through 16.",
+    "errors": "The detector responds to accumulated light. Its display does not directly mark opening. Beyond 16 units the comparison fails for this exposure.",
+    "guidance": "Use the rates to explain the reversal, then show how the reversal depends on the common threshold and exposure length.",
     "transfer": {
-      "question": "If Vale added another period at exactly the same rate and duration, which summary would change, and in what direction?",
-      "answer": "The pooled rate would rise to 30/110, about 0.273 faults per instrument-day. The mean site rate would stay at 0.4.",
-      "fact": "The extra period adds 6 faults and 10 instrument-days to the higher-rate site without creating a third site.",
-      "wrong": "Both summaries stay fixed because neither site’s rate changes."
+      "question": "Instead of a common threshold, set each display to half of its own final light total. Which display comes first, by how much, and does the gap equal the shutter opening gap?",
+      "answer": "A registers at 8 ms and B at 9 ms. A leads by 1 ms, half the actual 2 ms separation, because the halfway point of each open interval lies midway between its opening and the common exposure end.",
+      "fact": "Half of each final total corresponds to half of its own time open under constant illumination.",
+      "wrong": "Equal fractions do not add equal accumulation times when open intervals differ."
     }
   },
-  "h74": {
-    "facts": "Coastal reports 15 textures from 300 slides. Inland reports 9, with 120 published slides and a positive unknown number of additional surveyed slides yielding no new textures.",
-    "inference": "Coastal leads in counts and yields 5 per 100. Inland yields 900 divided by its total slide count per 100, so it leads below 180 surveyed slides, ties at 180 and trails above. The total inland survey size is missing.",
-    "errors": "Using 120 as the full inland denominator, inferring superiority from the raw count or assuming that omitted slides add discoveries.",
-    "guidance": "Accept a threshold of 60 additional slides or 180 total slides. Require both possible orderings, equality and the reason the data do not resolve them.",
+  "h79": {
+    "facts": "Across six discs, the two alerts occur at 7 and 9 s. Counting the confirmation frame itself gives first dark frames at 6 s for the rim and 5 s for the centre. Their previous frames were pale.",
+    "inference": "The rim changes in (5,6] s and the centre in (4,5] s. Thus the centre darkens first by strictly more than zero and strictly less than two seconds. The longer confirmation run reverses the observed alert order. The one-second frame separation is not an exact physical lag.",
+    "errors": "Subtracting a full run length loses a frame. Neither simultaneous changes nor a two-second lead is possible. The log supplies no evidence on the rest of each disc.",
+    "guidance": "Before calibration report only alert order. After calibration count back from each alert, retain that explanation when tightening, and make the boundaries intelligible from the previous pale frames or equivalent timing information.",
     "transfer": {
-      "question": "A supplement confirms that at least 65 inland slides were surveyed but unpublished. Can the yield ranking now be resolved without an exact total?",
-      "answer": "Yes. Coastal has the higher yield because the inland denominator is at least 185, above the tie point.",
-      "fact": "The inland discovery count remains nine. Matching the coastal rate requires exactly 180 inland slides.",
-      "wrong": "No. Any uncertainty in the total makes the ranking indeterminate."
+      "question": "With the same filming schedule and settings, another disc triggers rim and centre alerts at 8 s and 11 s respectively. Does this force either region to darken first? Give two compatible examples if the order can vary.",
+      "answer": "Both first dark frames are at 7 s. Both changes lie in (6,7] s. The rim could darken at 6.2 s and the centre at 6.8 s, or those times could be exchanged.",
+      "fact": "The confirmation frame is included in each run, so the alerts lead back by one and four frame intervals. Coincident first dark frames do not establish coincident transitions.",
+      "wrong": "Inferring simultaneous darkening from a common first dark frame ignores the unsampled interval."
     }
   }
 }

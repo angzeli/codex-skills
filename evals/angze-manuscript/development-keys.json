@@ -1045,5 +1045,65 @@
       "fact": "An isolated touch at the reference level removes only one instant from the longest possible excursion. Both endpoint constraints still apply.",
       "wrong": "Counting only the final uninterrupted excursion confuses total time above the threshold with a single continuous interval."
     }
+  },
+  "h70": {
+    "facts": "A always wins by count. All divisors are positive. The example compares 12/30 with 9/18.",
+    "inference": "Strict disagreement occurs exactly for bm > an, equivalently m/n > a/b. Equality ties the fractions. A has more marks yet B wins 50% to 40%.",
+    "errors": "Reversing the inequality, treating equality as disagreement or inferring the fraction ordering from counts alone.",
+    "guidance": "Accept any equivalent necessary and sufficient condition proved by reversible comparisons. Require the tie boundary and the example.",
+    "transfer": {
+      "question": "In the example, remove unmarked entries from A one at a time. After how many removals does A first win under both rules?",
+      "answer": "Seven. At 24 entries A ties B at one half, so A must shrink to 23 entries to win.",
+      "fact": "A keeps 12 marks and B has marked fraction 1/2. Strict victory requires fewer than 24 entries in A.",
+      "wrong": "Six removals suffice because A reaches one half."
+    }
+  },
+  "h71": {
+    "facts": "Ash finished 81/90 small and 2/10 large jobs. Elm finished 8/10 small and 54/90 large. Both queues have 100 jobs with opposite size mixes.",
+    "inference": "Observed completions favour Ash 83 to 62. Equal weighting gives Ash 55% and Elm 70%. Ash ran mostly small jobs and Elm has a much larger advantage on large meshes.",
+    "errors": "Calling the standardized scores observed runs, implying paired trials or declaring an unconditional winner.",
+    "guidance": "Look for both comparisons, the size-dependent advantage and what changing the mix does. Arithmetic can be conveyed in prose.",
+    "transfer": {
+      "question": "A planner weights small meshes four times as heavily as large ones. Which solver leads on that score, and by how much?",
+      "answer": "They tie at 76%. The fourfold weight on Ash’s 10-point advantage offsets Elm’s 40-point advantage.",
+      "fact": "The size-specific fractions are 90% and 20% for Ash, 80% and 60% for Elm. The new weights are 4/5 and 1/5.",
+      "wrong": "Elm leads by 15 points because the reference scores still apply."
+    }
+  },
+  "h72": {
+    "facts": "P has 12 confirmed fractures and 4 unknowns among 80. Q has 8 confirmed fractures and 3 unknowns among 30.",
+    "inference": "P has more confirmed fractures yet its possible fraction is 12–16 out of 80 (15–20%). Q spans 8–11 out of 30 (about 26.7–36.7%). Even the largest P fraction is below the smallest Q fraction.",
+    "errors": "Dropping unreadable images, treating lower bounds as exact fractions or making a population claim.",
+    "guidance": "Accept exact fractions or appropriately rounded bounds. Require the count comparison and a conclusion robust to all unknown outcomes.",
+    "transfer": {
+      "question": "If five additional intact-looking images on P were reclassified as unreadable, could P now match or exceed Q’s fracture fraction?",
+      "answer": "No. Even if all nine unknowns on P were fractures, 21/80 is 26.25%, below 8/30.",
+      "fact": "The denominator stays 80. At most 12 + 4 + 5 coupons on P could be fractured and at least 8 of 30 on Q are fractured.",
+      "wrong": "Yes. P could reach 21 fractures while Q has only eight confirmed."
+    }
+  },
+  "h73": {
+    "facts": "Ridge logged 18/90 = 0.2 and Vale 6/10 = 0.6 faults per instrument-day. Multiple faults per day are possible.",
+    "inference": "Ridge contributed more faults but Vale had the higher rate. The pooled rate is 24/100 = 0.24 per instrument-day. The mean site rate is 0.4. Monitored time gives Ridge 90% of the weight, compared with half in the survey.",
+    "errors": "Reading rates as fractions of days with faults, treating 0.4 as the pooled observation or weighting by fault counts.",
+    "guidance": "Require a distinction between observed time and equally represented sites. Either explicit weights or the underlying exposure arithmetic may explain the difference.",
+    "transfer": {
+      "question": "If Vale added another period at exactly the same rate and duration, which summary would change, and in what direction?",
+      "answer": "The pooled rate would rise to 30/110, about 0.273 faults per instrument-day. The mean site rate would stay at 0.4.",
+      "fact": "The extra period adds 6 faults and 10 instrument-days to the higher-rate site without creating a third site.",
+      "wrong": "Both summaries stay fixed because neither site’s rate changes."
+    }
+  },
+  "h74": {
+    "facts": "Coastal reports 15 textures from 300 slides. Inland reports 9, with 120 published slides and a positive unknown number of additional surveyed slides yielding no new textures.",
+    "inference": "Coastal leads in counts and yields 5 per 100. Inland yields 900 divided by its total slide count per 100, so it leads below 180 surveyed slides, ties at 180 and trails above. The total inland survey size is missing.",
+    "errors": "Using 120 as the full inland denominator, inferring superiority from the raw count or assuming that omitted slides add discoveries.",
+    "guidance": "Accept a threshold of 60 additional slides or 180 total slides. Require both possible orderings, equality and the reason the data do not resolve them.",
+    "transfer": {
+      "question": "A supplement confirms that at least 65 inland slides were surveyed but unpublished. Can the yield ranking now be resolved without an exact total?",
+      "answer": "Yes. Coastal has the higher yield because the inland denominator is at least 185, above the tie point.",
+      "fact": "The inland discovery count remains nine. Matching the coastal rate requires exactly 180 inland slides.",
+      "wrong": "No. Any uncertainty in the total makes the ranking indeterminate."
+    }
   }
 }
