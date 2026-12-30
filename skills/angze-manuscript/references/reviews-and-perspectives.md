@@ -1,0 +1,36 @@
+# Reviews and perspectives
+
+## Organise around an answer that could change
+
+Find a decision for which the studies seem to give different advice. Compare the actual questions before comparing their answers. For a threshold, recover the direction of crossing, time window, population at risk and treatment of incomplete observations. For a measured property, inspect units, calibration and preparation. Use these distinctions as headings only if they change the synthesis.
+
+A sequence of author names often hides the comparison. Chronology earns a place where a definition changed or a later experiment specifically addressed a defect in an earlier one. A descriptive map of sparse evidence can be a useful end in itself.
+
+## Work through an apparent disagreement
+
+These invented source labels represent only the records below. Retain the actual source identifiers and citation style when editing.
+
+| Record | Population and measurement | Finding |
+| --- | --- | --- |
+| Lake A | 100 tags deployed, 60 recovered, of which 48 were legible | 80% legible among recovered tags |
+| Lake B | 100 tags deployed, 48 recovered and legible, total recoveries unspecified | 48% of deployments yielded a legible tag |
+
+“Weathering is worse at Lake B” silently supplies a denominator and a mechanism. A synthesis can preserve both original findings and derive the common quantity.
+
+> At Lake A, 48 of the 60 recovered tags remained legible (Lake A). Those 48 tags represent 48% of deployments, the same observed yield as at Lake B (Lake B). Recovery counts for Lake B are missing, so the sites cannot be ranked by legibility after recovery.
+
+Here the observations belong to their records. The conversion and comparison belong to the review author. Identical observed yields do not establish equal underlying probabilities. Saying that B never counted recoveries would require evidence about what its investigators did. Say instead that the report gives no recovery count. If the records use incompatible follow-up periods, retain that further boundary close to the comparison.
+
+## Leave a real disagreement visible
+
+Suppose fictional reports C and D measure expansion over the same nominal temperature interval with the same stated definition. C reports +2% and D reports −1%. Neither supplies sample history, replicate data or uncertainty. “Different processing histories explain the discrepancy” turns an unexamined possibility into a finding.
+
+> The reported changes have opposite signs (C, D). Neither report gives enough information to separate specimen variation from measurement uncertainty. A comparison using aliquots of a common batch and shared calibration standards could test whether the sign difference persists across laboratories.
+
+A proposed test belongs to the author. Do not let a trailing citation imply that C or D conducted it. If the task requests findings only, stop before the proposal. Sometimes the best synthesis is that the published estimates answer different questions or that comparable estimates remain in conflict. Neither warrants a pooled estimate by default.
+
+## Respect how the literature was assembled
+
+In a narrative Review, qualify claims to the sources examined and explain consequential choices. In a systematic review, retain the search dates, eligibility rules, screening counts, dependencies between reports, risk-of-bias assessment and prespecified analysis decisions where available. Flag missing information. Do not upgrade an illustrative set to an exhaustive search. In a Perspective, signal when the author moves from evidence to a preferred interpretation.
+
+Read each comparative sentence with the citations temporarily replaced by the underlying definitions. If “larger” changes meaning, restore the denominator or split the sentence. Then return every citation to the proposition it actually supports. A framework earns its space only when it exposes a distinction readers would otherwise miss.

@@ -6,6 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
 - Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
 - Experimental `angze-task-grader` v0.1.0rc1 runtime with T0-T4 execution contracts, validation floors and ceilings, scientific-computing overrides, scope-expansion gates, controlled JSON evaluation mode, and an explicit composition boundary for artifact/domain skills.
