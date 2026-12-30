@@ -1225,5 +1225,65 @@
       "fact": "Independent speeds allow the opposite endpoints of the two individual time ranges to occur together.",
       "wrong": "Using the common-speed gap formula after the change wrongly rules out a reversal."
     }
+  },
+  "h80": {
+    "facts": "P can read four fresh cells per pass. Q can read six on its first pass and at most four fresh cells on each subsequent pass.",
+    "inference": "P needs ceil(n/4) passes. Q needs max(1,ceil((n−2)/4)). The capacities are attained by advancing along the strip and trimming the final block as needed. For 13 cells P needs four and Q needs three.",
+    "errors": "Counting six fresh cells every time, overlooking the one-pass floor or giving only capacity bounds.",
+    "guidance": "Require necessity and an attainable placement for each scanner. Equivalent piecewise formulas are valid.",
+    "transfer": {
+      "question": "If the pass limit is three for each scanner, what is the longest strip each can cover and which can complete a 14-cell strip?",
+      "answer": "P covers at most 12 cells. Q covers 14 by reading six and then adding four twice. Only Q can complete the strip.",
+      "fact": "P has three blocks of four available. Q has an initial six and loses two positions to overlap on each later pass.",
+      "wrong": "Both top out at 12 because both add four cells per pass."
+    }
+  },
+  "h81": {
+    "facts": "The tiled run used 7 GiB with error 0.010. The spectral run used 9 GiB with error 0.006. Both the inclusive 8 GiB cap and strict error threshold apply.",
+    "inference": "Neither qualifies. Tiling meets the memory cap but reaches the excluded error boundary. The spectral run passes the error test and exceeds the cap.",
+    "errors": "Treating equality as acceptable for error or trading one requirement against the other.",
+    "guidance": "Check the link between each measurement and the corresponding decision. No runtime ranking follows.",
+    "transfer": {
+      "question": "If only the memory cap changes to 9 GiB inclusive, how does the archive decision change for each run, and why?",
+      "answer": "The tiled run remains excluded because its error equals 0.010. The spectral run now qualifies because its 9 GiB peak is allowed and its error is 0.006.",
+      "fact": "Tiling still fails the strict error test. Spectral was blocked solely by its 9 GiB memory use and meets the error test.",
+      "wrong": "Both runs now qualify because both fit in memory."
+    }
+  },
+  "h82": {
+    "facts": "North [4] used 60 inspected out of 100 installed. Canal [9] used all 120 installed. The headline fractions were 80% and 55% respectively.",
+    "inference": "North recovered 48 of 100 installed and Canal recovered 66 of 120. The installed-base rate is seven percentage points higher at Canal despite the headline ordering.",
+    "errors": "Applying 80% to 100, excluding inaccessible tiles from the common denominator or inferring a site effect.",
+    "guidance": "Allow equivalent arithmetic that makes the different bases and the reversal visible. Keep citations attached to the correct sites.",
+    "transfer": {
+      "question": "A registry pools the two sites and weights every installed tile equally. What recovery fraction should it report, and how much does each site contribute to the numerator?",
+      "answer": "North contributes 48 recovered tiles and Canal 66. Together the sites recovered 114 of 220 installed tiles, about 51.8%.",
+      "fact": "North contributes 80% of 60, Canal 55% of 120, and the installed totals are 100 and 120.",
+      "wrong": "The pooled rate is 67.5%, the mean of the two headline percentages."
+    }
+  },
+  "h83": {
+    "facts": "L gained 18 mg with a 5 mg blank. R gained 16 mg with a 1 mg blank. Each sampled the same volume once.",
+    "inference": "Corrected gains were 13 mg for L and 15 mg for R. The raw ordering reverses, with R ahead by 2 mg for this pair only.",
+    "errors": "Using a pooled blank, comparing raw gains alone or inferring a reproducible advantage.",
+    "guidance": "Require the matched subtractions to be recoverable and distinguish a single observed contrast from repeatability.",
+    "transfer": {
+      "question": "Suppose a transcription check revises only the L blank to 3 mg. Which collector now has the greater corrected gain, and by how much?",
+      "answer": "Neither. L now gives 18 minus 3, or 15 mg, and R still gives 16 minus 1, or 15 mg. The difference is zero.",
+      "fact": "The new L blank must be paired with the 18 mg gross gain. R retains its 16 mg gross gain and 1 mg blank.",
+      "wrong": "L now leads by 2 mg because its gross gain is larger."
+    }
+  },
+  "h84": {
+    "facts": "The sole image, taken after cycle ten, shows a crack at the outer edge.",
+    "inference": "The crack was present when imaged. Its time of formation is unknown.",
+    "errors": "Claiming onset during cycle ten or assigning the crack to bending.",
+    "guidance": "The sentence should locate the crack and distinguish observation time from onset.",
+    "transfer": {
+      "question": "Could the strip already have been cracked before the first bend?",
+      "answer": "Yes. The only image was taken after ten cycles, so an earlier crack cannot be ruled out.",
+      "fact": "The sole image postdates the tenth cycle.",
+      "wrong": "No. The crack first formed during cycle ten."
+    }
   }
 }
