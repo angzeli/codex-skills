@@ -30,7 +30,9 @@ Ask whether the records would look the same if the events began in the opposite 
 
 > Both streams ran clear at noon. At one we saw turbidity only in the north. At two we saw it in both streams. This pattern held on all five visits.
 
-The last sentence tells us how often the whole pattern occurred. Keep it when revising. Moving “on all five visits” into the first sentence alone could restrict it to the noon observation. A later request for a detail already present needs no further rewrite. If the author originally led with “The northern stream turned turbid first”, preserve the emphasis by opening with “We first observed turbidity in the northern stream.” If a reviewer asks for a transit time, keep the measured sequence intact. An hour between positive checks cannot establish an hour of travel.
+The last sentence tells us how often the whole pattern occurred. Keep it when revising. Moving “on all five visits” into the first sentence alone could restrict it to the noon observation. “Only in the north at one” describes the check. “Only the north had turned turbid by one” also makes a claim about the unobserved interval. The timed observations can carry the finding without an opening paraphrase.
+
+If a reviewer asks for a definition already supplied and a transit time the records cannot establish, the paragraph may need no change. An hour between positive checks cannot establish an hour of travel.
 
 If the paper asks which stream turned turbid first, answer that question too. Either order remains possible.
 
