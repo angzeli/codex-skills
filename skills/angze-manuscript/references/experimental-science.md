@@ -32,7 +32,7 @@ In a survey conducted every spring, the first sighting of a plant in year three 
 
 Suppose a recorder logs every interruption lasting at least five seconds during continuous monitoring. Its response to shorter interruptions is unspecified. Calling five seconds the shortest recordable interruption would add a claim about the device.
 
-> The log was empty throughout the shift, ruling out interruptions of five seconds or longer. Shorter interruptions could have gone unrecorded.
+> The empty log rules out interruptions lasting at least five seconds during the shift, though shorter ones could have gone unnoticed.
 
 Could a four-second interruption appear in a log from this recorder? The specification permits that too. Ask both what a blank record excludes and what a positive record proves. If the device explicitly discards every shorter event, retain that additional condition. For intermittent sampling, restrict exclusions to the observations actually made.
 

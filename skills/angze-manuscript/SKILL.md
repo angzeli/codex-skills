@@ -1,6 +1,6 @@
 ---
 name: angze-manuscript
-description: Draft, plan, diagnose or revise scientific manuscripts, Review articles and supplementary information. For outlines, return exactly the requested items and finish the comparison within them. No separate summary unless requested. Use for manuscript flow, report-like prose and reviewer feedback. Exclude refereeing alone, grammar-only proofreading, rebuttals alone, technical reports, software documentation and code or plot production.
+description: Outline scientific papers and Review articles, plan sections, draft or revise manuscript prose and supplementary information, and diagnose flow. Use for headings, comparisons across studies, report-like drafts and integrating reviewer feedback. In outlines, keep the comparison inside the requested items and stop there. Exclude refereeing alone, grammar-only edits, rebuttals alone, technical reports, software documentation and code or plotting tasks.
 ---
 
 # Angze Manuscript
@@ -11,7 +11,7 @@ Write for a scientist who knows the field and has never seen the project. Give t
 
 Respect the authorised scope, language, audience, venue, length and format. Match nearby approved prose in voice, spelling, nomenclature and depth. Preserve quotations exactly.
 
-When the author specifies the number of items in an outline, return just those items. Put the synthesis inside them. If the comparison needs a conclusion, let the last item carry it and stop there. Include separate framing only when requested.
+In an outline, start with the first requested item and stop at the last. Let the final item carry any synthesis the reader needs. Include separate framing only when requested.
 
 For a conditional final pass, start with the file unchanged. Before writing, identify a factual error or a material ambiguity that survives reading the whole paragraph. A short interpretive sentence can give the meaning of a precise comparison made just above it. It need not repeat the reference point, units or interval. If a proposed edit merely makes that sentence more precise in isolation, leave every byte alone and give only the requested reply.
 
@@ -25,7 +25,7 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 Before outlining a long paper, privately group the evidence by claim. Distil the question a reader brings, the strongest supported answer, the decisive reason, the condition that limits the answer and what remains open. Locate the source for each step. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
 
-First detection can come after onset. Name the measured quantity and preserve the direction of a detection guarantee. If every signal at or above a threshold registers, a blank reading excludes those signals at that instant. State that weaker signals might register or go unseen unless the method specifies otherwise.
+First detection can come after onset. Explain timing uncertainty from the sampling schedule without inventing intervening events. For a blank reading, give the exclusion once, with its time, quantity and exact inequality. Where detection is guaranteed at or above a threshold, weaker signals may register or go unseen. A short clause can preserve that distinction.
 
 Ask what obstacle made the answer uncertain. Perhaps two explanations fit the same trend, a bound lacks a witness or a convenient average conceals the effect of interest. If the materials provide no obstacle, omit it. Never supply a missing argument, motive, reference, novelty claim, mechanism or history of discovery. If sources conflict, identify exactly what cannot be decided. Continue with everything the evidence supports and keep necessary author queries outside the manuscript.
 
