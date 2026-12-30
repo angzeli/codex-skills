@@ -13,7 +13,7 @@ Respect the authorised scope, language, audience, venue, length and format. Matc
 
 In an outline, start with the first requested item and stop at the last. Let the final item carry any synthesis the reader needs. Include separate framing only when requested.
 
-For a conditional final pass, start with the file unchanged. Before writing, identify a factual error or a material ambiguity that survives reading the whole paragraph. A short interpretive sentence can give the meaning of a precise comparison made just above it. It need not repeat the reference point, units or interval. If a proposed edit merely makes that sentence more precise in isolation, leave every byte alone and give only the requested reply.
+For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A relative measurement keeps its stated reference even if a later sentence describes its meaning more generally. If greater specificity would merely repeat that comparison, leave every byte untouched, give only the requested reply and stop.
 
 Under a word limit, count the entire manuscript including headings and captions unless excluded. During successive edits, aim to leave ten percent free while the body is editable. Preserve required values before reserving space. Recount locally in memory after changes. Allow extra space if counting is unavailable.
 
@@ -33,7 +33,9 @@ Imagine the same work completed in a different order. Which dependencies would s
 
 ## Make the argument usable
 
-Find the smallest justified explanation that lets a reader reason about a nearby case. A reader might see why a construction succeeds, which alternative a control excludes, where a scaling argument breaks down or why the observations cannot distinguish two causes. A negative result can carry the insight. Preserve real difficulty. A routine method or a clear caption may already do its job.
+Give readers enough reasoning to handle a nearby case. Show why a construction works, which alternative a control excludes or where a scaling argument fails. A negative result can carry the insight. A clear caption may already do its job.
+
+In a new synthesis, pair related findings before discussing their limits. When a derived measure matters, fold its formula into the reason the inputs can or cannot be combined. Explain the arithmetic behind its name once, in words for prose. Keep the values and assumptions together so readers can repeat the calculation with new inputs.
 
 When a comparison reverses, give the reader the direction of the effect. Identify which group gains weight, which alternative performs better there and why that advantage now dominates. A list of weights and subgroup scores leaves the reader to make the connection. One clause can supply it.
 
@@ -45,7 +47,7 @@ Consider these two accounts of the same observations.
 
 The second account explains how both findings can hold together. It requires the same observations and an exact zero. A rounded mean alone cannot establish exact cancellation.
 
-When moving between results, identify what the first settles, what remains undecided and what the next comparison adds. State the connection only where the reader would otherwise have to supply it. Independent findings can stand separately. Give a definition or calculation a purpose by the time the reader needs it. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
+Connect results through what remains undecided and what the next comparison adds. Independent findings can stand separately. Introduce definitions where readers need them. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
 
 In a figure-led passage, name the comparison, exception or trend that bears on the claim and explain its consequence. Let the caption help the reader decode the panels. For a complete paper, read the title, abstract and conclusion together. Their claims must agree even where their levels of detail differ. Give the discussion a real consequence or unresolved distinction to explore.
 
