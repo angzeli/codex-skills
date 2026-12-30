@@ -79,7 +79,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 ## Integrate revisions
 
-Preserve the author’s sentence establishing which specimens shared the entire sequence. Cut redundant summaries. When requests concern only details already present or unsupported claims, leave sound prose unchanged. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
+Preserve the author’s sentence establishing which specimens shared the sequence. When tightening, retain explanations answering a reviewer, including why a measured gap may leave the actual delay unknown. Leave sound prose unchanged for already answered requests or unsupported claims. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
 
 Check each revision against the source and previous draft. Retain every required quantity and unit explicitly, even when calculable. Preserve what was fixed for every observation and what was averaged. With equal positive denominators, the ratio of means equals the mean of ratios. Check edit boundaries, captions and references. Preserve sound wording. Flag other issues separately. Omit correspondence and unsupported claims.
 
