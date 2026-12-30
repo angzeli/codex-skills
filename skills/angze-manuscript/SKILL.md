@@ -25,11 +25,11 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
 
-Distinguish first detection from onset. If either signal could have crossed a threshold first, say so in the same sentence that names the earlier detection. Preserve any ordering the evidence establishes.
+Distinguish first detection from onset. Let the sampled sequence show what was detected first. Tie each finding to its observation time. Discuss possible orders separately when onset matters. Preserve established order.
 
 For questions about first reaching a threshold, give each signal’s tightest lower and upper time bounds explicitly. A continuous signal starting below the threshold reaches it strictly before a reading above it. A low snapshot excludes that instant alone. Say whether the first crossing could fall on either side. A low running maximum excludes its whole recording interval.
 
-Pair the detection guarantee with the observation once. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
+Report each detection once alongside the instrument’s guarantee. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
 
 Identify any obstacle to inference, such as competing explanations or a bound lacking a witness. Never invent an argument, motive, reference, novelty claim, mechanism or discovery history. If sources conflict, specify what remains undecided. Continue with supported work and keep author queries separate.
 
@@ -79,7 +79,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 ## Integrate revisions
 
-In the first substantive edit, let the observations carry the finding once. When a sequence already shows the contrast, cut the sentence that previews or repeats it. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
+Preserve the author’s sentence establishing which specimens shared the entire sequence. Cut redundant summaries. When requests concern only details already present or unsupported claims, leave sound prose unchanged. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
 
 Check each revision against the source and previous draft. Retain every required quantity and unit explicitly, even when calculable. Preserve what was fixed for every observation and what was averaged. With equal positive denominators, the ratio of means equals the mean of ratios. Check edit boundaries, captions and references. Preserve sound wording. Flag other issues separately. Omit correspondence and unsupported claims.
 

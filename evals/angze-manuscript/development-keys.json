@@ -805,5 +805,65 @@
       "fact": "Additional endings would require a repeat visit or a visit absent from both inventories.",
       "wrong": "An unbounded count ignores the two new restrictions on intervening visits."
     }
+  },
+  "h50": {
+    "facts": "There are n transitions. Each changes the value by at most one and a stationary transition is allowed.",
+    "inference": "Every integer from max(a,b) to floor((n+a+b)/2) inclusive is possible. A visit to M requires at least M−a steps before it and M−b steps afterward. Conversely, climb from a to M by unit steps, wait there for the remaining n−(M−a)−(M−b) steps and descend by units to b. The hypothesis ensures a nonempty range.",
+    "errors": "The two legs share the step budget. Ignoring either leg overestimates the maximum. Waiting removes any parity restriction.",
+    "guidance": "Count steps on the two sides of a visit to the maximum and exhibit a walk for every feasible integer.",
+    "transfer": {
+      "question": "Suppose a walk from 2 to 5 in eight steps is now required to spend at least two steps stationary. Can its maximum be 7? What is the largest possible maximum?",
+      "answer": "No. Reaching 7 and returning to 5 takes at least seven moving steps. Only six are available. A maximum of 6 needs five moving steps and allows three stationary steps.",
+      "fact": "Stationary steps consume time without reducing either distance to the proposed maximum.",
+      "wrong": "Allowing 7 uses the original eight-step budget for movement and leaves only one stationary step."
+    }
+  },
+  "h51": {
+    "facts": "The 25 counts sum to 232. Solves below the cap took between 1 and 9 iterations.",
+    "inference": "Between 7 and 23 solves reached the cap, inclusive. If k did, the total lies between 25+9k and 225+k. Seven tens with eighteen nines give 232, as do twenty-three tens with two ones. The count measures cap attainment regardless of convergence.",
+    "errors": "The average cannot identify the count. A proposed extreme must leave enough iterations for every other solve. Reaching the cap does not establish failure to converge.",
+    "guidance": "Bound the observed total by assigning each remaining solve its smallest or largest possible count. Show both extreme totals are realizable at the respective counts.",
+    "transfer": {
+      "question": "Suppose a configuration record now establishes that each solve took at least eight iterations. With the same total, could 17 solves have reached the cap? What is the largest possible count?",
+      "answer": "No. Seventeen tens and eight solves taking at least eight iterations require at least 234. Sixteen tens and nine eights give 232, so 16 is the maximum.",
+      "fact": "The smallest total for a given number at the cap increases when the minimum for the other solves rises.",
+      "wrong": "Keeping the original upper bound ignores the revised minimum cost of the remaining solves."
+    }
+  },
+  "h52": {
+    "facts": "Both sites were below 100 nm at 20 s. At 30 s A was exactly at the target and B was above it.",
+    "inference": "The first attainment at A lies in (20,30] s and at B in (20,30) s. Monotonicity excludes earlier attainment through 20 s. A could first reach 100 nm at 30 s or reach it earlier and plateau. Continuity forces B to pass through 100 nm strictly before 30 s. Independent growth allows either order or a tie inside the common interval.",
+    "errors": "An exact final reading at A does not date first attainment. Including 30 s for B, excluding it for A or inferring that B necessarily led changes the result.",
+    "guidance": "Use the distinct final readings to resolve inclusion of each right endpoint and the possible plateau to assess ordering.",
+    "transfer": {
+      "question": "A separate measurement shows that thickness at A increased strictly throughout the last ten seconds. The saved readings and conditions at B are unchanged. Can the sites now be ordered?",
+      "answer": "Yes. A first reached 100 nm at 30 s because no earlier plateau is possible. B had already reached 100 nm strictly before 30 s, so B was first.",
+      "fact": "Strict growth eliminates the earlier attainment followed by a plateau at A. The upper endpoint for B was already open.",
+      "wrong": "Allowing a tie at 30 s overlooks the strictly higher final reading at B and continuity."
+    }
+  },
+  "h53": {
+    "facts": "Both start at 0 mm and can travel at most 2 mm each second. P reaches 18 mm at 10 s. Q is at 4 mm at 5 s and 16 mm at 12 s.",
+    "inference": "P first reaches 12 mm in [6,7] s. It needs at least 6 s from the start and at least 3 s from the mark to its recorded position. Neither can reach the mark by 5 s. Q then needs at least 4 s from 4 mm and must allow at least 2 s to reach 16 mm, giving [9,10] s. P leads by at least 2 s. Straight segments through the readings and any proposed arrival in each interval satisfy the speed limit, including P at 7 s and Q at 9 s.",
+    "errors": "A low sample alone cannot exclude an earlier visit on a reversible rail. The speed limit rules one out here. Time needed after arrival bounds the latest possible arrival.",
+    "guidance": "Use the available travel time on both sides of the mark, then compare the latest possible P arrival with the earliest Q arrival.",
+    "transfer": {
+      "question": "A repeat test gives the same observations except that Q is at 10 mm at 5 s. Under the same speed limit, is P still certain to arrive first? Give possible arrival times to justify your conclusion.",
+      "answer": "No. Q can reach 12 mm at 6 s while P arrives at 7 s. Conversely P can arrive at 6 s and Q at 10 s. Both pairs permit travel between all recorded positions at or below the speed limit.",
+      "fact": "The shorter remaining distance at 5 s lets Q arrive from 6 s onward. The later reading still permits arrivals through 10 s.",
+      "wrong": "Preserving the original lead overlooks the change in distance from the intermediate position to the mark."
+    }
+  },
+  "h54": {
+    "facts": "The linked group accounts for 21 surface failures and 10 dimensional failures, leaving 16 and 19 respectively among the 80 unlinked tiles. Fifteen linked tiles passed both.",
+    "inference": "Between 60 and 76 tiles passed both. In the unlinked group, disjoint failure sets leave 80−16−19 = 45 passing both. If all 16 surface failures are among the 19 dimensional failures, 61 pass both. Both arrangements fit the reports. Add the 15 known joint passes to each bound.",
+    "errors": "Subtracting both marginal totals double-counts shared failures. Extrapolating the audited fraction ignores selection. The linked tiles constrain both extremes.",
+    "guidance": "Remove the audited contributions before varying the overlap in the remaining group and restore the known passes.",
+    "transfer": {
+      "question": "The laboratory now establishes that every surface failure among the 80 previously unlinked tiles also failed the dimensional inspection. How many tiles in the lot passed both?",
+      "answer": "Exactly 76. Only the 19 dimensional failures in that group failed at least one inspection, leaving 61 joint passes in addition to the 15 audited joint passes.",
+      "fact": "Nesting the remaining surface failures inside the dimensional failures realizes the upper bound on joint passes.",
+      "wrong": "Extending the new condition to the audited group would contradict the observed surface-only failures."
+    }
   }
 }

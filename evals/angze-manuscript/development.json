@@ -924,5 +924,70 @@
     "source": "The opening and closing catalogues [C] each list 80 objects on loan to the gallery. An audit of permanent object identifiers [A] found 63 objects in both catalogues. Each catalogue is a complete inventory at that instant.",
     "scope": "Every object in the gallery was on one loan at a time. A loan began on entry and ended on exit. An object could return on a new loan. There was no limit on visits between the two inventories.",
     "protected": "Keep [C] and [A] with the evidence each supplied. Count loan endings between opening and closing."
+  },
+  {
+    "id": "h50",
+    "family": "h50",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 115,
+    "task": "State and prove a lemma describing all possible values of the largest entry in a partially recorded walk. Use inline mathematics.",
+    "source": "An integer walk x₀, …, xₙ has recorded endpoints x₀ = a and xₙ = b. At each step the value increases by one, decreases by one or stays unchanged. The intermediate entries are missing.",
+    "scope": "Here n is a positive integer and |a − b| ≤ n. The maximum includes both endpoints.",
+    "protected": "Retain a, b and n. Denote the maximum by M."
+  },
+  {
+    "id": "h51",
+    "family": "h51",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 105,
+    "task": "Write a Results paragraph giving the tightest bounds on how many solves reached the iteration cap in the benchmark. Explain the bounds from the surviving run summary.",
+    "source": "The solver completed 25 independent solves and performed 232 iterations in total. Only the aggregate counter survived. Each solve stopped on convergence or after 10 iterations, whichever came first.",
+    "scope": "A solve could take any integer number of iterations from 1 through 10. The aggregate counts only solver iterations.",
+    "protected": "Count a solve that converged on iteration 10 as reaching the cap."
+  },
+  {
+    "id": "h52",
+    "family": "h52",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 105,
+    "task": "Write a Results paragraph giving the full time interval in which each coating could first have reached 100 nm. Compare the order of attainment.",
+    "source": "Two optical gauges tracked film growth at sites A and B during deposition. The saved thicknesses at 0, 20 and 30 s were 0, 95 and 100 nm at A and 0, 99 and 106 nm at B. The gauges shared a clock.",
+    "scope": "Treat these readings as exact. Each thickness was continuous and nondecreasing. Local deposition could pause independently at either site. No rate limit was established.",
+    "protected": "Retain the site labels and report time in s and thickness in nm."
+  },
+  {
+    "id": "h53",
+    "family": "h53",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 125,
+    "task": "Write a Results paragraph comparing when the two carriages first reached the 12 mm mark. Give the narrowest possible interval for each first arrival and the minimum separation in arrival times.",
+    "source": "At the common start of a positioning test, carriages P and Q were both at 0 mm on separate rails. The camera recorded P at 18 mm at 10 s. The only further position data were for Q, at 4 mm at 5 s and 16 mm at 12 s.",
+    "scope": "Positions and times are exact. Each carriage can move independently in either direction or stop. Each carriage has a maximum speed of 2 mm/s and moves continuously. Speed changes may be instantaneous.",
+    "protected": "Use P and Q, with positions in mm and times in s."
+  },
+  {
+    "id": "h54",
+    "family": "h54",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 120,
+    "task": "Write a Discussion paragraph synthesizing the inspection reports and the partial audit. Give the tightest bounds on the number of tiles that passed both inspections.",
+    "source": "All 120 tiles in a production lot underwent two inspections. The surface report [S] lists 37 failures and the dimensional report [D] lists 29 failures. An audit [A] linked individual results for 40 tiles. Of these, 6 failed both inspections, 15 failed only the surface inspection, 4 failed only the dimensional inspection and 15 passed both.",
+    "scope": "Each inspection assigned every tile a pass or fail. The other 80 results could not be linked across reports. The audited tiles were selected for legible serial numbers.",
+    "protected": "Keep [S], [D] and [A] with their respective findings."
   }
 ]
