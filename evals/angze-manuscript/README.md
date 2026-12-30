@@ -7,7 +7,7 @@ This English-only suite tests the [standalone runtime](../../skills/angze-manusc
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
 | `triggers.json` | `trigger-keys.json` | 12 implicit positives, 10 negatives, 8 boundary tasks and 10 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 74 cases in 70 families, including 54 exposed cases, four perturbations, protected source and four three-round sequences |
+| `development.json` and `assets/` | `development-keys.json` | 84 cases in 80 families, including 64 exposed cases, four perturbations, protected source and five three-round sequences |
 | `holdout.json` | `holdout-keys.json` | 5 independently authored families across four genres, including two experiments, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
@@ -103,6 +103,10 @@ The [first-crossing study](../../docs/evaluations/angze-manuscript-v0.1.0-bounds
 ### Revising a sampled sequence
 
 The [revision reruns](../../docs/evaluations/angze-manuscript-v0.1.0-sequence.md) follow `e3` through both reviewer requests and the final reread. Check what the first observation establishes and which specimens shared the full pattern. Compare reader support, cadence and preference separately.
+
+### Endpoints in paired measurements
+
+The [endpoint study](../../docs/evaluations/angze-manuscript-v0.1.0-endpoints.md) tests whether a short passage in `h52` supports the inference for both sites. Check the reader’s quotation for evidence about the site whose growth assumption changes.
 
 ### Replay the suite
 
