@@ -261,6 +261,7 @@ def summarise(run, cases, keys, seed):
             stats["generated"] += 1
             item["supported"] = matched and all(r["isolation"] == "supported" for r in results)
             item["reads"] = [r["reads"] for r in results]
+            item["full_entry"] = [r.get("full_entry", False) for r in results]
             item["guides"] = [r.get("guides", []) for r in results]
             clean &= item["supported"]
             if not item["supported"]:

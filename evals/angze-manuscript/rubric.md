@@ -30,4 +30,4 @@ A separate judge compares anonymous A and B on insight, precision, economy, voic
 
 ## Reservation
 
-Reserve h1–h4, one separately authored family per genre, for a single post-freeze run. Keep both packets and keys out of editorial development, including examples and tuning. Record who saw them and when. Once a case informs a change, move it to development before evaluating a new snapshot and reserve a replacement. Never pool variants or revision rounds as independent families.
+The original h1–h4 are now development cases. A separate author reserved h5–h9 for the follow-up. A second author supplied h10–h11 after two blocked sessions. All seven have now been exposed. Replace the set before any new claim of unseen performance. Keep both packets and keys out of editorial development, including examples and tuning. Record who saw them and when. Once a case informs a change, move it to development before evaluating a new snapshot and reserve a replacement. Never pool variants or revision rounds as independent families.

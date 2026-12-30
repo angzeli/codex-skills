@@ -13,7 +13,7 @@ from unittest.mock import patch
 from assess import (evaluate, labels_for, packets, score, summarise, validate_judgement)
 from cases import (ARMS, NAME, SKILL, fixtures, guard, initial, inspect_files, load, word_count,
                    metadata, save, validate, writer_prompt)
-from run import evidence, main, prepare, write_case
+from run import evidence, exposure, main, prepare, write_case
 
 
 def record(value="Even at the threshold the strict test fails."):
@@ -107,6 +107,20 @@ class Campaign(unittest.TestCase):
         self.assertTrue(trace("head angze-manuscript/references/theory-and-proof.md", title)["guides"])
         self.assertTrue(trace("cat angze-peer-reviewer/SKILL.md", "name: angze-peer-reviewer")["reads"])
 
+    def test_full_entry_required_for_clean_explicit_pair(self):
+        entry = (SKILL / "SKILL.md").read_text()
+        def observed(output):
+            event = {"type": "item.completed", "item": {
+                "type": "command_execution", "command": "cat .agents/skills/angze-manuscript/SKILL.md",
+                "exit_code": 0, "aggregated_output": output}}
+            return exposure(evidence(json.dumps(event)), "treatment")
+        self.assertEqual(observed("")["selection"], "unknown")
+        header = observed(entry.split("# Angze Manuscript")[0])
+        self.assertEqual(header["selection"], "read")
+        self.assertEqual(header["isolation"], "uncertain")
+        self.assertEqual(observed(entry)["isolation"], "supported")
+        self.assertEqual(observed(entry[:200] + entry[-200:])["isolation"], "uncertain")
+
     def test_no_answer_leak(self):
         key = self.keys["t1"]
         for role in ("writer", "reader", "comparison"):
@@ -196,6 +210,31 @@ class Campaign(unittest.TestCase):
                            {"outputs": ["text"], "reader": True})
         with self.assertRaises(ValueError):
             validate_judgement("fidelity", grade(level=0), {"outputs": ["text"], "reader": True})
+
+    def test_transfer_cannot_fill_a_missing_weighting_argument(self):
+        case = self.cases["h2"]
+        self.assertEqual(case["split"], "development")
+        output = record("Most rows came from the first group.")
+        reader = dict(kind="simulation", quote=output["candidate"])
+        assessment = grade(level=3, next="Explain which method benefits from that group.")
+        result = score([output], assessment, reader, True)
+        self.assertEqual((result["level"], result["transfer"]), (3, "pass"))
+
+    def test_conditional_preservation_and_real_edit(self):
+        c = self.cases["s3"]
+        original = initial(c)
+        before = {c["asset"]: original}
+        self.assertFalse(inspect_files(c, before, before)["failures"])
+        # Even a fluent near-paraphrase changes an already adequate protected file.
+        after = {c["asset"]: original.replace(b"greatest", b"at its highest")}
+        self.assertNotEqual(before, after)
+        self.assertTrue(inspect_files(c, before, after)["failures"])
+        corrected = self.cases["e3"]
+        name = corrected["asset"]
+        changed = initial(corrected).replace(b"The rim darkened first", b"We first saw darkening at the rim")
+        result = inspect_files(corrected, {name: initial(corrected)}, {name: changed})
+        self.assertFalse(result["failures"])
+        self.assertEqual(result["changed"], [name])
 
     def test_manual_writer_import(self):
         args = SimpleNamespace(action="prepare", blocked=None)

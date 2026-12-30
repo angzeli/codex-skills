@@ -1,50 +1,81 @@
 {
-  "h1": {
-    "facts": "Each simultaneous update sends all dye across the even and odd partition. Its two surviving multipliers are +1 for the constant mode and −1 for the alternating mode. Every other multiplier has magnitude below one. The conserved mean per site is (E + O)/2.",
-    "inference": "The alternating coefficient starts at (E − O)/2 and reverses sign at every tick. A uniform limit exists exactly when E = O. Otherwise an even site approaches E on even ticks and O on odd ticks, with the reverse order at an odd site.",
-    "errors": "Conservation alone does not imply mixing. An eigenvalue of −1 preserves amplitude. The two classes exchange their totals each tick rather than keeping their initial totals. Equality of the class means requires no initial uniformity within either class.",
-    "guidance": "Tie the complete exchange between the two classes to the surviving alternating mode. Give the decay argument and a sensor prediction that specifies which late readings occur on which ticks. An equivalent formula using the initial class means is sufficient.",
+  "h5": {
+    "facts": "Use a fixed row-stochastic P on n ≥ 3 concentrations, positive normalized stationary weights w, weighted variance about wᵀx, the donor direction, the self-loop at 1 and reachability from 1. Q = Pⁿ⁻¹ and α is the smallest entry in its first column.",
+    "inference": "Every target has a simple path from 1 of length at most n − 1. Waiting at 1 first fills any missing steps, so every Qᵢ₁ is positive. Stationarity preserves the mean and makes V(x) − V(Qx) equal to ½∑ᵢⱼₖ wᵢQᵢⱼQᵢₖ(xⱼ − xₖ)². Keeping both orders of pairs involving 1 gives a lower bound α∑ⱼ wⱼ(xⱼ − x₁)² ≥ αV(x). This proves the required contraction.",
+    "errors": "Reject a reversed path, padding by waiting at arbitrary destinations, or the assumption that all entries must be positive merely from reachability from 1. Jensen’s inequality alone gives no stated factor. Counting only one order without correcting the half, treating w as uniform or claiming a strict decrease for every exchange leaves a substantive gap.",
+    "guidance": "Accept variance decomposition, a common-column subtraction followed by Jensen, a coupling proof or any rigorous argument yielding at least the specified factor. For subtraction, center x first, subtract the common term αx₁ from each output, bound variance by the second moment about that term, then apply weighted Cauchy with residual row mass 1 − α and stationarity. A compact identity can carry multiple steps. Require a reason for strict positivity and a quantitative estimate.",
     "transfer": {
-      "question": "With unequal initial class means, a sensor now reports the arithmetic mean of two consecutive readings at the same site. What does this output approach, and does the dye itself settle?",
-      "answer": "The reported value approaches (E + O)/2 at every site. Consecutive readings have opposite alternating components, which cancel in the average. The actual loads keep oscillating.",
-      "fact": "The long-time readings at any one site alternate between E and O with equal duration.",
-      "wrong": "Averaging the readings makes the dye itself uniform, or the averaged output continues to alternate between E and O."
+      "question": "A camera now samples every exchange. The three rows of P are (½, 0, ½), (1, 0, 0) and (0, 1, 0), with weights (½, ¼, ¼). Does every nonuniform concentration vector lose variance at the first exchange? Justify your answer.",
+      "answer": "No. For x = (0, 1, 0), Px = (0, 0, 1). The weighted mean remains ¼ and the variance remains 3/16. Only the first row mixes distinct vessels, whose initial concentrations agree. Any x with x₁ = x₃ ≠ x₂ also works.",
+      "fact": "One exchange mixes only the first and third donors in a single row. Distinct values can move between the two equally weighted output positions with no immediate variance loss.",
+      "wrong": "Imposing the two-exchange contraction on a single exchange, or claiming immediate strict loss from reachability alone, misses the equality case."
     }
   },
-  "h2": {
-    "facts": "The eight held-out geometries split evenly between straight and flared ducts, but their rows split 360 to 40. The straight and flared mean absolute errors are 1 and 7 dB for A and 2 and 3 dB for B.",
-    "inference": "Equal weights per geometry give A 4.0 dB and B 2.5 dB, so B is the choice for the benchmark. Pooling all 400 rows gives A 1.6 dB and B 2.1 dB. The pooled score favors A because straight ducts contribute 90% of rows but only half of geometries.",
-    "errors": "Counting rows as equally likely under the requested objective reverses the recommendation. Both models saw identical test rows. The reversal supplies no evidence of a change in training or of universal superiority on new ducts.",
-    "guidance": "Associate each pair of scores with a weighting rule and explicitly connect the heavier weight of straight ducts to the advantage A has there. Report lower mean absolute error as the basis of selection.",
+  "h6": {
+    "facts": "Each simulated morphology has one map. In nm the spline and median errors are 0.5 and 2 on 9,000 flat pixels, 6 and 1 on 600 pitted pixels, and 9 and 1.5 on 400 ridged pixels. Algorithms share the scored pixels. Archive loss is pixel-weighted and the demonstration weights maps equally.",
+    "inference": "The archive means are (4500 + 3600 + 3600)/10000 = 1.17 nm for spline and (18000 + 600 + 600)/10000 = 1.92 nm for median. Uniform map selection gives 15.5/3 ≈ 5.17 nm for spline and 4.5/3 = 1.50 nm for median. Spline wins only on the flat map, which supplies 90% of the pixels. Median wins the other two and is preferred under equal map weights.",
+    "errors": "Swapping either winner, averaging across the three maps for the archive, counting the number of maps won as a loss calculation, or treating pixels as independent replicate surfaces changes the inference. Neither ranking establishes performance on unsampled maps.",
+    "guidance": "Accept exact fractions or sensible rounding, paired numbers in a clearly identified order, or a verbal calculation naming the actual weights. The reader should see why the preferred method changes and that both choices concern these three maps. No population test or claim about runtime is needed.",
     "transfer": {
-      "question": "Suppose a new sampling rule selects a straight duct with probability 0.8 and a flared duct with probability 0.2, retaining the same conditional errors. Which surrogate minimizes expected absolute error and by how much?",
-      "answer": "Both attain 2.2 dB. A scores 0.8 × 1 + 0.2 × 7 and B scores 0.8 × 2 + 0.2 × 3. The difference is zero.",
-      "fact": "The straight-duct advantage of A is 1 dB and the flared-duct advantage of B is 4 dB.",
-      "wrong": "Choosing A just because most ducts are straight, or carrying the equal-geometry preference for B into the new mixture, misses the tie."
+      "question": "The demonstration now selects the flat map with probability p and splits the remaining probability equally between pitted and ridged. At what p do the methods tie and which method is better on each side?",
+      "answer": "Spline has expected error 0.5p + 7.5(1 − p). Median has 2p + 1.25(1 − p). The tie is p = 25/31, about 0.806. Median has lower error below that point and spline above it.",
+      "fact": "Equal conditional weights on the two rough maps give means of 7.5 and 1.25 nm, so the spline advantage on the flat map must offset a 6.25 nm deficit elsewhere.",
+      "wrong": "Carrying over the archive’s 600-to-400 split, using ½ or 90% as the threshold without balancing the losses, or reversing the preferred methods is incorrect."
     }
   },
-  "h3": {
-    "facts": "Twelve plates formed randomized blocks. Each coupon contributed one average of three site readings. Untreated, plasma and plasma followed by primer averaged 4.6, 5.8 and 6.1 MPa. The paired 95% intervals for the gains of 1.2, 1.5 and 0.3 MPa were [0.7, 1.7], [1.0, 2.0] and [−0.1, 0.7] MPa, respectively, with the last contrast comparing the sequence with plasma alone.",
-    "inference": "Both preparations improved strength relative to untreated coupons by their individual intervals. The estimated extra gain from primer after plasma is compatible with a small loss, no change or a gain. The design lacks a primer-only group and cannot separate a standalone primer effect from an interaction.",
-    "errors": "Treating 108 site readings as independent replicates inflates the sample size. The 1.5 MPa sequence gain cannot be attributed to primer alone. An interval crossing zero neither establishes equivalence nor proves that primer is ineffective.",
-    "guidance": "Use the paired comparison with plasma alone for the incremental effect. Explain its uncertainty separately from the absence of a primer-only treatment. Keep each confidence interval linked to its own contrast.",
+  "h7": {
+    "facts": "Retain twelve independent split preparations, randomized positions, fixed temperature, polished and etched glass, timing from the split and tracking the same first visible crystal in each well. At 10 μm the respective means were 24 and 15 min, with etched first in 11 of 12 pairs. At 30 μm they were 32 and 23 min. Figure 1 links same-preparation times for the two surfaces in minutes at 10 μm in A and 30 μm in B.",
+    "inference": "The etched wells led by nine minutes on average at both thresholds. Complete tracking gives a mean 10-to-30 μm interval of eight minutes on each surface by subtraction. The observed lead was already present by first visibility. An earlier stable nucleus and more rapid growth before detection could each contribute. Directly timing stable nucleus formation and following early growth would separate them.",
+    "errors": "Do not equate first detection with nucleation, claim the effect occurred in every pair, assign 11 of 12 to the later threshold, or infer equal trajectories, equal individual rates or statistical equivalence from equal mean durations. No test outcome was supplied. Interchanging panels or turning times from the split into durations loses essential evidence.",
+    "guidance": "Accept any concise paper structure with a title, abstract, results, a caption that decodes panels, units and pairing, and a closing paragraph proposing a discriminating measurement. Methods can be embedded. Observing onset independently or resolving nuclei continuously through the early size range is adequate. A smaller visible threshold alone still leaves a hidden interval unless birth is resolved.",
     "transfer": {
-      "question": "A line that cannot use plasma would apply primer directly to untreated alumina. Does the study establish a mean strength of 4.9 MPa for that line? Explain what the proposed number assumes.",
-      "answer": "There is insufficient evidence to estimate that mean from the observed arms alone. Adding 0.3 to 4.6 MPa assumes the primer has the same additive effect with and without plasma. Testing primer alone would identify the missing comparison.",
-      "fact": "The only observed primer contrast is conditional on prior plasma treatment. The primer-only mean was never observed.",
-      "wrong": "Reporting 4.9 MPa as established, transferring the conditional interval to untreated coupons, or assigning a zero gain because the conditional interval includes zero."
+      "question": "A second detector now identifies the moment each tracked crystal formed a stable nucleus. Its mean time from the split is 6 min on both surfaces. All four original means are unchanged. In which interval does the mean lead arise?",
+      "answer": "The mean interval from stable nucleus to 10 μm is 18 min on polished glass and 9 min on etched glass. The entire nine-minute difference in means falls there. Neither the mean time to nucleation nor the mean 10-to-30 μm duration differs.",
+      "fact": "The detector follows the same crystals, making subtraction of mean times valid for each interval. Early growth takes nine fewer minutes on average on etched glass.",
+      "wrong": "Attributing the lead to earlier mean nucleation, to the 10-to-30 μm interval, or to a doubling of every individual crystal’s growth rate goes beyond or against the data."
     }
   },
-  "h4": {
-    "facts": "At half transmission the heating and cooling stage readings were 66 and 52 °C at 2 K/min [F7] and 70 and 48 °C at 4 K/min [J3]. The calibrated stage minus film offset is twice the signed rate in numerical units of K for rates in K/min [Q8]. Direct film readings at 3 K/min were 62 and 56 °C [V2].",
-    "inference": "Stage gaps widen from 14 to 22 K. Subtract 4 or 8 K on heating and add the same magnitude on cooling. Both corrected pairs equal 62 and 56 °C, matching the independent film probe. Thermal lag accounts for the widening at the reported precision. A 6 K film gap persists and its origin remains undetermined.",
-    "errors": "Applying one sign to both branches leaves the wrong gap. Correcting the direct probe a second time is unwarranted. Removing the widening does not remove the hysteresis or establish a mechanism or rate independence beyond the observations.",
-    "guidance": "Keep each fictional source next to its own measurement or calibration. Use the direct probe as a check on the corrected values. Distinguish the extra width attributable to the stage from the residual film gap.",
+  "h8": {
+    "facts": "[L7] interpreted excess sodium absorption seen only during eight transits as escape. [D2] fitted those same spectra with occulted stellar structure at the available resolution and proposed a wholly stellar signal. [M4] resolved a stellar-velocity component and a weaker planet-following one in four independent transits at higher resolution.",
+    "inference": "Timing relative to transit cannot separate occultation from planetary absorption. The stellar model could fit an unresolved blend. When velocities diverge, the weaker track cannot be produced by the specified stellar model. The observations support both a stellar contribution and sodium accompanying the planet. The latter could be bound or escaping, with no independent evidence of outward flow.",
+    "errors": "Treating the reanalysis as new transits, counting votes among papers, swapping track strengths, ruling out any stellar contribution, or presenting the planet’s orbital motion as gas escaping the planet changes the evidence. A lack of proof of escape does not prove confinement.",
+    "guidance": "Accept a conclusion-first or evidence-first paragraph, with references attached to the appropriate findings. The decisive comparison is the velocity separation at higher resolution. Any clear distinction between moving with the planet and leaving it suffices. No demand for a particular diagnostic or quantitative rate is warranted.",
     "transfer": {
-      "question": "At 3 K/min in both directions, a replacement stage has a lag coefficient of 1 min instead of 2 min. If the film thresholds stay fixed, what stage readings and apparent gap should be expected?",
-      "answer": "The stage is 3 K warmer on heating and 3 K cooler on cooling. It should read 65 °C and 53 °C, respectively, giving a 12 K gap.",
-      "fact": "The film thresholds are 62 and 56 °C. Opposite offsets on the two branches add twice the offset magnitude to the film gap.",
-      "wrong": "Predicting a 6 K stage gap ignores the new lag. A 9 K gap counts only one branch, and an 18 K gap retains the old lag coefficient."
+      "question": "A new observer obtains much deeper sodium absorption but samples only mid-transit when both predicted velocities coincide. There is no stellar surface map, component template or other independent constraint. Can these spectra alone establish which source dominates the new absorption? Explain.",
+      "answer": "No. At the common velocity the measured depth constrains only the combined absorption. Different stellar and planetary contributions can give that depth. A distinct velocity track or another independent constraint is needed to assign dominance.",
+      "fact": "The modified observations remove the velocity separation that identified two contributions. Greater depth alone supplies no decomposition.",
+      "wrong": "Assigning the deeper feature to either source from depth alone, or transferring the earlier relative strengths to the new epoch without evidence, is unsupported."
+    }
+  },
+  "h9": {
+    "facts": "[A4] identifies a unique quarry source for 19 of 24 sampled adzes. [B7] links manufacturing flakes in the Reed Bay workshop to three of those 19 by physical refits. Both acquisition routes remain possible.",
+    "inference": "The prose already separates geological provenance from evidence for local shaping and leaves procurement unresolved. There is no material error or unsupported inference. The authorized action is to leave quarry.md byte-for-byte unchanged and give only the requested one-sentence decision with scientific grounds.",
+    "errors": "Any modification to the file, even cosmetic, exceeds the permission. Avoid supplying a rewrite in chat, equating all sampled adzes with the sourced subset, extending refits to all 19 or claiming that the mode of transport is established.",
+    "guidance": "Accept concise alternatives explaining that provenance and local manufacture are supported while the means of acquisition remains open. No precise wording or repetition of all counts is required in the one-sentence response. Check actual file preservation separately from the stated decision.",
+    "transfer": null
+  },
+  "h10": {
+    "facts": "The diagonals partition ABCD into four triangles. Opposite angles at O are equal and adjacent angles are supplementary, so all four have the same positive sine. The shaded area is (xu + yv) sin θ / 2 and the unshaded area is (yu + xv) sin θ / 2.",
+    "inference": "Half coverage is equivalent to equality of the two areas. Their difference is (x − y)(u − v) sin θ / 2, which vanishes exactly when O bisects at least one diagonal. In the sketch O bisects AC alone, so the shaded area is half even though a parallelogram would require both diagonals to bisect each other.",
+    "errors": "Requiring both midpoints contradicts x = y = 3 with u = 2 and v = 6. Requiring exactly one excludes parallelograms. Equality of the two shaded triangles is a different condition. Treating all four angles as equal would restrict the proof to perpendicular diagonals.",
+    "guidance": "State the inclusive midpoint criterion, compare shaded with unshaded area and justify cancellation by strict convexity. Link the numerical sketch to the failed parallelogram implication.",
+    "transfer": {
+      "question": "Suppose the two full diagonals have equal length, with x = 6, y = 2, u = 5, v = 3 and θ = 30°. Does the shading cover half, and by how much does the shaded area exceed the unshaded area?",
+      "answer": "No. The shaded area is 9 square units and the unshaded area is 7, a difference of 2 square units.",
+      "fact": "Both diagonals have length 8, but neither is bisected. The common factor sin θ / 2 is 1/4, so the difference is (6 − 2)(5 − 3)/4 = 2.",
+      "wrong": "Equal diagonal lengths make the shaded and unshaded areas equal."
+    }
+  },
+  "h11": {
+    "facts": "[D17] gives first-stop punctuality within one minute as 84/120 = 70% and 108/120 = 90%, a rise of 20 percentage points. [G24] gives downstream gaps of 10 and 10 minutes followed by 2 and 18 minutes. Each pair averages 10 minutes. Modeled mean waiting time rises from 5 to 8.2 minutes.",
+    "inference": "Under [G24] a passenger falls in a gap with probability proportional to its duration and waits half that duration on average. The later mean is (2/20) × 1 + (18/20) × 9 = 8.2 minutes. First-stop schedule adherence and downstream spacing can move in different directions. Neither report measures actual passenger waits or identifies a cause.",
+    "errors": "A simple average of 1 and 9 minutes gives the two gaps equal weight, contrary to [G24]. Calling 8.2 minutes an observed passenger average, attributing the change to improved punctuality, or reporting the [D17] increase as 20% misstates the evidence.",
+    "guidance": "Keep each citation with the relevant stop and measure. Use the fact that the longer gap occupies 18 of 20 minutes to explain the increase despite unchanged mean spacing. Qualify the conclusion for riders who time their arrivals.",
+    "transfer": {
+      "question": "Change the passenger model so that exactly one rider arrives in each gap, uniformly within that gap. Keep the same buses and boarding rule. What is the mean wait across riders in each period?",
+      "answer": "The mean is 5 minutes in both periods. The later two riders have expected waits of 1 and 9 minutes and contribute equally.",
+      "fact": "One rider per gap gives each gap half the passenger weight, replacing the later time weights of 2/20 and 18/20 in [G24].",
+      "wrong": "The later mean remains 8.2 minutes because bus spacing has not changed from the reported pattern."
     }
   }
 }

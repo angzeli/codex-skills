@@ -203,7 +203,8 @@ def writer_prompt(case, arm, index=0):
     if case.get("rounds"):
         parts.append(case["rounds"][index])
     if arm == "treatment":
-        parts.insert(0, "Use $angze-manuscript (read .agents/skills/angze-manuscript/SKILL.md).")
+        parts.insert(0, "Use $angze-manuscript. First run cat .agents/skills/angze-manuscript/SKILL.md "
+                     "and read its complete output in this session.")
     return "\n\n".join(parts)
 
 

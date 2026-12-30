@@ -1,0 +1,1 @@
+Geochemical analysis traced 19 of the 24 basalt adzes sampled at Reed Bay to the Grey Cape quarry [A4]. Flakes from a workshop floor at Reed Bay refit three of those 19 adzes, placing at least one stage of manufacture at the settlement [B7]. Both direct collection and exchange could account for the journey from quarry to workshop.

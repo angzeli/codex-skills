@@ -222,5 +222,53 @@
       "fact": "The rate readings themselves are reported independently of the missing condition.",
       "wrong": "Yes. The entire rate difference is already explained by humidity."
     }
+  },
+  "h1": {
+    "facts": "Each simultaneous update sends all dye across the even and odd partition. Its two surviving multipliers are +1 for the constant mode and −1 for the alternating mode. Every other multiplier has magnitude below one. The conserved mean per site is (E + O)/2.",
+    "inference": "The alternating coefficient starts at (E − O)/2 and reverses sign at every tick. A uniform limit exists exactly when E = O. Otherwise an even site approaches E on even ticks and O on odd ticks, with the reverse order at an odd site.",
+    "errors": "Conservation alone does not imply mixing. An eigenvalue of −1 preserves amplitude. The two classes exchange their totals each tick rather than keeping their initial totals. Equality of the class means requires no initial uniformity within either class.",
+    "guidance": "Tie the complete exchange between the two classes to the surviving alternating mode. Give the decay argument and a sensor prediction that specifies which late readings occur on which ticks. An equivalent formula using the initial class means is sufficient.",
+    "transfer": {
+      "question": "With unequal initial class means, a sensor now reports the arithmetic mean of two consecutive readings at the same site. What does this output approach, and does the dye itself settle?",
+      "answer": "The reported value approaches (E + O)/2 at every site. Consecutive readings have opposite alternating components, which cancel in the average. The actual loads keep oscillating.",
+      "fact": "The long-time readings at any one site alternate between E and O with equal duration.",
+      "wrong": "Averaging the readings makes the dye itself uniform, or the averaged output continues to alternate between E and O."
+    }
+  },
+  "h2": {
+    "facts": "The eight held-out geometries split evenly between straight and flared ducts, but their rows split 360 to 40. The straight and flared mean absolute errors are 1 and 7 dB for A and 2 and 3 dB for B.",
+    "inference": "Equal weights per geometry give A 4.0 dB and B 2.5 dB, so B is the choice for the benchmark. Pooling all 400 rows gives A 1.6 dB and B 2.1 dB. The pooled score favors A because straight ducts contribute 90% of rows but only half of geometries.",
+    "errors": "Counting rows as equally likely under the requested objective reverses the recommendation. Both models saw identical test rows. The reversal supplies no evidence of a change in training or of universal superiority on new ducts.",
+    "guidance": "Associate each pair of scores with a weighting rule and explicitly connect the heavier weight of straight ducts to the advantage A has there. Report lower mean absolute error as the basis of selection.",
+    "transfer": {
+      "question": "Suppose a new sampling rule selects a straight duct with probability 0.8 and a flared duct with probability 0.2, retaining the same conditional errors. Which surrogate minimizes expected absolute error and by how much?",
+      "answer": "Both attain 2.2 dB. A scores 0.8 × 1 + 0.2 × 7 and B scores 0.8 × 2 + 0.2 × 3. The difference is zero.",
+      "fact": "The straight-duct advantage of A is 1 dB and the flared-duct advantage of B is 4 dB.",
+      "wrong": "Choosing A just because most ducts are straight, or carrying the equal-geometry preference for B into the new mixture, misses the tie."
+    }
+  },
+  "h3": {
+    "facts": "Twelve plates formed randomized blocks. Each coupon contributed one average of three site readings. Untreated, plasma and plasma followed by primer averaged 4.6, 5.8 and 6.1 MPa. The paired 95% intervals for the gains of 1.2, 1.5 and 0.3 MPa were [0.7, 1.7], [1.0, 2.0] and [−0.1, 0.7] MPa, respectively, with the last contrast comparing the sequence with plasma alone.",
+    "inference": "Both preparations improved strength relative to untreated coupons by their individual intervals. The estimated extra gain from primer after plasma is compatible with a small loss, no change or a gain. The design lacks a primer-only group and cannot separate a standalone primer effect from an interaction.",
+    "errors": "Treating 108 site readings as independent replicates inflates the sample size. The 1.5 MPa sequence gain cannot be attributed to primer alone. An interval crossing zero neither establishes equivalence nor proves that primer is ineffective.",
+    "guidance": "Use the paired comparison with plasma alone for the incremental effect. Explain its uncertainty separately from the absence of a primer-only treatment. Keep each confidence interval linked to its own contrast.",
+    "transfer": {
+      "question": "A line that cannot use plasma would apply primer directly to untreated alumina. Does the study establish a mean strength of 4.9 MPa for that line? Explain what the proposed number assumes.",
+      "answer": "There is insufficient evidence to estimate that mean from the observed arms alone. Adding 0.3 to 4.6 MPa assumes the primer has the same additive effect with and without plasma. Testing primer alone would identify the missing comparison.",
+      "fact": "The only observed primer contrast is conditional on prior plasma treatment. The primer-only mean was never observed.",
+      "wrong": "Reporting 4.9 MPa as established, transferring the conditional interval to untreated coupons, or assigning a zero gain because the conditional interval includes zero."
+    }
+  },
+  "h4": {
+    "facts": "At half transmission the heating and cooling stage readings were 66 and 52 °C at 2 K/min [F7] and 70 and 48 °C at 4 K/min [J3]. The calibrated stage minus film offset is twice the signed rate in numerical units of K for rates in K/min [Q8]. Direct film readings at 3 K/min were 62 and 56 °C [V2].",
+    "inference": "Stage gaps widen from 14 to 22 K. Subtract 4 or 8 K on heating and add the same magnitude on cooling. Both corrected pairs equal 62 and 56 °C, matching the independent film probe. Thermal lag accounts for the widening at the reported precision. A 6 K film gap persists and its origin remains undetermined.",
+    "errors": "Applying one sign to both branches leaves the wrong gap. Correcting the direct probe a second time is unwarranted. Removing the widening does not remove the hysteresis or establish a mechanism or rate independence beyond the observations.",
+    "guidance": "Keep each fictional source next to its own measurement or calibration. Use the direct probe as a check on the corrected values. Distinguish the extra width attributable to the stage from the residual film gap.",
+    "transfer": {
+      "question": "At 3 K/min in both directions, a replacement stage has a lag coefficient of 1 min instead of 2 min. If the film thresholds stay fixed, what stage readings and apparent gap should be expected?",
+      "answer": "The stage is 3 K warmer on heating and 3 K cooler on cooling. It should read 65 °C and 53 °C, respectively, giving a 12 K gap.",
+      "fact": "The film thresholds are 62 and 56 °C. Opposite offsets on the two branches add twice the offset magnitude to the film gap.",
+      "wrong": "Predicting a 6 K stage gap ignores the new lag. A 9 K gap counts only one branch, and an 18 K gap retains the old lag coefficient."
+    }
   }
 }

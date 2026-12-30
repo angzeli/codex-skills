@@ -1,14 +1,14 @@
 # Angze Manuscript evaluation
 
-This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator and assigned fidelity graders should open the relevant keys. The [evaluation report](../../docs/evaluations/angze-manuscript-v0.1.0.md) records the first campaign, exposure and limitations.
+This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator and assigned fidelity graders should open the relevant keys. See the [initial campaign and follow-up](../../docs/evaluations/angze-manuscript-v0.1.0.md) for exposure, controls and limitations.
 
 ## What is here
 
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
 | `triggers.json` | `trigger-keys.json` | 8 implicit positives, 8 negatives, 8 boundary tasks and 8 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 20 cases in 16 families, including four perturbations, protected source and a three-round sequence |
-| `holdout.json` | `holdout-keys.json` | 4 independently authored families reserved for the frozen pilot, now exposed |
+| `development.json` and `assets/` | `development-keys.json` | 24 cases in 20 families, including the four earlier holdouts, four perturbations, protected source and a three-round sequence |
+| `holdout.json` | `holdout-keys.json` | 7 independently authored follow-up families, now exposed, including two supplemental cases and a protected paragraph |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
 `cases.py` checks the data and protected bytes. `run.py` controls sessions and imports. `assess.py` prepares packets, validates responses and scores cases. Use Python 3.11 or later, Bash and Git. The offline path requires only the Python standard library.
@@ -31,7 +31,7 @@ The checks include simulated generations and judgements in temporary directories
 
 ## Opt-in execution
 
-Use an authorised local Codex CLI with the switches shown by `codex exec --help`. The recorded default model identifier is specific to the pilot. For a different supported identifier supply `--model ID` consistently on every command for the run. Effort defaults to `low`, seed to `7319`, timeout to 120 seconds per session and jobs to one (maximum three). A new run name separates repetitions. The driver rejects changes of runtime, model, effort or seed inside a run.
+Use an authorised local Codex CLI with the switches shown by `codex exec --help`. The recorded default model identifier is specific to the pilot. For a different supported identifier supply `--model ID` consistently on every command for the run. Effort defaults to `low`, seed to `7319`, timeout to 120 seconds per session and jobs to one (maximum three). A new run name separates repetitions. The driver rejects changes of runtime, delivery protocol, model, effort or seed inside a run. Explicit pairs require the complete entry in the treatment trace for inclusion in clean counts. Routing prompts remain unchanged.
 
 ```sh
 python3 run.py probe --run example --live
@@ -48,6 +48,17 @@ python3 run.py write --run example --set routing --jobs 2 --live
 python3 run.py judge --run example --set routing --role instruction --jobs 2 --live
 python3 run.py summary --run example --set routing
 ```
+
+For the recorded follow-up, first [check the runtime fingerprint and combine the stacked changes if necessary](../../docs/evaluations/angze-manuscript-v0.1.0.md#reproduce-the-follow-up). To repeat the three repairs and their two controls with the runtime under test, run
+
+```sh
+python3 run.py probe --run repairs --live
+python3 run.py write --run repairs --case c2 c2-order s3 s4 h2 --jobs 3 --live
+python3 run.py judge --run repairs --case c2 c2-order s3 s4 h2 --jobs 3 --live
+python3 run.py summary --run repairs --case c2 c2-order s3 s4 h2
+```
+
+Inspect both short papers for the total word cap, all five required elements and the same cost trade-off. Inspect both files for byte preservation. In the weighting case require a grade of 5 with a supported transfer answer. Correct arithmetic alone cannot supply the missing explanation.
 
 For development alone use `--set development`. For a complete replay, freeze the runtime first. A replay of published questions is always exposed. Replace the reserved families before claiming a fresh holdout.
 

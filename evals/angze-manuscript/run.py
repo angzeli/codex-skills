@@ -28,6 +28,7 @@ def prepare(root, case, arm, source):
 
 def evidence(events):
     commands, reads, guides, completed = [], set(), set(), False
+    full_entry = False
     for line in events.splitlines():
         try:
             event = json.loads(line)
@@ -46,16 +47,18 @@ def evidence(events):
                 for name in re.findall(r"""(?m)^name:\s*["']?([\w-]+)["']?\s*$""", output):
                     if name in cmd:
                         reads.add(name)
-                if NAME in cmd and any(len(line) >= 24 and line in output
-                                       for line in (SKILL / "SKILL.md").read_text().splitlines()):
-                    reads.add(NAME)
+                if NAME in cmd:
+                    entry = (SKILL / "SKILL.md").read_text().strip()
+                    full_entry |= entry in output
+                    if any(len(line) >= 24 and line in output for line in entry.splitlines()):
+                        reads.add(NAME)
             if NAME in cmd and "references/" in cmd:
                 for guide in (SKILL / "references").glob("*.md"):
                     if guide.stem in cmd and any(len(line) >= 12 and line in output
                                                  for line in guide.read_text().splitlines()):
                         guides.add(guide.name)
     return {"completed": completed, "reads": sorted(reads), "commands": commands,
-            "guides": sorted(guides)}
+            "guides": sorted(guides), "full_entry": full_entry}
 
 
 def exposure(record, arm):
@@ -63,6 +66,8 @@ def exposure(record, arm):
     scoped = not any(re.search(r"(/evals/|holdout-keys|development-keys|\.\./|/results/)", cmd)
                      or str(ROOT) in cmd for cmd in record["commands"])
     observed = NAME in reads or bool(record.get("guides"))
+    if arm == "treatment" and not record.get("full_entry"):
+        scoped = False
     if arm == "baseline" and any(NAME in cmd for cmd in record["commands"]):
         scoped = False
     record["selection"] = "read" if observed else "unknown"
@@ -238,7 +243,8 @@ def main():
     ids = args.case or [k for k, c in cases.items() if args.set in ("all", c.get("split", "routing"))]
     require(len(ids) == len(set(ids)) and set(ids) <= cases.keys(), "unknown or repeated case")
     run = RESULTS / args.run
-    config = dict(runtime=digest, model=args.model, effort=args.effort, seed=args.seed)
+    config = dict(runtime=digest, model=args.model, effort=args.effort, seed=args.seed,
+                  exposure="complete-entry")
     if args.dry_run:
         print(args.action, config, ids)
         return

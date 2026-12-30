@@ -268,5 +268,57 @@
     "protected": "Retain identifiers, rate definition, measurement conditions and the exact extent of the missing information.",
     "budget": 80,
     "mode": "text"
+  },
+  {
+    "id": "h1",
+    "family": "h1",
+    "genre": "theory",
+    "split": "development",
+    "language": "English",
+    "task": "Write one Theory paragraph explaining exactly when the dye becomes uniform and what a sensor at a single site records at late times if it does not. Connect the mathematics to the movement of dye.",
+    "source": "An even number N of identical cells, N at least four, form a closed ring. Number the cells from 0 through N minus one. At each synchronous tick every cell sends half its dye to each neighbor and retains none. Let E and O denote the initial mean amounts per cell at even and odd indices, respectively. The update has a complete Fourier basis with multipliers cos(2πm/N) for integers m from 0 through N minus one. The mode at m = 0 is constant and the mode at m = N/2 has entries (-1)^j at cell j.",
+    "scope": "Describe convergence of the actual dye amounts for arbitrary nonnegative initial loads on the stated ring. A proof of the Fourier formula is unnecessary.",
+    "protected": "Keep the even ring, simultaneous transfer of the entire load, the spectral reason for the long-time behavior, and the dependence on the initial imbalance. Distinguish the two phases of the motion.",
+    "budget": 110,
+    "mode": "text"
+  },
+  {
+    "id": "h2",
+    "family": "h2",
+    "genre": "computation",
+    "split": "development",
+    "language": "English",
+    "task": "Write a computational Results paragraph recommending an acoustic surrogate for the specified benchmark objective. Quantify the ranking under that objective and under a single average over the stored rows, and explain the discrepancy.",
+    "source": "Two surrogates A and B predict transmission loss in eight held-out duct geometries. Four straight ducts each contribute 90 frequency rows and four flared ducts each contribute 10. Both models use exactly the same rows. Error is the absolute difference from a reference calculation in dB. In each straight duct the mean absolute errors are 1 dB for A and 2 dB for B. In each flared duct they are 7 dB for A and 3 dB for B. The benchmark samples a geometry uniformly, then samples one of its recorded frequencies uniformly. Lower expected error is better.",
+    "scope": "Make the recommendation for these held-out geometries and this sampling rule. Use the reported errors as exact benchmark summaries.",
+    "protected": "Retain the numbers of geometries and frequencies, the errors for both shapes and both models, the dB units, and the sampling rule. Make each aggregate attributable to the right model.",
+    "budget": 110,
+    "mode": "text"
+  },
+  {
+    "id": "h3",
+    "family": "h3",
+    "genre": "experiment",
+    "split": "development",
+    "language": "English",
+    "task": "Write one experimental Results paragraph identifying which gains in bond strength the study resolves and how much the primer adds after plasma treatment. Convey the precision of the comparisons and the limits of the design.",
+    "source": "Each of 12 alumina plates provided three coupons. Within each plate, researchers randomly assigned one coupon to each of three preparations before bonding. They used no treatment, plasma alone, or plasma followed by primer. No coupon received primer alone. Three pull-off readings at separate sites were averaged per coupon. Mean strengths in the stated order were 4.6, 5.8 and 6.1 MPa. Paired mean differences across plates with individual 95% confidence intervals were +1.2 [0.7, 1.7] MPa for plasma versus untreated, +1.5 [1.0, 2.0] MPa for the sequence versus untreated, and +0.3 [−0.1, 0.7] MPa for the sequence versus plasma.",
+    "scope": "Interpret the measured contrasts for this bonding protocol. Treat each interval as a separate estimate. No equivalence margin was specified.",
+    "protected": "Keep the randomized within-plate design, the level at which readings were averaged, all three means and paired contrasts with their 95% intervals, the units, and the missing treatment arm.",
+    "budget": 120,
+    "mode": "text"
+  },
+  {
+    "id": "h4",
+    "family": "h4",
+    "genre": "synthesis",
+    "split": "development",
+    "language": "English",
+    "task": "Write a short Discussion paragraph reconciling the reported widening of the optical hysteresis loop with the direct film measurements. Show the numerical correction and say what remains unexplained. Cite each fictional source by its bracketed ID beside the claim it supports.",
+    "source": "All reports used the same film formulation, stage design and optical threshold of 50% transmission. Each run used equal ramp magnitudes on heating and cooling. [F7] At 2 K/min, the stage read 66 °C on heating and 52 °C on cooling when the film reached the threshold. [J3] At 4 K/min, the corresponding stage readings were 70 °C and 48 °C. [Q8] Independent calibration across these ramps gave T_stage − T_film = (2 min) × r at the threshold, where r is the signed ramp rate in K/min, positive on heating and negative on cooling. [V2] At 3 K/min, a probe on the film itself recorded 62 °C on heating and 56 °C on cooling.",
+    "scope": "Compare the heating and cooling thresholds at the reported precision. Restrict the conclusion to the measured ramps and distinguish the stage readings from the film temperatures.",
+    "protected": "Retain the four source IDs with their correct roles, the half-transmission criterion, the ramp magnitudes, the signed calibration, the reported temperatures and the remaining film hysteresis.",
+    "budget": 120,
+    "mode": "text"
   }
 ]
