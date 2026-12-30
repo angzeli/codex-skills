@@ -15,7 +15,7 @@ In an outline, start with the first requested item and stop at the last. Let the
 
 For a conditional final pass, start with the file unchanged. Before writing, identify a factual error or a material ambiguity that survives reading the whole paragraph. A short interpretive sentence can give the meaning of a precise comparison made just above it. It need not repeat the reference point, units or interval. If a proposed edit merely makes that sentence more precise in isolation, leave every byte alone and give only the requested reply.
 
-Under a strict limit, count the entire manuscript including title, headings and captions unless excluded. During successive revisions, aim about ten percent below the ceiling while the body is editable. Later changes to a heading or qualification can consume that space. Cut repetition before decisive evidence. Count locally in memory after each change. If counting is unavailable, leave a generous margin.
+Under a word limit, count the entire manuscript including headings and captions unless excluded. During successive edits, aim to leave ten percent free while the body is editable. Preserve required values before reserving space. Recount locally in memory after changes. Allow extra space if counting is unavailable.
 
 For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning or diagnosis alone, leave the manuscript untouched. In a plan, make the reason for the order clear. In a diagnosis, locate the break in the argument and suggest a repair. For text only, supply the requested prose without editing files.
 
@@ -75,7 +75,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 In the first substantive edit, let the observations carry the finding once. When a sequence already shows the contrast, cut the sentence that previews or repeats it. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
 
-Check the author’s opening against the evidence. Address each valid concern where the reader needs it. Leave unsupported claims and reviewer correspondence out. Preserve sound wording on later passes. Check both boundaries of the edit and related captions and references within scope. Flag other material issues separately.
+Compare each revision with the previous draft before saving. Keep each required quantity and unit explicit, even when calculable from others. If the author requested totals and rates, retain both. Check the opening, both edit boundaries and related captions and references. Preserve sound wording and flag issues outside scope separately. Keep reviewer correspondence and unsupported claims out.
 
 ## Read back before delivery
 

@@ -44,6 +44,8 @@ When comments conflict, recover the scientific need behind each. A request to sh
 
 Before the body is locked, check what the complete file costs, including fixed text. A short heading today may need to name both the comparison and its limits tomorrow. If a requested addition restates a finding, let the more informative version replace the old one. Leave enough room without dropping a condition needed to interpret the result.
 
+Before compressing an earlier result, ask which details the author explicitly requested. Suppose a report must give a total and a rate. “The survey counted 60 arrivals in 3 hours” leaves the rate to the reader. “The survey counted 60 arrivals in 3 hours (20 per hour)” meets both requirements. A later request for variation across hours still leaves that obligation in place.
+
 A later heading-only instruction protects every byte outside the heading. Count the proposed file before saving. If the required heading would exceed the limit and no permitted edit can fit it, explain the conflict and ask which constraint may change. Never trim protected text to make the count work.
 
 ## Reread with no new evidence
