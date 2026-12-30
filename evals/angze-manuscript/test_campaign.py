@@ -255,7 +255,8 @@ class Campaign(unittest.TestCase):
         self.assertIn("round 3", row["treatment"]["hard"][0])
 
     def test_preference_and_transfer_do_not_hide_editorial_regressions(self):
-        for ident, level, preferred in (("e3", 3, "treatment"), ("e4", 4, "baseline")):
+        for ident, level, preferred in (("e3", 3, "treatment"), ("e4", 4, "baseline"),
+                                        ("h47", 4, "baseline"), ("h48", 4, "baseline")):
             case = self.cases[ident]
             labels, tokens = labels_for(42, ident)
             rounds = len(case.get("rounds", [""]))
