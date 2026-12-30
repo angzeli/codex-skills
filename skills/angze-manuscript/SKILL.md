@@ -15,7 +15,7 @@ In an outline, start with the first requested item and stop at the last. Let the
 
 For a conditional final pass, start with the file unchanged. Before writing, identify a factual error or a material ambiguity that survives reading the whole paragraph. A short interpretive sentence can give the meaning of a precise comparison made just above it. It need not repeat the reference point, units or interval. If a proposed edit merely makes that sentence more precise in isolation, leave every byte alone and give only the requested reply.
 
-For a strict word limit, reserve space for the title, headings and captions before drafting. Aim below the ceiling. Count the complete final text with an available local counter, in memory and without creating files. If counting is unavailable, leave a generous margin. Cut repeated setup or counts before cutting the decisive reason. Recount after the last change. Follow the venue’s exclusions where specified.
+Under a strict limit, count the entire manuscript including title, headings and captions unless excluded. During successive revisions, aim about ten percent below the ceiling while the body is editable. Later changes to a heading or qualification can consume that space. Cut repetition before decisive evidence. Count locally in memory after each change. If counting is unavailable, leave a generous margin.
 
 For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning or diagnosis alone, leave the manuscript untouched. In a plan, make the reason for the order clear. In a diagnosis, locate the break in the argument and suggest a repair. For text only, supply the requested prose without editing files.
 

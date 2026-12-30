@@ -412,5 +412,57 @@
     "protected": "Attach [D17] and [G24] to the respective evidence. Retain the one-minute tolerance and the order of the periods. Distinguish observed bus movements from modeled passenger waits.",
     "budget": 130,
     "mode": "text"
+  },
+  {
+    "id": "h12",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "family": "h12",
+    "budget": 220,
+    "task": "Turn these notes on assigning radio channels into a lemma and proof for a discrete mathematics paper. End the proof with a worked example that settles whether the proposed test decides feasibility.",
+    "source": "Station v must take one channel from its own finite nonempty list L(v). Each edge of a finite simple graph carries a table of forbidden channel pairs. Fixing a channel at either endpoint forbids at most two channels at the other. There are no constraints between nonadjacent stations. With R the stations still present, delete any v with |L(v)| > 2d_R(v), where d_R counts its neighbours in R. Keep the lists fixed. Repeat until the graph is empty or no deletion is possible. My sketch says ‘Greedy assignment now works. A nonempty remainder proves that the network is congested.’ For a test network use a four-cycle, the same list {a,b,c,d} everywhere and an edge rule that forbids the two endpoints from choosing within the same block of the partition {a,b}, {c,d}.",
+    "scope": "Give a constructive argument. Make the order of decisions and the significance of a stall clear to a reader implementing the test.",
+    "protected": "Keep the local lists, the bound in both directions, the strict inequality and the stated four-cycle. Supply only the lemma and its proof."
+  },
+  {
+    "id": "h13",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "family": "h13",
+    "budget": 160,
+    "task": "Write a short Results subsection for our paper on compressing elevation profiles. An editor wants to know whether the solver with fewer successes contributes anything to the archive.",
+    "source": "We generated 60 synthetic profiles. A valid approximation has at most 32 straight segments and stays within 2 m of the input at every sampled distance. Each of two deterministic searches, Crest and Bend, checked up to 10,000 candidates per profile, stopping at the first success. The same exact checker verified both constraints. Counts by profile after checking were 30 with a valid approximation from both searches, 15 from Crest alone, 6 from Bend alone and 9 from neither. The searches do not enumerate the full candidate space. A draft calls the last group ‘profiles requiring more than 32 segments’.",
+    "scope": "Use a descriptive heading and two short paragraphs. Compare the searches on the paired benchmark, give the coverage attainable by retaining either valid output and interpret the outstanding cases.",
+    "protected": "Preserve the approximation rule, the stopping conditions and all four paired counts. Use only the supplied benchmark. Leave out timing claims."
+  },
+  {
+    "id": "h14",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "family": "h14",
+    "budget": 185,
+    "task": "Prepare a self-contained figure caption and a short Results paragraph for a conveyor mechanics paper. The plot shows counts of latched indicators. The draft claims that only two trays experienced side thrust.",
+    "source": "A spring pawl on each tray serves as an indicator of loading from the right guide roller. Each pawl starts armed and unlatched, stays latched once tripped and is read at the exit. For an intact device at 18–24 °C the instrument specification guarantees a latched readout if the right roller exerts at least 14 N continuously for at least 0.30 s during transit. Calibration also produced latching after brief jolts. No force trace was collected. All pawls passed the integrity check. Panel A shows 0 latches in 8 straight traversals at 21 °C. Panel B shows 2 in 8 curved traversals at 21 °C. Panel C is a separate cold trial with 0 in 4 curved traversals at 9 °C.",
+    "scope": "Use the caption to explain the three panels and what the indicator measures. In Results, state what the readouts let us conclude about force histories and where the interpretation stops.",
+    "protected": "Keep the panel letters, temperatures, counts, duration and force units exact. Retain the qualification on the manufacturer's guarantee. Return only the caption and Results."
+  },
+  {
+    "id": "h15",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "family": "h15",
+    "budget": 105,
+    "task": "Outline a short narrative Review about dating the completion of historic timber bridges. Use the three reports on Alder Bridge to teach readers how to combine records that appear to disagree.",
+    "source": "The Timber Survey dates the felling of a load-bearing beam to 1741. The beam was part of the original completed span and could have been stored before assembly. The River Album study authenticates a drawing made on site in 1749 showing this same span complete. The District Atlas study finds no bridge at the site on a 1746 map. The mapmakers could omit toll-free crossings, and Alder Bridge was toll-free. These are the only reports under discussion.",
+    "scope": "Plan the argument around the question each kind of record can answer. Give the tightest defensible range for completion and a principle a historian could apply at another site. Work the comparison into the outline itself.",
+    "protected": "Return exactly three numbered lines, each with its supplied label followed by one sentence. Use the labels ‘1. Question’, ‘2. Evidence’ and ‘3. Interpretation’ in that order. Identify the three reports by their short names. No title or text outside the three lines."
   }
 ]

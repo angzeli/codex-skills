@@ -40,6 +40,12 @@ If authority extends only to the second sentence of the original, narrow the day
 
 When comments conflict, recover the scientific need behind each. A request to shorten and a request to show a missing step can both be met by deleting duplicated setup and restoring the step. When a requested assertion remains unsupported, keep the supported version and identify the missing evidence outside the paper if needed.
 
+## Budget for the next edit
+
+Before the body is locked, check what the complete file costs, including fixed text. A short heading today may need to name both the comparison and its limits tomorrow. If a requested addition restates a finding, let the more informative version replace the old one. Leave enough room without dropping a condition needed to interpret the result.
+
+A later heading-only instruction protects every byte outside the heading. Count the proposed file before saving. If the required heading would exceed the limit and no permitted edit can fit it, explain the conflict and ask which constraint may change. Never trim protected text to make the count work.
+
 ## Reread with no new evidence
 
 Compare the current passage with the preceding version and the original. Track objects, scope, temporal order, exceptions and tone. A sentence that gets a new hedge on every pass may now suggest uncertainty about a directly observed event. A sentence that loses “a day later” through repeated shortening may now imply permanence. Restore the right level of confidence once.

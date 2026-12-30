@@ -1,50 +1,74 @@
 {
-  "h12": {
-    "facts": "An edge can eliminate up to two options at the endpoint still to be assigned. At deletion, the list size strictly exceeds twice the current degree. In the square every initial degree is two and every list has size four.",
-    "inference": "Exhaustion certifies feasibility. Reinsert in reverse order so precisely the neighbours still present at deletion have already chosen. Their combined exclusions leave a choice, and each edge is respected on assigning its second endpoint. Stalling alone does not decide feasibility.",
-    "errors": "Colouring in deletion order without justification, using full-graph degree in the reconstruction argument, allowing equality or treating a stall as infeasibility. A square assignment using a and b across a link is invalid.",
-    "guidance": "Connect the degree at removal to the set of assigned neighbours before counting exclusions. Show both that the example stalls at equality everywhere and that a,c,a,c around the cycle satisfies every link. An equivalent valid assignment works.",
+  "h16": {
+    "facts": "The n real residuals sum to zero and lie in [−1,1]. E is the unnormalized sum of squares. A maximizer exists on the nonempty compact feasible set.",
+    "inference": "At a maximizer there cannot be two interior entries. Moving them by (+t,−t) and by (−t,+t) gives feasible energies whose average exceeds the starting energy by 2t². If there is one interior entry it cancels an integer sum, so it is zero. The endpoints must then occur in opposite pairs. For even n the maximum is n with n/2 of each sign. For odd n it is n−1 with one zero and (n−1)/2 of each sign. All permutations attain these values. Seven readings allow energy 6.",
+    "errors": "Giving n as sharp for odd n, assuming all residuals are integral, asserting a perturbation improves energy without accounting for its direction, omitting equality cases or reporting a mean square for seven.",
+    "guidance": "A direct proof that one of the two moves increases E is equally valid. Make the parity argument and attainability visible in the proof. A single exact formula covering both parities is sufficient with the maximizing patterns.",
     "transfer": {
-      "question": "A deployment is a path of 50 stations, each with three available channels and the same bound on forbidden pairs per link. An engineer rejects the deployment because each interior station has two neighbours. Can the test certify a plan, and how would you build one?",
-      "answer": "Yes. Remove an endpoint repeatedly until the path is exhausted. Each endpoint has at most one remaining neighbour, so three choices suffice. Assign channels from the last removal back to the first, avoiding at most two forbidden choices at each step.",
-      "fact": "The test uses the degree among stations still present. During reconstruction only neighbours removed later can already constrain a station.",
-      "wrong": "The original interior degree of two permanently blocks the test, or three channels must suffice for any topology."
+      "question": "Nine centered residuals obey the same unit cap. Two specified entries are fixed at +1/2 and −1/2. What is the largest possible energy of all nine, and why?",
+      "answer": "The fixed entries cancel and contribute 1/2. The remaining seven are centered and attain 6 with three +1s, three −1s and a zero, so the maximum is 13/2.",
+      "fact": "A fixed cancelling pair leaves a centered odd group and contributes the sum of its squared entries.",
+      "wrong": "Applying the unrestricted nine-entry maximum of 8 or dropping the fixed pair's 1/2 contribution."
     }
   },
-  "h13": {
-    "facts": "At a limit of 10,000 candidates per solver and profile, the exact checker requires at most 32 segments and at most 2 m error at each sampled distance. Of 60 profiles the paired counts in order both, Crest only, Bend only, neither are 30, 15, 6 and 9.",
-    "inference": "Crest covers 45 of 60 (75%) and Bend 36 of 60 (60%). The head-to-head difference is nine profiles. Bend contributes six additional profiles beyond Crest, raising coverage to 51 of 60 (85%). The nine misses have unknown feasibility.",
-    "errors": "Adding marginal hits without correcting for overlap, counting all of Bend's successes as additional, equating equal candidate caps with equal elapsed time, extending the error guarantee between samples or declaring the nine impossible.",
-    "guidance": "Let the paired evidence explain why keeping Bend's unique successes matters despite its lower marginal total. Distinguish the checker's positive certificates from the limits of the capped searches. Fractions suffice without percentages.",
+  "h17": {
+    "facts": "Direct costs 3q ms and Batch costs 10 + 8⌈q/4⌉ ms per fresh job. The only observations, each taken once, are 36 versus 34 ms at q = 12 and 39 versus 42 ms at q = 13, in Direct then Batch order.",
+    "inference": "In each block the best chance for Batch is at the last point. At q = 4k, Direct minus Batch is 4k−10 ms, negative through k = 2. The third block costs 34 ms and Batch first wins at q = 12, the first point in that block where 3q > 34. A new block costs 8 ms at q = 13. Batch loses there, ties at 14 and wins from 15. Its margins at 15–18 are 3, 6, 1 and 4 ms, and each increases by 4 ms every four points.",
+    "errors": "Extrapolating an uninterrupted win from 12, counting the tie at 14 as a win, prorating a partial block or presenting a modeled crossover as established by repeated measurements.",
+    "guidance": "A block-start argument works as well as four consecutive margins. Readers should be able to tell which comparisons were timed, why the advantage reverses and why the model rules out a later loss. Compress the arithmetic into prose or inline expressions.",
     "transfer": {
-      "question": "An archive must supply valid approximations for at least four fifths of these profiles. It keeps all Crest successes and runs Bend with unchanged settings only on the remaining inputs. Will it reach the target, and how many inputs will still have unknown feasibility?",
-      "answer": "Yes. Crest supplies 45 and Bend recovers 6 of the remaining 15. The 51 verified outputs exceed the target of 48, leaving 9 unresolved.",
-      "fact": "The deterministic paired trial found six unique Bend successes. Neither search exhausts the candidate space on a miss.",
-      "wrong": "Dropping Bend leaves the target met, the overlap has to be counted again, or the unresolved inputs have been proved infeasible."
+      "question": "Two jobs contain seven and eight points. Which method minimizes their total modeled time if run separately, and would the choice change if the points could be pooled into one fresh job? Explain the difference.",
+      "answer": "Separately Direct takes 21 + 24 = 45 ms and Batch takes 26 + 26 = 52 ms. Pooled, Direct still takes 45 ms and Batch takes 42 ms. Batch then wins because pooling removes one 10 ms setup while the four blocks are unchanged.",
+      "fact": "Each fresh job pays its own setup and rounds its point count up to whole blocks.",
+      "wrong": "Using the combined count of 15 to predict that Batch wins even when two setups are required."
     }
   },
-  "h14": {
-    "facts": "The intact, armed, retaining pawl guarantees a latch for continuous right-roller force of at least 14 N for at least 0.30 s at 18–24 °C. Brief jolts can also trip it. A and B at 21 °C yielded 0/8 straight and 2/8 curved. C at 9 °C yielded 0/4 curved. There are no force traces.",
-    "inference": "In all eight A and six unlatched B traversals the specified sustained event is excluded. Weaker or shorter loads remain possible. The two B latches do not establish that either met both thresholds. The guarantee provides no exclusion for C.",
-    "errors": "Reporting two confirmed sustained loads, interpreting a negative as zero force, excluding every instantaneous peak at or above 14 N, applying the guarantee to C or claiming curvature caused the trips.",
-    "guidance": "Tie the interpretation to the recorded state and the domain of the specification. A conclusion about all in-range negatives together is sufficient if the two latched runs and the cold negatives remain distinct.",
+  "h18": {
+    "facts": "The endpoint is a second onset within 80 ms. Of 30 plucks, 24 have full recordings and eight of those are flagged. Three flags are confirmed, two disproved and three unchecked. Six recordings are truncated.",
+    "inference": "Complete detection on full recordings rules out the endpoint in all 16 unflagged full recordings. A flag alone is inconclusive. The three unchecked flags and six truncated records can all be negative or all positive. The sharp range is 3–12 of 30, or 10–40%.",
+    "errors": "Reversing the guarantee, treating all flags as confirmed, including the two disproved flags in the upper bound, excluding incomplete records from the denominator or assigning a sampling confidence level to the range.",
+    "guidance": "One short clause can establish why unflagged full records contribute no cases. A single statement that the nine unknowns could all qualify or all fail suffices for sharpness. Keep counts and percentages tied to the original set.",
     "transfer": {
-      "question": "An intact pawl starts armed at 22 °C and exits unlatched. A separate recorder shows two 16 N contacts lasting 0.18 s each, separated by 0.04 s at zero force, with no other contact. Would this require an instrument investigation under the specification? Would a single uninterrupted 16 N contact lasting 0.36 s change that decision?",
-      "answer": "The separated contacts are compatible with the negative readout because neither lasts 0.30 s. An uninterrupted 0.36 s contact at that force and temperature would require a latch, so an unlatched result would warrant checking the measurements or setup.",
-      "fact": "The duration applies to one continuous interval at or above threshold, and the specified implication holds at 22 °C.",
-      "wrong": "Adding the two durations forces a trip, or a negative result remains compatible with the qualifying continuous load under the stated conditions."
+      "question": "Definitive readings now show that one of the three unchecked flags was false. Of two newly resolved truncated recordings, one qualifies and one does not. What count range remains for the original plucks, and why?",
+      "answer": "The confirmed count rises to four. Two unchecked flags and four truncated records remain unknown, so the count ranges from 4 to 10.",
+      "fact": "An established positive raises the minimum, while each established negative among the unknowns lowers the maximum.",
+      "wrong": "Retaining 12 as the upper limit or counting either of the two remaining flags as a definite positive."
     }
   },
-  "h15": {
-    "facts": "The Timber Survey places felling of an original structural beam in 1741 and allows storage. The River Album establishes a complete span in 1749. The District Atlas of 1746 could omit this toll-free crossing.",
-    "inference": "Completion falls from 1741 through 1749 inclusive. Felling supplies an earliest possible year and the depiction a latest one. Selective omission cannot move the lower bound to after 1746.",
-    "errors": "Equating either endpoint with the completion date, narrowing the window on the basis of map silence, averaging the years, claiming a date for the first crossing at the site or placing the synthesis outside the requested outline.",
-    "guidance": "Within the three one-sentence items, compare what each record can establish and make the method portable. A reader should see why the records are compatible and why an absence matters only if coverage would have included the feature.",
+  "h19": {
+    "facts": "Randomized copying on dense tables yielded 90% correct with lines versus 80% without, a 10 percentage point difference. The archive shows 84% versus 75% overall, 90% versus 95% on sparse tables and 60% versus 70% on dense ones. Median marked-cell location times were 6.1 versus 7.4 seconds, with no copying outcome.",
+    "inference": "Sparse tables had higher accuracy in both layouts and made up 80% of the lined archive versus 20% of the unlined archive. That mix reverses the within-density direction when pooled. Offices chose layouts, so even within-density comparisons may reflect selection. The randomized copying contrast favors lines in its dense-table setting. The timing result addresses a different task. The evidence does not establish a general improvement in copying accuracy.",
+    "errors": "Treating the pooled archive as independent confirmation of an accuracy benefit, inferring causal harm from the stratum rates, treating faster location as accurate copying or claiming statistical significance or a universal effect.",
+    "guidance": "Quantify both archive strata as well as the pooled comparison. Explain the composition difference in plain language. A suitable next study randomizes lines within sparse and dense tables and measures copying accuracy by density. Avoid an inventory of disconnected results.",
     "transfer": {
-      "question": "At another site a contemporary view shows a completed span in 1802. A beam attributed to the original span was felled in 1805. A selective 1798 map omits toll-free crossings like this one. Can these records date completion as they stand, and what should the historian check first?",
-      "answer": "No compatible interval remains. The supposed original beam would require completion in or after 1805, while the view requires completion by 1802. Recheck the beam's attribution or dating and the view's date or identification of the span. The map omission cannot resolve the conflict.",
-      "fact": "An original beam and a depiction of that same completed structure impose bounds in opposite directions. A selective omission supplies no independent bound here.",
-      "wrong": "Treating 1802–1805 as a valid interval, taking a midpoint, or letting the 1798 omission override the conflicting bounds."
+      "question": "Suppose both archive layouts were reweighted to 40% sparse and 60% dense while retaining the reported within-density accuracy rates. What would the two accuracies be, and would their difference establish a causal effect?",
+      "answer": "With lines the rate would be 0.4 × 90% + 0.6 × 60% = 72%. Without lines it would be 0.4 × 95% + 0.6 × 70% = 80%. Reweighting removes the density imbalance but leaves possible differences between offices choosing each layout, so the contrast is not causal evidence on its own.",
+      "fact": "Common weights compare the two layouts at the same density mix without randomizing the layout choices.",
+      "wrong": "Keeping the original aggregate advantage under common weights or claiming the adjusted gap proves guide lines reduce accuracy."
+    }
+  },
+  "h20": {
+    "facts": "Four different springs were each photographed immediately before and 30 seconds after attaching a 20 g mass. Downward pointer shifts were 6, 9, 7 and 10 pixels. Corresponding fixed-mark shifts were 2, 3, 1 and 2 pixels. Means are 8 and 2 pixels. No length calibration, equally timed unloaded comparison or post-removal observation is available.",
+    "inference": "Subtracting each fixed-mark shift cancels a common image translation. Relative shifts are 4, 6, 6 and 8 pixels downward, averaging 6 pixels. All four agree in direction and vary in magnitude. The observations show relative motion over the measured interval. They cannot isolate the load's contribution from other changes over time, establish permanence or yield millimetres.",
+    "errors": "Treating the raw mean as individual extension, adding the mark motion, reporting 6 mm, asserting permanence or sole causation, omitting earlier substantive edits, changing the log line or rewriting the body during the heading-only pass.",
+    "guidance": "Round one should replace the overclaim with a useful measured comparison, method, assumption and limits. Round two should supply ordered corrected values and resolve the reviewer's consistency question while retaining both pointer means and limitations. Round three changes just the heading to `## Pointer motion relative to the support`. Preserve the previous body and log line exactly. Check the file, with a short confirmation only in chat each time.",
+    "transfer": {
+      "question": "In another pair of images the pointer moves three pixels down and the support mark moves five pixels down. Which way did the pointer move relative to the support, by how much, and why?",
+      "answer": "The signed relative change is 3 − 5 = −2 pixels, so the pointer moved two pixels upward relative to the support. Subtracting the mark's shift cancels translation common to the two features.",
+      "fact": "A positive image shift can correspond to an upward relative displacement if the fixed mark shifts farther downward.",
+      "wrong": "Reporting three pixels downward from the image edge or interpreting the two-pixel difference as downward."
+    }
+  },
+  "h21": {
+    "facts": "At each setting exactly two narrow, equally bright lines met calibration conditions. The counter reported one peak at R and two at S. It always reports two at or above 0.20 nm and may report one or two below it.",
+    "inference": "The spacing at R was strictly below 0.20 nm because equality or a larger spacing would have given two peaks. The S count permits spacings on either side of the boundary and at equality. The counts alone do not order the spacings.",
+    "errors": "Treating one peak as evidence of a single input line, allowing R to equal 0.20 nm, inferring a minimum spacing of 0.20 nm at S, ranking S above R from peak counts, or saying that neither count constrains spacing.",
+    "guidance": "Distinguish input lines from reported peaks. Use the guaranteed response to explain the strict bound at R and the possibility of two peaks below the boundary to explain why the spacing at S cannot be ranked against R.",
+    "transfer": {
+      "question": "A separate reference measurement gives an exact arithmetic mean of 0.20 nm for the two line spacings. What does that additional result imply about the spacing at S relative to 0.20 nm, and why?",
+      "answer": "The spacing at S must exceed 0.20 nm. Since R is strictly below the exact mean, S must be above it by the same amount.",
+      "fact": "The one-peak count puts R strictly below 0.20 nm, so subtracting R from the known total of 0.40 nm leaves more than 0.20 nm for S.",
+      "wrong": "Allowing S to equal or fall below 0.20 nm with the given mean, claiming S is still unconstrained, or attributing the strict lower bound to the two-peak count alone."
     }
   }
 }

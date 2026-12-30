@@ -220,6 +220,23 @@ class Campaign(unittest.TestCase):
         result = score([output], assessment, reader, True)
         self.assertEqual((result["level"], result["transfer"]), (3, "pass"))
 
+    def test_heading_only_round_can_exceed_the_whole_file_budget(self):
+        case = self.cases["h20"]
+        original = "## Spring test"
+        revised = "## Pointer motion relative to the support"
+        self.assertTrue(initial(case).decode().startswith(original + "\n"))
+        self.assertIn(revised, case["rounds"][-1])
+        for arm, words in (("baseline", 106), ("treatment", 107)):
+            body = "\n\n" + "word " * words + "\n\nRun log B7\n"
+            for index, heading in enumerate((original, original, revised), 1):
+                save(self.root / "raw/h20" / arm / str(index) / "record.json", record(heading + body))
+        row = summarise(self.root, [case], self.keys, 42)["cases"]["h20"]
+        self.assertEqual(row["baseline"]["words"], [111, 111, 115])
+        self.assertFalse(row["baseline"]["hard"])
+        self.assertEqual(row["treatment"]["words"], [112, 112, 116])
+        self.assertEqual(row["treatment"]["level"], 0)
+        self.assertIn("round 3", row["treatment"]["hard"][0])
+
     def test_preference_and_transfer_do_not_hide_editorial_regressions(self):
         for ident, level, preferred in (("e3", 3, "treatment"), ("e4", 4, "baseline")):
             case = self.cases[ident]
