@@ -13,7 +13,7 @@ from unittest.mock import patch
 from assess import (evaluate, labels_for, packets, score, summarise, validate_judgement)
 from cases import (ARMS, NAME, SKILL, fixtures, guard, initial, inspect_files, load, word_count,
                    metadata, save, validate, writer_prompt)
-from run import evidence, exposure, main, prepare, write_case
+from run import evidence, exposure, invoke, main, prepare, write_case
 
 
 def record(value="Even at the threshold the strict test fails."):
@@ -281,6 +281,27 @@ class Campaign(unittest.TestCase):
         self.assertEqual(result["isolation"], "uncertain")
         self.assertTrue(result["failures"])
         self.assertIn("unexpected manual edit", result["diff"])
+
+    def test_catalogue_setting_is_isolated_from_assessment(self):
+        config = dict(model="example", effort="low")
+        with patch("run.subprocess.run") as cli:
+            cli.return_value = SimpleNamespace(stdout="", stderr="", returncode=1)
+            for enabled, readonly in ((False, False), (True, False), (True, True)):
+                invoke(dict(config, show_descriptions=enabled), self.root, "unchanged",
+                       self.root / "probe", 1, readonly=readonly)
+                command = cli.call_args.args[0]
+                self.assertEqual(cli.call_args.kwargs["input"], "unchanged")
+                expected = ["--disable", "omit_skill_descriptions"] if enabled and not readonly else []
+                self.assertEqual(command[1:command.index("exec")], expected)
+
+    def test_cannot_mix_catalogues_in_one_run(self):
+        args = ["run.py", "probe", "--blocked", "offline"]
+        with patch("run.RESULTS", self.root):
+            with patch("sys.argv", args + ["--show-descriptions"]):
+                main()
+            self.assertTrue(load(self.root / "pilot/config.json")["show_descriptions"])
+            with patch("sys.argv", args), self.assertRaisesRegex(ValueError, "settings changed"):
+                main()
 
     def test_opt_in_and_blocked_probe(self):
         with patch("run.RESULTS", self.root), patch("run.invoke") as model:

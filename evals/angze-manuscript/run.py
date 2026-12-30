@@ -78,7 +78,8 @@ def exposure(record, arm):
 
 def invoke(config, root, prompt, out, timeout, readonly=False):
     out.mkdir(parents=True, exist_ok=True)
-    command = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--no-read-memories",
+    flags = ["--disable", "omit_skill_descriptions"] if config.get("show_descriptions") and not readonly else []
+    command = ["codex", *flags, "exec", "--ephemeral", "--ignore-user-config", "--no-read-memories",
                "--no-subagents", "--web-search", "disabled", "--sandbox",
                "read-only" if readonly else "workspace-write", "--skip-git-repo-check",
                "--json", "--model", config["model"], "--effort", config["effort"],
@@ -225,6 +226,8 @@ def main():
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--show-descriptions", action="store_true",
+                        help="include skill descriptions in CLI discovery probes and writer sessions")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--blocked", help="record a reason for unavailable work")
     parser.add_argument("--frozen", help="required SHA-256 to generate reserved cases")
@@ -245,6 +248,8 @@ def main():
     run = RESULTS / args.run
     config = dict(runtime=digest, model=args.model, effort=args.effort, seed=args.seed,
                   exposure="complete-entry")
+    if args.show_descriptions:
+        config["show_descriptions"] = True
     if args.dry_run:
         print(args.action, config, ids)
         return
