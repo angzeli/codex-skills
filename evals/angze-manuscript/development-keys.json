@@ -865,5 +865,125 @@
       "fact": "Nesting the remaining surface failures inside the dimensional failures realizes the upper bound on joint passes.",
       "wrong": "Extending the new condition to the audited group would contradict the observed surface-only failures."
     }
+  },
+  "h55": {
+    "facts": "Without the toll edge the three minima are attained, and each repeated visit would enclose a positive-cost walk.",
+    "inference": "Every optimum uses the gate exactly when 0 < p < 7. A cheapest route cannot contain a cycle, so a cheapest gate user crosses once and costs at least 7 + p + 5. Concatenating the gate-free minima and the crossing gives a valid route at that price. At 7 both types attain 19. Above 7 every optimum avoids the gate.",
+    "errors": "A tie supports existence of an optimum using the gate but defeats necessity. A lower bound alone does not supply the competing route.",
+    "guidance": "Establish the two competing costs by an explicit construction and by removing positive cycles, then compare them.",
+    "transfer": {
+      "question": "A second gate from U to V is available in parallel at cost 6. The original gate also costs 6. Which gate, if any, must a cheapest route take?",
+      "answer": "A cheapest route must take one of the gates since either yields cost 18 against 19 without them. Neither particular gate is necessary because one can substitute the other.",
+      "fact": "The two interchangeable crossings both realise the improved cost, and a second crossing on the same route would require a cycle.",
+      "wrong": "Claiming the original gate is still compulsory ignores the equal-cost substitute."
+    }
+  },
+  "h56": {
+    "facts": "Reference time is 3n. Accelerator time is 10 + 8 ceil(n/4), including a full charge for the last batch.",
+    "inference": "The first win is at n = 12, costing 34 versus 36 ms. One and two batches cannot win even when full. The fourth batch raises time to 42 ms, losing at 13 and tying at 14. It wins at 15 and 16. At 17 the fifth batch costs 50 versus 51 ms. Each further batch start improves that margin by 4 ms, and the reference cost increases within each batch. The win persists from 15.",
+    "errors": "A smooth per-query approximation misses reversals at batch boundaries. Strict advantage excludes the tie.",
+    "guidance": "Distinguish the first win from the start of continuous wins and show why later batch starts cannot erase the latter.",
+    "transfer": {
+      "question": "If the table is already resident so the loading cost vanishes, what is the first win and the smallest job size from which all larger jobs also win?",
+      "answer": "The first win is at 3 queries, with 8 ms against 9. Five queries lose at 16 against 15. From 6 onward the accelerator always wins. At 9 the next batch starts at 24 against 27 and later starts only improve the margin.",
+      "fact": "With no loading cost the first two batch prices are 8 and 16 ms and each new batch adds 8 while four queries add 12 to the reference.",
+      "wrong": "Removing the loading charge still leaves a cost jump at five queries."
+    }
+  },
+  "h57": {
+    "facts": "All ten rims were first recorded dark at 4 min and all ten centres at 6 min. The last pale centre image came after the dark rim image for discs 1–4 and before it for discs 5–10.",
+    "inference": "All ten have the same detection order. The rim changed in (0,4] min. Centres changed in (5,6] min on discs 1–4, establishing rim precedence there. Centres changed in (2,6] min on discs 5–10, permitting either order or a tie. No image covers the whole disc.",
+    "errors": "Extending true precedence to all ten, claiming an exact two-minute delay or describing the colour of the unsampled area changes what the images establish.",
+    "guidance": "Keep the common observation separate from what the last pale centre images establish in each group. Retain that distinction through the final edit.",
+    "transfer": {
+      "question": "An overlooked image shows that the centre of disc 7 was still pale at 4 min. What is the new minimum number of discs on which the rim truly changed first, and why?",
+      "answer": "Five. The rim of disc 7 was dark by 4 min while its centre was still pale then. This adds one certain case to discs 1–4, leaving five discs with overlapping possible change times.",
+      "fact": "At the shared sample time a dark state includes that instant as a possible transition time and a pale state excludes it.",
+      "wrong": "Leaving the minimum at four misses the information supplied by opposite states at a common time."
+    }
+  },
+  "h58": {
+    "facts": "At the middle reading six upstream indicators were on, of which at most two could have an already active downstream partner. All switches occurred after the initial reading and by the final one.",
+    "inference": "First detection was earlier upstream in four to six trials. At least four upstream switches must therefore have occurred first. Four is attainable if both active downstream indicators pair with active upstream ones and the four same-window pairs switch downstream first or together. All eight actual upstream switches could lead with that same pairing if upstream leads within each shared window.",
+    "errors": "Subtracting the counts gives a lower bound only. Six caps the number detected earlier upstream, but equal first detection times permit an earlier actual switch upstream.",
+    "guidance": "Use possible pairings at 3 s to separate discordant observations from the unresolved order within a common sampling interval.",
+    "transfer": {
+      "question": "Recovered identifiers show that neither downstream indicator already on at 3 s shared a trial with an upstream indicator on at 3 s. How many trials now had an earlier upstream switch?",
+      "answer": "Exactly six. Those six upstream indicators had downstream partners still off, and the two other trials showed the opposite order at 3 s.",
+      "fact": "Disjoint active sets of sizes six and two account for every trial, so each pair had different states at the middle reading.",
+      "wrong": "Allowing eight upstream leads overlooks the two trials in which the downstream indicator was already on and its partner still off."
+    }
+  },
+  "h59": {
+    "facts": "L rejected 30 of 1000 overall, with shade-specific rates of 2% and 12%. M rejected 91 of 1000 overall, with rates of 1% and 10%.",
+    "inference": "L lost fewer acceptable pieces in the original trials because its sample was mostly the easier light shade. M rejected a smaller fraction within both shades. Giving the two shades equal weight predicts rejection of 7% for L and 5.5% for M. This comparison concerns acceptable pieces only.",
+    "errors": "The pooled ranking reverses under common weights. The data cannot establish how often either system accepts defective pieces.",
+    "guidance": "Connect each recommendation to its denominator before comparing the systems under the same shade mix.",
+    "transfer": {
+      "question": "If both systems instead receive the same stream with an unknown share of dark pieces, can either system still be preferred for retaining acceptable pieces under the stated assumption?",
+      "answer": "Yes. M has a lower rejection fraction for both shades, so any common weighting favours M, even a stream of just one shade.",
+      "fact": "The advantage of M is one percentage point on light pieces and two on dark pieces. A common weighted average of these differences remains positive.",
+      "wrong": "Requiring the exact shade mix to determine the direction ignores the shared ranking within both categories."
+    }
+  },
+  "h60": {
+    "facts": "Successive marks are one unit apart, including across the origin. Neither edge contributes a mark.",
+    "inference": "Every placement works exactly when k < L < n. From any starting point the first strictly forward mark is at distance at most one, so the kth is at distance at most k and lies strictly inside when L exceeds k. Starting on a mark puts the kth strictly forward mark at distance k, outside or on the hidden edge for L ≤ k. Thus k is an infimum with no least admissible length.",
+    "errors": "Counting the starting mark or the terminal mark at equality would turn an unattained bound into a minimum.",
+    "guidance": "Measure forward distances from the first edge and use a placement beginning on a mark to test necessity.",
+    "transfer": {
+      "question": "The slit is redesigned to show a mark on the terminal edge while still hiding the starting edge. What is the shortest length that guarantees k marks in every placement? Explain.",
+      "answer": "Length k now suffices because the kth strictly forward mark is at most k units away and is counted at equality. Any shorter slit beginning at a mark still misses that kth mark.",
+      "fact": "The terminal edge now includes the extremal kth mark when the opening edge coincides with a mark.",
+      "wrong": "Keeping a strict lower bound on length ignores the redesigned edge."
+    }
+  },
+  "h61": {
+    "facts": "The two frequencies sum to eight. At the requested extra point x = 1/16 the phases are 3π/8 and 5π/8.",
+    "inference": "At j/8 the phase of v is 2πj minus the phase of u, so periodicity and evenness make every sampled difference vanish. At 1/16 the two cosines have opposite signs and equal nonzero magnitude, giving absolute error 2 cos(3π/8). The zero grid error misses a genuine difference between the profiles.",
+    "errors": "A claim of exact reconstruction from the grid alone or an assertion that the computed grid error must be erroneous fails to account for sampling.",
+    "guidance": "Show the phase relation on the grid before contrasting it with the value between samples.",
+    "transfer": {
+      "question": "If the code returns frequency 11 in place of 5, does the same eight-point test detect the error? Does the same extra point detect it? Justify both answers.",
+      "answer": "The grid still misses it because the new phase differs from the reference phase by 2πj there. At 1/16 the phase difference is π, so the new value is the negative of the nonzero reference and the extra point detects the error.",
+      "fact": "The frequency difference is now eight rather than the frequency sum. A half-grid shift produces a sign reversal.",
+      "wrong": "Assuming that a frequency above eight must be detected overlooks whole cycles of phase between adjacent grid locations."
+    }
+  },
+  "h62": {
+    "facts": "The initial mass lies in [812,813) g and the final mass in [838,839) g. Added mass is final minus initial.",
+    "inference": "The addition is strictly above 25 g because the initial mass is below 813 g and the final mass at least 838 g. It is strictly below 27 g because the final mass is below 839 g and the initial mass at least 812 g. Both limits can be approached by taking the relevant fractional part close to one and the other zero. Every permitted difference meets the recipe tolerance.",
+    "errors": "The display difference need not equal the actual addition. Closing either limit misstates attainability, and including 27 g could also change the recipe decision.",
+    "guidance": "Translate each displayed value into a mass interval before comparing the difference with the recipe.",
+    "transfer": {
+      "question": "A repeat gives 812 g before the addition and 839 g afterwards. With the same balance and tolerance, can the addition be certified, ruled out as compliant, or neither? Give supporting mass values.",
+      "answer": "Neither. The addition lies in (26,28) g. Moving from 812.5 to 839 g adds a compliant 26.5 g, whereas moving from 812 to 839 g adds exactly 27 g, which fails.",
+      "fact": "Fractional parts on the two readings can shift the actual difference to either side of the strict upper tolerance.",
+      "wrong": "Treating the displayed difference of 27 g as proof of failure ignores the unreported fractional parts."
+    }
+  },
+  "h63": {
+    "facts": "Pale at 36 on warming excludes U = 36 while dark at 39 permits U = 39. Dark at 33 on cooling excludes D = 33 while pale at 30 permits D = 30.",
+    "inference": "The ranges are 36 < U ≤ 39 and 30 ≤ D < 33 in °C. The gap satisfies 3 < U − D ≤ 9 in °C. The lower limit can be approached from above but cannot occur. The upper value occurs at U = 39 and D = 30. A gap of 5 at U = 37 and D = 32 and the attainable 9 show that compliance is undecided.",
+    "errors": "Reversing endpoint inclusion on cooling or assuming a switch occurred exactly at the first recorded changed colour distorts the gap.",
+    "guidance": "Connect each observed state to whether its switch had already occurred, then compare feasible gaps with the specification.",
+    "transfer": {
+      "question": "An additional observation during the same warming sweep shows the patch still pale at 38 °C. Do the data now guarantee a gap strictly greater than 5 °C? Can they guarantee at least 6 °C? Explain.",
+      "answer": "Yes for the strict 5 °C bound because U > 38 and D < 33. No for 6 °C because U = 38.2 and D = 32.8 give a possible gap of 5.4 °C.",
+      "fact": "The new lower limit on U combines with the original strict upper limit on D. The gap is real valued and need not jump to six.",
+      "wrong": "Rounding a strict bound up to the next whole degree imposes an unsupported discrete temperature scale."
+    }
+  },
+  "h64": {
+    "facts": "There are 21 pools, so the median has rank 11. At most 10 can be strictly shallower than 2 m. At least 17 are no deeper than 3 m.",
+    "inference": "The pooled median lies in [2,3] m. All three low southern observations can be below 2 m, giving ten below 2 m in total. A northern pool at 2 m then permits a median of 2 m. Placing the four upper northern pools above 3 m and the seven upper southern ones at 3 m attains 3 m. The records permit but do not require the proposed median.",
+    "errors": "Combining the two lower bins as exactly ten strictly below 2 m ignores possible southern ties. Averaging site medians does not determine the pooled middle observation.",
+    "guidance": "Use the rank of the combined median and identify the records that could supply each endpoint.",
+    "transfer": {
+      "question": "The north survey confirms that all four pools in its upper bin were strictly deeper than 2 m. With all other records unchanged, could the pooled median still be 2 m? What is the revised tight interval?",
+      "answer": "No. Only the seven lower northern pools and three lower southern pools can now be at or below 2 m. The eleventh must be deeper. The interval is (2,3] m because an upper northern depth can be arbitrarily close to 2 m from above and the original configuration attaining 3 m remains possible.",
+      "fact": "The new information removes every possible northern tie at the lower endpoint, leaving only ten depths at or below it.",
+      "wrong": "Counting southern ties as additional observations beyond the three in their lower bin would wrongly retain 2 m."
+    }
   }
 }

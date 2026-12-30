@@ -1,62 +1,62 @@
 {
-  "h55": {
-    "facts": "Without the toll edge the three minima are attained, and each repeated visit would enclose a positive-cost walk.",
-    "inference": "Every optimum uses the gate exactly when 0 < p < 7. A cheapest route cannot contain a cycle, so a cheapest gate user crosses once and costs at least 7 + p + 5. Concatenating the gate-free minima and the crossing gives a valid route at that price. At 7 both types attain 19. Above 7 every optimum avoids the gate.",
-    "errors": "A tie supports existence of an optimum using the gate but defeats necessity. A lower bound alone does not supply the competing route.",
-    "guidance": "Establish the two competing costs by an explicit construction and by removing positive cycles, then compare them.",
+  "h65": {
+    "facts": "The definition allows j = i and makes D nonnegative. Each fitted value is bounded below by all preceding lower limits including its own.",
+    "inference": "For any j ≤ i, yⱼ − ε ≤ xⱼ ≤ xᵢ < yᵢ + ε forces D < 2ε because a maximizing pair exists. Conversely the running maximum of yⱼ − ε through i is ordered and satisfies both limits if D < 2ε. Feasible tolerances have unattained infimum D/2 even when D = 0.",
+    "errors": "Ignoring a strict upper limit produces a false minimum. Bounding only consecutive drops misses cumulative declines.",
+    "guidance": "Use the same prefix inequalities to motivate and verify the witness. Resolve the zero-drop case explicitly or through the general proof.",
     "transfer": {
-      "question": "A second gate from U to V is available in parallel at cost 6. The original gate also costs 6. Which gate, if any, must a cheapest route take?",
-      "answer": "A cheapest route must take one of the gates since either yields cost 18 against 19 without them. Neither particular gate is necessary because one can substitute the other.",
-      "fact": "The two interchangeable crossings both realise the improved cost, and a second crossing on the same route would require a cycle.",
-      "wrong": "Claiming the original gate is still compulsory ignores the equal-cost substitute."
+      "question": "If the fit may also touch every upper limit, does a smallest tolerance exist for observations 8, 5, 2, 6? Give its value and a fit that demonstrates it.",
+      "answer": "Yes. The drop from 8 to 2 forces ε ≥ 3. At ε = 3 the constant fit 5, 5, 5, 5 satisfies all the closed limits.",
+      "fact": "Allowing the upper boundary makes equality possible for the pair imposing the largest decline across the entire prefix.",
+      "wrong": "Using only adjacent differences suggests 1.5 although no ordered fit at that tolerance can span the first and third readings."
     }
   },
-  "h56": {
-    "facts": "Reference time is 3n. Accelerator time is 10 + 8 ceil(n/4), including a full charge for the last batch.",
-    "inference": "The first win is at n = 12, costing 34 versus 36 ms. One and two batches cannot win even when full. The fourth batch raises time to 42 ms, losing at 13 and tying at 14. It wins at 15 and 16. At 17 the fifth batch costs 50 versus 51 ms. Each further batch start improves that margin by 4 ms, and the reference cost increases within each batch. The win persists from 15.",
-    "errors": "A smooth per-query approximation misses reversals at batch boundaries. Strict advantage excludes the tie.",
-    "guidance": "Distinguish the first win from the start of continuous wins and show why later batch starts cannot erase the latter.",
+  "h66": {
+    "facts": "A full group amortises execution to 3 μs per fragment before setup. Nine fragments require two equally costly groups.",
+    "inference": "S takes 5n and V takes 9 + 24 ceil(n/8) in μs. V wins first at 7, remains ahead at 8, loses at 9 through 11 and wins from 12 onward. In the third group range the worst case is n = 17 with V at 81 versus S at 85. Each further group start adds 40 to S and 24 to V.",
+    "errors": "Assuming a durable crossover at seven or charging partial groups by occupancy changes the comparison.",
+    "guidance": "Move from the measured reversal to the timing rule and use the first input in each group range to prove persistence.",
     "transfer": {
-      "question": "If the table is already resident so the loading cost vanishes, what is the first win and the smallest job size from which all larger jobs also win?",
-      "answer": "The first win is at 3 queries, with 8 ms against 9. Five queries lose at 16 against 15. From 6 onward the accelerator always wins. At 9 the next batch starts at 24 against 27 and later starts only improve the margin.",
-      "fact": "With no loading cost the first two batch prices are 8 and 16 ms and each new batch adds 8 while four queries add 12 to the reference.",
-      "wrong": "Removing the loading charge still leaves a cost jump at five queries."
+      "question": "The same 18 fragments can be submitted as one call or two separate calls of nine each. Which routine minimizes total time under each policy, and where does the difference come from?",
+      "answer": "One call favours V at 81 μs against 90 μs. Two calls favour S at 90 μs against 114 μs. Splitting adds one group and one setup to V.",
+      "fact": "Rounding and setup apply independently to each submission. S retains the same total cost.",
+      "wrong": "Charging V for three groups across two calls assumes unused lanes can be shared across calls."
     }
   },
-  "h57": {
-    "facts": "All ten rims were first recorded dark at 4 min and all ten centres at 6 min. The last pale centre image came after the dark rim image for discs 1–4 and before it for discs 5–10.",
-    "inference": "All ten have the same detection order. The rim changed in (0,4] min. Centres changed in (5,6] min on discs 1–4, establishing rim precedence there. Centres changed in (2,6] min on discs 5–10, permitting either order or a tie. No image covers the whole disc.",
-    "errors": "Extending true precedence to all ten, claiming an exact two-minute delay or describing the colour of the unsampled area changes what the images establish.",
-    "guidance": "Keep the common observation separate from what the last pale centre images establish in each group. Retain that distinction through the final edit.",
+  "h67": {
+    "facts": "The old sample is 90% coastal and the new one 20% coastal. The observed overall rates are 85% and 55% respectively.",
+    "inference": "The new coastal rate of 95% exceeds 90% and the new inland rate of 45% exceeds 40%. Equal weighting gives 70% for the new atlas and 65% for the old, a five-point advantage despite a 30-point observed deficit. Different proportions of easier coastal labels reverse the pooled comparison. Different readers limit causal attribution.",
+    "errors": "Treating the observed drop as a within-type decline, swapping denominators or assigning the effect to typography exceeds the evidence.",
+    "guidance": "Attribute both sets of counts, connect composition to the reversal and distinguish a standardized comparison from a forecast.",
     "transfer": {
-      "question": "An overlooked image shows that the centre of disc 7 was still pale at 4 min. What is the new minimum number of discs on which the rim truly changed first, and why?",
-      "answer": "Five. The rim of disc 7 was dark by 4 min while its centre was still pale then. This adds one certain case to discs 1–4, leaving five discs with overlapping possible change times.",
-      "fact": "At the shared sample time a dark state includes that instant as a possible transition time and a pale state excludes it.",
-      "wrong": "Leaving the minimum at four misses the information supplied by opposite states at a common time."
+      "question": "If the publisher instead uses 30% coastal and 70% inland labels for both atlases, could the old atlas regain the lead from that change alone? Quantify the comparison.",
+      "answer": "No. The old weighted rate is 55% and the new rate is 60%. Every common mixture gives the new atlas the same five-point advantage.",
+      "fact": "Both within-type changes are equal, so any common weights summing to one preserve their difference.",
+      "wrong": "Carrying the observed 30-point deficit into a common mixture retains unequal weights from the original samples."
     }
   },
-  "h58": {
-    "facts": "At the middle reading six upstream indicators were on, of which at most two could have an already active downstream partner. All switches occurred after the initial reading and by the final one.",
-    "inference": "First detection was earlier upstream in four to six trials. At least four upstream switches must therefore have occurred first. Four is attainable if both active downstream indicators pair with active upstream ones and the four same-window pairs switch downstream first or together. All eight actual upstream switches could lead with that same pairing if upstream leads within each shared window.",
-    "errors": "Subtracting the counts gives a lower bound only. Six caps the number detected earlier upstream, but equal first detection times permit an earlier actual switch upstream.",
-    "guidance": "Use possible pairings at 3 s to separate discordant observations from the unresolved order within a common sampling interval.",
+  "h68": {
+    "facts": "The largest frame values are 16 mm at 5 s for A and 15 mm at 9 s for B. A has already declined by 9 s and B is still higher at 9 s than at 5 s.",
+    "inference": "The possible peak times are (0,9) s for A and (5,15) s for B. Peaks at 5 and 9 s give the recorded order. Peaks at 8 and 6 s reverse it and both can peak at 7 s. Insert higher values at interior unsampled peaks and join successive points linearly to realize the possibilities. Frame maxima bound actual heights from below.",
+    "errors": "Declaring A peaked four seconds earlier assumes the camera captured both true maxima. Restricting each peak to times after its highest frame discards valid rises and falls.",
+    "guidance": "Keep the observed comparison close to the argument from neighboring frames. Make clear why overlapping windows admit either order under the given shape constraint.",
     "transfer": {
-      "question": "Recovered identifiers show that neither downstream indicator already on at 3 s shared a trial with an upstream indicator on at 3 s. How many trials now had an earlier upstream switch?",
-      "answer": "Exactly six. Those six upstream indicators had downstream partners still off, and the two other trials showed the opposite order at 3 s.",
-      "fact": "Disjoint active sets of sizes six and two account for every trial, so each pair had different states at the middle reading.",
-      "wrong": "Allowing eight upstream leads overlooks the two trials in which the downstream indicator was already on and its partner still off."
+      "question": "A recovered frame at 7 s shows A at 14 mm and B at 12 mm. Does this establish that A peaked before B? Give compatible peak times if the reverse is possible.",
+      "answer": "Yes. A declines from 16 to 14 mm between 5 and 7 s, forcing its maximum before 7 s. B rises from 12 to 15 mm between 7 and 9 s, forcing its maximum after 7 s.",
+      "fact": "The decline of A from 5 to 7 s and the rise of B from 7 to 9 s place the maxima on opposite sides of 7 s.",
+      "wrong": "Assuming that no timing order can ever be inferred from frames overlooks the separate strict bounds supplied by the recovered frame."
     }
   },
-  "h59": {
-    "facts": "L rejected 30 of 1000 overall, with shade-specific rates of 2% and 12%. M rejected 91 of 1000 overall, with rates of 1% and 10%.",
-    "inference": "L lost fewer acceptable pieces in the original trials because its sample was mostly the easier light shade. M rejected a smaller fraction within both shades. Giving the two shades equal weight predicts rejection of 7% for L and 5.5% for M. This comparison concerns acceptable pieces only.",
-    "errors": "The pooled ranking reverses under common weights. The data cannot establish how often either system accepts defective pieces.",
-    "guidance": "Connect each recommendation to its denominator before comparing the systems under the same shade mix.",
+  "h69": {
+    "facts": "The rate limit and the central sample guarantee pressure above 12 kPa throughout (5,9) s and allow exactly 12 kPa at 5 and 9 s. The start and end force pressure at most 12 kPa outside (4,10) s.",
+    "inference": "The minimum is 4 s. A trace that stays at zero through 1 s, rises at 3 kPa/s to 18 kPa at 7 s and falls symmetrically attains it. The maximum is 6 s. Rising at 3 kPa/s through 6 s, holding 18 kPa to 8 s and falling at 3 kPa/s to 14 s attains it. Compliance is possible only at the upper bound and is not assured.",
+    "errors": "Excluding the two instants at 12 kPa does not shorten a six-second interval. The sample alone does not certify compliance.",
+    "guidance": "Use the central reading to bound the shortest excursion and the two zero readings to constrain the longest. Give a feasible trace for each extreme.",
     "transfer": {
-      "question": "If both systems instead receive the same stream with an unknown share of dark pieces, can either system still be preferred for retaining acceptable pieces under the stated assumption?",
-      "answer": "Yes. M has a lower rejection fraction for both shades, so any common weighting favours M, even a stream of just one shade.",
-      "fact": "The advantage of M is one percentage point on light pieces and two on dark pieces. A common weighted average of these differences remains positive.",
-      "wrong": "Requiring the exact shade mix to determine the direction ignores the shared ranking within both categories."
+      "question": "A separate instrument now confirms exactly 12 kPa at 5 s. Is the original duration requirement still achievable? Explain the strongest resulting upper bound with a possible trace.",
+      "answer": "Yes. Six seconds remains attainable. Rise at 3 kPa/s to 13.5 kPa at 4.5 s, fall at that rate to 12 kPa at 5 s, rise at that rate to 18 kPa at 7 s, hold to 8 s and then fall at that rate to zero at 14 s. The two open intervals (4,5) and (5,10) s have total length 6 s.",
+      "fact": "An isolated touch at the reference level removes only one instant from the longest possible excursion. Both endpoint constraints still apply.",
+      "wrong": "Counting only the final uninterrupted excursion confuses total time above the threshold with a single continuous interval."
     }
   }
 }

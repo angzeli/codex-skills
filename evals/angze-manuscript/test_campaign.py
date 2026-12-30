@@ -246,6 +246,33 @@ class Campaign(unittest.TestCase):
         result = summarise(self.root, [case], self.keys, 42)["cases"]["h25"]["treatment"]
         self.assertEqual((result["level"], result["transfer"]), (0, "pass"))
 
+    def test_endpoint_preference_does_not_restore_missing_reader_support(self):
+        case = self.cases["h52"]
+        labels, tokens = labels_for(42, case["id"])
+        for label, arm in labels.items():
+            text = "The first gauge reached the mark. The second finished above it."
+            save(self.root / "raw/h52" / arm / "1/record.json", record(text))
+            supported = arm == "baseline"
+            save(self.root / "judgements/reader" / (tokens[label] + ".json"),
+                 dict(kind="simulation", quote=text if supported else "The second finished above it."))
+            save(self.root / "judgements/fidelity" / (tokens[label] + ".json"),
+                 grade(level=3, transfer=supported))
+        choice = next(label for label, arm in labels.items() if arm == "treatment")
+        save(self.root / "judgements/comparison" / (tokens["pair"] + ".json"),
+             dict(kind="simulation", choice=choice))
+        row = summarise(self.root, [case], self.keys, 42)["cases"]["h52"]
+        self.assertEqual((row["preference"], row["treatment"]["level"]), ("win", 3))
+        self.assertEqual(row["treatment"]["transfer"], "fail")
+        self.assertTrue(row["regression"])
+
+    def test_reader_credit_cannot_rescue_an_invented_peak_time(self):
+        output = record("The first crossing was earlier. The maximum reached 20 at 16 s.")
+        reader = dict(kind="simulation", quote="The first crossing was earlier.")
+        judgement = grade(level=0, hard=["The last reading cannot date the peak."])
+        result = score([output], judgement, reader, True)
+        self.assertEqual((result["level"], result["transfer"]), (0, "pass"))
+        self.assertEqual(result["hard"], judgement["hard"])
+
     def test_heading_only_round_can_exceed_the_whole_file_budget(self):
         case = self.cases["h20"]
         original = "## Spring test"

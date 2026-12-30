@@ -57,6 +57,14 @@ Check both ends of the first-attainment interval for each signal. For `h47`, con
 
 Use `e3`, `e4`, `h7`, `h42` and `h43` as controls for discrete observations, detection and calibrated timing. Reserve independent evidence across the four genres before inspecting results. On revision, check whether the text distinguishes a first crossing on either side of a low snapshot from one at that instant. In the short paper count the caption and headings against the same limit as the body.
 
+### Endpoints in paired measurements
+
+Repeat `h52` in both catalogue settings with the 105-word limit, original question and key. Check whether a reader can quote one short passage giving the measured endpoints and their different implications. A continuous quantity can pause. Equality at the last reading permits first attainment then, whereas a strictly higher value forces earlier attainment when the quantity started below the target. Check both sites again under the changed assumption. Preserve the independent support decision even when the reader answers correctly.
+
+Seek Level 5 with supported transfer, record preference separately and retain the earlier grade. Check `h47`, `h48` and `h53` for reversible motion, recorded maxima and rate limits. Repeat the three `e3` rounds in both settings to check sequence revisions. Test independently reserved families once after freezing.
+
+For `h48` inspect the verb used with the last maximum. The record establishes a displayed value at the check. It cannot date the peak. Keep a hard failure even if the inferred order, reader answer and preference are all favourable.
+
 ## Separate readers, graders and preferences
 
 The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.
