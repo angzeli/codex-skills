@@ -24,6 +24,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Validated
 
+- Replayed the [complete English manuscript suite](docs/evaluations/angze-manuscript-v0.1.0.md#full-english-replay). The skill had zero hard writing failures in 19 CLI pairs and 12 separately assessed manual pairs. One routing reply exceeded scope and one transfer answer overstated a detection limit.
 - In the [manuscript follow-up](docs/evaluations/angze-manuscript-v0.1.0.md#follow-up), the revised skill passed both previous scope failures and recovered Level 5 on the weighting case. Five of seven fresh pairs completed with no treatment hard failures. The CLI blocked the other two treatments.
 - Ran the [angze-manuscript v0.1.0 pilot](docs/evaluations/angze-manuscript-v0.1.0.md) and a frozen evaluation. The frozen treatment failed scope in 2/20 development cases. All four reserved pairs passed fidelity in both arms. Model judgements provide no human preference estimate.
 - Historical original 25-case execution: 21/25 under the earlier override expectations.

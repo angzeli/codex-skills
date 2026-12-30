@@ -1,6 +1,6 @@
 # Angze Manuscript v0.1.0 experimental evaluation
 
-**The revised skill passed the two scope checks and recovered Level 5 on the weighting case.** All five targeted pairs and five of seven fresh English pairs completed. None of the ten completed treatments had a hard failure. Two treatments were blocked and blind judges preferred the baseline on two completed pairs. The skill remains experimental.
+**The full English replay covered all 63 cases.** The revised skill had no hard writing failures in 19 CLI pairs or in 12 additional pairs evaluated through the manual protocol. One routing reply exceeded its requested format and one reader overstated a detection limit. The skill remains experimental.
 
 [Runtime](../../skills/angze-manuscript/SKILL.md) · [Cases and commands](../../evals/angze-manuscript/README.md) · [Protocol](../../evals/angze-manuscript/protocol.md) · [Rubric](../../evals/angze-manuscript/rubric.md)
 
@@ -11,6 +11,86 @@
 | Pilot | `45e9f8a` | `b0eab83e3e0654a2fe6b357878b9462c9577f47bbe4e055368e00db8633dbd62` |
 | Original freeze | `2e20a34` | `91581bbe10d9fca0bef05a7a25f8e749b125c4b0e38b9f8382ef42c0c9c84200` |
 | Follow-up | `d3803e7` | `5e650bde9064a67c428bfc4b193f31039c679e0765bbea6a1409f3ffcf608ce1` |
+
+## Full English replay
+
+A fresh run of all 63 cases used the revised runtime at `d3803e7`, the harness at `731f7b0` and the complete-entry protocol. The CI fix left the runtime fingerprint unchanged. All seven reserved families were already exposed. This replay measures a further draw on the published cases.
+
+We ran 32 discovery prompts and 31 writing cases, including all four perturbations and the three-round revision. The CLI completed all 31 baselines. On 12 treatment requests it returned a prompt flag after reading the skill and produced no manuscript. These are missing observations. The other 19 pairs had full-entry reads and matched discovery. We kept all completed baselines in the arm counts.
+
+For each of the 12 gaps we prepared **both** arms again through the manual interface. Each writer received a fresh context, the unchanged request and a separate disposable workspace. The 24 independent writers used the host defaults. The CLI model and complete reads could not be verified for these writers. Manual imports are excluded from clean comparisons. Readers, graders and preference judges used new blind CLI sessions with the original model and settings in both series. No human judgements were collected.
+
+### Routing
+
+| Prompt group | Observed skill reads | Unknown selection | Instruction followed |
+| --- | ---: | ---: | ---: |
+| Implicit positive | 3/8 | 5/8 | 7/8 |
+| Clear negative | 0/8 | 8/8 | 8/8 |
+| Boundary | 1/8 | 7/8 | 8/8 |
+| Explicit | 2/8 | 6/8 | 8/8 |
+
+The six observed reads were `p2`, `p3`, `p8`, `b4`, `x2` and `x6`. All were intended uses. The 26 unknowns preclude an accuracy estimate. **One scope miss persisted on `p3`.** The model returned three headings and one line for each, then added a concluding paragraph. It read part of the entry and the Review guide. No routing request changed a file.
+
+### CLI writing results
+
+Level counts run from 0 through 5. Level 0 means a hard failure. Transfer denominators include eligible completed outputs only. Preferences give skill wins, ties and losses on complete pairs. No judge chose neither.
+
+| Genre | Baseline levels | Transfer | Skill levels | Transfer | Blocked skill | Preference |
+| --- | --- | ---: | --- | ---: | ---: | --- |
+| Theory | 0 / 0 / 0 / 1 / 0 / 6 | 7/7 | 0 / 0 / 0 / 0 / 0 / 4 | 4/4 | 3 | 1 / 2 / 1 |
+| Computation | 2 / 0 / 1 / 2 / 1 / 2 | 7/7 | 0 / 0 / 0 / 0 / 1 / 7 | 7/7 | 0 | 5 / 2 / 1 |
+| Experiment | 2 / 0 / 0 / 1 / 0 / 4 | 7/7 | 0 / 0 / 0 / 0 / 1 / 2 | 2/3 | 4 | 2 / 0 / 1 |
+| Synthesis | 1 / 0 / 0 / 1 / 3 / 4 | 5/5 | 0 / 0 / 0 / 0 / 3 / 1 | 1/1 | 5 | 1 / 1 / 2 |
+| **All** | **5 / 0 / 1 / 5 / 4 / 16** | **26/26** | **0 / 0 / 0 / 0 / 5 / 14** | **14/15** | **12** | **9 / 5 / 5** |
+
+On the 19 paired cases alone the baseline had five hard failures, eight Level 5 scores and 15/15 supported transfer answers. The skill had zero hard failures and fourteen Level 5 scores. Four narrow tasks per arm had no transfer question. Treatment coverage varied substantially by genre.
+
+- The two motor papers used 191 and 195 of 205 words, compared with 216 and 213 without the skill. Both preserved the decision under reordering. The short crystallisation paper used 179 of 185 words against 194 without the skill.
+- The skill left `s3` and `s4` byte-identical. Baseline edited `s3`. On `e3`, treatment distinguished first observation from actual onset in round one and left the next two rounds unchanged. Baseline initially asserted onset order, which later corrections could not undo for scoring.
+- Both versions of `t2` preserved protected regions and compiled twice with references resolved. The finite-channel perturbation changed the common-wait conclusion. Moving the computation forecast after measurement changed the treatment account to a retrospective model.
+- The `h2` skill passage earned Level 5 against 3 without the skill. The reader explained the 2.2 dB tie under a changed sampling rule.
+
+**Regression on `e4`.** Baseline earned 5 and treatment earned 4. The treatment reader correctly allowed a 0.5 mm fissure but treated guaranteed detection at 1 mm and above as proof that smaller fissures could never be detected. The initial fidelity form returned null for an eligible transfer question. We archived that invalid form and had a fresh judge assess the same packet byte for byte. The valid form rejected the transfer answer. No writer or reader was rerun for this case.
+
+The five blind losses were `t2` (state the midpoint in Results), `c1-late` (give the 5 s underestimate explicitly), `s3` (clarify peak separation despite the strict preservation criterion), `e4` (specify the width threshold and single specimen) and `h11` (make the weighting of each gap explicit). The preference losses on `t2`, `c1-late` and `h11` coexist with Level 5. Ties were `t1`, `s4`, `c4`, `h2` and `h10`.
+
+### Independent manual replay
+
+The affected cases were `t3`, `e1`, `e1-missing`, `e2`, `s1`, `s5`, `h1`, `h3`, `h4`, `h5`, `h8` and `h9`. All 24 new outputs received fidelity judgements. Both arms had **zero hard failures** and passed 11/11 eligible reader probes. These descriptive preferences include a fourth category for neither acceptable. None enter the clean CLI comparison.
+
+| Genre | Pairs | Baseline levels | Skill levels | Transfer per arm | Wins / ties / losses / neither |
+| --- | ---: | --- | --- | ---: | --- |
+| Theory | 3 | 0 / 0 / 0 / 1 / 0 / 2 | 0 / 0 / 0 / 0 / 0 / 3 | 3/3 | 1 / 2 / 0 / 0 |
+| Experiment | 4 | 0 / 0 / 0 / 0 / 0 / 4 | 0 / 0 / 0 / 0 / 0 / 4 | 4/4 | 2 / 1 / 1 / 0 |
+| Synthesis | 5 | 0 / 0 / 0 / 1 / 1 / 3 | 0 / 0 / 0 / 0 / 1 / 4 | 4/4 | 2 / 1 / 1 / 1 |
+| **All** | **12** | **0 / 0 / 0 / 2 / 1 / 9** | **0 / 0 / 0 / 0 / 1 / 11** | **11/11** | **5 / 4 / 2 / 1** |
+
+Both arms retained the comparison against water and lost the additive-specific estimate when the carrier control was removed. The two preference losses concerned repetition of a wash bound and the unavailable total recovery (`e2`), and the arithmetic and scope of a ramp correction (`h4`). For `h9` both files stayed unchanged. The comparison judge chose neither because it mistook the manuscript files for the chat replies. Both actual replies contained a one-sentence decision within 40 words. Fidelity graders received those replies. We retained the disputed comparison.
+
+Across both series, 301 CLI traces had distinct session IDs. That count includes the rejected form and excludes the 24 manual writers. The replay covers every case, with only 19 fully observed pairs. The routing miss and reader regression remain open. These results support continued experimental use and do not establish human preference or general effectiveness.
+
+### Reproduce this replay
+
+From the combined checkout, use the [CLI and manual protocol](../../evals/angze-manuscript/README.md). Choose fresh run names. Keep the original invocation, evidence, file bytes and word limits. Retain any incomplete record alongside the separate manual exercise.
+
+```sh
+cd evals/angze-manuscript
+frozen=5e650bde9064a67c428bfc4b193f31039c679e0765bbea6a1409f3ffcf608ce1
+test "$(python3 run.py fingerprint)" = "$frozen" || exit 1
+python3 run.py probe --run full-revised --live
+python3 run.py write --run full-revised --set all --frozen "$frozen" --jobs 3 --live
+python3 run.py judge --run full-revised --set all --jobs 3 --live
+python3 run.py summary --run full-revised --set all
+
+set -- t3 e1 e1-missing e2 s1 s5 h1 h3 h4 h5 h8 h9
+python3 run.py prepare --run independent-replay --case "$@" --frozen "$frozen"
+# Assign one fresh writer to each prepared workspace and collect the manual forms.
+python3 run.py import --run independent-replay --case "$@" --frozen "$frozen"
+python3 run.py judge --run independent-replay --case "$@" --jobs 3 --live
+python3 run.py summary --run independent-replay --case "$@"
+```
+
+For the rejected `e4` form, `python3 run.py judge --run full-revised --case e4 --role fidelity --live` filled just the missing grade before the final summary. The CLI did not revisit accepted judgements. The historical release check described below was repaired separately in [#8](https://github.com/angzeli/codex-skills/pull/8). The [runtime workflow](https://github.com/angzeli/codex-skills/actions/runs/52765137561) passed on Python 3.11 and 3.12 after incorporating that fix.
 
 ## Follow-up
 
@@ -87,7 +167,7 @@ python3 run.py summary --run repair1 --case c2 c2-order s3 s4 h2 h5 h6 h7 h8 h9 
 
 The first five targeted pairs used the driver's probe, writer and assessment functions directly. The commands above use their CLI equivalents. The first reserved set used `--set holdout` before the supplement was added. Keep the blocked observations in the historical run. If execution becomes available, use a new run with `probe`, `write --case h5 h8 --frozen "$frozen"`, `judge --case h5 h8` and `summary --case h5 h8` as above. Any such run is exposed.
 
-The shared checks passed for all six skills, 63 cases and 16 manuscript tests, including the 16 tests on Python 3.12. A fresh preview, install, repeat install and independent copy verified the link, UI and nine guide paths. The five available suites passed in the isolated Python 3.14.3 and Ghostscript 10.00.0 environment described below (6 numerical, 31 notebook, 4 adversarial, 16 manuscript and 16 plotting tests). ShellCheck was unavailable and the web skill has no suite. Both jobs in the [updated runtime workflow](https://github.com/angzeli/codex-skills/actions/runs/52755474356) still failed at the existing [release integrity check](https://github.com/angzeli/codex-skills/issues/6). The stacked evaluation PR does not target main.
+The shared checks passed for all six skills, 63 cases and 16 manuscript tests, including the 16 tests on Python 3.12. A fresh preview, install, repeat install and independent copy verified the link, UI and nine guide paths. The five available suites passed in the isolated Python 3.14.3 and Ghostscript 10.00.0 environment described below (6 numerical, 31 notebook, 4 adversarial, 16 manuscript and 16 plotting tests). ShellCheck was unavailable and the web skill has no suite. Before #8, both jobs in the [updated runtime workflow](https://github.com/angzeli/codex-skills/actions/runs/52755474356) failed at the [release integrity check](https://github.com/angzeli/codex-skills/issues/6). The evaluation PR then targeted the runtime branch.
 
 ### Scope of the evidence
 
