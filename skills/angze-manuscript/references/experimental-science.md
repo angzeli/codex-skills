@@ -28,9 +28,9 @@ For values below a detection limit of 0.4 mg/L, preserve the censoring and any s
 
 Ask whether the records would look the same if the events began in the opposite order. Consider hourly checks of two streams. On each of five visits lasting several hours, staff recorded the same sequence. To report the observations, keep the common pattern in view.
 
-> On all five visits we first saw turbidity in the northern stream. Both streams ran clear at noon. At one only the northern stream was turbid. At two both were.
+> Both streams ran clear at noon. At one we saw turbidity only in the north. At two we saw it in both streams. This pattern held on all five visits.
 
-The first sentence carries the scope. An equally direct version starts “On each visit both streams ran clear at noon” and lets the next two observations show the contrast. If a reviewer asks for a transit time, keep the measured sequence intact. An hour between positive checks cannot establish an hour of travel.
+The last sentence tells us how often the whole pattern occurred. Keep it when revising. Moving “on all five visits” into the first sentence alone could restrict it to the noon observation. A later request for a detail already present needs no further rewrite. If the author originally led with “The northern stream turned turbid first”, preserve the emphasis by opening with “We first observed turbidity in the northern stream.” If a reviewer asks for a transit time, keep the measured sequence intact. An hour between positive checks cannot establish an hour of travel.
 
 If the paper asks which stream turned turbid first, answer that question too. Either order remains possible.
 
