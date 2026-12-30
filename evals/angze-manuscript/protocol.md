@@ -49,7 +49,7 @@ Repeat `h47` and `h48` with and without catalogue descriptions. Keep the origina
 
 Check both ends of the first-attainment interval for each signal. For `h47`, continuity puts first attainment after power-on and strictly before minutes four and nine respectively. The low outer reading at minute four rules out that instant but leaves an earlier excursion possible. For `h48`, return torque first reached the target after the start and before 12 s, possibly before 6 s. The running maximum confines the drive crossing to strictly between 12 and 16 s. Inspect the actual wording and mode of recording. A missing bound can cost preference even with supported transfer. Retain both grades and the judge’s requested repairs.
 
-Use `e3`, `e4`, `h7`, `h42` and `h43` as controls for discrete observations, detection and calibrated timing. Reserve independent evidence across the four genres before inspecting results.
+Use `e3`, `e4`, `h7`, `h42` and `h43` as controls for discrete observations, detection and calibrated timing. Reserve independent evidence across the four genres before inspecting results. On revision, check whether the text distinguishes a first crossing on either side of a low snapshot from one at that instant. In the short paper count the caption and headings against the same limit as the body.
 
 ## Separate readers, graders and preferences
 

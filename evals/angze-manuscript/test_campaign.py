@@ -211,6 +211,15 @@ class Campaign(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_judgement("fidelity", grade(level=0), {"outputs": ["text"], "reader": True})
 
+    def test_caption_counts_toward_short_paper_limit(self):
+        case = self.cases["h7"]
+        body = "word " * (case["budget"] - 1)
+        sample = record("# Title\n" + body + "\n**Figure 1.** Paired times.")
+        save(self.root / "raw/h7/treatment/1/record.json", sample)
+        row = summarise(self.root, [case], self.keys, 5)["cases"]["h7"]
+        self.assertEqual(row["treatment"]["level"], 0)
+        self.assertIn("189 words over a limit of 185", row["treatment"]["hard"][0])
+
     def test_transfer_cannot_fill_a_missing_weighting_argument(self):
         case = self.cases["h2"]
         self.assertEqual(case["split"], "development")
