@@ -1326,5 +1326,70 @@
       "Second review. We recovered the settings used on all six discs. The detector issued its first alert on the second consecutive dark frame for the rim and on the fifth for the centre. A reviewer proposes a two-second physical delay. Explain how the settings map the alerts to first dark frames, derive the tight time windows and state the possible physical lead, including its endpoints.",
       "Final review. Tighten to at most 80 words without losing the explanation of the timing discrepancy. Keep the sample size, sampling interval, both settings, alert and first dark frame times, physical change windows and bounds on the lead."
     ]
+  },
+  {
+    "id": "h85",
+    "family": "h85",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 155,
+    "task": "Write a lemma and proof giving a necessary and sufficient test for continuous coverage by a kit of spacers. Express the test using the sorted lengths and their partial sums. If coverage fails, identify the smallest missing integer.",
+    "source": "A kit contains n ≥ 1 spacers of positive integer lengths a₁ ≤ ⋯ ≤ aₙ. A stack uses any subset of the kit, including the empty subset. Each physical spacer can be used at most once. Let S₀ = 0 and Sᵢ = a₁ + ⋯ + aᵢ. Coverage is continuous if every integer height from 0 through Sₙ is attainable.",
+    "scope": "Allow repeated lengths. Establish which heights can be built before the first failure and why later spacers cannot repair the first gap.",
+    "protected": "Keep aᵢ and Sᵢ and the definition of continuous coverage."
+  },
+  {
+    "id": "h86",
+    "family": "h86",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 155,
+    "task": "Write a numerical methods paragraph diagnosing a failed conservation check and deriving a corrected update. Give the original and corrected numerical outcomes and the full range of step sizes that prevents either cell from leaving the initial concentration range for arbitrary input concentrations.",
+    "source": "A closed grid contains two well mixed cells with fixed volumes 1 L and 3 L. Their initial concentrations x and y are 8 and 0 mg/L. The code forms d = x − y from the old state and sets x′ = x − kd and y′ = y + kd simultaneously, with k = 1/4. The intended exchange moves k times the first cell volume times d in milligrams from the first cell to the second. A negative amount denotes reverse transfer.",
+    "scope": "Leave the first cell update unchanged. Distinguish the conserved physical quantity from the unweighted sum. Treat k as a real dimensionless parameter when deriving the bound.",
+    "protected": "Keep x, y, d and k with their stated meanings. Report amounts in mg and concentrations in mg/L."
+  },
+  {
+    "id": "h87",
+    "family": "h87",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 145,
+    "task": "Write a Results paragraph estimating how much a coating changes the measured pull force. Explain why the observation order matters, quantify the drift compatible with the readings and state what this run can establish about repeatability across specimens.",
+    "source": "The same pull gauge measured a bare coupon B and a coated coupon C in four equally spaced slots numbered 0 to 3. In order, the readings were B 12 N, C 17 N, C 18 N and B 15 N. The gauge adds an unknown offset plus a constant drift per slot, identical for both coupons. Each coupon has a fixed true pull force and the readings are exact under this model. There is only one coupon per condition.",
+    "scope": "Compare the coupons under the stated model. Explain why the first adjacent comparison alone would be misleading. Separate the observed contrast from any causal claim about coating.",
+    "protected": "Retain the B and C labels, reading order and units."
+  },
+  {
+    "id": "h88",
+    "family": "h88",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 140,
+    "task": "Write a short review paragraph deciding whether two reports agree on the extent of erosion. Put both measurements on a common scale, then assess a claim that the erosion rate was constant throughout the test.",
+    "source": "Report [D] follows circular wax discs during a 6 h wash and gives a diameter decrease from 20 to 16 mm. Report [M] weighs the same discs and reports a 36% loss of initial mass after 6 h. All discs have identical dimensions at each endpoint. The discs remain circular, with constant thickness and density. Neither report contains intermediate measurements.",
+    "scope": "Use only the stated geometry and endpoint data. Quantify the mean inward speed of the edge over the wash and explain whether the two reports provide independent replication across specimens.",
+    "protected": "Keep [D] and [M] attached to their respective observations. Use mm and h."
+  },
+  {
+    "id": "h89",
+    "family": "h89",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 160,
+    "task": "Write a Results paragraph reconstructing the order of two impacts from acoustic arrival measurements. Give the possible time range for each impact, the tight range for their signed separation and the reason these ranges support your conclusion.",
+    "source": "Two impacts A and B each launch a pulse down a separate straight rod to a receiver. The pulse from A travels 12 m and arrives at 12 ms after a common trigger. The pulse from B travels 16 m and arrives at 15 ms after that trigger. In this run both rods have exactly the same propagation speed v, known only to lie between 2 and 4 m/ms inclusive. Travel time equals path length divided by v. The receivers share a clock and add no delay.",
+    "scope": "Use t_B − t_A for the separation of the impact times. Treat the lengths and arrival readings as exact. Explain whether overlap of the individual time ranges permits a reversal.",
+    "protected": "Retain A, B and v. Express all times in ms relative to the trigger and distinguish arrivals from impacts."
   }
 ]

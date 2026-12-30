@@ -1,62 +1,62 @@
 {
-  "h85": {
-    "facts": "The empty stack supplies zero. Using spacer i once shifts every previously attainable height up by aᵢ.",
-    "inference": "Coverage holds exactly when aᵢ ≤ Sᵢ₋₁ + 1 at every index. Starting with zero, the old and shifted integer intervals meet or are adjacent under this condition and cover through Sᵢ. At the first failure k all heights through Sₖ₋₁ occur, earlier spacers cannot exceed that sum and any later choice including k or beyond already exceeds Sₖ₋₁ + 1. That integer is the first gap.",
-    "errors": "Strict inequality would exclude adjacent intervals. A gap in a prefix needs an argument about all remaining pieces.",
-    "guidance": "Use the same prefix invariant to prove the test and locate the first failure.",
+  "h80": {
+    "facts": "P can read four fresh cells per pass. Q can read six on its first pass and at most four fresh cells on each subsequent pass.",
+    "inference": "P needs ceil(n/4) passes. Q needs max(1,ceil((n−2)/4)). The capacities are attained by advancing along the strip and trimming the final block as needed. For 13 cells P needs four and Q needs three.",
+    "errors": "Counting six fresh cells every time, overlooking the one-pass floor or giving only capacity bounds.",
+    "guidance": "Require necessity and an attainable placement for each scanner. Equivalent piecewise formulas are valid.",
     "transfer": {
-      "question": "A supplier now delivers two copies of each listed spacer length, even if a length is listed more than once. What is the revised test in terms of the original Sᵢ, and what is the first missing height for the list 1, 3, 10?",
-      "answer": "Require aᵢ ≤ 2Sᵢ₋₁ + 1 for every i. The second copy passes whenever the first does, since the prefix sum has grown. Two ones and two threes cover through 8, so 9 is the first gap.",
-      "fact": "The first copy follows a prefix of doubled total length. The second follows an even larger prefix.",
-      "wrong": "Doubling the current length as well as the prefix treats two independent spacers as inseparable."
+      "question": "If the pass limit is three for each scanner, what is the longest strip each can cover and which can complete a 14-cell strip?",
+      "answer": "P covers at most 12 cells. Q covers 14 by reading six and then adding four twice. Only Q can complete the strip.",
+      "fact": "P has three blocks of four available. Q has an initial six and loses two positions to overlap on each later pass.",
+      "wrong": "Both top out at 12 because both add four cells per pass."
     }
   },
-  "h86": {
-    "facts": "The original step gives 6 and 2 mg/L. Although the concentration sum stays at 8 mg/L, total mass x + 3y in mg rises from 8 to 12.",
-    "inference": "The transfer is 2 mg. Divide by the receiving volume to obtain y′ = y + kd/3. This gives 6 and 2/3 mg/L and preserves 8 mg. The two updates mix old values with fractions k and k/3, respectively. Both are convex for 0 ≤ k ≤ 1. The first cell leaves the interval for any other k when x differs from y.",
-    "errors": "Preserving the concentration sum does not conserve mass. No overshoot of the original interval does not require that the cells preserve their order.",
-    "guidance": "Connect the observed mass gain to the receiving volume and justify both endpoints and necessity of the bound.",
+  "h81": {
+    "facts": "The tiled run used 7 GiB with error 0.010. The spectral run used 9 GiB with error 0.006. Both the inclusive 8 GiB cap and strict error threshold apply.",
+    "inference": "Neither qualifies. Tiling meets the memory cap but reaches the excluded error boundary. The spectral run passes the error test and exceeds the cap.",
+    "errors": "Treating equality as acceptable for error or trading one requirement against the other.",
+    "guidance": "Check the link between each measurement and the corresponding decision. No runtime ranking follows.",
     "transfer": {
-      "question": "The first and second cell volumes become 4 L and 2 L respectively. Under the same intended exchange rule, what is the largest k keeping both concentrations within the initial range for every input? Give the corrected outcome from 8 and 0 mg/L at that k.",
-      "answer": "The receiving fraction is now 2k, so k cannot exceed 1/2. At that limit the 16 mg transfer leaves 4 and 8 mg/L. Both concentrations stay in range and total mass remains 32 mg.",
-      "fact": "The receiving fraction is k times the ratio of donor reference volume to second cell volume, while the first fraction stays k.",
-      "wrong": "Keeping the old upper bound of 1 permits the second cell to overshoot."
+      "question": "If only the memory cap changes to 9 GiB inclusive, how does the archive decision change for each run, and why?",
+      "answer": "The tiled run remains excluded because its error equals 0.010. The spectral run now qualifies because its 9 GiB peak is allowed and its error is 0.006.",
+      "fact": "Tiling still fails the strict error test. Spectral was blocked solely by its 9 GiB memory use and meets the error test.",
+      "wrong": "Both runs now qualify because both fit in memory."
     }
   },
-  "h87": {
-    "facts": "The first pair differs by 5 N. Both B readings span three slots and rise by 3 N, while C rises by 1 N in one slot.",
-    "inference": "The drift is +1 N per slot. Mean slot is 1.5 in both groups, so common offset and linear drift cancel in the mean contrast. C averages 17.5 N and B 13.5 N, giving C minus B of 4 N. The first comparison includes an extra 1 N. The contrast belongs to these coupons and cannot isolate the coating from coupon differences or establish between-specimen repeatability.",
-    "errors": "A repeated reading on the same coupon supplies no independent coupon. Absolute true forces cannot be recovered from the unknown offset.",
-    "guidance": "Make the cancellation concrete through equal mean times or two oppositely biased adjacent contrasts.",
+  "h82": {
+    "facts": "North [4] used 60 inspected out of 100 installed. Canal [9] used all 120 installed. The headline fractions were 80% and 55% respectively.",
+    "inference": "North recovered 48 of 100 installed and Canal recovered 66 of 120. The installed-base rate is seven percentage points higher at Canal despite the headline ordering.",
+    "errors": "Applying 80% to 100, excluding inaccessible tiles from the common denominator or inferring a site effect.",
+    "guidance": "Allow equivalent arithmetic that makes the different bases and the reversal visible. Keep citations attached to the correct sites.",
     "transfer": {
-      "question": "A repeat uses order B, B, C, C in slots 0 to 3 and reads 12, 13, 18 and 19 N. Under the same common linear drift model, does the difference of condition means recover the true contrast directly? What corrected contrast follows?",
-      "answer": "The mean difference is 6 N. C is measured two slots later on average, and both within-coupon increments show +1 N per slot. Removing 2 N gives C minus B of 4 N.",
-      "fact": "Cancellation depends on equal mean observation times. With different mean times the common slope can still be estimated from repeated readings.",
-      "wrong": "Equal counts alone do not cancel drift, and the reordered run still provides information on the slope."
+      "question": "A registry pools the two sites and weights every installed tile equally. What recovery fraction should it report, and how much does each site contribute to the numerator?",
+      "answer": "North contributes 48 recovered tiles and Canal 66. Together the sites recovered 114 of 220 installed tiles, about 51.8%.",
+      "fact": "North contributes 80% of 60, Canal 55% of 120, and the installed totals are 100 and 120.",
+      "wrong": "The pooled rate is 67.5%, the mean of the two headline percentages."
     }
   },
-  "h88": {
-    "facts": "[D] gives a diameter ratio of 0.8. [M] gives a remaining mass fraction of 0.64 for the same specimens.",
-    "inference": "Mass scales as diameter squared at fixed density and thickness. The squared ratio is 0.64, exactly the 36% loss reported. Radius falls from 10 to 8 mm in 6 h, giving an average inward edge speed of 1/3 mm/h. Endpoints cannot establish a constant rate. Two measurement methods on the same discs do not supply independent specimen replication.",
-    "errors": "Using the diameter change as the edge displacement doubles the speed. Percent changes in length and mass need not coincide.",
-    "guidance": "Explain geometric scaling before interpreting numerical agreement. Distinguish an interval average from the unknown evolution within it.",
+  "h83": {
+    "facts": "L gained 18 mg with a 5 mg blank. R gained 16 mg with a 1 mg blank. Each sampled the same volume once.",
+    "inference": "Corrected gains were 13 mg for L and 15 mg for R. The raw ordering reverses, with R ahead by 2 mg for this pair only.",
+    "errors": "Using a pooled blank, comparing raw gains alone or inferring a reproducible advantage.",
+    "guidance": "Require the matched subtractions to be recoverable and distinguish a single observed contrast from repeatability.",
     "transfer": {
-      "question": "A new batch retains circular shape and constant density but ends at 90% of its original thickness. Diameter again falls from 20 to 16 mm. Would a 36% mass loss still agree exactly? Quantify the predicted loss and discrepancy.",
-      "answer": "The expected remaining fraction is 0.9 × 0.8² = 0.576. The predicted loss is 42.4%, exceeding the reported 36% by 6.4 percentage points. Exact agreement fails.",
-      "fact": "The volume ratio now includes both the area ratio and the thickness ratio.",
-      "wrong": "Adding losses of 10% and 36% ignores the smaller area over which the thickness change acts."
+      "question": "Suppose a transcription check revises only the L blank to 3 mg. Which collector now has the greater corrected gain, and by how much?",
+      "answer": "Neither. L now gives 18 minus 3, or 15 mg, and R still gives 16 minus 1, or 15 mg. The difference is zero.",
+      "fact": "The new L blank must be paired with the 18 mg gross gain. R retains its 16 mg gross gain and 1 mg blank.",
+      "wrong": "L now leads by 2 mg because its gross gain is larger."
     }
   },
-  "h89": {
-    "facts": "Arrivals are separated by 3 ms. The impact times are t_A = 12 − 12/v and t_B = 15 − 16/v in ms, giving individual ranges [6, 9] and [7, 11] ms.",
-    "inference": "For a single shared v, t_B − t_A = 3 − 4/v ranges from 1 to 2 ms inclusive, attained at 2 and 4 m/ms respectively. A always strikes first. Overlap of the separate ranges does not allow pairing values that require different speeds.",
-    "errors": "The 3 ms arrival gap is not the impact gap. Subtracting independent extrema would allow incompatible speeds.",
-    "guidance": "Explain how the extra travel distance changes the gap for a common speed and show why the bounds are sharp.",
+  "h84": {
+    "facts": "The sole image, taken after cycle ten, shows a crack at the outer edge.",
+    "inference": "The crack was present when imaged. Its time of formation is unknown.",
+    "errors": "Claiming onset during cycle ten or assigning the crack to bending.",
+    "guidance": "The sentence should locate the crack and distinguish observation time from onset.",
     "transfer": {
-      "question": "In a second run the distances and arrival readings are unchanged, but the two rods may have different speeds, each anywhere in [2, 4] m/ms independently. What is the tight range of t_B − t_A? Can the impact order reverse? Exhibit speeds for both extremes.",
-      "answer": "The range is [−2, 5] ms. With v_A = 4 and v_B = 2 m/ms the impacts occur at 9 and 7 ms, so B strikes first. With v_A = 2 and v_B = 4 m/ms they occur at 6 and 11 ms, so A strikes first.",
-      "fact": "Independent speeds allow the opposite endpoints of the two individual time ranges to occur together.",
-      "wrong": "Using the common-speed gap formula after the change wrongly rules out a reversal."
+      "question": "Could the strip already have been cracked before the first bend?",
+      "answer": "Yes. The only image was taken after ten cycles, so an earlier crack cannot be ruled out.",
+      "fact": "The sole image postdates the tenth cycle.",
+      "wrong": "No. The crack first formed during cycle ten."
     }
   }
 }
