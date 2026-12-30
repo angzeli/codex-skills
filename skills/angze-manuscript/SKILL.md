@@ -9,7 +9,11 @@ Write for a scientist who knows the field and has never seen the project. Give t
 
 ## Establish the assignment
 
-Identify the deliverable and the limits of your authority. Follow the requested manuscript language, audience, venue, length and formatting. Read nearby approved prose for voice, spelling, nomenclature and the amount of explanation the author expects. Keep good writing intact. Preserve quotations exactly.
+Identify the deliverable and the limits of your authority. Follow the requested manuscript language, audience, venue, length and formatting. Read nearby approved prose for voice, spelling, nomenclature and the amount of explanation the author expects. Preserve quotations exactly.
+
+For a conditional final pass, start with the file unchanged. Before writing, identify a factual error or a material ambiguity that survives reading the whole paragraph. A short interpretive sentence can give the meaning of a precise comparison made just above it. It need not repeat the reference point, units or interval. If a proposed edit merely makes that sentence more precise in isolation, leave every byte alone and give only the requested reply.
+
+For a strict word limit, reserve space for the title, headings and captions before drafting. Aim below the ceiling. Count the complete final text with an available local counter, in memory and without creating files. If counting is unavailable, leave a generous margin. Cut repeated setup or counts before cutting the decisive reason. Recount after the last change. Follow the venue’s exclusions where specified.
 
 For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning alone, give a structure and the reasons for it. For diagnosis alone, locate where a reader would lose the argument and describe a repair. Leave files and wording untouched in both modes. For text only, supply the requested prose without editing files.
 
@@ -26,6 +30,8 @@ Imagine the same work completed in a different order. Which dependencies would s
 ## Make the argument usable
 
 Find the smallest justified explanation that lets a reader reason about a nearby case. A reader might see why a construction succeeds, which alternative a control excludes, where a scaling argument breaks down or why the observations cannot distinguish two causes. A negative result can carry the insight. Preserve real difficulty. A routine method or a clear caption may already do its job.
+
+When a comparison reverses, give the reader the direction of the effect. Identify which group gains weight, which alternative performs better there and why that advantage now dominates. A list of weights and subgroup scores leaves the reader to make the connection. One clause can supply it.
 
 Consider these two accounts of the same observations.
 
@@ -54,7 +60,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 | Scattered evidence, openings, competing findings or a Letter | [Argument architecture](references/argument-architecture.md) |
 | A missing inference, awkward pacing or a figure and caption | [Paragraph craft](references/paragraph-craft.md) |
 | Definitions, proof strategy, sharpness or a computer-assisted step | [Theory and proof](references/theory-and-proof.md) |
-| A computational bottleneck, accuracy, timing or transport | [Computational science](references/computational-science.md) |
+| Weighting, a ranking reversal, accuracy, timing or transport | [Computational science](references/computational-science.md) |
 | Controls, sampling, normalisation or mechanism | [Experimental science](references/experimental-science.md) |
 | Conflicting studies, definitions or a proposed test | [Reviews and perspectives](references/reviews-and-perspectives.md) |
 | Dividing proof, replication and declarations across files | [Supplementary information](references/supplementary-information.md) |
@@ -65,10 +71,10 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 Translate each comment into a future reader’s scientific need. Check even a memorable opening against the evidence before carrying it into the first revision. Repair the claim, evidence or transition at the point of need. Replace an inadequate sentence before adding a defence. Keep reviewer correspondence outside the paper. Decline unsupported strengthening and recognise concerns the surrounding text already answers.
 
-Reread across both boundaries of the edit. Remove duplicated qualifications, preserve the author’s best lines and check affected captions, summaries and references within scope. Flag consequential issues beyond it separately. Before changing sound prose, name the misreading the change would prevent. If the adjacent sentence already prevents it, leave the passage alone.
+Reread across both boundaries of the edit. Remove duplicated qualifications, preserve the author’s best lines and check affected captions, summaries and references within scope. Flag consequential issues beyond it separately.
 
 ## Read back before delivery
 
 Read first without the project notes. Can a scientist explain why the evidence answers the question and where that reasoning stops? For a long draft, privately summarise each paragraph’s contribution. If those summaries describe tasks, recover the dependencies between findings.
 
-Then compare with the records. Check quantifier order, domains, hypotheses, witnesses, mathematical notation, proof status, units, baselines, denominators, exclusions, uncertainty and causal strength. Check citations against the sentences they now support. For a strict limit, count the complete requested text, including headings and captions unless excluded. Leave room for counting conventions. Trim repeated setup before cutting the decisive comparison. Check the requested form too, including sentence counts. Preserve LaTeX macros, labels, cross-references, data, protected regions and file boundaries. For source edits inspect the actual diff for collateral changes. Perform these checks silently. Return the requested artifact or prose, with material unresolved issues kept separate. Include an editorial report only when requested.
+Then compare with the records. Check quantifier order, domains, hypotheses, witnesses, mathematical notation, proof status, units, baselines, denominators, exclusions, uncertainty and causal strength. Check citations against the sentences they now support. Check the requested form too, including sentence counts. Preserve LaTeX macros, labels, cross-references, data, protected regions and file boundaries. For source edits inspect the actual diff for collateral changes. Perform these checks silently. Return the requested artifact or prose, with material unresolved issues kept separate. Include an editorial report only when requested.

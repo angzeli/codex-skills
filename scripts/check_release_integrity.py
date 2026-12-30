@@ -44,7 +44,7 @@ def tracked_paths(repo_root: Path, pathspec: str) -> set[str]:
 
 
 def validate_file_records(
-    repo_root: Path, records: object, label: str
+    repo_root: Path, records: object, label: str, snapshot: dict[str, bytes] | None = None
 ) -> list[tuple[str, str]]:
     require(isinstance(records, list) and records, f"{label} files must be a non-empty list")
 
@@ -69,7 +69,11 @@ def validate_file_records(
 
         path = safe_repo_path(repo_root, raw_path)
         require(path.is_file() and not path.is_symlink(), f"missing regular file: {raw_path}")
-        data = path.read_bytes()
+        if snapshot is None:
+            data = path.read_bytes()
+        else:
+            require(raw_path in snapshot, f"missing release file: {raw_path}")
+            data = snapshot[raw_path]
         actual_hash = sha256_bytes(data)
         require(actual_hash == expected_hash, f"SHA-256 mismatch: {raw_path}")
         require(len(data) == expected_size, f"byte-size mismatch: {raw_path}")
@@ -81,6 +85,77 @@ def validate_file_records(
         f"{label} file records must be C-sorted by path",
     )
     return validated
+
+
+def release_snapshot(
+    repo_root: Path, commit: str, runtime_root: str, manifest_path: Path
+) -> dict[str, bytes]:
+    """Read the pinned release without checking out or executing historical code."""
+    require(re.fullmatch(r"[0-9a-f]{40}", commit) is not None, "expected a full release commit ID")
+    manifest_name = manifest_path.relative_to(repo_root).as_posix()
+    entries = subprocess.check_output(
+        ["git", "ls-tree", "-rz", commit, "--", runtime_root, manifest_name], cwd=repo_root
+    )
+    files = {}
+    for entry in entries.decode().split("\0"):
+        if not entry:
+            continue
+        info, name = entry.split("\t", 1)
+        mode, kind, oid = info.split()
+        require(kind == "blob" and mode in {"100644", "100755"}, f"invalid release file: {name}")
+        files[name] = subprocess.check_output(["git", "cat-file", "blob", oid], cwd=repo_root)
+    require(
+        files.pop(manifest_name, None) == manifest_path.read_bytes(),
+        "manifest differs from the pinned release",
+    )
+    return files
+
+
+def runtime_digest(runtime_root: str, records: list[tuple[str, str]]) -> str:
+    aggregate = []
+    for raw_path, digest in records:
+        relative = PurePosixPath(raw_path).relative_to(runtime_root).as_posix()
+        aggregate.append(f"{digest}  {relative}")
+    return sha256_bytes(("\n".join(aggregate) + "\n").encode())
+
+
+def validate_runtime(
+    repo_root: Path,
+    runtime_root: str,
+    files: object,
+    expected_sha: str,
+    manifest_path: Path,
+    release_commit: str | None,
+    current_pin: str | None,
+) -> list[tuple[str, str]]:
+    require(
+        (release_commit is None) == (current_pin is None),
+        "--release-commit and --expected-current-runtime-sha must be used together",
+    )
+    snapshot = None
+    if release_commit is not None:
+        snapshot = release_snapshot(repo_root, release_commit, runtime_root, manifest_path)
+    runtime_records = validate_file_records(
+        repo_root, files, "runtime snapshot", snapshot
+    )
+    listed_runtime_paths = {path for path, _ in runtime_records}
+    require(
+        listed_runtime_paths == tracked_paths(repo_root, runtime_root),
+        "manifest runtime file set does not match tracked runtime files",
+    )
+    actual_runtime_sha = runtime_digest(runtime_root, runtime_records)
+    require(
+        actual_runtime_sha == expected_sha,
+        "release runtime aggregate SHA-256 mismatch",
+    )
+    if snapshot is not None:
+        require(set(snapshot) == listed_runtime_paths, "release runtime file set mismatch")
+        current_records = [
+            (name, sha256_bytes((repo_root / name).read_bytes())) for name, _ in runtime_records
+        ]
+        current_sha = runtime_digest(runtime_root, current_records)
+        require(current_sha == current_pin, "current runtime SHA-256 mismatch")
+    return runtime_records
 
 
 def validate_markdown_links(repo_root: Path, files: list[Path]) -> int:
@@ -111,6 +186,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--expected-runtime-sha", required=True)
+    parser.add_argument("--release-commit", help="full commit ID for the accepted release")
+    parser.add_argument("--expected-current-runtime-sha", help="separate pin for unreleased edits")
     parser.add_argument("--expected-skill", required=True)
     parser.add_argument("--expected-version", required=True)
     parser.add_argument("--forbid-invocation", action="append", default=[])
@@ -144,26 +221,10 @@ def main() -> int:
         runtime.get("sha256") == args.expected_runtime_sha,
         "manifest runtime SHA-256 does not match the accepted release hash",
     )
-    runtime_records = validate_file_records(
-        repo_root, runtime.get("files"), "runtime snapshot"
-    )
-
     runtime_root = f"skills/{args.expected_skill}"
-    listed_runtime_paths = {path for path, _ in runtime_records}
-    require(
-        listed_runtime_paths == tracked_paths(repo_root, runtime_root),
-        "manifest runtime file set does not match tracked runtime files",
-    )
-    aggregate_records = []
-    for raw_path, digest in runtime_records:
-        runtime_relative = PurePosixPath(raw_path).relative_to(runtime_root).as_posix()
-        aggregate_records.append(f"{digest}  {runtime_relative}")
-    actual_runtime_sha = sha256_bytes(
-        ("\n".join(aggregate_records) + "\n").encode()
-    )
-    require(
-        actual_runtime_sha == args.expected_runtime_sha,
-        "tracked runtime aggregate SHA-256 mismatch",
+    runtime_records = validate_runtime(
+        repo_root, runtime_root, runtime.get("files"), args.expected_runtime_sha,
+        manifest_path, args.release_commit, args.expected_current_runtime_sha,
     )
 
     notebook_section = manifest.get("notebook_acceptance_fixtures")
@@ -300,7 +361,9 @@ def main() -> int:
 
     print(f"PASS release identity: {args.expected_skill} {version_label} ({invocation})")
     print(f"PASS runtime files: {len(runtime_records)}")
-    print(f"PASS runtime SHA-256: {actual_runtime_sha}")
+    print(f"PASS release runtime SHA-256: {args.expected_runtime_sha}")
+    if args.release_commit is not None:
+        print(f"PASS current runtime SHA-256: {args.expected_current_runtime_sha}")
     print(f"PASS notebook fixture records: {len(notebook_records)}")
     print(f"PASS current release links: {link_count}")
     print("PASS tracked evidence and path sanitation")
