@@ -1,0 +1,33 @@
+# Main text, Methods, End Matter and supplementary information
+
+## Decide what must travel with a claim
+
+Check the supplied venue instructions first. Some Letters have a technical End Matter section. Other venues reserve it for declarations. Preserve the actual names, word limits, permitted dependencies and section order. If the venue is unspecified, keep the manuscript’s existing division and explain any consequential ambiguity separately.
+
+Ask what a reader could wrongly infer if a detail disappeared. An exclusion that changes a rate, a boundary case that defeats a theorem and a constraint that explains a comparison all belong with their claims. A derivation may move when the main text retains the decisive idea and scope. A novel protocol can deserve space in Results even if its exact settings live in Methods.
+
+## Link a result to a proof
+
+Suppose the supplied Letter format allows a short technical argument in End Matter and a full derivation in SI. A draft says “The bound follows from S4.” A reader cannot tell whether S4 establishes a local estimate, an assumption or the whole claim. Give the dependency before the address.
+
+**Main text.** “A bounded rate of change limits how much signal can escape detection between readings. With samples at both endpoints and gaps of at most h, the continuous peak exceeds the largest sampled value by at most Lh/2 when the absolute slope never exceeds L. The nearest-sample argument is given in the End Matter.”
+
+**Technical End Matter.** “Every time in a sampled gap is within h/2 of a reading. The slope bound therefore limits the increase from that reading to Lh/2. The derivative estimate needed for our signal model follows from its coefficient bounds (Supplementary Note S4).”
+
+**Supplementary Note S4.** “We bound the slope used in the peak estimate. For the finite sum f(t) = Σ aⱼ sin(ωⱼt + φⱼ), differentiation gives f′(t) = Σ aⱼωⱼ cos(ωⱼt + φⱼ). Since each cosine has magnitude at most one, we may take L = Σ |aⱼωⱼ|. Frequencies here are angular frequencies in radians per second.”
+
+If the last reading precedes the end of the interval by h, the last point can be h away from a sample. The half-gap bound may fail there. Return the endpoint condition to the main claim even if S4 is impeccable. If the venue requires self-contained proofs, keep the short derivative calculation in the article too.
+
+## Give reproducibility a usable scale
+
+A compact Methods passage for a separate synthetic study could read
+
+> We formed one spectrum per run by subtracting the median of the first 20 dark frames from each subsequent frame, pixel by pixel, then averaging the 80 corrected frames. We retained all 12 runs and estimated dispersion across the 12 spectra.
+
+A technical supplement can specify detector settings, missing-pixel handling and calibration data, then show how to reconstruct one plotted quantity. Keep environment files, versioned inputs, scripts and full execution records with the reproducibility deposit. Preserve versions and access conditions needed to find them. A list of file names without the transformation and sampling unit cannot replace Methods.
+
+For declarations, use only supplied funding, contributions, conflicts, approvals, consent and data or code availability. An absent declaration is a query. Never turn silence into “none”, an accession into public access or a planned deposit into an existing one.
+
+## Inspect both directions
+
+Read the main claim while covering the supplement. Then start at the SI heading and ask which object, assumptions and result it refers to. Follow labels in both directions after moving material. Preserve the source macros, bibliography keys, units and naming of figures, including any separate numbering scheme. If an SI correction requires an unauthorised main-text edit, identify the exact affected claim outside the deliverable.

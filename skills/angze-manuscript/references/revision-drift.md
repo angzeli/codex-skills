@@ -1,0 +1,35 @@
+# Revision without accumulated defences
+
+## Follow one passage through two reviews
+
+The author’s original reads
+
+> The glass remembers the load. Even a day later the bend was still there.
+
+The eight strips bent under load and retained a measurable deflection one hour after unloading. By 24 h, six had returned within the instrument’s resolution of their starting position. The other two still showed a displacement in the direction of bending. No structural measurements were made. The sentence immediately before this passage already mentions the eight strips.
+
+**First review.** “How many specimens still showed the bend? Define the measurement limit.” The instrument resolves displacements of 0.1 mm or more. Preserve the short sentences and confine the claim to observations.
+
+> An hour after unloading, all eight strips still bent in the direction of the load. A day later the bend was still there in two. In the other six, any remaining deflection was below 0.1 mm.
+
+Check “still bent”. It could describe ongoing motion, and the measurements are snapshots. “Still” can also imply uninterrupted persistence if the surrounding text makes a claim about the relaxation path.
+
+**Second review.** “Explain that permanent rearrangement stores the load history. Specify sample size.” Rearrangement was never measured and the last observation was at 24 h. The count is already visible. Integrate the valid concern about the kind of evidence while fixing the ambiguity about motion.
+
+> An hour after unloading, all eight strips retained a bend. A day later the bend was still visible in the measurements for two strips. For the other six, any residual deflection lay below the instrument’s 0.1 mm resolution.
+
+The image of memory could work in a discussion that defines it operationally. In Results it invites a claim about storage. Mention the absence of structural data if the paper is considering rearrangement as an explanation. A response letter, when requested separately, can explain why permanence was declined.
+
+An accumulated version would read “We clarify that we studied eight strips. We acknowledge that some recovered. We further acknowledge that rearrangement was not measured. We reiterate that our observations end after a day.” The correspondence has displaced the observation. Delete the exchanges and reconstruct the comparison from the evidence.
+
+## Protect the neighbourhood of an edit
+
+If authority extends only to the second sentence of the original, narrow the day-old observation there. Flag the ambiguity of “remembers” separately. Leave the first sentence untouched. If authorised more broadly, check that the abstract no longer promises permanence, the caption identifies the measurement times, Methods specifies the resolution and the ending does not revive a causal account. Do not silently standardise an author’s voice across sections.
+
+When comments conflict, recover the scientific need behind each. A request to shorten and a request to show a missing step can both be met by deleting duplicated setup and restoring the step. When a requested assertion remains unsupported, keep the supported version and identify the missing evidence outside the paper if needed.
+
+## Reread with no new evidence
+
+Compare the current passage with the preceding version and the original. Track objects, scope, temporal order, exceptions and tone. A sentence that gets a new hedge on every pass may now suggest uncertainty about a directly observed event. A sentence that loses “a day later” through repeated shortening may now imply permanence. Restore the right level of confidence once.
+
+Read the preceding sentence into the changed passage and the passage into the following one. If a reader can identify the comparison, understand its limit and continue without a false implication, leave the effective wording alone. A request to reread creates no obligation to produce a different draft.

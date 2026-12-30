@@ -1,0 +1,29 @@
+# Experimental science
+
+## Decide which alternative a control tests
+
+Start with a physical measurement, then list the pathways by which the intervention could change the reading. A blank can reveal background. A matched untreated specimen can reveal drift. A recovery test can detect a change in assay response. Each addresses a different alternative.
+
+Consider a film whose transmitted intensity declines after exposure to a vapour. Twelve independently made films were randomly allocated, six to vapour and six to carrier gas alone. Three readings per film were averaged. Over ten minutes the mean declines were 12 and 3 percentage points of incident intensity, respectively.
+
+> Transmission fell under both conditions. The mean decline under vapour exceeded that under carrier alone by 9 percentage points over ten minutes (six films per group). The common decline makes a before–after comparison in the exposed films alone an overestimate of the difference between treatments.
+
+The last sentence is about the observed contrast. It does not identify the source of the common decline. Random allocation supports a treatment interpretation under the design assumptions. A decline in transmitted light can reflect scattering or absorption. Measuring transmission alone cannot choose between them.
+
+If gas lines also differed in temperature, the contrast concerns two treatment packages. Without the carrier arm, report the exposed change and leave time-dependent drift unresolved. A reader benefits more from naming the missing contrast than from a generic warning about future research.
+
+## Preserve the unit of inference
+
+Three readings on one film measure repeatability within that film. Use the film-level variation for the between-film comparison. If all six exposed films shared a single chamber and all controls another, chamber and exposure are confounded despite the number of films. Inspect assignment before counting independent replicates. For paired sampling, retain the pair and the uncertainty of the paired difference. Marginal standard deviations alone cannot recover that uncertainty without the covariance.
+
+State whether an interval is a confidence interval for the mean, a prediction interval or a range. Missing uncertainty cannot be invented from group means. A confidence interval crossing zero admits effects on both sides if both signs lie inside it. A claim of practical equivalence requires a justified margin and an appropriate analysis.
+
+## Follow the denominator
+
+Suppose a specimen produces 6 nmol in 2 h before treatment and 4 nmol in 2 h afterwards. Its recovered mass changes from 3 to 1 g. Production falls from 3 to 2 nmol per hour while production per recovered gram rises from 1 to 2 nmol per hour per gram. Choose the denominator that answers the stated question. If recovery depends on treatment, show both quantities and resist calling the surviving fraction representative of the original material.
+
+For values below a detection limit of 0.4 mg/L, preserve the censoring and any stated handling rule. Substituting zero changes estimates. A null comparison near that limit may simply lack resolution. If samples were retained only after passing a signal threshold, name the selection beside the estimate it affects.
+
+## Check the verb
+
+Underline the measurement in the proposed sentence, then find evidence for each stronger verb. “Coincided with” needs joint observation. “Excluded drift alone” needs a suitable comparison and enough precision to support exclusion. “Operated through absorption” needs evidence separating absorption from scattering and other viable accounts. If removing one control leaves the same mechanistic sentence in place, inspect which evidence actually supports it.
