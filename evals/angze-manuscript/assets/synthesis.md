@@ -1,0 +1,1 @@
+A filter can pass a pulse and still delay it. In the same bench test, the gel transmitted 94% of the injected mass within an hour [F1], yet the outlet peak trailed the inlet peak by twelve minutes [F2]. The first measurement tells us how much arrived within the hour. The second tells us when the flow of tracer was greatest.

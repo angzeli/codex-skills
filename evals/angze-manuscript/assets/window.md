@@ -1,0 +1,1 @@
+A month without a recorded leak can hide a week without a working gauge. The gauge covered all 30 days at Site A [G1] and only 23 at Site B [G2]. Neither log contains a leak. Only at Site A does that observation span the full month.

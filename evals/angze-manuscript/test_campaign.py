@@ -1,0 +1,240 @@
+"""Offline tests only. All judgements and generations in this file are simulations."""
+from contextlib import redirect_stdout
+from copy import deepcopy
+import io
+import json
+from pathlib import Path
+import shutil
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from assess import (evaluate, labels_for, packets, score, summarise, validate_judgement)
+from cases import (ARMS, NAME, SKILL, fixtures, guard, initial, inspect_files, load, word_count,
+                   metadata, save, validate, writer_prompt)
+from run import evidence, main, prepare, write_case
+
+
+def record(value="Even at the threshold the strict test fails."):
+    return dict(status="done", response=value, candidate=value, reads=[], commands=[],
+                isolation="supported", failures=[])
+
+
+def grade(**other):
+    return dict(dict(level=4, hard=[], kind="simulation", reason="precise", next="transfer",
+                     restraint="within scope", rounds=["checked"], transfer=True), **other)
+
+
+class Campaign(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cases, cls.keys = fixtures()
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+
+    def test_bad_fixtures(self):
+        c = self.cases["t1"]
+        keys = {"t1": self.keys["t1"]}
+        for rows, data in (([c, c], keys), ([c], {}), ([dict(c, split="unknown")], keys),
+                           ([dict(c, budget=-1)], keys), ([dict(c, answer="leak")], keys),
+                           ([c], {"t1": dict(keys["t1"], transfer=None)})):
+            with self.assertRaises(ValueError):
+                validate(rows, data, "development")
+        with self.assertRaises(FileNotFoundError):
+            validate([dict(self.cases["t2"], asset="missing.tex")],
+                     {"t2": self.keys["t2"]}, "development")
+
+    def test_metadata_and_link_damage(self):
+        target = self.root / NAME
+        shutil.copytree(SKILL, target)
+        for path, suffix in (("SKILL.md", "\n[bad](gone.md)"), ("SKILL.md", "\nevals/leak"),
+                             ("agents/openai.yaml", "wrong: true")):
+            file = target / path
+            content = file.read_text()
+            file.write_text(content + suffix)
+            with self.assertRaises(ValueError):
+                metadata(target)
+            file.write_text(content)
+
+    def test_tex_and_inventory(self):
+        case = self.cases["t2"]
+        draft = initial(case)
+        before = {"bounds.tex": draft}
+        edited = draft.replace(b"by inspection", b"from the two endpoint constraints")
+        result = inspect_files(case, before, {"bounds.tex": edited})
+        self.assertFalse(result["failures"])
+        self.assertIn("endpoint constraints", result["diff"])
+        for bad in (draft.replace(b"\\tol", b"\\delta", 1), draft.replace(b"sec:si", b"sec:s"),
+                    draft.replace(b"\\cite{model}", b""), draft.replace(b"2\\tol", b"4\\tol"),
+                    draft.replace(b"inspection", b"\\label{bad}"), draft.replace(b"\n", b"\r\n")):
+            self.assertTrue(inspect_files(case, before, {"bounds.tex": bad})["failures"])
+        for mode in ("c3", "s3", "s4"):
+            item = self.cases[mode]
+            name = item["asset"]
+            source = {name: initial(item)}
+            for after in ({name: b"changed"}, {**source, "other": b""}, {}, {name: None}):
+                self.assertTrue(inspect_files(item, source, after)["failures"])
+
+    def test_writer_boundary(self):
+        c = self.cases["t2"]
+        for arm in ARMS:
+            root = self.root / arm
+            inventory = prepare(root, c, arm, initial(c))
+            self.assertEqual((root / c["asset"]).read_bytes(), initial(c))
+            self.assertEqual((root / ".agents/skills" / NAME).exists(), arm == "treatment")
+            self.assertFalse(any("keys.json" in name for name in inventory))
+            self.assertNotIn(self.keys["t2"]["transfer"]["question"], writer_prompt(c, arm))
+        self.assertEqual(writer_prompt(c, "baseline"), writer_prompt(c, "treatment").split("\n\n", 1)[1])
+        with self.assertRaises(ValueError):
+            prepare(SKILL, c, "baseline", initial(c))
+
+    def test_trace_requires_read_evidence(self):
+        def trace(cmd, output, code=0):
+            return evidence(json.dumps({"type": "item.completed", "item": {
+                "type": "command_execution", "command": cmd, "aggregated_output": output,
+                "exit_code": code}}))
+        cmd = "cat .agents/skills/angze-manuscript/SKILL.md"
+        self.assertFalse(trace(cmd + " >/dev/null", "")["reads"])
+        self.assertFalse(trace(cmd, "name: " + NAME, 1)["reads"])
+        self.assertFalse(evidence('{"type":"agent_message","text":"I used angze-manuscript"}')["reads"])
+        self.assertEqual(trace(cmd, "name: " + NAME)["reads"], [NAME])
+        self.assertEqual(trace("cd angze-manuscript && head SKILL.md", "name: " + NAME)["reads"], [NAME])
+        title = (SKILL / "references/theory-and-proof.md").read_text().splitlines()[0]
+        self.assertTrue(trace("head angze-manuscript/references/theory-and-proof.md", title)["guides"])
+        self.assertTrue(trace("cat angze-peer-reviewer/SKILL.md", "name: angze-peer-reviewer")["reads"])
+
+    def test_no_answer_leak(self):
+        key = self.keys["t1"]
+        for role in ("writer", "reader", "comparison"):
+            for leak in (key["guidance"], key["transfer"]["answer"], key["transfer"]["wrong"]):
+                with self.assertRaises(ValueError):
+                    guard({"content": leak}, key, role)
+        with self.assertRaises(ValueError):
+            guard({"question": key["transfer"]["question"]}, key, "writer")
+        with self.assertRaises(ValueError):
+            guard({"arm": "treatment"}, key, "reader")
+
+    def test_hard_gate_missing_and_inapplicable(self):
+        rows = [record()]
+        reader = {"quote": "strict test", "kind": "simulation"}
+        self.assertEqual(score(rows, grade(), reader, True)["level"], 5)
+        self.assertEqual(score(rows, grade(hard=["wrong bound"]), reader, True)["level"], 0)
+        self.assertEqual(score(rows, grade(level=3), reader, True)["level"], 3)
+        self.assertEqual(score(rows, grade(), dict(reader, quote="guess"), True)["level"], 4)
+        self.assertIsNone(score(rows, None, None, True)["level"])
+        self.assertEqual(score(rows, grade(transfer=None), None, False)["transfer"], "inapplicable")
+        self.assertEqual(score(rows, grade(transfer=None), None, False)["level"], 4)
+        rows[0]["failures"] = ["damaged label"]
+        self.assertEqual(score(rows, None, None, False)["level"], 0)
+        with self.assertRaises(ValueError):
+            validate_judgement("fidelity", grade(level=5), {"outputs": ["text"]})
+
+    def test_fresh_rounds_and_resume(self):
+        c = self.cases["e3"]
+        seen = []
+        def synthetic(config, root, prompt, out, timeout):
+            path = root / c["asset"]
+            seen.append((path.read_bytes(), prompt))
+            path.write_text(f"revision {len(seen)}")
+            return record("Done")
+        args = SimpleNamespace(action="write", blocked=None, timeout=1)
+        with patch("run.invoke", synthetic), redirect_stdout(io.StringIO()):
+            for arm in (*ARMS, "baseline"):
+                write_case(args, self.root, {}, c, self.keys["e3"], arm)
+        self.assertEqual([r[0] for r in seen], [initial(c), b"revision 1", b"revision 2",
+                                                initial(c), b"revision 4", b"revision 5"])
+        self.assertNotIn(c["rounds"][0], seen[1][1])
+        self.assertNotIn(c["rounds"][1], seen[2][1])
+
+    def test_simulated_import_export_and_summary(self):
+        case = self.cases["t1"]
+        seed = 42
+        for arm in ARMS:
+            save(self.root / "raw/t1" / arm / "1/record.json", record())
+        save(self.root / "discovery.json", {"matched": True})
+        labels, tokens = labels_for(seed, "t1")
+        self.assertEqual(set(labels.values()), set(ARMS))
+        choices = dict(kind="simulation", choice="tie", insight="equal", precision="equal",
+                       economy="equal", voice="equal", continuity="equal", repair_A="none",
+                       repair_B="none", editing_seconds=None)
+        reader = dict(kind="simulation", conclusion="wait", reason="threshold", boundary="fixed",
+                      answer="nineteen", quote="strict test")
+        args = SimpleNamespace(action="export", role="all", jobs=1, blocked=None, set="development")
+        evaluate(args, self.root, {"seed": seed}, [case], self.keys)
+        for role, data in (("reader", reader), ("comparison", choices), ("fidelity", grade())):
+            for token, packet in packets(self.root, case, self.keys["t1"], seed, role):
+                if role == "reader":
+                    self.assertEqual(set(packet), {"manuscript", "question"})
+                if role == "comparison":
+                    self.assertEqual(set(packet), {"request", "A", "B"})
+                save(self.root / "inbox" / role / f"{token}.json", data)
+        args.action = "ingest"
+        with redirect_stdout(io.StringIO()):
+            evaluate(args, self.root, {"seed": seed}, [case], self.keys)
+        row = summarise(self.root, [case], self.keys, seed)["cases"]["t1"]
+        self.assertEqual(row["preference"], "tie")
+        self.assertFalse(row["clean"])
+        self.assertEqual(row["treatment"]["level"], 5)
+        self.assertEqual(row["baseline"]["kind"], "simulation")
+        bad = dict(choices, choice="unclear")
+        with self.assertRaises(ValueError):
+            validate_judgement("comparison", bad, {})
+
+    def test_full_budget_and_zero_grade(self):
+        c = self.cases["c2"]
+        sample = record("# Title\n## Abstract\n" + "word " * 200 + "\n**Fig. 1 | Total test count.**")
+        self.assertEqual(word_count(c, sample), 207)
+        save(self.root / "raw/c2/treatment/1/record.json", sample)
+        row = summarise(self.root, [c], self.keys, 5)["cases"]["c2"]
+        self.assertEqual(row["treatment"]["level"], 0)
+        self.assertIn("207", row["treatment"]["hard"][0])
+        validate_judgement("fidelity", grade(level=0, hard=["over length"]),
+                           {"outputs": ["text"], "reader": True})
+        with self.assertRaises(ValueError):
+            validate_judgement("fidelity", grade(level=0), {"outputs": ["text"], "reader": True})
+
+    def test_manual_writer_import(self):
+        args = SimpleNamespace(action="prepare", blocked=None)
+        c = self.cases["c3"]
+        out = self.root / "raw/c3/baseline/1"
+        with redirect_stdout(io.StringIO()):
+            write_case(args, self.root, {}, c, self.keys["c3"], "baseline")
+            root = Path(load(out / "request.json")["workspace"])
+            self.addCleanup(shutil.rmtree, root)
+            write_case(args, self.root, {}, c, self.keys["c3"], "baseline")
+            self.assertEqual(str(root), load(out / "request.json")["workspace"])
+            (root / c["asset"]).write_text("unexpected manual edit")
+            save(out / "manual.json", {"response": "A diagnostic comment", "conditions": "simulation"})
+            args.action = "import"
+            write_case(args, self.root, {}, c, self.keys["c3"], "baseline")
+        result = load(out / "record.json")
+        self.assertEqual(result["isolation"], "uncertain")
+        self.assertTrue(result["failures"])
+        self.assertIn("unexpected manual edit", result["diff"])
+
+    def test_opt_in_and_blocked_probe(self):
+        with patch("run.RESULTS", self.root), patch("run.invoke") as model:
+            for argv in (["run.py", "write"], ["run.py", "judge"], ["run.py", "probe"]):
+                with patch("sys.argv", argv), self.assertRaises(ValueError):
+                    main()
+            with patch("sys.argv", ["run.py", "probe", "--blocked", "simulation"]):
+                main()
+            self.assertFalse(load(self.root / "pilot/discovery.json")["matched"])
+            with patch("sys.argv", ["run.py", "prepare", "--set", "holdout"]):
+                with self.assertRaises(ValueError):
+                    main()
+            model.assert_not_called()
+
+    def test_unavailable_generation(self):
+        args = SimpleNamespace(action="write", blocked="simulation offline")
+        case = self.cases["s4"]
+        write_case(args, self.root, {}, case, self.keys["s4"], "baseline")
+        row = summarise(self.root, [case], self.keys, 5)["cases"]["s4"]
+        self.assertIn("blocked", row["baseline"]["status"])
+        self.assertEqual(row["treatment"]["status"], "not-run")
+        self.assertEqual(row["preference"], "unassessed")
+        self.assertFalse(row["clean"])

@@ -1,0 +1,105 @@
+# Angze Manuscript evaluation
+
+This English-only suite tests the [standalone runtime](../../skills/angze-manuscript/SKILL.md). Start with the [rubric](rubric.md) and [controlled protocol](protocol.md). Only the coordinator should open the keys.
+
+## What is here
+
+| Inputs | Assessor material | Coverage |
+| --- | --- | --- |
+| `triggers.json` | `trigger-keys.json` | 8 implicit positives, 8 negatives, 8 boundary tasks and 8 explicit invocations |
+| `development.json` and `assets/` | `development-keys.json` | 20 cases in 16 families, including four perturbations, protected source and a three-round sequence |
+| `holdout.json` | `holdout-keys.json` | 4 independently authored families reserved for the frozen pilot, now exposed |
+| `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
+
+`cases.py` checks the data and protected bytes. `run.py` controls sessions and imports. `assess.py` prepares packets, validates responses and scores cases. Use Python 3.11 or later, Bash and Git. The offline path requires only the Python standard library.
+
+## Offline checks
+
+From the collection root run
+
+```sh
+./scripts/check_skill.sh angze-manuscript
+./scripts/run_fixture_checks.sh angze-manuscript
+cd evals/angze-manuscript
+python3 run.py fingerprint
+python3 run.py write --case t2 --dry-run
+python3 run.py write --case e1 e1-missing e3 --dry-run
+python3 run.py write --set all --dry-run
+```
+
+The checks include simulated generations and judgements in temporary directories. An offline pass establishes structural invariants. It cannot establish selection, scientific validity or editorial quality. All commands below start in `evals/angze-manuscript`.
+
+## Opt-in execution
+
+Use an authorised local Codex CLI with the switches shown by `codex exec --help`. The recorded default model identifier is specific to the pilot. For a different supported identifier supply `--model ID` consistently on every command for the run. Effort defaults to `low`, seed to `7319`, timeout to 120 seconds per session and jobs to one (maximum three). A new run name separates repetitions. The driver rejects changes of runtime, model, effort or seed inside a run.
+
+```sh
+python3 run.py probe --run example --live
+python3 run.py write --run example --case t2 --live
+python3 run.py write --run example --case e1 e1-missing e3 --jobs 2 --live
+python3 run.py judge --run example --case t2 e1 e1-missing e3 --jobs 2 --live
+python3 run.py summary --run example --case t2 e1 e1-missing e3
+```
+
+For discovery, leave the prompts unchanged. A completed trace with no observed skill read is recorded as unknown.
+
+```sh
+python3 run.py write --run example --set routing --jobs 2 --live
+python3 run.py judge --run example --set routing --role instruction --jobs 2 --live
+python3 run.py summary --run example --set routing
+```
+
+For development alone use `--set development`. For a complete replay, freeze the runtime first. A replay of published questions is always exposed. Replace the reserved families before claiming a fresh holdout.
+
+```sh
+frozen=$(python3 run.py fingerprint)
+python3 run.py probe --run replay --live
+python3 run.py write --run replay --set all --frozen "$frozen" --jobs 3 --live
+python3 run.py judge --run replay --set all --jobs 3 --live
+python3 run.py summary --run replay --set all
+```
+
+The final command writes `results/replay/summary.json` with per-case evidence and counts. It replaces the previous summary for that run, so select all cases of interest together. Under `raw/ID/ARM/ROUND`, `record.json` contains the candidate, read evidence, inventory, diff and status. The original events, file drafts and diagnostics stay local. Trace inspection and scorer validation matter even when a driver process exits successfully. Inspect any blocked or unassessed cells.
+
+## Resume and manual execution
+
+Repeat the same command after interruption. Completed generations and accepted judgements are skipped. Keep fixture bytes and scoring inputs fixed within a run. Archive superseded packets and judgements before reassessment. Use `retrace` to recompute observations from existing event streams after a parser correction. Use `recover` only to revalidate previously rejected JSON from completed, tool-free assessor traces against unchanged packets. Neither command contacts a model.
+
+```sh
+python3 run.py write --run offline --case e3 --blocked "No writer available"
+python3 run.py judge --run example --case t2 --role reader --blocked "Reader unavailable"
+python3 run.py retrace --run example --case t2
+python3 run.py recover --run example --case t2 --role fidelity
+```
+
+Without the CLI, create isolated workspaces. Use a new external session per printed path. Give it the `prompt` value in the matching `request.json` and access only to its disposable directory. Keep the request file itself on the coordinator side.
+
+```sh
+python3 run.py prepare --run manual --case e3
+cp results/manual.template.json results/manual/raw/e3/baseline/1/manual.json
+cp results/manual.template.json results/manual/raw/e3/treatment/1/manual.json
+```
+
+Fill each copy with the actual reply and session conditions. Leave the edited file in its printed workspace. An optional adjacent `manual.jsonl` can provide CLI event evidence. Import both and prepare the next round. Repeat with `2` and `3` in the paths. Remove the disposable workspaces after their records are imported. Manual generations are conservatively excluded from clean comparisons.
+
+```sh
+python3 run.py import --run manual --case e3
+python3 run.py prepare --run manual --case e3
+```
+
+For manual assessment, finish the sequence first. Give each reader a single file from `packets/reader/` and the blank reader form. Place the completed form under `inbox/reader/` with the same opaque filename. Set `kind` to `human`, `independent-model`, `self` or `simulation`. Use the same pattern for subsequent roles, following the [protocol](protocol.md).
+
+```sh
+python3 run.py export --run manual --case e3 --role reader
+mkdir -p results/manual/inbox/reader
+# Collect the independent reader forms before the next step.
+python3 run.py ingest --run manual --case e3 --role reader
+python3 run.py export --run manual --case e3 --role fidelity
+python3 run.py export --run manual --case e3 --role comparison
+mkdir -p results/manual/inbox/fidelity results/manual/inbox/comparison
+# Collect each role's forms independently.
+python3 run.py ingest --run manual --case e3
+python3 run.py summary --run manual --case e3
+```
+
+The `instruction` role works the same way for triggers. Keep `private/`, all run paths, keys, generated packets and logs away from writers and blind judges. Commit only blank templates under `results/`.

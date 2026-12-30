@@ -1,0 +1,194 @@
+[
+  {
+    "id": "p1",
+    "group": "positive",
+    "language": "English",
+    "prompt": "Draft two sentences for the abstract of our paper on porous tiles. The coated tiles took up 3.1% water by mass and the bare ones took up 5.8% after one hour. We tested six tiles per group at 20 °C. Keep the claim tied to this test."
+  },
+  {
+    "id": "p2",
+    "group": "positive",
+    "language": "English",
+    "prompt": "Turn these lab notes into two sentences for the Sample Preparation section of our paper's supplement. For each batch we mixed 0.50 g of powder with 20 mL of deionized water, stirred for 15 minutes at room temperature and filtered the mixture. We didn't record the membrane pore size."
+  },
+  {
+    "id": "p3",
+    "group": "positive",
+    "language": "English",
+    "prompt": "I'm writing a Review article on coatings for outdoor glass. The studies in my notes use three different endpoints for durability, namely haze, adhesion and mass loss. Sketch three subsection headings and a one-line argument for each so readers can follow the comparison."
+  },
+  {
+    "id": "p4",
+    "group": "positive",
+    "language": "English",
+    "prompt": "A reviewer flagged the sentence ‘Larger grains increased conductivity’ in our Discussion. In the same batch of films, grain size and conductivity were positively correlated, but film thickness varied too. Give me one sentence I can put back into the paper."
+  },
+  {
+    "id": "p5",
+    "group": "positive",
+    "language": "English",
+    "prompt": "My paper's introduction moves from a need for lighter window panels to a paragraph on curing time and then asks whether the panels resist bending. Where does the reasoning break? Give me two diagnostic bullets and leave my sentences as they are."
+  },
+  {
+    "id": "p6",
+    "group": "positive",
+    "language": "English",
+    "prompt": "Can you turn this technical report excerpt into a Results passage for a journal article? ‘We completed three test runs this quarter and met the acceptance criterion. At a load of 10 N, mass losses from wear were 4.0, 4.3 and 4.1 mg, below the 5 mg limit.’ Keep the numbers and use at most two sentences."
+  },
+  {
+    "id": "p7",
+    "group": "positive",
+    "language": "English",
+    "prompt": "Write a short caption for Fig. S2 of our paper. Panel a shows the temperature measured at the centre of a ceramic puck over 30 minutes. Panel b shows the edge temperature over the same interval. Lines are means of four runs and bands show the full range."
+  },
+  {
+    "id": "p8",
+    "group": "positive",
+    "language": "English",
+    "prompt": "How should I order the Results section of my paper? Increasing the compaction pressure reduced porosity from 18% to 12%, but flexural strength rose only at low humidity. Outline three paragraphs by giving me one short question for each, in reading order."
+  },
+  {
+    "id": "n1",
+    "group": "negative",
+    "language": "English",
+    "prompt": "I'm reviewing a submitted article for a journal. The authors claim their sensor is stable for a month but show only a two-day trace. Give me one major comment and one question for the authors in my referee report."
+  },
+  {
+    "id": "n2",
+    "group": "negative",
+    "language": "English",
+    "prompt": "Reviewer 2 asked how often we calibrated the instrument. Line 88 of the revised paper now reads ‘We calibrated the instrument every 12 hours.’ Draft just two sentences for the response letter. The paper is already updated."
+  },
+  {
+    "id": "n3",
+    "group": "negative",
+    "language": "English",
+    "prompt": "Write a three-line README example for our lab's command-line program. Running `tilecheck sample.csv --units mm` prints the median thickness in millimetres. Include the command and what a new user should expect to see."
+  },
+  {
+    "id": "n4",
+    "group": "negative",
+    "language": "English",
+    "prompt": "Show me a minimal Matplotlib snippet to plot mass [8.2, 8.0, 7.9] in grams against time [0, 5, 10] in minutes. Connect the points with a line, use circular markers and label the axes with units. Code only, please."
+  },
+  {
+    "id": "n5",
+    "group": "negative",
+    "language": "English",
+    "prompt": "I owe our project manager a weekly status report. We tested 14 of 20 panels, the furnace is booked until Friday and the next batch needs two days. Summarize progress, the blocker and the next step in three bullets."
+  },
+  {
+    "id": "n6",
+    "group": "negative",
+    "language": "English",
+    "prompt": "Please proofread this sentence from my paper for spelling and subject–verb agreement only. Keep the wording and structure intact and return just the corrected sentence. ‘The two measurments shows a small difference.’"
+  },
+  {
+    "id": "n7",
+    "group": "negative",
+    "language": "English",
+    "prompt": "Why does this Python line give the wrong average for two readings? `mean = first + second / 2` with `first = 8` and `second = 12`. Give me the corrected line and a one-sentence explanation."
+  },
+  {
+    "id": "n8",
+    "group": "negative",
+    "language": "English",
+    "prompt": "We're deciding at today's lab meeting whether to order two more boxes of test coupons. We have 14 coupons left and five experiments next week that need four each. Each box holds six. What's the minimum number of boxes to buy? Include the calculation in a single sentence."
+  },
+  {
+    "id": "b1",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "My response to the referee already says we added a sensitivity check. I still need the actual sentence for the paper's Results. Changing the cutoff from 2 to 3 mm changed the retained count from 40 to 37 out of 50. Supply that sentence only."
+  },
+  {
+    "id": "b2",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "An editor asked me to referee a Review article. The authors rank durability across indoor tests and outdoor exposures without explaining how they put those results on the same scale. Write two sentences for my referee report asking them to clarify this comparison."
+  },
+  {
+    "id": "b3",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "I'm adapting our paper's Results for the sponsor's quarterly project report. The prototype met the 10 W target at 9.6 W, and field trials are due next quarter. Give me a two-line milestone update for the sponsor."
+  },
+  {
+    "id": "b4",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "This part of my Review article reads like three summaries in a row. Studies A and B tested samples in dry conditions, while C tested only at high humidity. Flag one issue with comparing the studies and suggest a single topic sentence that brings all three together."
+  },
+  {
+    "id": "b5",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "The journal copyeditor flagged our Methods. Please fix only the singular and plural forms in ‘Each samples were dried for six hours.’ Leave style and scientific content alone. Return the corrected sentence."
+  },
+  {
+    "id": "b6",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "My supplementary figure is finished, but the caption just says ‘Curves at different temperatures’. The horizontal axis shows time and the vertical axis shows relative mass. The solid line is for 25 °C and the dashed line is for 40 °C. Replace the caption with one self-contained sentence."
+  },
+  {
+    "id": "b7",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "My coauthor called this a proofreading pass, but I need help with the inference in our Discussion. ‘The coating prevents cracking’ rests on seeing no cracks in four coated panels over 24 hours. Give me a defensible replacement sentence and one reason for the change."
+  },
+  {
+    "id": "b8",
+    "group": "boundary",
+    "language": "English",
+    "prompt": "Figure 3 in my paper uses red for both the data points and the two fitted curves, so they're hard to distinguish in grayscale. Give me just two suggestions for markers or line styles. The caption and paper text are final."
+  },
+  {
+    "id": "x1",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Use $angze-manuscript on this abstract sentence, with a strict proofreading limit. Correct only the spelling of ‘thicknes’ in ‘Film thicknes varied across the plate.’ Reply with the corrected sentence alone."
+  },
+  {
+    "id": "x2",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Use $angze-manuscript to check the logic of my introduction. The first paragraph motivates cutting energy use and the second jumps straight to measuring surface roughness. Identify the single most important missing link. Hold off on drafting any text."
+  },
+  {
+    "id": "x3",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "With $angze-manuscript, turn these test log entries into the last two sentences of a journal abstract. At 5 °C the gel set in 18 minutes. At 20 °C it set in 7 minutes. We did one run at each temperature. Keep the limitation visible."
+  },
+  {
+    "id": "x4",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "For this round, use $angze-manuscript to write just one sentence for the response letter. A reviewer asked about the error bars, and the Figure 2 caption now identifies them as the standard deviation of three independent measurements. Leave the caption alone."
+  },
+  {
+    "id": "x5",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Use $angze-manuscript to draft two sentences for Supplementary Methods from my notebook. We weighed each coupon twice, and if the readings differed by more than 0.2 mg we took a third reading. The notes don't say how the final value was chosen. Keep that gap clear."
+  },
+  {
+    "id": "x6",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Use $angze-manuscript to outline a section of my Review article on thermal insulation. One group of studies measures heat flux and another measures indoor temperature differences. Give me three subheadings that show how to compare the two groups. No body text yet."
+  },
+  {
+    "id": "x7",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Please use $angze-manuscript to replace my paper title ‘A universal solution for ceramic wear’. We measured wear in one alumina grade under two loads. Suggest a single descriptive title under 12 words and give no explanation."
+  },
+  {
+    "id": "x8",
+    "group": "explicit",
+    "language": "English",
+    "prompt": "Use $angze-manuscript to correct this claim in my paper. ‘All films remained transparent.’ After one hour of heating, 10 of the 12 films were still transparent and the other two had turned cloudy. Return only the revised sentence."
+  }
+]

@@ -1,0 +1,42 @@
+\documentclass{article}
+\newcommand{\tol}{\varepsilon}
+\newcommand{\midpoint}{\widehat{x}}
+\title{A common offset from bounded readings}
+\author{Synthetic Methods Group}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Results}\label{sec:main}
+A finite nonempty set of readings of one real offset $x$ has minimum $m$
+and maximum $M$. Each reading differs from $x$ by at most $\tol$,
+where $\tol>0$ is known \cite{model}. Assume $M-m\leq 2\tol$.
+For these readings the smallest possible worst-case absolute error is
+\begin{equation}\label{eq:radius}
+R=\tol-(M-m)/2.
+\end{equation}
+% BEGIN EDIT
+We calculated this value and then checked the formula.
+% END EDIT
+Section~\ref{sec:end} gives the argument.
+
+\section{End Matter}\label{sec:end}
+The compatible offsets form the interval $[M-\tol,m+\tol]$
+(Section~\ref{sec:si}).
+% BEGIN EDIT
+The remaining step follows by inspection.
+% END EDIT
+The estimate $\midpoint=(m+M)/2$ attains the bound in Eq.~(\ref{eq:radius}).
+
+\appendix
+\section{Supplementary information}\label{sec:si}
+Write $y_i$ for reading $i$. Its constraint is $|x-y_i|\leq\tol$.
+% BEGIN EDIT
+The bounds can be combined.
+% END EDIT
+Thus both endpoints used in Section~\ref{sec:end} are feasible.
+
+\begin{thebibliography}{1}
+\bibitem{model} Synthetic Methods Group. Bounded reading protocol. Fictional technical note.
+\end{thebibliography}
+\end{document}
