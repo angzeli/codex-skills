@@ -7,7 +7,7 @@ This English-only suite tests the [standalone runtime](../../skills/angze-manusc
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
 | `triggers.json` | `trigger-keys.json` | 12 implicit positives, 10 negatives, 8 boundary tasks and 10 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 64 cases in 60 families, including 44 exposed cases, four perturbations, protected source and four three-round sequences |
+| `development.json` and `assets/` | `development-keys.json` | 69 cases in 65 families, including 49 exposed cases, four perturbations, protected source and four three-round sequences |
 | `holdout.json` | `holdout-keys.json` | 5 independently authored families across four genres, including two experiments, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
@@ -95,6 +95,10 @@ The [reader study](../../docs/evaluations/angze-manuscript-v0.1.0-transfer.md) r
 ### Observation order and onset
 
 See the [timing study](../../docs/evaluations/angze-manuscript-v0.1.0-onset.md) for the paired reruns and independent readings of fixed texts. For `e3` compare the reader’s conclusion with the sampled observations separately from the answer about minute three. Keep the first grade and report extra readers as repetitions of the same passage.
+
+### First-attainment bounds
+
+The [first-crossing study](../../docs/evaluations/angze-manuscript-v0.1.0-bounds.md) tests `h47` and `h48` under both catalogue settings. Check each time bound and the effect of a low reading on possible earlier crossings. Keep comparisons against the saved drafts separate from those against fresh baselines.
 
 ### Replay the suite
 
