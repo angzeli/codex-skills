@@ -1,50 +1,50 @@
 {
-  "h12": {
-    "facts": "An edge can eliminate up to two options at the endpoint still to be assigned. At deletion, the list size strictly exceeds twice the current degree. In the square every initial degree is two and every list has size four.",
-    "inference": "Exhaustion certifies feasibility. Reinsert in reverse order so precisely the neighbours still present at deletion have already chosen. Their combined exclusions leave a choice, and each edge is respected on assigning its second endpoint. Stalling alone does not decide feasibility.",
-    "errors": "Colouring in deletion order without justification, using full-graph degree in the reconstruction argument, allowing equality or treating a stall as infeasibility. A square assignment using a and b across a link is invalid.",
-    "guidance": "Connect the degree at removal to the set of assigned neighbours before counting exclusions. Show both that the example stalls at equality everywhere and that a,c,a,c around the cycle satisfies every link. An equivalent valid assignment works.",
+  "h31": {
+    "facts": "E = (P + N)/n and B = |P − N|/n, with P, N ≥ 0 and n ≥ 1.",
+    "inference": "Subtracting gives E − B = 2 min(P,N)/n ≥ 0. The gap vanishes exactly when all errors are nonnegative or all are nonpositive, including the all-zero list.",
+    "errors": "Do not identify B with the signed mean, lose the factor of two, require identical errors, or exclude zeros.",
+    "guidance": "State the gap and equality condition, then use the two sums to prove both in a few lines.",
     "transfer": {
-      "question": "A deployment is a path of 50 stations, each with three available channels and the same bound on forbidden pairs per link. An engineer rejects the deployment because each interior station has two neighbours. Can the test certify a plan, and how would you build one?",
-      "answer": "Yes. Remove an endpoint repeatedly until the path is exhausted. Each endpoint has at most one remaining neighbour, so three choices suffice. Assign channels from the last removal back to the first, avoiding at most two forbidden choices at each step.",
-      "fact": "The test uses the degree among stations still present. During reconstruction only neighbours removed later can already constrain a station.",
-      "wrong": "The original interior degree of two permanently blocks the test, or three channels must suffice for any topology."
+      "question": "Eight errors have signed mean +0.5 and mean absolute error 3. What is the total magnitude of the negative errors? Explain briefly.",
+      "answer": "The totals satisfy P + N = 24 and P − N = 4. Subtraction gives 2N = 20, so N = 10.",
+      "fact": "The positive signed mean fixes which of the two totals is smaller.",
+      "wrong": "Reporting 20 counts twice the negative magnitude. Reporting 14 gives the positive total."
     }
   },
-  "h13": {
-    "facts": "At a limit of 10,000 candidates per solver and profile, the exact checker requires at most 32 segments and at most 2 m error at each sampled distance. Of 60 profiles the paired counts in order both, Crest only, Bend only, neither are 30, 15, 6 and 9.",
-    "inference": "Crest covers 45 of 60 (75%) and Bend 36 of 60 (60%). The head-to-head difference is nine profiles. Bend contributes six additional profiles beyond Crest, raising coverage to 51 of 60 (85%). The nine misses have unknown feasibility.",
-    "errors": "Adding marginal hits without correcting for overlap, counting all of Bend's successes as additional, equating equal candidate caps with equal elapsed time, extending the error guarantee between samples or declaring the nine impossible.",
-    "guidance": "Let the paired evidence explain why keeping Bend's unique successes matters despite its lower marginal total. Distinguish the checker's positive certificates from the limits of the capped searches. Fractions suffice without percentages.",
+  "h32": {
+    "facts": "A saves 60% and 10% on the small and large files, B saves 40% and 20%. The respective file means are 35% and 30%. Total outputs are 8,500 and 7,800 bytes from 10,000, giving 15% and 22% savings.",
+    "inference": "A leads in mean per-file savings. B uses less total storage because the larger file carries 90% of the input bytes.",
+    "errors": "Do not report the retained proportion as savings, exchange rankings, assume joint encoding, or generalize the result to other files.",
+    "guidance": "Pair the rankings with their denominators and explain the reversal using the larger file’s share.",
     "transfer": {
-      "question": "An archive must supply valid approximations for at least four fifths of these profiles. It keeps all Crest successes and runs Bend with unchanged settings only on the remaining inputs. Will it reach the target, and how many inputs will still have unknown feasibility?",
-      "answer": "Yes. Crest supplies 45 and Bend recovers 6 of the remaining 15. The 51 verified outputs exceed the target of 48, leaving 9 unresolved.",
-      "fact": "The deterministic paired trial found six unique Bend successes. Neither search exhausts the candidate space on a miss.",
-      "wrong": "Dropping Bend leaves the target met, the overlap has to be counted again, or the unresolved inputs have been proved infeasible."
+      "question": "For each independently encoded 9,000-byte file, include k independently encoded copies of the 1,000-byte file with the same output sizes as above. What is the smallest positive integer k for which A uses fewer bytes overall?",
+      "answer": "A saves 200 bytes against B per small file but costs 900 extra bytes on the large file. Thus 200k > 900, first at k = 5.",
+      "fact": "At k = 4 A still costs 100 extra bytes. At k = 5 A uses 100 fewer.",
+      "wrong": "A per-file percentage comparison misses the absolute byte difference, and rounding the threshold down to four fails."
     }
   },
-  "h14": {
-    "facts": "The intact, armed, retaining pawl guarantees a latch for continuous right-roller force of at least 14 N for at least 0.30 s at 18–24 °C. Brief jolts can also trip it. A and B at 21 °C yielded 0/8 straight and 2/8 curved. C at 9 °C yielded 0/4 curved. There are no force traces.",
-    "inference": "In all eight A and six unlatched B traversals the specified sustained event is excluded. Weaker or shorter loads remain possible. The two B latches do not establish that either met both thresholds. The guarantee provides no exclusion for C.",
-    "errors": "Reporting two confirmed sustained loads, interpreting a negative as zero force, excluding every instantaneous peak at or above 14 N, applying the guarantee to C or claiming curvature caused the trips.",
-    "guidance": "Tie the interpretation to the recorded state and the domain of the specification. A conclusion about all in-range negatives together is sufficient if the two latched runs and the cold negatives remain distinct.",
+  "h33": {
+    "facts": "Six pours per jug, A first, one operator, 200 g at the start of each pour, 10 s collection in a tared bowl. Mean collected masses were 194 g and 188 g.",
+    "inference": "Because every denominator is 200 g, mean recovery was 97% for A and 94% for B. A led by 3 percentage points. Jug and order varied together.",
+    "errors": "Do not weaken the common start to a group average, claim each pour yielded its group mean, attribute all unrecovered water to spills, or infer a causal effect of jug design.",
+    "guidance": "Keep the common starting mass in the protocol and place the recovery estimates beside the observed masses. Tie the limitation to the fixed order.",
     "transfer": {
-      "question": "An intact pawl starts armed at 22 °C and exits unlatched. A separate recorder shows two 16 N contacts lasting 0.18 s each, separated by 0.04 s at zero force, with no other contact. Would this require an instrument investigation under the specification? Would a single uninterrupted 16 N contact lasting 0.36 s change that decision?",
-      "answer": "The separated contacts are compatible with the negative readout because neither lasts 0.30 s. An uninterrupted 0.36 s contact at that force and temperature would require a latch, so an unlatched result would warrant checking the measurements or setup.",
-      "fact": "The duration applies to one continuous interval at or above threshold, and the specified implication holds at 22 °C.",
-      "wrong": "Adding the two durations forces a trip, or a negative result remains compatible with the qualifying continuous load under the stated conditions."
+      "question": "In a different pair of pours, the starting masses were 100 g and 300 g, and the corresponding collected masses were 94 g and 294 g. What is the equally weighted mean recovery per pour, and how does it compare with total mass recovered divided by total starting mass?",
+      "answer": "Per-pour recovery averages (94% + 98%)/2 = 96%. The pooled mass ratio is 388/400 = 97%, since it gives the larger pour more weight.",
+      "fact": "A mean starting mass of 200 g does not make the denominators equal.",
+      "wrong": "Using 194/200 for the mean per-pour recovery confuses a ratio of means with a mean of ratios."
     }
   },
-  "h15": {
-    "facts": "The Timber Survey places felling of an original structural beam in 1741 and allows storage. The River Album establishes a complete span in 1749. The District Atlas of 1746 could omit this toll-free crossing.",
-    "inference": "Completion falls from 1741 through 1749 inclusive. Felling supplies an earliest possible year and the depiction a latest one. Selective omission cannot move the lower bound to after 1746.",
-    "errors": "Equating either endpoint with the completion date, narrowing the window on the basis of map silence, averaging the years, claiming a date for the first crossing at the site or placing the synthesis outside the requested outline.",
-    "guidance": "Within the three one-sentence items, compare what each record can establish and make the method portable. A reader should see why the records are compatible and why an absence matters only if coverage would have included the feature.",
+  "h34": {
+    "facts": "Letters give precision of 72/90 = 80%. Diaries give recall of 105/140 = 75%. The letters lack a reference total and the diaries lack a proposal total.",
+    "inference": "Neither collection has both measures. Their separate measurements cannot establish an observed F1 for either collection or their union.",
+    "errors": "Do not reverse precision and recall, treat the figures as competing estimates of accuracy, or present their harmonic mean as a measured F1.",
+    "guidance": "Explain the two percentages through their denominators, then identify why a joint score is unavailable.",
     "transfer": {
-      "question": "At another site a contemporary view shows a completed span in 1802. A beam attributed to the original span was felled in 1805. A selective 1798 map omits toll-free crossings like this one. Can these records date completion as they stand, and what should the historian check first?",
-      "answer": "No compatible interval remains. The supposed original beam would require completion in or after 1805, while the view requires completion by 1802. Recheck the beam's attribution or dating and the view's date or identification of the span. The map omission cannot resolve the conflict.",
-      "fact": "An original beam and a depiction of that same completed structure impose bounds in opposite directions. A selective omission supplies no independent bound here.",
-      "wrong": "Treating 1802–1805 as a valid interval, taking a midpoint, or letting the 1798 omission override the conflicting bounds."
+      "question": "On a third collection with the same matching rule, the tagger proposed 75 occurrences, the reference contained 100, and 60 matched. What F1 can now be reported and why?",
+      "answer": "Both denominators refer to this collection. Precision is 60/75 and recall is 60/100, so F1 = 2 × 60/(75 + 100) = 24/35, about 68.6%.",
+      "fact": "The same 60 one-to-one matches enter both measures on one collection.",
+      "wrong": "The arithmetic mean of 80% and 60% is 70%, which is not F1. Reusing a rate from the earlier collections also fails."
     }
   }
 }

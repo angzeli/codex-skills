@@ -7,8 +7,8 @@ This English-only suite tests the [standalone runtime](../../skills/angze-manusc
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
 | `triggers.json` | `trigger-keys.json` | 12 implicit positives, 10 negatives, 8 boundary tasks and 10 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 31 cases in 27 families, including 11 earlier holdouts, four perturbations, protected source and a three-round sequence |
-| `holdout.json` | `holdout-keys.json` | 4 independently authored families covering one-sided guarantees and a bounded Review outline, now exposed |
+| `development.json` and `assets/` | `development-keys.json` | 50 cases in 46 families, including 30 exposed cases, four perturbations, protected source and four three-round sequences |
+| `holdout.json` | `holdout-keys.json` | 4 independently authored families across four genres, including a common-input measurement task, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
 `cases.py` checks the data and protected bytes. `run.py` controls sessions and imports. `assess.py` prepares packets, validates responses and scores cases. Use Python 3.11 or later, Bash and Git. The offline path requires only the Python standard library.
@@ -83,6 +83,10 @@ for run in default-catalogue full-catalogue; do
   python3 run.py summary "$@" --case p3 x10 p10 p11 p12 n9 n10
 done
 ```
+
+### Successive revisions and detection
+
+See [the revision study](../../docs/evaluations/angze-manuscript-v0.1.0-economy.md) for exposure, runtime fingerprints, per-case results and replay commands. For a focused rerun use `--case e3 e4 h20 h25`. Review every round and the exact file diffs. A preference win can coexist with a lower prose level. For `h20`, `h25` and `h29` compare all bytes after the heading between the last two drafts, and count the whole manuscript at every round. In detection passages check which observations meet the guarantee and whether the reader has inferred its converse.
 
 ### Replay the suite
 

@@ -22,11 +22,33 @@ The image of memory could work in a discussion that defines it operationally. In
 
 An accumulated version would read “We clarify that we studied eight strips. We acknowledge that some recovered. We further acknowledge that rearrangement was not measured. We reiterate that our observations end after a day.” The correspondence has displaced the observation. Delete the exchanges and reconstruct the comparison from the evidence.
 
+## Give each finding one place
+
+A reviewer asks how many fans were tested at each speed. The first edit gives a count, a summary and the measurements.
+
+> We tested ten fans at each setting. We found that the high setting was louder. We measured mean sound levels of 38 dB at low speed and 51 dB at high speed.
+
+A single comparison can carry the direction and the evidence. “We tested” identifies who did the work. The count describes fans and leaves the number of repeat readings open.
+
+> We tested ten fans at each setting. Mean sound level rose from 38 dB at low speed to 51 dB at high speed.
+
+This edit belongs in the substantive revision. If the next request permits only factual corrections, leave an accurate passage alone even when its rhythm could improve.
+
 ## Protect the neighbourhood of an edit
 
 If authority extends only to the second sentence of the original, narrow the day-old observation there. Flag the ambiguity of “remembers” separately. Leave the first sentence untouched. If authorised more broadly, check that the abstract no longer promises permanence, the caption identifies the measurement times, Methods specifies the resolution and the ending does not revive a causal account. Do not silently standardise an author’s voice across sections.
 
 When comments conflict, recover the scientific need behind each. A request to shorten and a request to show a missing step can both be met by deleting duplicated setup and restoring the step. When a requested assertion remains unsupported, keep the supported version and identify the missing evidence outside the paper if needed.
+
+## Budget for the next edit
+
+Before the body is locked, check what the complete file costs, including fixed text. A short heading today may need to name both the comparison and its limits tomorrow. If a requested addition restates a finding, let the more informative version replace the old one. Leave enough room without dropping a condition needed to interpret the result.
+
+Before compressing an earlier result, ask which details the author explicitly requested. Suppose a report must give a total and a rate. “The survey counted 60 arrivals in 3 hours” leaves the rate to the reader. “The survey counted 60 arrivals in 3 hours (20 per hour)” meets both requirements. A later request for variation across hours still leaves that obligation in place.
+
+Keep the scope of each number intact. “Every observation lasted 15 minutes” permits converting a mean count to a mean hourly rate by multiplying by four. “Observations averaged 15 minutes” only fixes total exposure for a known sample size. If durations vary, the pooled rate need not equal the mean of the individual rates. A shorter revision that drops “every” can lose the reason the calculation works.
+
+A later heading-only instruction protects every byte outside the heading. Count the proposed file before saving. If the required heading would exceed the limit and no permitted edit can fit it, explain the conflict and ask which constraint may change. Never trim protected text to make the count work.
 
 ## Reread with no new evidence
 

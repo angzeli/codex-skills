@@ -6,7 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
-- English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 35 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
+- English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 54 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
 - Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
@@ -16,6 +16,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Revised `angze-manuscript` to combine a detection guarantee with the observation, remove repeated findings during substantive edits and preserve quantities and their scope when reserving space for later revisions. The [English study](docs/evaluations/angze-manuscript-v0.1.0-economy.md) includes three new three-round edits.
 - Clarified short manuscript planning requests in the skill catalogue. The [English discovery comparison](docs/evaluations/angze-manuscript-v0.1.0-discovery.md) tests the default CLI and an opt-in catalogue with descriptions against the same prompts.
 - Updated `angze-manuscript` to keep comparisons inside requested outlines, preserve separately requested prose and explain what a negative observation can exclude. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-scope-and-detection.md).
 - Revised `angze-manuscript` to budget the whole paper, preserve sound prose during conditional edits and explain why a change of weights reverses a ranking. Explicit writing comparisons now require a trace showing the complete skill entry.

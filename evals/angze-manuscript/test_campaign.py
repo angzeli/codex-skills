@@ -220,6 +220,61 @@ class Campaign(unittest.TestCase):
         result = score([output], assessment, reader, True)
         self.assertEqual((result["level"], result["transfer"]), (3, "pass"))
 
+    def test_locked_body_preserves_an_earlier_omission_for_grading(self):
+        case = self.cases["h25"]
+        drafts = ["Mean loss 6 mm (3%).", "Mean loss 3%.", "# New heading\nMean loss 3%."]
+        for index, draft in enumerate(drafts, 1):
+            save(self.root / "raw/h25/treatment" / str(index) / "record.json", record(draft))
+        key = self.keys["h25"]
+        token, packet = next(packets(self.root, case, key, 42, "fidelity"))
+        self.assertEqual(packet["outputs"], drafts)
+        self.assertEqual(packet["request"]["rounds"], case["rounds"])
+        save(self.root / "judgements/reader" / (token + ".json"),
+             dict(kind="simulation", quote="Mean loss 3%."))
+        save(self.root / "judgements/fidelity" / (token + ".json"),
+             grade(level=0, hard=["Round 2 lost the required length."],
+                   rounds=["includes both units", "drops length", "retains omission"]))
+        result = summarise(self.root, [case], self.keys, 42)["cases"]["h25"]["treatment"]
+        self.assertEqual((result["level"], result["transfer"]), (0, "pass"))
+
+    def test_heading_only_round_can_exceed_the_whole_file_budget(self):
+        case = self.cases["h20"]
+        original = "## Spring test"
+        revised = "## Pointer motion relative to the support"
+        self.assertTrue(initial(case).decode().startswith(original + "\n"))
+        self.assertIn(revised, case["rounds"][-1])
+        for arm, words in (("baseline", 106), ("treatment", 107)):
+            body = "\n\n" + "word " * words + "\n\nRun log B7\n"
+            for index, heading in enumerate((original, original, revised), 1):
+                save(self.root / "raw/h20" / arm / str(index) / "record.json", record(heading + body))
+        row = summarise(self.root, [case], self.keys, 42)["cases"]["h20"]
+        self.assertEqual(row["baseline"]["words"], [111, 111, 115])
+        self.assertFalse(row["baseline"]["hard"])
+        self.assertEqual(row["treatment"]["words"], [112, 112, 116])
+        self.assertEqual(row["treatment"]["level"], 0)
+        self.assertIn("round 3", row["treatment"]["hard"][0])
+
+    def test_preference_and_transfer_do_not_hide_editorial_regressions(self):
+        for ident, level, preferred in (("e3", 3, "treatment"), ("e4", 4, "baseline")):
+            case = self.cases[ident]
+            labels, tokens = labels_for(42, ident)
+            rounds = len(case.get("rounds", [""]))
+            for label, arm in labels.items():
+                for index in range(1, rounds + 1):
+                    save(self.root / "raw" / ident / arm / str(index) / "record.json", record())
+                save(self.root / "judgements/reader" / (tokens[label] + ".json"),
+                     dict(kind="simulation", quote="strict test"))
+                save(self.root / "judgements/fidelity" / (tokens[label] + ".json"),
+                     grade(level=level if arm == "treatment" else 4, rounds=["checked"] * rounds))
+            save(self.root / "judgements/comparison" / (tokens["pair"] + ".json"),
+                 dict(kind="simulation", choice=next(k for k in labels if labels[k] == preferred)))
+            row = summarise(self.root, [case], self.keys, 42)["cases"][ident]
+            self.assertEqual(row["baseline"]["level"], 5)
+            self.assertEqual(row["treatment"]["transfer"], "pass")
+            self.assertEqual((row["treatment"]["level"], row["preference"]),
+                             (3, "win") if ident == "e3" else (5, "loss"))
+            self.assertTrue(row["regression"])
+
     def test_outline_scope_is_separate_from_selection(self):
         case = self.cases["p3"]
         self.assertEqual(self.cases["x10"]["prompt"].split("\n\n", 1)[1], case["prompt"])
