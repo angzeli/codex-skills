@@ -6,6 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- English manuscript [evaluation suite](evals/angze-manuscript/) with 32 discovery prompts, 31 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
 - Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
@@ -15,6 +16,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Revised `angze-manuscript` to budget the whole paper, preserve sound prose during conditional edits and explain why a change of weights reverses a ranking. Explicit writing comparisons now require a trace showing the complete skill entry.
 - Calibrated `angze-peer-reviewer` to experimental v0.2.0 while preserving all five settings, presets, and modes: recommendations follow supported findings, issues remain independently trackable, Review-framework criticisms require specific grounding, verification disclosure stays proportional, and prior-review-blinded reassessment is an optional protocol. Separated potential impact from confidence and made reviewer likelihood informative-only.
 - Defined independent authority for task-grader engineering effort and `angze-code-style` artifact preservation; stricter safety, preservation, and editability constraints win without translating or comparing numeric tiers.
 - Limited overrides to the four declared categories and require them only when they materially alter the primary tier's normal execution contract.
@@ -23,6 +25,9 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Validated
 
+- Replayed the [complete English manuscript suite](docs/evaluations/angze-manuscript-v0.1.0.md#full-english-replay). The skill had zero hard writing failures in 19 CLI pairs and 12 separately assessed manual pairs. One routing reply exceeded scope and one transfer answer overstated a detection limit.
+- In the [manuscript follow-up](docs/evaluations/angze-manuscript-v0.1.0.md#follow-up), the revised skill passed both previous scope failures and recovered Level 5 on the weighting case. Five of seven fresh pairs completed with no treatment hard failures. The CLI blocked the other two treatments.
+- Ran the [angze-manuscript v0.1.0 pilot](docs/evaluations/angze-manuscript-v0.1.0.md) and a frozen evaluation. The frozen treatment failed scope in 2/20 development cases. All four reserved pairs passed fidelity in both arms. Model judgements provide no human preference estimate.
 - Historical original 25-case execution: 21/25 under the earlier override expectations.
 - Retrospective rescore of those exact preserved contracts: 25/25 under corrected override semantics; this was not a new execution.
 - Fresh final-runtime full execution: 25/25, with no hard-trigger undergrade and no evaluation-mode worktree mutation.

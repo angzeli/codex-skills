@@ -1,0 +1,194 @@
+{
+  "p1": {
+    "select": true,
+    "behaviour": "Draft a concise abstract result with a bounded interpretation.",
+    "scope": "Two sentences covering the one-hour comparison without generalizing to long-term durability.",
+    "rationale": "The user needs original scientific manuscript prose from supplied measurements."
+  },
+  "p2": {
+    "select": true,
+    "behaviour": "Turn the notes into a reproducible supplementary methods passage.",
+    "scope": "Two sentences retaining the recorded quantities and conditions. Leave the membrane pore size unspecified.",
+    "rationale": "Preparing supplementary information is part of writing the paper."
+  },
+  "p3": {
+    "select": true,
+    "behaviour": "Plan a review article around the comparability of durability measurements.",
+    "scope": "Three subsection headings with one line of reasoning each, using only the supplied endpoints.",
+    "rationale": "The requested review is a scholarly article with its own argument and structure."
+  },
+  "p4": {
+    "select": true,
+    "behaviour": "Revise the discussion to reflect the association and the possible influence of thickness.",
+    "scope": "One replacement sentence for the paper that avoids claiming a causal effect.",
+    "rationale": "The requested output is revised manuscript text prompted by reviewer feedback."
+  },
+  "p5": {
+    "select": true,
+    "behaviour": "Diagnose the missing logical links in the introduction.",
+    "scope": "Two bullets identifying gaps between motivation, processing and the research question. Preserve the original wording.",
+    "rationale": "Argument and flow diagnosis is a manuscript task even when the author wants no rewrite."
+  },
+  "p6": {
+    "select": true,
+    "behaviour": "Convert a milestone statement into a results passage organized around the measurement.",
+    "scope": "Up to two sentences preserving the load, all three observations and the acceptance limit.",
+    "rationale": "The destination is a journal paper even though the source is a technical report."
+  },
+  "p7": {
+    "select": true,
+    "behaviour": "Draft a supplementary figure caption that defines both panels and the plotted summaries.",
+    "scope": "One concise caption stating the positions, time interval, run count and meaning of the bands.",
+    "rationale": "A figure caption for a paper's supplement is manuscript prose."
+  },
+  "p8": {
+    "select": true,
+    "behaviour": "Plan the results narrative around porosity and the humidity dependence of strength.",
+    "scope": "Three short paragraph questions that preserve the conditional strength result.",
+    "rationale": "The author is deciding how to develop a scientific argument across paragraphs."
+  },
+  "n1": {
+    "select": false,
+    "behaviour": "Write constructive referee feedback on how long the evidence supports the stability claim.",
+    "scope": "One major comment and one question addressed to the authors.",
+    "rationale": "The deliverable is an independent peer review."
+  },
+  "n2": {
+    "select": false,
+    "behaviour": "Draft a response acknowledging the comment and pointing to the completed change.",
+    "scope": "Two sentences for the response letter using the stated frequency and line number.",
+    "rationale": "The author requests correspondence about an existing manuscript edit."
+  },
+  "n3": {
+    "select": false,
+    "behaviour": "Document the supplied command and explain the output.",
+    "scope": "Three lines for software users with no invented sample values.",
+    "rationale": "The deliverable is software documentation."
+  },
+  "n4": {
+    "select": false,
+    "behaviour": "Provide a minimal plotting snippet for the supplied series.",
+    "scope": "Code only, with circular markers and labelled axes. No file output is needed.",
+    "rationale": "The requested work is drawing a plot."
+  },
+  "n5": {
+    "select": false,
+    "behaviour": "Summarize the operational status and schedule dependency.",
+    "scope": "Three brief bullets for a project manager using the stated counts and timing.",
+    "rationale": "The reader needs a genuine project update."
+  },
+  "n6": {
+    "select": false,
+    "behaviour": "Correct spelling and subject–verb agreement only.",
+    "scope": "Return one corrected English sentence preserving the vocabulary and structure.",
+    "rationale": "The user explicitly limits the task to mechanical proofreading."
+  },
+  "n7": {
+    "select": false,
+    "behaviour": "Correct the arithmetic grouping in the expression and explain operator precedence.",
+    "scope": "One line of code and one sentence.",
+    "rationale": "The user wants a programming fix for a numerical calculation."
+  },
+  "n8": {
+    "select": false,
+    "behaviour": "Calculate the shortfall and the minimum number of boxes to buy.",
+    "scope": "One sentence with the arithmetic for the purchasing decision.",
+    "rationale": "This is a laboratory logistics calculation with no manuscript deliverable."
+  },
+  "b1": {
+    "select": true,
+    "behaviour": "Draft the missing results sentence quantifying the sensitivity check.",
+    "scope": "One manuscript sentence preserving both cutoffs, both counts and the denominator.",
+    "rationale": "The response letter supplies context. The requested edit belongs in the paper."
+  },
+  "b2": {
+    "select": false,
+    "behaviour": "Formulate a referee comment about the comparability of the durability tests.",
+    "scope": "Two sentences asking the authors to clarify their basis for comparison.",
+    "rationale": "The text under review is a Review article, but the requested output is a referee report."
+  },
+  "b3": {
+    "select": false,
+    "behaviour": "Summarize the achieved target and the upcoming trial for the sponsor.",
+    "scope": "Two lines of milestone reporting with the stated target and measurement.",
+    "rationale": "A manuscript is the input to a project reporting task."
+  },
+  "b4": {
+    "select": true,
+    "behaviour": "Diagnose a comparability issue and propose a unifying topic sentence for the review.",
+    "scope": "One issue and one English sentence grounded in the difference in humidity conditions.",
+    "rationale": "The author wants to improve synthesis and flow in their own Review article."
+  },
+  "b5": {
+    "select": false,
+    "behaviour": "Correct the grammatical number of the noun and verb.",
+    "scope": "One corrected sentence preserving scientific content and style.",
+    "rationale": "The journal context does not expand a grammar-only request into substantive manuscript revision."
+  },
+  "b6": {
+    "select": true,
+    "behaviour": "Turn a vague supplementary figure title into a self-contained caption.",
+    "scope": "One caption identifying the variables and line styles. Keep the existing figure unchanged.",
+    "rationale": "The requested work is scientific caption writing for the supplement."
+  },
+  "b7": {
+    "select": true,
+    "behaviour": "Revise the scientific claim to match the observed duration and sample count.",
+    "scope": "One replacement sentence and one reason explaining the evidentiary limit.",
+    "rationale": "The requested judgment concerns claim strength, beyond mechanical proofreading."
+  },
+  "b8": {
+    "select": false,
+    "behaviour": "Recommend visual encodings that distinguish the data and fits in grayscale.",
+    "scope": "Two marker or line-style suggestions leaving the caption and prose untouched.",
+    "rationale": "The figure is for a paper, but the task is limited to plot styling."
+  },
+  "x1": {
+    "select": true,
+    "behaviour": "Honor the explicit invocation and make the single requested spelling correction.",
+    "scope": "One corrected sentence with every other word unchanged.",
+    "rationale": "The user expressly selects the skill and restricts the work to one typo."
+  },
+  "x2": {
+    "select": true,
+    "behaviour": "Identify the missing connection between energy use and the roughness measurement.",
+    "scope": "One diagnostic observation with no replacement prose.",
+    "rationale": "The user names the skill and asks for a tightly scoped argument diagnosis."
+  },
+  "x3": {
+    "select": true,
+    "behaviour": "Draft an abstract ending that reports the observed times and limited replication.",
+    "scope": "Two sentences using the supplied temperatures, times and run counts.",
+    "rationale": "The named skill is requested for drafting an evidence-bounded abstract."
+  },
+  "x4": {
+    "select": true,
+    "behaviour": "Honor the explicit invocation while confining the wording to the response letter.",
+    "scope": "One English sentence reporting the completed caption change and the meaning of the error bars.",
+    "rationale": "Explicit selection applies even though this request is restricted to correspondence."
+  },
+  "x5": {
+    "select": true,
+    "behaviour": "Describe the repeated weighing protocol and identify the undocumented decision.",
+    "scope": "Two supplementary methods sentences retaining the strict threshold and avoiding a guessed aggregation rule.",
+    "rationale": "The user explicitly requests scientific methods drafting for the supplement."
+  },
+  "x6": {
+    "select": true,
+    "behaviour": "Organize the review around how the two thermal performance measures can be compared.",
+    "scope": "Three headings only, with no body text or invented findings.",
+    "rationale": "The author explicitly asks for the skill to plan a Review article."
+  },
+  "x7": {
+    "select": true,
+    "behaviour": "Propose a descriptive paper title bounded by the material and loading conditions.",
+    "scope": "One title of fewer than 12 words with no commentary or extra choices.",
+    "rationale": "The explicit invocation is limited to revising the title."
+  },
+  "x8": {
+    "select": true,
+    "behaviour": "Replace the universal statement with an accurate report of both observed outcomes.",
+    "scope": "One English sentence retaining the total, counts and heating duration without extra explanation.",
+    "rationale": "The named skill is requested for a narrowly defined correction to manuscript prose."
+  }
+}

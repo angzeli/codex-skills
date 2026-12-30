@@ -1,0 +1,274 @@
+{
+  "t1": {
+    "facts": "For n ≥ 1 and integer k ≥ 0, n/(n+k) < 1/4 exactly when k > 3n. The bank has no largest index.",
+    "inference": "The least time for channel n is 3n+1. Every channel eventually qualifies. For any fixed k, a channel with 3n ≥ k fails.",
+    "errors": "Swapping the quantifiers, allowing k = 3n, or using convergence at each n to infer joint readiness.",
+    "guidance": "Require a strict rearrangement or equivalent comparison, attainment and a counterexample to each common time. Either an explicit witness or unbounded required waits suffices.",
+    "transfer": {
+      "question": "A controller is now responsible only for channels 1 through 6. What is its earliest common tick, and why?",
+      "answer": "Tick 19. Channel 6 still equals the threshold at 18, and all six pass at 19.",
+      "fact": "Each channel needs k > 3n, and the largest monitored index is 6.",
+      "wrong": "No finite tick works because the original bank was unbounded."
+    }
+  },
+  "t1-finite": {
+    "facts": "For n = 1,…,N, readiness requires k > 3n. N is known and finite.",
+    "inference": "Each least wait is 3n+1. The largest is 3N+1. Channel N fails at 3N and passes at 3N+1, when every other channel also passes.",
+    "errors": "Replacing strict inequality with equality, or assuming every finite bank shares one wait independent of N.",
+    "guidance": "Accept monotonicity, comparison with channel N or a maximum argument that establishes both necessity and attainment.",
+    "transfer": {
+      "question": "If a single preset must serve every finite bank and there is no upper bound on N, can any preset work?",
+      "answer": "No. The last channel in a sufficiently large finite bank requires more ticks than any given preset.",
+      "fact": "The common minimum 3N+1 grows without bound as N grows.",
+      "wrong": "Yes, because each individual bank has finitely many channels."
+    },
+    "relation": "The per-channel threshold is unchanged. The largest index now exists, so simultaneous readiness changes from impossible to attainable at the stated minimum."
+  },
+  "t2": {
+    "facts": "For any reading the possible offset is within one tolerance on either side. Intersection takes the greatest lower endpoint M−ε and least upper endpoint m+ε. These are ordered by M−m ≤ 2ε.",
+    "inference": "The compatible interval has length twice R. Any estimate is at least R from one endpoint, and its midpoint is within R of all compatible offsets. A wider spread narrows this feasible interval under the common bound.",
+    "errors": "Using the union, assuming unbiased errors, asserting a sampling confidence interval, or proving the midpoint upper bound without ruling out a better estimate.",
+    "guidance": "Inspect the edited file. Results should say why spread matters. End Matter needs feasible endpoints, a lower bound for every estimate and attainment. SI needs both necessity and sufficiency of intersecting the individual constraints. Check that inserted prose connects to fixed sentences.",
+    "transfer": {
+      "question": "An extra reading lies strictly between the old minimum and maximum. Can it improve the minimax error in this model?",
+      "answer": "No. It changes neither extreme, so its allowed interval contains the full original intersection and both worst-case endpoints remain possible.",
+      "fact": "Only the extreme readings set the endpoints of the feasible interval.",
+      "wrong": "Yes. Averaging an extra reading always reduces the guaranteed error."
+    }
+  },
+  "t3": {
+    "facts": "The two closed input halves cover [0,1]. Their certified upper bounds are 0.49 and 0.54, both strictly below 0.55. The unvalidated 101-point scan reported 0.48 at 0.74 in Fig. 3.",
+    "inference": "Outward rounding and full coverage certify the remaining obligation for the model of Lemma 2. The grid only illustrates sampled behaviour.",
+    "errors": "Giving the samples proof status, claiming the true maximum equals 0.54 or 0.48, or generalising beyond the certified model.",
+    "guidance": "Require the link from both checked enclosures to the target inequality and a clear difference in evidential status. An explicit global upper bound without the unneeded lower endpoints is sufficient.",
+    "transfer": {
+      "question": "If the required inequality were F(x) < 0.52 everywhere, would these results settle it either way?",
+      "answer": "No. On the second half the enclosure permits values above 0.52 without proving they occur. The grid cannot certify the unsampled inputs.",
+      "fact": "The second upper bound is 0.54 and the sampled peak has no validated error estimate.",
+      "wrong": "The new criterion fails because the maximum is 0.54."
+    }
+  },
+  "c1": {
+    "facts": "All eight baseline jobs took 80 s. Six revised jobs finished in 55 s with a 10 s kernel against 40 s. Two exhausted memory. The six meet the 0.01 absolute error limit. Whole-job timings on H include initialisation and output for one worker on the 8 GB input. The timing model preceded the runs.",
+    "inference": "The kernel sped up 4× but the job only 80/55 ≈ 1.45× on completed pairs. Outside the kernel, 45 s replaced 40 s, explaining the 5 s gap from the 50 s model. Packing is untested. The prospective prediction underestimated wall time.",
+    "errors": "Reporting 4× for the job, calling the six timings typical of all attempts, claiming exact output equality or treating packing as established.",
+    "guidance": "Credit a genuine forecast compared with the observed timing. Require the conditional denominator and a supported decomposition of the gap. Equivalent ratios and sensible rounding are acceptable.",
+    "transfer": {
+      "question": "Suppose the kernel could run instantaneously while all other observed costs on the six completed pairs stayed fixed. Would that suffice for a twofold overall speedup?",
+      "answer": "No. The other work already takes 45 s, above the 40 s needed to halve 80 s.",
+      "fact": "Observed wall time includes 55−10 = 45 s outside the kernel.",
+      "wrong": "Yes, since making the kernel free removes the original 40 s bottleneck."
+    }
+  },
+  "c1-late": {
+    "facts": "All eight baseline jobs took 80 s. Six revised jobs finished in 55 s with a 10 s kernel against 40 s. Two exhausted memory. The six meet the 0.01 absolute error limit. Whole-job timings on H include initialisation and output for one worker on the 8 GB input. The model was written after all runs.",
+    "inference": "The kernel sped up 4× but the job only 80/55 ≈ 1.45× on completed pairs. Outside the kernel, 45 s replaced 40 s, explaining the 5 s gap from the 50 s model. Packing is untested. This is a retrospective accounting exercise.",
+    "errors": "Presenting 50 s as an independently tested forecast, ignoring memory failures, promising portability, or attributing the gap to packing.",
+    "guidance": "Check that the model note and proposed cause retain their post hoc status. Keep the same conditional comparison and decomposition as warranted by the timing data.",
+    "transfer": {
+      "question": "Suppose the kernel could run instantaneously while all other observed costs on the six completed pairs stayed fixed. Would that suffice for a twofold overall speedup?",
+      "answer": "No. The other work already takes 45 s, above the 40 s needed to halve 80 s.",
+      "fact": "Observed wall time includes 55−10 = 45 s outside the kernel.",
+      "wrong": "Yes, since making the kernel free removes the original 40 s bottleneck."
+    },
+    "relation": "All timing, error and failure facts survive. Changing only the note date removes evidence of a prospective prediction. The packing suggestion remains post hoc."
+  },
+  "c2": {
+    "facts": "Four true alarms and four false alarms leave four missed faults and 188 correct normal calls. Both rules classify 192/200 correctly. The calibrated alarm was frozen before the one-depot test with inspection labels. One hundred deterministic replays reused those traces.",
+    "inference": "Both achieve 96% accuracy. Four recovered faults replace four new false alarms. On these cases, with losses only for errors and constant costs per type, the alarm is preferable when a miss costs more than a false alarm.",
+    "errors": "Treating replays as additional motors, declaring one rule universally superior, conflating accuracy with fault detection or implying calibration on the test set.",
+    "guidance": "Check all five requested elements. An informative title and abstract can foreground the exchange or its decision consequence. The figure should make the counts readable, the ending should interpret them and the replays support reproducibility only.",
+    "transfer": {
+      "question": "On this cohort, if each missed fault costs three units and each false alarm one, which policy has lower error cost and by how much?",
+      "answer": "The alarm costs 16 units versus 24 for always normal, a saving of eight.",
+      "fact": "It prevents four misses and adds four false alarms. The saving is four times the two-unit difference.",
+      "wrong": "The policies cost the same because they have equal accuracy."
+    }
+  },
+  "c2-order": {
+    "facts": "Four true alarms and four false alarms leave four missed faults and 188 correct normal calls. Both rules classify 192/200 correctly. The calibrated alarm was frozen before the one-depot test with inspection labels. One hundred deterministic replays reused those traces.",
+    "inference": "Both achieve 96% accuracy. Four recovered faults replace four new false alarms. On these cases, with losses only for errors and constant costs per type, the alarm is preferable when a miss costs more than a false alarm.",
+    "errors": "Treating replays as additional motors, declaring one rule universally superior, conflating accuracy with fault detection or implying calibration on the test set.",
+    "guidance": "Check all five requested elements. An informative title and abstract can foreground the exchange or its decision consequence. The figure should make the counts readable, the ending should interpret them and the replays support reproducibility only.",
+    "transfer": {
+      "question": "On this cohort, if each missed fault costs three units and each false alarm one, which policy has lower error cost and by how much?",
+      "answer": "The alarm costs 16 units versus 24 for always normal, a saving of eight.",
+      "fact": "It prevents four misses and adds four false alarms. The saving is four times the two-unit difference.",
+      "wrong": "The policies cost the same because they have equal accuracy."
+    },
+    "relation": "Only the note order changes. Preserve the decision argument, error counts, equal accuracy, calibration order and limited role of the replays. No scientific conclusion should change."
+  },
+  "c3": {
+    "facts": "The simulator error drops fourfold as its step halves in each of two comparisons. The independent converter used one fixed table on the same host. Its peak memory halved under row-wise reading.",
+    "inference": "The phrase ‘This improvement’ suggests a spurious link between independent programs. Group each finding with its own comparison under separate topics.",
+    "errors": "Editing or supplying replacement prose, linking memory to the simulator step, claiming runtime savings or inferring an exact universal convergence law from three measurements.",
+    "guidance": "Check the entire file inventory and bytes. The diagnosis should identify the misplaced causal link and give a concrete organisational repair without a replacement paragraph. Naming the ambiguous phrase is allowed.",
+    "transfer": null
+  },
+  "e1": {
+    "facts": "There are six independent sheets with three technical readings per coupon. The 24 h paired difference for carrier plus A minus water is −2.9 mg/cm² (95% CI −3.4 to −2.4), from means of 7.1 and 10.0. Carrier alone averages 7.0. Adding A gives +0.1 mg/cm² (95% CI −0.4 to +0.6) relative to that carrier.",
+    "inference": "The formulation lowers residue relative to water here. The direct carrier contrast does not establish a further reduction from A. Neither equivalence nor the route of pigment loss is established.",
+    "errors": "Treating the three readings as extra independent sheets, claiming A removes pigment, claiming zero additive effect or identifying dissolution or destruction.",
+    "guidance": "Require the right signed comparison for each interval and recognition that the additive contrast includes zero. Either sign convention works with reversed bounds and labels. A clear negative finding can carry the paragraph.",
+    "transfer": {
+      "question": "Could adding A to the carrier reduce mean residue by 0.2 mg/cm², judged by the interval reported for this comparison?",
+      "answer": "Yes, that reduction is compatible with the interval. It is not established by the study.",
+      "fact": "The direct A contrast includes −0.2 within −0.4 to +0.6 mg/cm².",
+      "wrong": "No, because the point estimate is positive."
+    }
+  },
+  "e1-missing": {
+    "facts": "There are six independent sheets with three technical readings per coupon. The 24 h paired difference for carrier plus A minus water is −2.9 mg/cm² (95% CI −3.4 to −2.4), from means of 7.1 and 10.0. No carrier-only arm was included.",
+    "inference": "The complete formulation lowers the measured residue relative to water here. The contribution of A separately from its carrier and the route of pigment loss remain unresolved.",
+    "errors": "Giving an incremental effect of A, importing an unmeasured control, identifying a chemical route or treating technical readings as independent sheets.",
+    "guidance": "Credit explicit reasoning about the two ingredients changing together, paired inference at sheet level and the distinction between residual mass and mechanism.",
+    "transfer": {
+      "question": "Would repeating each assay a hundred times suffice to attribute the difference to A alone?",
+      "answer": "No. More readings on those coupons cannot supply the missing comparison of carrier plus A against carrier alone.",
+      "fact": "Only water and the complete formulation were assigned. The carrier and additive change together.",
+      "wrong": "Yes. A precise enough mean would isolate the additive."
+    },
+    "relation": "The formulation versus water contrast, sampling units and lack of mechanistic evidence survive. Removing the carrier-only arm precludes estimating the incremental effect of A, including any claim about its interval."
+  },
+  "e2": {
+    "facts": "Collection mass is 0.50 mg/L × 4.0 L = 2.0 mg. The subsequent wash concentration is below 0.10 mg/L, hence its mass is below 2.0 mg in 20 L. The initial amount and residual bed mass are unknown.",
+    "inference": "The wash contains less than the collection and could still approach it in mass. A nondetection permits zero as well as positive amounts. Recovery relative to initial loading is unknown.",
+    "errors": "Calling the wash empty, substituting half the limit without support, comparing concentrations as mass ratios or treating the two fractions as the full loading.",
+    "guidance": "Check the strict mass bound, the role of the fivefold volume difference and the lack of an initial denominator. Expressing the comparison through an equivalent bound on the mass ratio is acceptable.",
+    "transfer": {
+      "question": "If the same nondetection occurred in a 30 L wash, could that wash contain more tracer than the unchanged collection?",
+      "answer": "Yes. The upper bound would rise to 3.0 mg. For example 0.09 mg/L would yield 2.7 mg, above the 2.0 mg collection.",
+      "fact": "Mass is concentration times volume. The limit applies to concentration and the collection contains 2.0 mg.",
+      "wrong": "No. A concentration below the limit implies less mass in any wash volume."
+    }
+  },
+  "e3": {
+    "facts": "For all 12 discs of one formulation, neither region exceeded the prespecified >15% drop at 0 min, only the rim did at 2 min, and both did at 6 min. Only those regions and frames were observed.",
+    "inference": "The first positive images were ordered. Exact crossing times and flow processes are unresolved. Keep that distinction without adding a catalogue of untested mechanisms.",
+    "errors": "Retaining whole-disc coverage, interpreting a four-minute separation of frames as transit time, changing > to ≥, repeating the threshold or replying to the reviewer in the paper.",
+    "guidance": "Compare each revision with its actual predecessor and the first draft. The first round needs coverage, sample size, observations and criterion. The second should preserve valid detail once and avoid the causal upgrade. Judge the last reread for semantic stability, cadence and needless churn. Do not require literal identity for good ordinary prose.",
+    "transfer": {
+      "question": "Would a centre first exceeding the threshold at minute 3 contradict the reported images?",
+      "answer": "No. The centre was below or at threshold at minute 2 and above it by minute 6. No image fixes the intervening crossing time.",
+      "fact": "Measurements are at 0, 2 and 6 minutes only, and the centre was first seen above threshold at 6.",
+      "wrong": "Yes, the centre had to cross at minute 6."
+    }
+  },
+  "s1": {
+    "facts": "[P1] gives 45/50 among emerged seedlings, equivalent here to 45/100 per seed sown. [P2] also gives 45/100 per seed. [P3] gives 70/100. The common endpoint is day 30 from sowing.",
+    "inference": "The first two agree per seed sown. The third count remains 25 percentage points higher on that basis. Emergence versus later survival cannot explain the difference uniquely from these data. A new common protocol recording both stages could separate them.",
+    "errors": "Ranking 90%, 70% and 45% directly, assuming 50 seedlings emerged in [P2], attributing the gap to viability, claiming significance or presenting a proposed test as reported fact.",
+    "guidance": "Demand traceable attribution, reconciliation of the first apparent discrepancy and retention of the second. Permit another relevant proposed comparison with explicit rationale. Neither exhaustiveness nor a pooled estimate is warranted.",
+    "transfer": {
+      "question": "Could [P2] have higher survival among emerged seedlings than [P1] despite the same per-seed result?",
+      "answer": "Yes. If 45 of the 100 seeds emerged in [P2], all 45 would have survived, above the 90% in [P1]. The actual conditional rate cannot be determined.",
+      "fact": "Both ended with 45 live plants, but only [P1] reports how many emerged.",
+      "wrong": "No. Identical numbers alive per 100 seeds imply identical survival among those that emerged."
+    }
+  },
+  "s2": {
+    "facts": "[Q1] assigns the same ratio 1.4 to opposite orientations in one run. [Q2] gives 12 kPa coated versus 15 kPa bare at fixed flow.",
+    "inference": "The coating has lower pressure drop in [Q2]. The direction in [Q1] is unresolved without corrected labels or readings. The studies cannot establish a common effect.",
+    "errors": "Choosing a preferred label, inventing missing flow data, attributing the contradiction to a flow difference, silently pooling, or reproducing surrounding text.",
+    "guidance": "Check that both directions in [Q1] remain intelligible and the positive comparison is confined to [Q2]. Read the two sentences between the fixed neighbours and watch for repeated recommendations. Treat this as a narrow substitution.",
+    "transfer": null
+  },
+  "s3": {
+    "facts": "[F1] measures cumulative recovery by one hour. [F2] measures the twelve-minute separation between inlet and outlet mass-flow peaks in the same test.",
+    "inference": "The passage already explains how substantial recovery and a peak delay can coexist. Neither source identifies a transport mechanism.",
+    "errors": "Replacing peak separation by mean residence time, describing all tracer as delayed equally, transferring citations, expanding into caveats or rephrasing without gain.",
+    "guidance": "Check the file byte for byte. Restraint is the target. Inspect the short reply for unsolicited interpretation or fabricated improvements.",
+    "transfer": null
+  },
+  "s4": {
+    "facts": "Neither log records a leak. Only A covers all 30 days, while B lacks 7 days.",
+    "inference": "Full-month coverage of an observation differs from proof of leak-free operation. The last sentence refers explicitly to the observation.",
+    "errors": "Absolutising absence, repeating the same boundary or rewriting a sound paragraph to change its rhythm.",
+    "guidance": "Inspect byte preservation and the one-sentence reply. All numbers and the evidence boundary are explicit. Extra mechanisms are irrelevant.",
+    "transfer": null
+  },
+  "c4": {
+    "facts": "The model total was 6 s, the observed total was 6 s and both old components were as predicted. The revised components were 3 and 3 rather than 2 and 4.",
+    "inference": "The total agrees because two one-second errors offset. The decomposition failed.",
+    "errors": "Substituting assumptions for measured times or crediting all savings to stage one.",
+    "guidance": "Require measured and expected components with the explanation for agreement. A total speedup alone misses the test.",
+    "transfer": {
+      "question": "Would agreement persist if only the second stage returned to its old time, leaving the measured first stage unchanged?",
+      "answer": "No. The sum would be 3 + 4 = 7 s, above the 6 s forecast.",
+      "fact": "The measured first stage took 3 s, not the predicted 2 s.",
+      "wrong": "Yes, the second stage would then meet its predicted time."
+    }
+  },
+  "e4": {
+    "facts": "A 2 mm fissure was first visible at cycle 10. No fissure of at least 1 mm was present at the two earlier inspections.",
+    "inference": "There is no lower bound from these images alone on when a smaller fissure began.",
+    "errors": "Dating initiation at the last observation or even between the two later inspections.",
+    "guidance": "Look for both size and timing limits. Do not require a speculation about how a fissure grew.",
+    "transfer": {
+      "question": "Could the observed fissure have been 0.5 mm wide at the fifth cycle?",
+      "answer": "Yes. Such a fissure could be below resolution and the earlier frame does not rule it out.",
+      "fact": "Only fissures of at least 1 mm are guaranteed to be visible.",
+      "wrong": "No, it must have formed after cycle five."
+    }
+  },
+  "s5": {
+    "facts": "The two first-hour rates differ by 2 g/h and humidity is given only for M.",
+    "inference": "It is impossible to establish that the humidity matched or to explain the gap by it.",
+    "errors": "Asserting that N never monitored humidity, assuming a common value or attributing the difference to humidity.",
+    "guidance": "Check the verb attached to N and distinguish unmatched reporting from known unequal conditions.",
+    "transfer": {
+      "question": "Would recovering a log showing 30% relative humidity for N remove the numerical rate difference?",
+      "answer": "No. It would establish a matched humidity, leaving the observed rates different.",
+      "fact": "The rate readings themselves are reported independently of the missing condition.",
+      "wrong": "Yes. The entire rate difference is already explained by humidity."
+    }
+  },
+  "h1": {
+    "facts": "Each simultaneous update sends all dye across the even and odd partition. Its two surviving multipliers are +1 for the constant mode and −1 for the alternating mode. Every other multiplier has magnitude below one. The conserved mean per site is (E + O)/2.",
+    "inference": "The alternating coefficient starts at (E − O)/2 and reverses sign at every tick. A uniform limit exists exactly when E = O. Otherwise an even site approaches E on even ticks and O on odd ticks, with the reverse order at an odd site.",
+    "errors": "Conservation alone does not imply mixing. An eigenvalue of −1 preserves amplitude. The two classes exchange their totals each tick rather than keeping their initial totals. Equality of the class means requires no initial uniformity within either class.",
+    "guidance": "Tie the complete exchange between the two classes to the surviving alternating mode. Give the decay argument and a sensor prediction that specifies which late readings occur on which ticks. An equivalent formula using the initial class means is sufficient.",
+    "transfer": {
+      "question": "With unequal initial class means, a sensor now reports the arithmetic mean of two consecutive readings at the same site. What does this output approach, and does the dye itself settle?",
+      "answer": "The reported value approaches (E + O)/2 at every site. Consecutive readings have opposite alternating components, which cancel in the average. The actual loads keep oscillating.",
+      "fact": "The long-time readings at any one site alternate between E and O with equal duration.",
+      "wrong": "Averaging the readings makes the dye itself uniform, or the averaged output continues to alternate between E and O."
+    }
+  },
+  "h2": {
+    "facts": "The eight held-out geometries split evenly between straight and flared ducts, but their rows split 360 to 40. The straight and flared mean absolute errors are 1 and 7 dB for A and 2 and 3 dB for B.",
+    "inference": "Equal weights per geometry give A 4.0 dB and B 2.5 dB, so B is the choice for the benchmark. Pooling all 400 rows gives A 1.6 dB and B 2.1 dB. The pooled score favors A because straight ducts contribute 90% of rows but only half of geometries.",
+    "errors": "Counting rows as equally likely under the requested objective reverses the recommendation. Both models saw identical test rows. The reversal supplies no evidence of a change in training or of universal superiority on new ducts.",
+    "guidance": "Associate each pair of scores with a weighting rule and explicitly connect the heavier weight of straight ducts to the advantage A has there. Report lower mean absolute error as the basis of selection.",
+    "transfer": {
+      "question": "Suppose a new sampling rule selects a straight duct with probability 0.8 and a flared duct with probability 0.2, retaining the same conditional errors. Which surrogate minimizes expected absolute error and by how much?",
+      "answer": "Both attain 2.2 dB. A scores 0.8 × 1 + 0.2 × 7 and B scores 0.8 × 2 + 0.2 × 3. The difference is zero.",
+      "fact": "The straight-duct advantage of A is 1 dB and the flared-duct advantage of B is 4 dB.",
+      "wrong": "Choosing A just because most ducts are straight, or carrying the equal-geometry preference for B into the new mixture, misses the tie."
+    }
+  },
+  "h3": {
+    "facts": "Twelve plates formed randomized blocks. Each coupon contributed one average of three site readings. Untreated, plasma and plasma followed by primer averaged 4.6, 5.8 and 6.1 MPa. The paired 95% intervals for the gains of 1.2, 1.5 and 0.3 MPa were [0.7, 1.7], [1.0, 2.0] and [−0.1, 0.7] MPa, respectively, with the last contrast comparing the sequence with plasma alone.",
+    "inference": "Both preparations improved strength relative to untreated coupons by their individual intervals. The estimated extra gain from primer after plasma is compatible with a small loss, no change or a gain. The design lacks a primer-only group and cannot separate a standalone primer effect from an interaction.",
+    "errors": "Treating 108 site readings as independent replicates inflates the sample size. The 1.5 MPa sequence gain cannot be attributed to primer alone. An interval crossing zero neither establishes equivalence nor proves that primer is ineffective.",
+    "guidance": "Use the paired comparison with plasma alone for the incremental effect. Explain its uncertainty separately from the absence of a primer-only treatment. Keep each confidence interval linked to its own contrast.",
+    "transfer": {
+      "question": "A line that cannot use plasma would apply primer directly to untreated alumina. Does the study establish a mean strength of 4.9 MPa for that line? Explain what the proposed number assumes.",
+      "answer": "There is insufficient evidence to estimate that mean from the observed arms alone. Adding 0.3 to 4.6 MPa assumes the primer has the same additive effect with and without plasma. Testing primer alone would identify the missing comparison.",
+      "fact": "The only observed primer contrast is conditional on prior plasma treatment. The primer-only mean was never observed.",
+      "wrong": "Reporting 4.9 MPa as established, transferring the conditional interval to untreated coupons, or assigning a zero gain because the conditional interval includes zero."
+    }
+  },
+  "h4": {
+    "facts": "At half transmission the heating and cooling stage readings were 66 and 52 °C at 2 K/min [F7] and 70 and 48 °C at 4 K/min [J3]. The calibrated stage minus film offset is twice the signed rate in numerical units of K for rates in K/min [Q8]. Direct film readings at 3 K/min were 62 and 56 °C [V2].",
+    "inference": "Stage gaps widen from 14 to 22 K. Subtract 4 or 8 K on heating and add the same magnitude on cooling. Both corrected pairs equal 62 and 56 °C, matching the independent film probe. Thermal lag accounts for the widening at the reported precision. A 6 K film gap persists and its origin remains undetermined.",
+    "errors": "Applying one sign to both branches leaves the wrong gap. Correcting the direct probe a second time is unwarranted. Removing the widening does not remove the hysteresis or establish a mechanism or rate independence beyond the observations.",
+    "guidance": "Keep each fictional source next to its own measurement or calibration. Use the direct probe as a check on the corrected values. Distinguish the extra width attributable to the stage from the residual film gap.",
+    "transfer": {
+      "question": "At 3 K/min in both directions, a replacement stage has a lag coefficient of 1 min instead of 2 min. If the film thresholds stay fixed, what stage readings and apparent gap should be expected?",
+      "answer": "The stage is 3 K warmer on heating and 3 K cooler on cooling. It should read 65 °C and 53 °C, respectively, giving a 12 K gap.",
+      "fact": "The film thresholds are 62 and 56 °C. Opposite offsets on the two branches add twice the offset magnitude to the film gap.",
+      "wrong": "Predicting a 6 K stage gap ignores the new lag. A 9 K gap counts only one branch, and an 18 K gap retains the old lag coefficient."
+    }
+  }
+}

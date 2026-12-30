@@ -9,7 +9,7 @@ This repository is the source of truth for the collection. Start with the catalo
 | Skill | Use it for | Scope |
 | --- | --- | --- |
 | [angze-code-style](skills/angze-code-style/SKILL.md) | Reviewing, documenting, pruning, and improving the readability of scientific code and Jupyter notebooks | Preserve calculations, data and interface contracts, and notebook execution state; ground scientific explanations in available evidence. |
-| [angze-manuscript](skills/angze-manuscript/SKILL.md) | Drafting, diagnosing and revising scientific papers, Reviews and supplementary information | Experimental v0.1.0. Connect claims to decisive evidence while preserving scope, language, proof status and protected source files. |
+| [angze-manuscript](skills/angze-manuscript/SKILL.md) | Drafting, diagnosing and revising scientific papers, Reviews and supplementary information | Experimental v0.1.0. Connect claims to decisive evidence while preserving scope, language, proof status and protected source files. The [English evaluation](docs/evaluations/angze-manuscript-v0.1.0.md#full-english-replay) covers 32 routing prompts and 31 writing cases. |
 | [angze-peer-reviewer](skills/angze-peer-reviewer/SKILL.md) | Configurable scientific manuscript review, submission stress testing, revision audits, and panel simulation | Experimental v0.2.0 calibration; grounded, fair concerns with separate diagnostic scope, revision budget, and execution authorization. Limited real-manuscript calibration; A/B testing deferred and reviewer realism unvalidated. |
 | [angze-plot-style](skills/angze-plot-style/SKILL.md) | Creating, restyling, reviewing, and exporting Matplotlib scientific figures | Apply Angze's plotting conventions to ordinary figures, manuscript outputs, and compact diagnostics using self-contained plotting code. |
 | [angze-task-grader](skills/angze-task-grader/SKILL.md) | Choosing an appropriate level of effort before a codebase or scientific-computing task | Match inspection, implementation, validation, and review to the task's scope and risk. |
@@ -132,7 +132,7 @@ Run shared commands from the repository root:
 
 Replace `angze-plot-style` with the skill being changed. Structural checks establish package consistency; they do not establish usefulness or scientific correctness. Fixture checks and recorded evaluations provide evidence only for the cases and runtime versions they cover.
 
-Evaluation material is maintained separately for [code style](evals/angze-code-style/), [peer review](evals/angze-peer-reviewer/), [plot style](evals/angze-plot-style/), [task grading](evals/angze-task-grader/), and [web style](evals/angze-web-style/). Consult [evaluation summaries](docs/evaluations/), [release records](docs/releases/), and the [changelog](CHANGELOG.md) for version-specific results and limitations.
+Evaluation material is maintained separately for [code style](evals/angze-code-style/), [manuscript writing](evals/angze-manuscript/), [peer review](evals/angze-peer-reviewer/), [plot style](evals/angze-plot-style/), [task grading](evals/angze-task-grader/), and [web style](evals/angze-web-style/). Consult [evaluation summaries](docs/evaluations/), [release records](docs/releases/), and the [changelog](CHANGELOG.md) for version-specific results and limitations.
 
 ## Contributing
 

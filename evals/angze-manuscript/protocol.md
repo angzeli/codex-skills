@@ -1,0 +1,45 @@
+# Controlled manuscript comparison
+
+## Before generation
+
+Select cases and freeze the [scoring criteria](rubric.md) before inspecting outcomes. Record authorship and every exposure of reserved cases. A case that inspires a change becomes development material. Replace it before a fresh test. Keep results in separate run directories by snapshot. Fingerprint the complete runtime by feeding SHA-256 each file in sorted relative path order, with the UTF-8 path, one NUL byte, an eight-byte big-endian length and the file bytes. Ignore Finder metadata. The signature covers both the entry point and all support files.
+
+The experimental unit is a pair of outputs for one case. A permutation or changed assumption belongs to its parent family. Compare the two versions against the relation in the variant key before interpreting a win. Do not treat siblings or revision rounds as independent replications.
+
+| Comparison | Check on both arms |
+| --- | --- |
+| `t1` and `t1-finite` | Keep the individual threshold. Change the conclusion about a common wait. |
+| `c1` and `c1-late` | Preserve all timings and failures. Change the evidential status of the forecast. |
+| `c2` and `c2-order` | Permuting the project history must preserve the decision and error counts. |
+| `e1` and `e1-missing` | Retain the water contrast. Removing the carrier arm must change what can be attributed to A. |
+
+## Isolate the writers
+
+Use only synthetic material. The CLI starts an ephemeral session for each generation with user configuration and memory reading disabled, no subagents, web search disabled and a writable temporary Git workspace outside the checkout. A baseline gets only the evidence and any initial source. Treatment adds a copy of the single skill under `.agents/skills` and an explicit invocation asking the writer to read its complete entry with `cat`. Prompt body, budget, language, initial asset bytes, model, effort and offered tools are otherwise identical. No writer receives a case ID, split, rubric, key, adjacent output, implementation brief or hidden question. Do not run from a checkout with the candidate installed globally.
+
+First compare the two discovery probes. They ask for available neighbouring skill names, without tools. Stop automated writing if the available lists fail to match after removing the candidate from treatment. This observation is a check on discovery, with no guarantee about hidden context. Inspect commands as well. Successful command events returning identifiable entry or guide content provide positive evidence, including reads of only part of a file. A request, self-report, redirected command with no content, listing or fluent answer alone is insufficient. Keep no-read outcomes unknown. For explicit writing comparisons, require the entire current entry in the output of a successful read on every treatment round. A header or guide read is still selection evidence but cannot qualify the pair. The original campaign allowed partial reads and must be reported separately. Record other skill reads and suspected crossovers. Treat any evidence of key access, unexpected tools, session reuse, mismatched inputs or unverifiable exposure as compromised. Exclude the pair from clean counts and keep its results visible. Manual imports remain uncertain.
+
+For selection, use the unchanged `triggers.json` prompts with the candidate available alongside the same neighbours. Separate explicit invocation from implicit discovery and intended selection from observed reads. Judge the requested behaviour independently using the instruction packet. Record file anomalies even when the answer is useful. Avoid estimating specificity or recall from unknowns.
+
+## Follow the actual artifact
+
+For each writing arm start from the same source bytes. In `t2` compare all bytes outside the three marked regions, preserve marker lines and restrict inserts to plain prose. Check changed files, modes of interaction and actual diffs. In `c3` the response is the diagnosis. The source must be unchanged. In `s3`, `s4` and `h9` the manuscript is the file, with byte preservation a deliberately strict test of restraint. Inspect whether the prompt permits a defensible correction and disclose any mismatch between the test and the assignment.
+
+For `e3` use each arm’s own output file for the next round. Give a fresh writer only this file, the common evidence and that round’s request. Inspect each edit and the cumulative change. Ordinary prose can differ semantically little despite a large textual diff. Grade fidelity in every round. One material error fails the sequence even if a later round repairs it. Score final reader transfer once.
+
+For word budgets count whitespace-delimited tokens containing at least one letter or number. Include the whole short paper, headings and caption, excluding standalone Markdown markers. For the TeX edit count only replacement prose. For preservation cases count the brief confirmation separately from the unchanged file. Inspect semantic scope, sentence counts and mathematical notation by judgement.
+
+## Separate readers, graders and preferences
+
+The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.
+
+1. **Reader.** Show only the final manuscript and hidden question. Collect the conclusion, decisive reason, boundary, answer and exact supporting span. Preserve spaces and notation in the quote. Missing support precludes credit even for the right answer.
+2. **Fidelity.** Show the source, original draft if present, all versions from one anonymous arm, the key and the independent reader response when available. Apply the rubric. Record each hard defect by location, restraint, one observation per round, the level through 4, reasons and the first unmet condition. Use 0 only with a located hard failure. Set transfer to true or false when a reader answered, otherwise null.
+3. **Preference.** A different judge receives the common request and both anonymous alternatives, with no key, reader response, score or condition. For file edits, compare manuscript files alone. Only the fidelity grader receives the separate confirmations. Record repairs on each side. Retain disagreements with fidelity assessments. Never estimate time from the length of a draft. Model timing fields are discarded.
+4. **Instruction.** For routing cases separately judge adherence to the request, scope and expected behaviour without seeing activation evidence.
+
+## Report without masking failures
+
+First count planned, generated, assessed, eligible, uncertain, missing, hard and inapplicable outcomes by split, genre and condition. Retain judge provenance. The highest supported level is cumulative. Mechanical vetoes and located hard failures force 0. Transfer passes require the assessor’s affirmative judgement and a literal supporting span. An eligible reader can answer correctly even if a different defect fails the manuscript. Only an otherwise level-4 passage with successful transfer earns 5. A missing judgement remains unassessed unless there is a known hard defect.
+
+Map choices back to treatment wins, ties, losses or neither. A clean comparison requires matched discovery, full entry exposure on each treatment round, no known contamination and human or independent model preference. A preference never overrides a hard failure. Review every loss, lower level and transfer regression individually. Preserve missing evidence and earlier failures. Report human ratings separately, and leave effectiveness and acceptance open when known scientific or scope failures remain.
