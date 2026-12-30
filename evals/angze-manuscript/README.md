@@ -7,8 +7,8 @@ This English-only suite tests the [standalone runtime](../../skills/angze-manusc
 | Inputs | Assessor material | Coverage |
 | --- | --- | --- |
 | `triggers.json` | `trigger-keys.json` | 12 implicit positives, 10 negatives, 8 boundary tasks and 10 explicit invocations |
-| `development.json` and `assets/` | `development-keys.json` | 54 cases in 50 families, including 34 exposed cases, four perturbations, protected source and four three-round sequences |
-| `holdout.json` | `holdout-keys.json` | 5 independently authored families across four genres, including two syntheses, now exposed |
+| `development.json` and `assets/` | `development-keys.json` | 64 cases in 60 families, including 44 exposed cases, four perturbations, protected source and four three-round sequences |
+| `holdout.json` | `holdout-keys.json` | 5 independently authored families across four genres, including two experiments, now exposed |
 | `results/*.template.json` | [Assessment rules](rubric.md) | Portable forms for generation, readers, fidelity, instruction following and comparisons |
 
 `cases.py` checks the data and protected bytes. `run.py` controls sessions and imports. `assess.py` prepares packets, validates responses and scores cases. Use Python 3.11 or later, Bash and Git. The offline path requires only the Python standard library.
@@ -91,6 +91,10 @@ See [the revision study](../../docs/evaluations/angze-manuscript-v0.1.0-economy.
 ### Reader transfer in synthesis
 
 The [reader study](../../docs/evaluations/angze-manuscript-v0.1.0-transfer.md) repeats `h34` with the same question after a change to the synthesis guidance. Check whether the passage supplies the calculation, whether the reader grounds it in the passage and which prose the blind judge favours. The [protocol](protocol.md#using-a-definition-in-a-synthesis) distinguishes supported reasoning from an answer supplied by outside knowledge.
+
+### Observation order and onset
+
+See the [timing study](../../docs/evaluations/angze-manuscript-v0.1.0-onset.md) for the paired reruns and independent readings of fixed texts. For `e3` compare the reader’s conclusion with the sampled observations separately from the answer about minute three. Keep the first grade and report extra readers as repetitions of the same passage.
 
 ### Replay the suite
 

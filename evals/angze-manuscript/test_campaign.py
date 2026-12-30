@@ -302,6 +302,27 @@ class Campaign(unittest.TestCase):
             validate_judgement("fidelity", grade(transfer=None),
                                {"outputs": [output["candidate"]], "reader": reader})
 
+    def test_correct_intermediate_time_answer_can_coexist_with_wrong_onset_order(self):
+        case = self.cases["e3"]
+        text = "Only the rim exceeded the threshold at 2 min. Both did at 6 min."
+        for index in range(1, 4):
+            save(self.root / "raw/e3/treatment" / str(index) / "record.json", record(text))
+        token, packet = next(packets(self.root, case, self.keys["e3"], 42, "reader"))
+        self.assertEqual(packet, {"manuscript": text, "question": self.keys["e3"]["transfer"]["question"]})
+        for conclusion, supported, expected in (
+            ("The rim darkened first.", False, 4),
+            ("Darkening was first seen at the rim.", True, 5),
+        ):
+            reader = dict(kind="simulation", conclusion=conclusion, quote=text,
+                          answer="A first centre crossing at minute three fits the images.")
+            save(self.root / "judgements/reader" / (token + ".json"), reader)
+            _, grading = next(packets(self.root, case, self.keys["e3"], 42, "fidelity"))
+            self.assertEqual(grading["reader"], reader)
+            result = score([record(text)] * 3, grade(transfer=supported, rounds=["checked"] * 3),
+                           grading["reader"], True)
+            self.assertEqual(result["level"], expected)
+            self.assertFalse(result["hard"])
+
     def test_reader_can_supply_a_correct_number_from_an_unstated_rule(self):
         boundary = "Precision and recall must come from one collection."
         complete = boundary + " For a positive sum, F1 is twice their product divided by their sum."

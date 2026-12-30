@@ -25,7 +25,9 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
 
-Report first detection separately from onset. Put the instrument guarantee and the observation together once. “The recorder logs every outage lasting at least five seconds and logged none overnight.” Shorter events may register or go unseen. Keep the exact inequality, sampling times and units. State any unresolved timing briefly without inventing intervening events.
+Distinguish first detection from onset. If either signal could have crossed a threshold first, say so in the same sentence that names the earlier detection. Preserve any ordering the evidence establishes.
+
+Pair the detection guarantee with the observation once. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
 
 Ask what obstacle made the answer uncertain. Perhaps two explanations fit the same trend, a bound lacks a witness or a convenient average conceals the effect of interest. If the materials provide no obstacle, omit it. Never supply a missing argument, motive, reference, novelty claim, mechanism or history of discovery. If sources conflict, identify exactly what cannot be decided. Continue with everything the evidence supports and keep necessary author queries outside the manuscript.
 
