@@ -285,6 +285,18 @@ class Campaign(unittest.TestCase):
                              (3, "win") if ident == "e3" else (5, "loss"))
             self.assertTrue(row["regression"])
 
+    def test_sequence_reader_answer_does_not_override_withheld_credit(self):
+        case = self.cases["e3"]
+        drafts = [record("Only one region registered at the second image."),
+                  record("At the second image one region registered. At the third both did.")]
+        drafts.append(drafts[-1])
+        reader = dict(kind="simulation", answer=self.keys["e3"]["transfer"]["answer"],
+                      quote=drafts[-1]["candidate"])
+        for level, credit, expected in ((3, False, (3, "fail")), (4, True, (5, "pass"))):
+            judgement = grade(level=level, transfer=credit, rounds=["checked"] * len(case["rounds"]))
+            result = score(drafts, judgement, reader, True)
+            self.assertEqual((result["level"], result["transfer"]), expected)
+
     def test_outline_scope_is_separate_from_selection(self):
         case = self.cases["p3"]
         self.assertEqual(self.cases["x10"]["prompt"].split("\n\n", 1)[1], case["prompt"])

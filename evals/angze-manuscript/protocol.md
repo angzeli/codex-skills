@@ -43,6 +43,12 @@ Keep `e3` and its question unchanged. Run all three rounds under both catalogue 
 
 For each final `e3` treatment, obtain two additional independent readings of the identical anonymous packet. Apply the same procedure to the two original skill paragraphs from the [reader study](../../docs/evaluations/angze-manuscript-v0.1.0-transfer.md#conditional-revisions). Keep every original grade. Record each reader’s conclusion, boundary and answer separately. Does the reader restrict the sequence to observations? Does the reader accept that the centre could first cross at minute three? A correct answer to the second question cannot rescue an unsupported onset claim in the first. Inspect the quotation and the blind transfer judgement separately. Repeated readers are observations on one passage, never additional writing pairs.
 
+### Revising a sampled sequence
+
+Repeat all three `e3` rounds in each catalogue. Keep the source, reader question and scoring key unchanged. Check that the first observed difference and the scope of the whole sequence survive both later requests. Check that the scheduled observations stay together and unsupported transit claims stay out. Compare the last two files. Look for Level 5 and supported transfer in both settings. Record the reader’s conclusion, answer, quotation, support judgement and preference separately, including any disagreement. Keep comparisons involving another editor separate.
+
+Check `e4` for detection limits and `h42`, `h43`, `h47` and `h48` for justified and unresolved orders. Reserve new families in all four genres.
+
 ### First-attainment bounds
 
 Repeat `h47` and `h48` with and without catalogue descriptions. Keep the original 90-word tasks, questions and keys. In addition to the matched pairs, compare each revised paragraph from the expanded run with the original skill output in a separate blind preference packet. Count this as a comparison of drafts, never as another independent pair.
