@@ -24,11 +24,11 @@ An accumulated version would read “We clarify that we studied eight strips. We
 
 ## Give each finding one place
 
-A reviewer asks for the number of trials and the operating conditions. A first edit adds them sentence by sentence.
+A reviewer asks how many fans were tested at each speed. The first edit gives a count, a summary and the measurements.
 
 > We tested ten fans at each setting. We found that the high setting was louder. We measured mean sound levels of 38 dB at low speed and 51 dB at high speed.
 
-A single comparison can carry the direction and the evidence. Preserve the author's part in the work where it matters.
+A single comparison can carry the direction and the evidence. “We tested” identifies who did the work. The count describes fans and leaves the number of repeat readings open.
 
 > We tested ten fans at each setting. Mean sound level rose from 38 dB at low speed to 51 dB at high speed.
 
