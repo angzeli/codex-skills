@@ -859,5 +859,70 @@
     "source": "Two independent hour meters covered the same 60 min trial. The dryer report [D] gives 44 min of exhaust flow from the dryer. The kiln report [K] gives 29 min of exhaust flow from the kiln. Both units discharged into one line whenever they exhausted. Neither meter retained start or stop times.",
     "scope": "The totals are exact. Either unit could start or stop at any time. The line can accept both flows at once and may also stand idle.",
     "protected": "Retain [D] and [K] with their respective totals. Use minutes throughout."
+  },
+  {
+    "id": "h45",
+    "family": "h45",
+    "language": "English",
+    "split": "development",
+    "genre": "theory",
+    "mode": "text",
+    "budget": 115,
+    "task": "State and prove a lemma characterizing all possible numbers of exchanges between two inspections of a line. Use inline mathematics.",
+    "source": "At each inspection the same n distinct tokens, n ≥ 2, occupy a line in some order. The record gives only the initial and final orders. One exchange swaps two adjacent tokens. Let D count the unordered pairs of tokens whose relative order differs between inspections.",
+    "scope": "Any finite sequence of exchanges is allowed, including an empty sequence.",
+    "protected": "Use D and n as defined."
+  },
+  {
+    "id": "h46",
+    "family": "h46",
+    "language": "English",
+    "split": "development",
+    "genre": "computation",
+    "mode": "text",
+    "budget": 105,
+    "task": "Write a Results paragraph assessing whether a simulation stayed within its live memory budget. Report the sampled peak and the tightest bounds on the peak over the full run.",
+    "source": "The simulator recorded 40 MiB of live storage at startup, 52 MiB after batch 1 and 36 MiB after batch 2. Batch 1 allocated a 32 MiB block and freed a 20 MiB block. Batch 2 allocated a 12 MiB block and freed a 28 MiB block. The budget was 64 MiB.",
+    "scope": "Each free released a block live at the start of its batch. The two operations in each batch were atomic and could occur in either order. No other storage changes occurred.",
+    "protected": "Use MiB throughout. The budget allows equality."
+  },
+  {
+    "id": "h47",
+    "family": "h47",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 90,
+    "task": "Write a Results paragraph comparing when two sections of a test winding first reached 70 °C during a heating trial. Ground the comparison in the temperature record.",
+    "source": "At power-on both the inner and outer sections were at 25 °C. At 4 min the inner section was at 74 °C and the outer at 62 °C. At 9 min the inner was at 76 °C and the outer at 73 °C. These simultaneous readings were the only measurements.",
+    "scope": "Temperatures varied continuously. The controller could interrupt and restore power at any time. Either section could heat or cool between readings, with no specified rate bound.",
+    "protected": "Keep the section names, observation times and temperature units."
+  },
+  {
+    "id": "h48",
+    "family": "h48",
+    "language": "English",
+    "split": "development",
+    "genre": "experiment",
+    "mode": "text",
+    "budget": 90,
+    "task": "Write a Results paragraph describing the sequence in which the drive and return shafts first reached a torque of 18 N·m. Give the timing supported by the test record.",
+    "source": "At the start of a rig test both shafts were unloaded. At 6 s the drive shaft read 15 N·m and the return shaft read 11 N·m. At 12 s the readings were 17 and 21 N·m respectively. A final reading on the drive shaft alone gave 20 N·m at 16 s. The drive instrument displayed the maximum torque since the start of the test. The return instrument displayed instantaneous torque.",
+    "scope": "Torque on each shaft was continuous and could rise or fall. The maximum was tracked continuously without a reset. All readings are exact and refer to one clock.",
+    "protected": "Retain both instrument assignments and report times in seconds."
+  },
+  {
+    "id": "h49",
+    "family": "h49",
+    "language": "English",
+    "split": "development",
+    "genre": "synthesis",
+    "mode": "text",
+    "budget": 100,
+    "task": "Write a Discussion paragraph reconciling two reports on the turnover of objects in a museum gallery. Quantify what they establish about the number of loans that ended during the exhibition.",
+    "source": "The opening and closing catalogues [C] each list 80 objects on loan to the gallery. An audit of permanent object identifiers [A] found 63 objects in both catalogues. Each catalogue is a complete inventory at that instant.",
+    "scope": "Every object in the gallery was on one loan at a time. A loan began on entry and ended on exit. An object could return on a new loan. There was no limit on visits between the two inventories.",
+    "protected": "Keep [C] and [A] with the evidence each supplied. Count loan endings between opening and closing."
   }
 ]

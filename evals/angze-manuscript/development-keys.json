@@ -745,5 +745,65 @@
       "fact": "Subtracting the 6 idle minutes from the trial length fixes the duration of the union.",
       "wrong": "Subtracting all 60 min from the sum gives only the lower bound of 13 min and ignores the measured idle time."
     }
+  },
+  "h45": {
+    "facts": "An adjacent exchange changes the relative order of just the exchanged pair. D counts pairs with different endpoint orders.",
+    "inference": "The possible counts are D + 2k for nonnegative integers k. Each changed pair must swap an odd number of times and every unchanged pair an even number. To attain D, repeatedly swap a neighboring pair out of order relative to the target. Such a pair exists until the target is reached and each swap removes one inversion. Repeating a swap and its inverse adds any even number.",
+    "errors": "A lower bound alone misses the parity constraint. Necessity alone does not show that every permitted count can occur.",
+    "guidance": "Connect the effect on one pair to the total count, then construct the shortest sequence and extend it.",
+    "transfer": {
+      "question": "Four tokens start in order ABCD and finish in order CADB. Could the log have lost everything except a correct total of four exchanges? What about five? Explain.",
+      "answer": "Only five is possible. C passes A and B, and D passes B, so D as a pair count is three. Four has the wrong parity and five adds one cancelling pair of exchanges.",
+      "fact": "Each adjacent swap reverses one pair. A shortest sequence changes each discordant pair once, and an extra swap undone immediately adds two.",
+      "wrong": "Accepting four because it exceeds the minimum misses parity."
+    }
+  },
+  "h46": {
+    "facts": "The samples are 40, 52 and 36 MiB. Allocation amounts are 32 and 12 MiB. Releases are 20 and 28 MiB.",
+    "inference": "The sampled peak of 52 MiB is attainable as the full peak by freeing first in both batches. Allocating first gives possible intermediate levels of 72 and 64 MiB respectively, so 72 MiB is the attainable upper bound. The 64 MiB budget may have been exceeded in batch 1 only. Compliance is undecided.",
+    "errors": "Do not claim the upper bound actually occurred, treat the samples as a complete trace or count reaching 64 MiB as a violation.",
+    "guidance": "Reconstruct the two possible intermediate levels in each batch or give equivalent bounds with witnessing orders.",
+    "transfer": {
+      "question": "An audit now confirms that batch 1 freed its block first. The budget is revised to 60 MiB. Can compliance be settled, and which remaining ordering would cause an overrun?",
+      "answer": "No. Batch 1 peaks at 52 MiB. Batch 2 can reach 64 MiB by allocating first or stay at or below 52 MiB by freeing first.",
+      "fact": "Within a batch the larger possible transient is the starting amount plus the allocation. Freeing first cannot exceed the larger endpoint.",
+      "wrong": "Certifying 60 MiB from the samples overlooks the second batch's possible transient."
+    }
+  },
+  "h47": {
+    "facts": "The inner section was first observed above 70 °C at 4 min and the outer at 9 min. Both began below the threshold. The outer reading at 4 min was 62 °C.",
+    "inference": "The inner section first reached 70 °C after power-on and by 4 min, the outer after power-on and by 9 min. Either could have been first. The outer section could have reached 70 °C before the inner section and cooled below it by 4 min, or it could have stayed below until after 4 min.",
+    "errors": "Do not place the outer section's first crossing necessarily after 4 min or turn the five-minute observation gap into a physical lead.",
+    "guidance": "Distinguish the sequence in the readings from the history consistent with a below-threshold reading.",
+    "transfer": {
+      "question": "A separate controller record establishes that the outer temperature never decreased from power-on through minute 4. Nothing changes for the inner section. Can the first arrivals at 70 °C now be ordered, and why?",
+      "answer": "Yes. The outer temperature was at most 62 °C throughout the first four minutes, while the inner section had already reached 70 °C by minute 4. The inner section was first.",
+      "fact": "The earlier outer excursion was the ambiguity. Nondecrease through the low reading alone rules it out.",
+      "wrong": "Requiring both temperatures to be nondecreasing for the whole trial imposes unnecessary conditions."
+    }
+  },
+  "h48": {
+    "facts": "The drive shaft's maximum was 15 N·m by 6 s, 17 N·m by 12 s and 20 N·m by 16 s. Return torque was 11 N·m at 6 s and 21 N·m at 12 s.",
+    "inference": "The return shaft reached 18 N·m after the start and by 12 s. The drive shaft first reached it after 12 s and by 16 s, so the return shaft was first. The low instantaneous return reading at 6 s cannot exclude an earlier excursion.",
+    "errors": "Do not infer that the return shaft first crossed after 6 s, that the drive instrument could have missed a past peak or that the reading times are crossing times.",
+    "guidance": "Use what the maximum retains about the entire preceding interval and distinguish that from what the instantaneous return reading records.",
+    "transfer": {
+      "question": "If the drive instrument instead gave instantaneous readings of the same values and the return record stayed unchanged, would the first shaft to reach 18 N·m still be identifiable? Explain.",
+      "answer": "No. The drive shaft could have reached 18 N·m and dropped back before 6 s while the return shaft stayed below until later. The drive shaft could also have stayed below through 12 s and crossed only afterward.",
+      "fact": "A low instantaneous reading cannot rule out an earlier high torque. A low running maximum can.",
+      "wrong": "Continuing to infer return first treats the drive samples as if they still retained earlier peaks."
+    }
+  },
+  "h49": {
+    "facts": "Both inventories contain 80 objects and their intersection contains 63, leaving 17 opening-only and 17 closing-only objects.",
+    "inference": "At least 17 loans ended because 17 opening objects were gone at closing. This is attainable if the 63 shared objects stayed and the other 17 were replaced once. No finite upper bound follows because objects could leave and return repeatedly. Equal totals measure net change only.",
+    "errors": "Do not conclude zero turnover, exactly 17 endings, or count the 17 closing-only arrivals as another 17 required endings.",
+    "guidance": "Use object identity to establish necessary departures, then consider histories that leave both inventories unchanged.",
+    "transfer": {
+      "question": "Suppose the gallery also confirms that no object returned after leaving and that every object present at any time appears in at least one of the two catalogues. How many loans ended between inventories, and why?",
+      "answer": "Exactly 17. The 63 shared objects could not have left and returned. No unlisted temporary visits occurred, so only the 17 opening-only objects left.",
+      "fact": "Additional endings would require a repeat visit or a visit absent from both inventories.",
+      "wrong": "An unbounded count ignores the two new restrictions on intervening visits."
+    }
   }
 }
