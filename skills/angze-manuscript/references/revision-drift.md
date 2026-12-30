@@ -56,7 +56,7 @@ A reviewer asks whether two observations establish a fixed propagation delay. If
 
 > The first positive samples were an hour apart. They do not fix the interval between arrivals, since each arrival could have preceded its sample.
 
-If the next pass asks for fewer words, keep the reasoning. “Arrivals could precede sampling, so the hour between detections leaves the travel time unknown.” Give any tighter bounds supported for a subset. When all specimens share the order of observations but only some share a proven order of events, state the common observation once. Cut a summary that could imply more.
+If the next pass asks for fewer words, keep the reasoning. “Arrivals could precede sampling, so the hour between detections leaves the travel time unknown.” Keep the premise behind a bound. For example, “Because the stain was permanent, the clear sample at noon rules out earlier staining.” Without persistence a stain could have cleared between visits. Give any tighter bounds supported for a subset. When all specimens share the order of observations but only some share a proven order of events, state the common observation once. Cut a summary that could imply more.
 
 A request to insert an unsupported mechanism into an already accurate passage is different. When the user wants only supported changes, preserve the passage. A paragraph need not list mechanisms nobody tested.
 
