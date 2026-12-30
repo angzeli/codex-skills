@@ -35,6 +35,12 @@ These invented source labels represent only the records below. Retain the actual
 
 Here the observations belong to their records. The conversion and comparison belong to the review author. Identical observed yields do not establish equal underlying probabilities. Saying that B never counted recoveries would require evidence about what its investigators did. Say instead that the report gives no recovery count. If the records use incompatible follow-up periods, retain that further boundary close to the comparison.
 
+## Compare like quantities
+
+A survey recorded 15 delays in 300 journeys on one route and 8 in 100 on another. The first route had more recorded delays but a lower delay rate (5% versus 8%). Saying it had fewer delays would reverse the count comparison. Even a following percentage may leave that sentence ambiguous.
+
+When group sizes differ, compare the fraction within each group. For a projection, state the common mix and the assumption that the group rates carry over. A count per thousand under those weights is an expectation for a specified population. Keep it separate from the number actually observed.
+
 ## Let a definition explain the limit
 
 Suppose two spray studies use the same definition of droplet span. “Neither report gives enough information to calculate the span” leaves readers guessing which measurement would help.

@@ -985,5 +985,65 @@
       "fact": "The new information removes every possible northern tie at the lower endpoint, leaving only ten depths at or below it.",
       "wrong": "Counting southern ties as additional observations beyond the three in their lower bin would wrongly retain 2 m."
     }
+  },
+  "h65": {
+    "facts": "The definition allows j = i and makes D nonnegative. Each fitted value is bounded below by all preceding lower limits including its own.",
+    "inference": "For any j ≤ i, yⱼ − ε ≤ xⱼ ≤ xᵢ < yᵢ + ε forces D < 2ε because a maximizing pair exists. Conversely the running maximum of yⱼ − ε through i is ordered and satisfies both limits if D < 2ε. Feasible tolerances have unattained infimum D/2 even when D = 0.",
+    "errors": "Ignoring a strict upper limit produces a false minimum. Bounding only consecutive drops misses cumulative declines.",
+    "guidance": "Use the same prefix inequalities to motivate and verify the witness. Resolve the zero-drop case explicitly or through the general proof.",
+    "transfer": {
+      "question": "If the fit may also touch every upper limit, does a smallest tolerance exist for observations 8, 5, 2, 6? Give its value and a fit that demonstrates it.",
+      "answer": "Yes. The drop from 8 to 2 forces ε ≥ 3. At ε = 3 the constant fit 5, 5, 5, 5 satisfies all the closed limits.",
+      "fact": "Allowing the upper boundary makes equality possible for the pair imposing the largest decline across the entire prefix.",
+      "wrong": "Using only adjacent differences suggests 1.5 although no ordered fit at that tolerance can span the first and third readings."
+    }
+  },
+  "h66": {
+    "facts": "A full group amortises execution to 3 μs per fragment before setup. Nine fragments require two equally costly groups.",
+    "inference": "S takes 5n and V takes 9 + 24 ceil(n/8) in μs. V wins first at 7, remains ahead at 8, loses at 9 through 11 and wins from 12 onward. In the third group range the worst case is n = 17 with V at 81 versus S at 85. Each further group start adds 40 to S and 24 to V.",
+    "errors": "Assuming a durable crossover at seven or charging partial groups by occupancy changes the comparison.",
+    "guidance": "Move from the measured reversal to the timing rule and use the first input in each group range to prove persistence.",
+    "transfer": {
+      "question": "The same 18 fragments can be submitted as one call or two separate calls of nine each. Which routine minimizes total time under each policy, and where does the difference come from?",
+      "answer": "One call favours V at 81 μs against 90 μs. Two calls favour S at 90 μs against 114 μs. Splitting adds one group and one setup to V.",
+      "fact": "Rounding and setup apply independently to each submission. S retains the same total cost.",
+      "wrong": "Charging V for three groups across two calls assumes unused lanes can be shared across calls."
+    }
+  },
+  "h67": {
+    "facts": "The old sample is 90% coastal and the new one 20% coastal. The observed overall rates are 85% and 55% respectively.",
+    "inference": "The new coastal rate of 95% exceeds 90% and the new inland rate of 45% exceeds 40%. Equal weighting gives 70% for the new atlas and 65% for the old, a five-point advantage despite a 30-point observed deficit. Different proportions of easier coastal labels reverse the pooled comparison. Different readers limit causal attribution.",
+    "errors": "Treating the observed drop as a within-type decline, swapping denominators or assigning the effect to typography exceeds the evidence.",
+    "guidance": "Attribute both sets of counts, connect composition to the reversal and distinguish a standardized comparison from a forecast.",
+    "transfer": {
+      "question": "If the publisher instead uses 30% coastal and 70% inland labels for both atlases, could the old atlas regain the lead from that change alone? Quantify the comparison.",
+      "answer": "No. The old weighted rate is 55% and the new rate is 60%. Every common mixture gives the new atlas the same five-point advantage.",
+      "fact": "Both within-type changes are equal, so any common weights summing to one preserve their difference.",
+      "wrong": "Carrying the observed 30-point deficit into a common mixture retains unequal weights from the original samples."
+    }
+  },
+  "h68": {
+    "facts": "The largest frame values are 16 mm at 5 s for A and 15 mm at 9 s for B. A has already declined by 9 s and B is still higher at 9 s than at 5 s.",
+    "inference": "The possible peak times are (0,9) s for A and (5,15) s for B. Peaks at 5 and 9 s give the recorded order. Peaks at 8 and 6 s reverse it and both can peak at 7 s. Insert higher values at interior unsampled peaks and join successive points linearly to realize the possibilities. Frame maxima bound actual heights from below.",
+    "errors": "Declaring A peaked four seconds earlier assumes the camera captured both true maxima. Restricting each peak to times after its highest frame discards valid rises and falls.",
+    "guidance": "Keep the observed comparison close to the argument from neighboring frames. Make clear why overlapping windows admit either order under the given shape constraint.",
+    "transfer": {
+      "question": "A recovered frame at 7 s shows A at 14 mm and B at 12 mm. Does this establish that A peaked before B? Give compatible peak times if the reverse is possible.",
+      "answer": "Yes. A declines from 16 to 14 mm between 5 and 7 s, forcing its maximum before 7 s. B rises from 12 to 15 mm between 7 and 9 s, forcing its maximum after 7 s.",
+      "fact": "The decline of A from 5 to 7 s and the rise of B from 7 to 9 s place the maxima on opposite sides of 7 s.",
+      "wrong": "Assuming that no timing order can ever be inferred from frames overlooks the separate strict bounds supplied by the recovered frame."
+    }
+  },
+  "h69": {
+    "facts": "The rate limit and the central sample guarantee pressure above 12 kPa throughout (5,9) s and allow exactly 12 kPa at 5 and 9 s. The start and end force pressure at most 12 kPa outside (4,10) s.",
+    "inference": "The minimum is 4 s. A trace that stays at zero through 1 s, rises at 3 kPa/s to 18 kPa at 7 s and falls symmetrically attains it. The maximum is 6 s. Rising at 3 kPa/s through 6 s, holding 18 kPa to 8 s and falling at 3 kPa/s to 14 s attains it. Compliance is possible only at the upper bound and is not assured.",
+    "errors": "Excluding the two instants at 12 kPa does not shorten a six-second interval. The sample alone does not certify compliance.",
+    "guidance": "Use the central reading to bound the shortest excursion and the two zero readings to constrain the longest. Give a feasible trace for each extreme.",
+    "transfer": {
+      "question": "A separate instrument now confirms exactly 12 kPa at 5 s. Is the original duration requirement still achievable? Explain the strongest resulting upper bound with a possible trace.",
+      "answer": "Yes. Six seconds remains attainable. Rise at 3 kPa/s to 13.5 kPa at 4.5 s, fall at that rate to 12 kPa at 5 s, rise at that rate to 18 kPa at 7 s, hold to 8 s and then fall at that rate to zero at 14 s. The two open intervals (4,5) and (5,10) s have total length 6 s.",
+      "fact": "An isolated touch at the reference level removes only one instant from the longest possible excursion. Both endpoint constraints still apply.",
+      "wrong": "Counting only the final uninterrupted excursion confuses total time above the threshold with a single continuous interval."
+    }
   }
 }

@@ -41,7 +41,7 @@ Give readers enough reasoning to handle a nearby case. Show why a construction w
 
 In a new synthesis, pair related findings before discussing their limits. When a derived measure matters, fold its formula into the reason the inputs can or cannot be combined. Explain the arithmetic behind its name once, in words for prose. Keep the values and assumptions together so readers can repeat the calculation with new inputs.
 
-When a comparison reverses, give the reader the direction of the effect. Identify which group gains weight, which alternative performs better there and why that advantage now dominates. A list of weights and subgroup scores leaves the reader to make the connection. One clause can supply it.
+With unequal denominators, distinguish fewer events from a smaller fraction. Separate observed totals from projections at common weights. Explain reversals by naming the group gaining weight, which alternative performs better there and why its advantage now dominates.
 
 Consider these two accounts of the same observations.
 

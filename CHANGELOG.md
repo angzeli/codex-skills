@@ -6,7 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
-- English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 89 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
+- English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 94 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
 - Public-safe peer-review fixtures, designed but unexecuted behavioral prompts, a future human-review rubric, and deterministic configuration/metadata/reference checks through the existing fixture entry point.
@@ -16,6 +16,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Clarified counts and rates for unequal groups and distinguished observed totals from common-mixture projections. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-rates.md).
 - Updated `angze-manuscript` to pair time bounds with the measurements that establish them. The [English endpoint study](docs/evaluations/angze-manuscript-v0.1.0-endpoints.md) tests whether readers can use those measurements under a changed condition.
 - Revised `angze-manuscript` to preserve an author’s observed finding and the scope of a repeated sequence through reviewer edits. The [English reruns](docs/evaluations/angze-manuscript-v0.1.0-sequence.md) track all three rounds and reader support separately.
 - Updated `angze-manuscript` to give first-crossing bounds for each signal and account for the full paper when working to a word limit. The [English comparisons](docs/evaluations/angze-manuscript-v0.1.0-bounds.md) separate reader answers from editorial preference.
