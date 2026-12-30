@@ -48,11 +48,11 @@ Suppose a continuously varying liquid level starts at 2 cm at ten in the morning
 
 If 3 cm was the maximum since the start, the first crossing must instead lie strictly between noon and two. If the two o’clock reading were exactly 5 cm, a first crossing at two would also fit. Without continuity, a jump could skip 5 cm entirely.
 
-For a comparison, place the measured endpoints and their consequences together. Suppose the levels in two tanks started below 5 cm and varied continuously. They could pause but never fall.
+For a comparison, place the measured endpoints and their consequences together. Suppose the levels in two tanks varied continuously without decreasing and were both below 5 cm at noon. Either level could pause.
 
-> At two the level was 5 cm in the east tank and 7 cm in the west. The east tank could have reached 5 cm at two or earlier and held there. The west tank must have reached it before two.
+> Neither level fell, so the low noon readings rule out earlier attainment. At two, the east tank measured 5 cm and could just have reached that level or plateaued there earlier, whereas the west tank measured 7 cm and by continuity had already reached 5 cm.
 
-With strictly increasing levels in the east, the west tank would have reached 5 cm first. Continuity describes the level. “Uninterrupted filling” would add a condition. Where intervals overlap, check whether simultaneous crossings are possible.
+With strictly increasing levels in the east, the west tank would have reached 5 cm first. Name the quantity that varies continuously. The filling process itself can stop. Compare the two endpoint readings together so the reader can reconstruct that change of order from a single statement. Where intervals overlap, check whether simultaneous crossings are possible.
 
 ## Read a guarantee in one direction
 
