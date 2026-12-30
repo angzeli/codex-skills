@@ -28,9 +28,9 @@ For values below a detection limit of 0.4 mg/L, preserve the censoring and any s
 
 Ask whether the records would look the same if the events began in the opposite order. Consider hourly checks of two streams. Both ran clear at noon. Only the northern stream was turbid at one and both were turbid at two.
 
-> We first recorded turbidity at one in the north and at two in the south. The checks leave the order of onset unresolved because a brief southern pulse could have cleared between visits.
+> We first recorded turbidity in the north at one and in the south at two, but either stream could have turned turbid first.
 
-The pulse is a possibility. No visit established that it occurred. If both streams were known to have been clear until noon and each stayed turbid once it changed, the same reliable checks would put the northern onset first. Its exact time would still be unknown.
+A brief southern pulse could have cleared before the one o’clock check. That possibility explains why the comparison stops at detection. No visit established that such a pulse occurred. If both streams were known to have been clear until noon and each stayed turbid once it changed, the same reliable checks would put the northern onset first. Its exact time would still be unknown.
 
 In a survey conducted every spring, the first sighting of a plant in year three dates a survey finding. Even if every visit was exhaustive, germination could have occurred between visits. With imperfect detection, the plant might have been present even earlier. Read the first sentence alone. If it dates the event more precisely than the design allows, narrow the verb there.
 
