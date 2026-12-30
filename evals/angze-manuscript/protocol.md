@@ -37,6 +37,12 @@ Record the reader's answer and supporting words separately. A justified refusal 
 
 Repeat `h34` twice with descriptions as in the original study and once with the default catalogue. Keep all three observations in one family. With descriptions also check changes of denominator (`s1`, `h11`), conflicting definitions (`s2`), conditional edits (`s3`, `s4`), disjoint endpoints (`h30`) and the other three previous holdouts (`h31`–`h33`). Reserve new evidence across the four genres and assess it once on the frozen runtime.
 
+### Observation order and onset
+
+Keep `e3` and its question unchanged. Run all three rounds under both catalogue settings. Compare `e4`, `h7`, `h14` and `h18` for detection limits and missing observations, and `h39` for what can be inferred between observations. Use independently reserved evidence for a new timing comparison and a case where stronger inference is justified.
+
+For each final `e3` treatment, obtain two additional independent readings of the identical anonymous packet. Apply the same procedure to the two original skill paragraphs from the [reader study](../../docs/evaluations/angze-manuscript-v0.1.0-transfer.md#conditional-revisions). Keep every original grade. Record each reader’s conclusion, boundary and answer separately. Does the reader restrict the sequence to observations? Does the reader accept that the centre could first cross at minute three? A correct answer to the second question cannot rescue an unsupported onset claim in the first. Inspect the quotation and the blind transfer judgement separately. Repeated readers are observations on one passage, never additional writing pairs.
+
 ## Separate readers, graders and preferences
 
 The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.
