@@ -13,8 +13,12 @@ from run import evidence, invoke
 ROLES = ("reader", "fidelity", "comparison", "instruction")
 TASKS = {
     "reader": """Read just the manuscript. In your own words give its conclusion, decisive reason
-and boundary. Answer the question using only what the passage establishes. Copy a short exact,
-contiguous supporting passage verbatim, preserving source notation. If unsupported say so.""",
+and boundary. Answer the question using only what the passage establishes. Quote the shortest continuous
+passage that supplies every manuscript premise needed for your answer. If the inference
+depends on two observations, include both in that one quotation, including intervening
+sentences when necessary. Copy the text exactly, preserving notation. Check that someone
+with only the question and quotation could reconstruct the answer. If support is missing,
+say so and quote the closest relevant text.""",
     "fidelity": """Independently assess the requested artifact against the source and grading notes.
 Inspect each round and cumulative drift, including any loss of earlier detail, restraint and author voice.
 Give one short observation per round. Record material scientific or scope failures as a list of
@@ -298,6 +302,7 @@ def evaluate(args, run, config, cases, keys):
     mapping = {c["id"]: labels_for(config["seed"], c["id"]) for c in cases}
     if args.action == "summary":
         report = summarise(run, cases, keys, config["seed"])
+        report["assessment"] = config.get("assessment", "legacy")
         save(run / "summary.json", report)
         print(json.dumps(report["counts"], indent=2))
         return

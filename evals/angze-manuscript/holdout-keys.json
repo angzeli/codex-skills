@@ -1,62 +1,62 @@
 {
-  "h95": {
-    "facts": "For two fitting assignments the difference on one end of any edge is the negative of the difference at the other end.",
-    "inference": "An odd cycle forces the alternating difference back to its own negative, hence zero everywhere by connectivity. In its absence paths from a root have consistent parity, since an odd closed walk would contain an odd cycle. Adding any real t at even distances and subtracting it at odd distances preserves every sum and exhausts the freedom. An isolated vertex has one free offset.",
-    "errors": "An even cycle alone cannot fix the alternating shift. Existence is given and distinct from uniqueness.",
-    "guidance": "Show why propagation along paths is consistent in the nonunique case, for example by the bipartite graph criterion.",
+  "h90": {
+    "facts": "The two orders send x to x + 2(b − a) and x − 2(b − a), modulo 360°.",
+    "inference": "Their difference is 4(b − a), independent of x. It vanishes modulo 360° exactly for coincident or perpendicular axes, giving agreement for all x. At 15° and 60° the rotations are ±90°, so outputs are opposite.",
+    "errors": "Using 180° as the period of a ray, losing perpendicular axes, or checking only one input.",
+    "guidance": "Require the two compositions and a reversible congruence argument. Any equivalent choice of axis representatives works.",
     "transfer": {
-      "question": "A connected layout has no odd cycle. An additional exact measurement of xᵤ + xᵥ is available for two distinct nonadjacent vertices. Assuming consistency, for which path parities between u and v will this measurement fix every offset?",
-      "answer": "An even path puts u and v on the same side, so the sum changes by ±2t and fixes t. An odd path puts them on opposite sides, so the sum is invariant and the freedom remains.",
-      "fact": "The new edge closes a cycle one edge longer than the path.",
-      "wrong": "Reversing the path and cycle parities predicts uniqueness in the wrong case."
+      "question": "With axes at 25° and 115°, can an input give the same output in both orders while that output differs from the input?",
+      "answer": "Yes. Every ray turns by +180° or −180°, equivalent rotations that reverse the ray.",
+      "fact": "The separation is 90°. The rotations are twice that separation with opposite signs, modulo 360°.",
+      "wrong": "No. Equal outputs in the two orders require zero net rotation."
     }
   },
-  "h96": {
-    "facts": "At N = 8 the 5 Hz phase at sample j is 2πj minus the 3 Hz phase. Its sine is therefore the negative of the 3 Hz sine.",
-    "inference": "The stored vector is (a − b) times the sampled 3 Hz sine. The fit yields −3, and neither amplitude is individually determined. At N = 9 the 5 Hz sine folds to the negative 4 Hz sine, nonzero and orthogonal to the 3 Hz column on this grid. Both amplitudes are recoverable, so 9 is minimal.",
-    "errors": "Requiring N above 10 ignores the known two-frequency model. At N = 10 the 5 Hz sine vanishes.",
-    "guidance": "Trace the sign through the samples and use column independence to justify the design.",
+  "h91": {
+    "facts": "R tests 40 traces and trains on 160, sharing all 20 machines across sets. M tests 50 traces from five machines and trains on 150 traces from the remaining 15. All five factories occur on both sides in both splits.",
+    "inference": "M at 84% matches a new machine at a represented factory. R at 95% tests familiar machines, about 11 percentage points higher. Neither tests new factories.",
+    "errors": "Selecting the higher score without matching the deployment unit, attributing the gap solely to machine identity, or claiming factory transfer.",
+    "guidance": "Require trace counts and an explanation of machine and factory overlap linked to the interpretation of both scores.",
     "transfer": {
-      "question": "The solver instead stores ten samples over the same second. Which amplitude can be recovered at the original origin, and would shifting every sample forward by 1/20 s restore recovery of both? Explain.",
-      "answer": "At the original origin the 5 Hz sine is sin(πj) = 0, so only a is recoverable. The shift makes that column (−1)ʲ, nonzero and orthogonal to the shifted 3 Hz sine. Both are recoverable.",
-      "fact": "At ten samples the 5 Hz component advances by π between samples. Its visibility depends on the starting phase.",
-      "wrong": "The number of samples by itself does not guarantee two independent sine columns."
+      "question": "If the target changes to a machine in a sixth factory, which score directly tests that situation, and how could the existing data be split to approximate it?",
+      "answer": "Neither. Hold out all traces of all four machines at one factory and train on the other four factories.",
+      "fact": "Both original splits retain training machines at every test factory. A factory contains four machines and 40 traces.",
+      "wrong": "M already tests new factories because its held-out machines are new."
     }
   },
-  "h97": {
-    "facts": "At cycle 20 the true fractured count is 8 plus an unknown number k from 0 through 10. All these tiles must still be among the 22 at cycle 50.",
-    "inference": "The interval contributes 14 − k first fractures, hence 4 to 14 inclusive. With all obscured tiles already fractured, four of the 22 visible intact tiles can fracture later. With none already fractured, 14 of those 22 can fracture later. A strict majority requires at least 12 and is possible but unproved.",
-    "errors": "Treating every obscured tile as intact fixes the upper extreme without evidence. The subtraction depends on persistence.",
-    "guidance": "Explain how persistence turns the change in counts into incidence and why visibility limits that argument.",
+  "h92": {
+    "facts": "A retains 94% of its original length along the grain and 103% of its width. B retains 98% in each direction after the cycle.",
+    "inference": "B has the smaller worst directional change, 2% versus 6%. Area retention is 0.94 × 1.03 = 0.9682 for A and 0.98 × 0.98 = 0.9604 for B. A loses less area, 3.18% versus 3.96%.",
+    "errors": "Adding percentage changes, treating expansion as shrinkage, or inferring absolute final area from relative stability.",
+    "guidance": "Require both rankings and a link between the opposing changes in A and the product of the two length factors.",
     "transfer": {
-      "question": "A recovered image shows that exactly three of the ten obscured tiles were already fractured at cycle 20. How many first fractures occurred in the interval? If tiles could heal and fracture again, would the same two counts still determine this number?",
-      "answer": "With persistence there were 22 − 11 = 11 first fractures. With healing the net change is insufficient. For example all 11 early fractures could heal and 22 previously intact tiles could fracture, or all 11 could persist and only 11 new tiles fracture.",
-      "fact": "The two observed fractured sets are nested only under persistence.",
-      "wrong": "A net gain of 11 need not equal 11 first events if losses are possible."
+      "question": "If both sheets begin at 1,000 square centimetres, which finishes larger and by how much?",
+      "answer": "A finishes at 968.2 square centimetres and B at 960.4, so A is larger by 7.8 square centimetres.",
+      "fact": "The final area fractions are 0.9682 and 0.9604. Equal initial areas allow their difference to be scaled by 1,000.",
+      "wrong": "B finishes larger because neither dimension changed by more than 2%."
     }
   },
-  "h98": {
-    "facts": "There are 12 panels. First-place counts are 5 for A, 4 for B and 3 for C.",
-    "inference": "A beats B by 8 to 4, B beats C by 9 to 3 and C beats A by 7 to 5. The cycle leaves no winner against both rivals. A leads on first places with a plurality and loses directly to C. Ranks supply no cardinal mean finish differences.",
-    "errors": "A plurality is not a majority. Weighting reports equally changes the margins.",
-    "guidance": "Show how pooling the same rankings under different rules produces distinct conclusions.",
+  "h93": {
+    "facts": "Each path has two trapezoids of width 10 mm. C loads through 8 N at midpoint and unloads through 4 N, with peak 10 N. D passes through 6 and 5 N respectively, with peak 12 N.",
+    "inference": "C takes 130 mJ and returns 90 mJ, losing 40 mJ. D takes 120 mJ and returns 110 mJ, losing 10 mJ. D returns more and C dissipates four times as much.",
+    "errors": "Using only peak forces, reversing unloading signs, or treating the two measurements as replicated estimates.",
+    "guidance": "Accept trapezoid sums or equivalent areas with units. Connect the gap between loading and unloading curves to the difference in work.",
     "transfer": {
-      "question": "Two additional panels both rank A above B above C. Under the same strict pairwise majority rule, is there now a winner against both rivals? Give the decisive counts.",
-      "answer": "A beats B 10 to 4, B beats C 11 to 3 and A and C tie 7 to 7. No abrasive beats both rivals.",
-      "fact": "The additional panels erase the two-vote advantage of C over A but do not reverse it.",
-      "wrong": "A tie against C cannot give A a strict pairwise win."
+      "question": "If only the unloading midpoint for C rose to 7 N, how would its dissipation compare with D?",
+      "answer": "C would return 120 mJ and dissipate 10 mJ, tying D.",
+      "fact": "The increase of 3 N adds 30 mJ across two 10 mm trapezoids. C initially lost 40 mJ and D lost 10 mJ.",
+      "wrong": "C would still dissipate more because its loading midpoint exceeds that of D."
     }
   },
-  "h99": {
-    "facts": "The mean of an orthogonal pair is D + P/2 = 60 counts. The centered readings at 0° and 45° are 30 and 40 counts, equal to (P/2) cos(2φ) and (P/2) sin(2φ).",
-    "inference": "The two axial readings leave the sign of sin(2φ) and the modulation magnitude undetermined. The oblique reading supplies the positive sine component. The magnitude is 50 counts, so P = 100 and D = 10 counts. Half the polar angle gives φ = 26.6°. I(135°) = 20 counts would check the common orthogonal sum of 120 counts.",
-    "errors": "Ignoring the double angle doubles the inferred axis. A passing check at one angle cannot validate the entire angular law.",
-    "guidance": "Connect the orthogonal mean to the two measured components and distinguish a predicted reading from an observation.",
+  "h94": {
+    "facts": "The left load was 6 N at 8 cm and the right load 4 N at 15 cm. The right side descended first.",
+    "inference": "The smaller right force acted farther out, producing 60 N cm against 48 N cm on the left and explaining the initial motion.",
+    "errors": "Predicting motion from force alone, swapping arms, or reporting an eventual resting position.",
+    "guidance": "Require one sentence connecting both force and distance pairs to the moment comparison and the observed direction.",
     "transfer": {
-      "question": "If I(45°) were 20 counts with the axial readings unchanged, what axis and I(135°) would follow? Would the background change?",
-      "answer": "The sine component changes from +40 to −40 while the cosine component stays +30. The axis is −26.565° modulo 180°, or 153.4°. The orthogonal sum gives 100 counts at 135°. The magnitude is unchanged, so D remains 10 counts.",
-      "fact": "Reflecting the axis reverses the sine component of the doubled angle while preserving the modulation magnitude.",
-      "wrong": "A negative angle must be reduced modulo 180° for this axis convention."
+      "question": "Keeping the left load fixed, where would the same right force have to act for the moments to balance?",
+      "answer": "At 12 cm to the right of the pivot, since 4 N times 12 cm equals the left moment of 48 N cm.",
+      "fact": "The left moment is 6 × 8 N cm and the right force remains 4 N.",
+      "wrong": "At 8 cm because equal arms always balance."
     }
   }
 }

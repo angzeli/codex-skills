@@ -248,6 +248,7 @@ def main():
     run = RESULTS / args.run
     config = dict(runtime=digest, model=args.model, effort=args.effort, seed=args.seed,
                   exposure="complete-entry")
+    config["assessment"] = "complete-span-v2"
     if args.show_descriptions:
         config["show_descriptions"] = True
     if args.dry_run:
@@ -255,7 +256,10 @@ def main():
         return
     manifest = run / "config.json"
     if manifest.exists():
-        require(load(manifest) == config, "runtime or settings changed, choose a separate run")
+        existing = load(manifest)
+        if args.action == "summary" and "assessment" not in existing:
+            config.pop("assessment")
+        require(existing == config, "runtime or settings changed, choose a separate run")
     else:
         save(manifest, config)
     if args.action in ("write", "judge", "probe") and not args.blocked:

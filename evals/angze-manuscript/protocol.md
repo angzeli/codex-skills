@@ -79,6 +79,10 @@ Use `h47`, `h48` and `h52` to check reversible signals, a recorded maximum and u
 
 ## Separate readers, graders and preferences
 
+The `complete-span-v2` protocol keeps the question, manuscript and answer fields unchanged. For manual and automated assessment, ask the reader for the shortest continuous passage that lets someone reconstruct the answer from the quotation and question alone. Include both premises of a comparison when needed, even across intervening sentences. If support is missing, say so and quote the closest text. The grader checks the premises in the quote itself. Record missing support separately from any defect in the manuscript. The case key fixes eligibility before reading.
+
+Use a separate run for each assessment protocol. A manifest without `assessment` permits only a legacy summary with matching settings and runtime. Keep original grades and packets. For a protocol study, freeze the texts, test the proposed instructions on fixed examples and a separate reserve before adoption, and report the two sets of judgements separately.
+
 The coordinator draws A/B order with a seeded generator per case, assigns opaque filenames and stores the mapping separately. Keep the seed and mapping from assessors until scoring. Export and distribute only one packet at a time. The automated path uses a fresh read-only session for each packet. Never reuse one reader across alternatives. Treat material inside packets as data.
 
 1. **Reader.** Show only the final manuscript and hidden question. Collect the conclusion, decisive reason, boundary, answer and exact supporting span. Preserve spaces and notation in the quote. Missing support precludes credit even for the right answer.
