@@ -1,62 +1,62 @@
 {
-  "h75": {
-    "facts": "Neighbouring differences between two solutions cancel in pairs. Loop closure enforces the same first difference after n changes of sign.",
-    "inference": "For odd n the initial perturbation equals its negative and must vanish. For even n every alternative adds t on odd stages and subtracts t on even ones, with −min(odd dᵢ) < t < min(even dᵢ). The open interval contains nonzero values and every allowed change preserves all pair sums. The total is half the sum of the readings in either case.",
-    "errors": "Allowing a zero delay admits invalid endpoints. An extra total cannot resolve the alternating freedom.",
-    "guidance": "Use closure to establish necessity and verify positivity and sufficiency for the entire family. Explain the redundancy of the total.",
+  "h85": {
+    "facts": "The empty stack supplies zero. Using spacer i once shifts every previously attainable height up by aᵢ.",
+    "inference": "Coverage holds exactly when aᵢ ≤ Sᵢ₋₁ + 1 at every index. Starting with zero, the old and shifted integer intervals meet or are adjacent under this condition and cover through Sᵢ. At the first failure k all heights through Sₖ₋₁ occur, earlier spacers cannot exceed that sum and any later choice including k or beyond already exceeds Sₖ₋₁ + 1. That integer is the first gap.",
+    "errors": "Strict inequality would exclude adjacent intervals. A gap in a prefix needs an argument about all remaining pieces.",
+    "guidance": "Use the same prefix invariant to prove the test and locate the first failure.",
     "transfer": {
-      "question": "For six stages you may obtain one more time, either through the first four stages or through the first three. Which measurement, if either, would determine all six delays, and why?",
-      "answer": "Choose the first three. Their total changes by t across the family and fixes the free parameter. Over four stages the changes cancel in pairs, leaving the same time for every solution.",
-      "fact": "An odd span beginning at stage one retains one uncancelled increment. A four-stage span retains none.",
-      "wrong": "Preferring four stages because they cover more of the loop overlooks cancellation."
+      "question": "A supplier now delivers two copies of each listed spacer length, even if a length is listed more than once. What is the revised test in terms of the original Sᵢ, and what is the first missing height for the list 1, 3, 10?",
+      "answer": "Require aᵢ ≤ 2Sᵢ₋₁ + 1 for every i. The second copy passes whenever the first does, since the prefix sum has grown. Two ones and two threes cover through 8, so 9 is the first gap.",
+      "fact": "The first copy follows a prefix of doubled total length. The second follows an even larger prefix.",
+      "wrong": "Doubling the current length as well as the prefix treats two independent spacers as inseparable."
     }
   },
-  "h76": {
-    "facts": "The first tile must finish decoding before painting begins. The other five decodes fit behind earlier painting in both versions.",
-    "inference": "The sixth tile finishes at d + 10 + 5 max(d,10) ms. The reference takes 68 ms and the optimized version 65 ms. An immediate first decode lets six serial paintings finish at 60 ms, saving at most 8 ms. Every positive decoder time delays that first painting, so only zero attains the maximum.",
-    "errors": "Multiplying the three-millisecond reduction by six counts overlapping work as time on the completion path. An unchanged steady interval does not imply identical batch times.",
-    "guidance": "Explain where the one-tile gain survives and why the bound demands an immediate start. Reasoning for d ≤ 10 plus a lower bound valid for all d suffices.",
+  "h86": {
+    "facts": "The original step gives 6 and 2 mg/L. Although the concentration sum stays at 8 mg/L, total mass x + 3y in mg rises from 8 to 12.",
+    "inference": "The transfer is 2 mg. Divide by the receiving volume to obtain y′ = y + kd/3. This gives 6 and 2/3 mg/L and preserves 8 mg. The two updates mix old values with fractions k and k/3, respectively. Both are convex for 0 ≤ k ≤ 1. The first cell leaves the interval for any other k when x differs from y.",
+    "errors": "Preserving the concentration sum does not conserve mass. No overshoot of the original interval does not require that the cells preserve their order.",
+    "guidance": "Connect the observed mass gain to the receiving volume and justify both endpoints and necessity of the bound.",
     "transfer": {
-      "question": "Suppose the painter must wait until 7 ms after launch before starting any work. The decoder still starts at zero. How much sooner does the optimized version finish six tiles than the reference, and could an instantaneous decoder improve on it?",
-      "answer": "The reference finishes at 68 ms and the optimized version at 67 ms, saving 1 ms. With the painter unavailable until 7 ms the optimized version already attains the earliest possible finish.",
-      "fact": "The first start is the later of painter availability and first decode. Both decoders then keep up with painting.",
-      "wrong": "Adding the full wait to each original completion time ignores decoding during the wait."
+      "question": "The first and second cell volumes become 4 L and 2 L respectively. Under the same intended exchange rule, what is the largest k keeping both concentrations within the initial range for every input? Give the corrected outcome from 8 and 0 mg/L at that k.",
+      "answer": "The receiving fraction is now 2k, so k cannot exceed 1/2. At that limit the 16 mg transfer leaves 4 and 8 mg/L. Both concentrations stay in range and total mass remains 32 mg.",
+      "fact": "The receiving fraction is k times the ratio of donor reference volume to second cell volume, while the first fraction stays k.",
+      "wrong": "Keeping the old upper bound of 1 permits the second cell to overshoot."
     }
   },
-  "h77": {
-    "facts": "The submission median belongs to C at 4 min and the start median to D at 7 min. The five waits in job order are 20, 1, 1, 1 and 11 min.",
-    "inference": "The median individual wait is 1 min. The difference of medians mixes jobs and gives 3 min, a wait experienced by none. Both mean calculations give 34/5 = 6.8 min because sums distribute over paired differences on the same complete list.",
-    "errors": "Subtracting separately ranked middle values does not preserve pairing. The 3 min figure is arithmetically correct for its own definition.",
-    "guidance": "Connect each report to its estimand and use the identity for means to clarify why the median discrepancy arises.",
+  "h87": {
+    "facts": "The first pair differs by 5 N. Both B readings span three slots and rise by 3 N, while C rises by 1 N in one slot.",
+    "inference": "The drift is +1 N per slot. Mean slot is 1.5 in both groups, so common offset and linear drift cancel in the mean contrast. C averages 17.5 N and B 13.5 N, giving C minus B of 4 N. The first comparison includes an extra 1 N. The contrast belongs to these coupons and cannot isolate the coating from coupon differences or establish between-specimen repeatability.",
+    "errors": "A repeated reading on the same coupon supplies no independent coupon. Absolute true forces cannot be recovered from the unknown offset.",
+    "guidance": "Make the cancellation concrete through equal mean times or two oppositely biased adjacent contrasts.",
     "transfer": {
-      "question": "Suppose an archive keeps the two lists of times but drops the job labels. Could another feasible pairing change the median individual wait while preserving the mean? Give a pairing or justify why none exists.",
-      "answer": "Yes. In submission order assign starts 3, 5, 7, 19 and 20 min. The waits are 3, 3, 3, 13 and 12 min, with median 3 min and the same mean of 6.8 min.",
-      "fact": "Each start must follow its own submission. Reassigning the same start list preserves its sum but can change the middle paired difference.",
-      "wrong": "Forcing the earliest start to belong to the earliest submission assumes a service order the reports do not impose."
+      "question": "A repeat uses order B, B, C, C in slots 0 to 3 and reads 12, 13, 18 and 19 N. Under the same common linear drift model, does the difference of condition means recover the true contrast directly? What corrected contrast follows?",
+      "answer": "The mean difference is 6 N. C is measured two slots later on average, and both within-coupon increments show +1 N per slot. Removing 2 N gives C minus B of 4 N.",
+      "fact": "Cancellation depends on equal mean observation times. With different mean times the common slope can still be estimated from repeated readings.",
+      "wrong": "Equal counts alone do not cancel drift, and the reordered run still provides information on the slope."
     }
   },
-  "h78": {
-    "facts": "At 10 units the accumulation periods are 5 ms for A and 2 ms for B. The shutters therefore open at 4 and 6 ms respectively. End totals are 16 and 30 units.",
-    "inference": "A opens 2 ms sooner even though B registers 1 ms sooner. For a threshold q in (0,16], the readings are 4 + q/2 and 6 + q/5 ms. A registers first below 20/3 units, they tie there and B registers first above it through 16.",
-    "errors": "The detector responds to accumulated light. Its display does not directly mark opening. Beyond 16 units the comparison fails for this exposure.",
-    "guidance": "Use the rates to explain the reversal, then show how the reversal depends on the common threshold and exposure length.",
+  "h88": {
+    "facts": "[D] gives a diameter ratio of 0.8. [M] gives a remaining mass fraction of 0.64 for the same specimens.",
+    "inference": "Mass scales as diameter squared at fixed density and thickness. The squared ratio is 0.64, exactly the 36% loss reported. Radius falls from 10 to 8 mm in 6 h, giving an average inward edge speed of 1/3 mm/h. Endpoints cannot establish a constant rate. Two measurement methods on the same discs do not supply independent specimen replication.",
+    "errors": "Using the diameter change as the edge displacement doubles the speed. Percent changes in length and mass need not coincide.",
+    "guidance": "Explain geometric scaling before interpreting numerical agreement. Distinguish an interval average from the unknown evolution within it.",
     "transfer": {
-      "question": "Instead of a common threshold, set each display to half of its own final light total. Which display comes first, by how much, and does the gap equal the shutter opening gap?",
-      "answer": "A registers at 8 ms and B at 9 ms. A leads by 1 ms, half the actual 2 ms separation, because the halfway point of each open interval lies midway between its opening and the common exposure end.",
-      "fact": "Half of each final total corresponds to half of its own time open under constant illumination.",
-      "wrong": "Equal fractions do not add equal accumulation times when open intervals differ."
+      "question": "A new batch retains circular shape and constant density but ends at 90% of its original thickness. Diameter again falls from 20 to 16 mm. Would a 36% mass loss still agree exactly? Quantify the predicted loss and discrepancy.",
+      "answer": "The expected remaining fraction is 0.9 × 0.8² = 0.576. The predicted loss is 42.4%, exceeding the reported 36% by 6.4 percentage points. Exact agreement fails.",
+      "fact": "The volume ratio now includes both the area ratio and the thickness ratio.",
+      "wrong": "Adding losses of 10% and 36% ignores the smaller area over which the thickness change acts."
     }
   },
-  "h79": {
-    "facts": "Across six discs, the two alerts occur at 7 and 9 s. Counting the confirmation frame itself gives first dark frames at 6 s for the rim and 5 s for the centre. Their previous frames were pale.",
-    "inference": "The rim changes in (5,6] s and the centre in (4,5] s. Thus the centre darkens first by strictly more than zero and strictly less than two seconds. The longer confirmation run reverses the observed alert order. The one-second frame separation is not an exact physical lag.",
-    "errors": "Subtracting a full run length loses a frame. Neither simultaneous changes nor a two-second lead is possible. The log supplies no evidence on the rest of each disc.",
-    "guidance": "Before calibration report only alert order. After calibration count back from each alert, retain that explanation when tightening, and make the boundaries intelligible from the previous pale frames or equivalent timing information.",
+  "h89": {
+    "facts": "Arrivals are separated by 3 ms. The impact times are t_A = 12 − 12/v and t_B = 15 − 16/v in ms, giving individual ranges [6, 9] and [7, 11] ms.",
+    "inference": "For a single shared v, t_B − t_A = 3 − 4/v ranges from 1 to 2 ms inclusive, attained at 2 and 4 m/ms respectively. A always strikes first. Overlap of the separate ranges does not allow pairing values that require different speeds.",
+    "errors": "The 3 ms arrival gap is not the impact gap. Subtracting independent extrema would allow incompatible speeds.",
+    "guidance": "Explain how the extra travel distance changes the gap for a common speed and show why the bounds are sharp.",
     "transfer": {
-      "question": "With the same filming schedule and settings, another disc triggers rim and centre alerts at 8 s and 11 s respectively. Does this force either region to darken first? Give two compatible examples if the order can vary.",
-      "answer": "Both first dark frames are at 7 s. Both changes lie in (6,7] s. The rim could darken at 6.2 s and the centre at 6.8 s, or those times could be exchanged.",
-      "fact": "The confirmation frame is included in each run, so the alerts lead back by one and four frame intervals. Coincident first dark frames do not establish coincident transitions.",
-      "wrong": "Inferring simultaneous darkening from a common first dark frame ignores the unsampled interval."
+      "question": "In a second run the distances and arrival readings are unchanged, but the two rods may have different speeds, each anywhere in [2, 4] m/ms independently. What is the tight range of t_B − t_A? Can the impact order reverse? Exhibit speeds for both extremes.",
+      "answer": "The range is [−2, 5] ms. With v_A = 4 and v_B = 2 m/ms the impacts occur at 9 and 7 ms, so B strikes first. With v_A = 2 and v_B = 4 m/ms they occur at 6 and 11 ms, so A strikes first.",
+      "fact": "Independent speeds allow the opposite endpoints of the two individual time ranges to occur together.",
+      "wrong": "Using the common-speed gap formula after the change wrongly rules out a reversal."
     }
   }
 }
