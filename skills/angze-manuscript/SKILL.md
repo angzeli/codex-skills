@@ -25,7 +25,7 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
 
-Distinguish first detection from onset. Let the sampled sequence show what was detected first. Tie each finding to its observation time. Discuss possible orders separately when onset matters. Preserve established order.
+Distinguish first detection from onset. Give sampling times and state any persistence or irreversibility needed to bound onset. Then explain what follows about order and delay.
 
 Give first-attainment intervals and distinguish detection order from crossing order. Contrast paired readings in one sentence. Equality may permit an earlier plateau. Continuity from below forces attainment before a higher reading. A low snapshot excludes that instant and, for nondecreasing signals, earlier times. A low running maximum excludes its whole record. Report its value without dating the peak.
 
@@ -79,7 +79,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 ## Integrate revisions
 
-Preserve the author’s sentence establishing which specimens shared the entire sequence. Cut redundant summaries. When requests concern only details already present or unsupported claims, leave sound prose unchanged. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
+Preserve wording about a shared sequence when unambiguous. Otherwise name exactly what all specimens shared. Keep explanations answering reviewers through tightening, including why detection gaps leave delays uncertain. Leave sound prose unchanged for already answered requests or unsupported claims. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
 
 Check each revision against the source and previous draft. Retain every required quantity and unit explicitly, even when calculable. Preserve what was fixed for every observation and what was averaged. With equal positive denominators, the ratio of means equals the mean of ratios. Check edit boundaries, captions and references. Preserve sound wording. Flag other issues separately. Omit correspondence and unsupported claims.
 

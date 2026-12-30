@@ -50,6 +50,16 @@ Keep the scope of each number intact. “Every observation lasted 15 minutes” 
 
 A later heading-only instruction protects every byte outside the heading. Count the proposed file before saving. If the required heading would exceed the limit and no permitted edit can fit it, explain the conflict and ask which constraint may change. Never trim protected text to make the count work.
 
+## Preserve the answer through tightening
+
+A reviewer asks whether two observations establish a fixed propagation delay. If the revision gives a supported comparison, keep the reason the measured gap cannot establish that delay.
+
+> The first positive samples were an hour apart. They do not fix the interval between arrivals, since each arrival could have preceded its sample.
+
+If the next pass asks for fewer words, keep the reasoning. “Arrivals could precede sampling, so the hour between detections leaves the travel time unknown.” Keep the premise behind a bound. For example, “Because the stain was permanent, the clear sample at noon rules out earlier staining.” Without persistence a stain could have cleared between visits. Give any tighter bounds supported for a subset. When all specimens share the order of observations but only some share a proven order of events, state the common observation once. Cut a summary that could imply more.
+
+A request to insert an unsupported mechanism into an already accurate passage is different. When the user wants only supported changes, preserve the passage. A paragraph need not list mechanisms nobody tested.
+
 ## Reread with no new evidence
 
 Compare the current passage with the preceding version and the original. Track objects, scope, temporal order, exceptions and tone. A sentence that gets a new hedge on every pass may now suggest uncertainty about a directly observed event. A sentence that loses “a day later” through repeated shortening may now imply permanence. Restore the right level of confidence once.
