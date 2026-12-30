@@ -25,7 +25,7 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
 
-Distinguish first detection from onset. Use sampling times to bound each change where possible. Give that evidence before drawing conclusions about order or delay.
+Distinguish first detection from onset. Give sampling times and state any persistence or irreversibility needed to bound onset. Then explain what follows about order and delay.
 
 Give first-attainment intervals and distinguish detection order from crossing order. Contrast paired readings in one sentence. Equality may permit an earlier plateau. Continuity from below forces attainment before a higher reading. A low snapshot excludes that instant and, for nondecreasing signals, earlier times. A low running maximum excludes its whole record. Report its value without dating the peak.
 

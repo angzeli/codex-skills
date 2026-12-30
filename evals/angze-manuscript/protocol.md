@@ -73,7 +73,7 @@ Check `h67` and `h2` for reweighting, `s1` and `h11` for denominator changes. Fr
 
 ### Retaining a delay explanation
 
-Repeat `h57` and `e3` through three rounds with both catalogue settings. Compare the actual files after each edit. For `h57` check that the final text explicitly distinguishes the observed gap from the unknown delay between changes, and limits true precedence to the four supported cases. For `e3` preserve the sampled sequence without adding unsupported transport commentary. Score the reader answer and preference separately. Identify other editors in the trace.
+Repeat `h57` and `e3` through three rounds with both catalogue settings. Compare the actual files after each edit. For `h57` check that the final text explicitly distinguishes the observed gap from the unknown delay between changes, and limits true precedence to the four supported cases. For `e3` preserve the sampled sequence without adding unsupported transport commentary. Check whether the passage states the persistence premise behind a time bound. Compare with a reversible signal where this inference fails. Score the reader answer and preference separately. Identify other editors in the trace.
 
 Use `h47`, `h48` and `h52` to check reversible signals, a recorded maximum and unequal endpoint conditions. Test new families after freezing.
 
