@@ -27,7 +27,7 @@ For long papers, privately group evidence by claim. Identify the reader’s ques
 
 Distinguish first detection from onset. Let the sampled sequence show what was detected first. Tie each finding to its observation time. Discuss possible orders separately when onset matters. Preserve established order.
 
-State each first-attainment interval. When endpoints differ in inclusion, contrast both readings and their implications in one sentence. From below, continuity forces attainment before a higher reading. A low snapshot alone excludes only that instant. For a nondecreasing signal it also excludes earlier attainment. A low running maximum excludes its whole record.
+For first attainment, state each interval and distinguish detection order from crossing order. If only one interval includes its endpoint, contrast both readings and their implications in one sentence. From below, continuity forces attainment before a higher reading. A low snapshot excludes that instant. If the signal never decreases, it also excludes earlier attainment. A low running maximum excludes its whole record.
 
 Report each detection once alongside the instrument’s guarantee. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
 
