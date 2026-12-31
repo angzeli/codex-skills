@@ -1,6 +1,6 @@
 ---
 name: angze-manuscript
-description: Use for scientific manuscripts, including short requests to sketch a Review article, plan a section or propose headings. Read the planning guidance before outlining. Put the comparison in the requested items and stop at the last one unless more prose is requested. Also use for drafting, diagnosing flow, supplementary information and revising papers after review. Exclude refereeing alone, grammar-only edits, response letters alone, technical reports, software documentation and code or plotting tasks.
+description: Plan, outline, draft, diagnose or revise scientific manuscripts, Review articles and supplementary material. Use for the paper itself after peer review. Exclude refereeing, response letters, grammar-only checks, technical reports, documentation and code or plot production.
 ---
 
 # Angze Manuscript
@@ -11,11 +11,7 @@ Write for a scientist who knows the field and has never seen the project. Give t
 
 Respect the authorised scope, language, audience, venue, length and format. Match nearby approved prose in voice, spelling, nomenclature and depth. Preserve quotations exactly.
 
-In an outline, start with the first requested item and stop at the last. Let the final item carry any synthesis the reader needs. Include separate framing only when requested.
-
-For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A relative measurement keeps its stated reference even if a later sentence describes its meaning more generally. If greater specificity would merely repeat that comparison, leave every byte untouched, give only the requested reply and stop.
-
-Count the entire manuscript including headings and captions unless excluded. For a whole paper or successive edits, aim ten percent below the limit while the body is editable. Preserve required values first. Verify the final word count locally in memory. If unavailable, leave extra space.
+Honour the requested form. Let an outline explain the order within the items requested. Count the parts the venue or author includes, leaving room for mandatory material. Check the finished artifact against the actual limit. When editing is conditional, read the whole passage before deciding that a problem exists. If the condition is unmet, preserve every byte and respect the reply instructions.
 
 For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning or diagnosis alone, leave the manuscript untouched. In a plan, make the reason for the order clear. In a diagnosis, locate the break in the argument and suggest a repair. For text only, supply the requested prose without editing files.
 
@@ -25,11 +21,7 @@ Writing a Review article means synthesising evidence for its readers. Scientific
 
 For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
 
-Distinguish first detection from onset. Give sampling times and state any persistence or irreversibility needed to bound onset. Then explain what follows about order and delay.
-
-Give first-attainment intervals and distinguish detection order from crossing order. Contrast paired readings in one sentence. Equality may permit an earlier plateau. Continuity from below forces attainment before a higher reading. A low snapshot excludes that instant and, for nondecreasing signals, earlier times. A low running maximum excludes its whole record. Report its value without dating the peak.
-
-Report each detection once alongside the instrument’s guarantee. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
+Separate what was observed from the event, cause or process inferred. Name the assumption that allows the inference and test whether a competing account fits the same records. For comparisons, identify what was counted, over which population or exposure, and what would change under a different reference. Keep measured outcomes distinct from estimates under new assumptions.
 
 Identify any obstacle to inference, such as competing explanations or a bound lacking a witness. Never invent an argument, motive, reference, novelty claim, mechanism or discovery history. If sources conflict, specify what remains undecided. Continue with supported work and keep author queries separate.
 
@@ -39,17 +31,7 @@ Organise the paper by logical dependency. Preserve consequential chronology, inc
 
 Give readers enough reasoning to handle a nearby case. Show why a construction works, which alternative a control excludes or where a scaling argument fails. A negative result can carry the insight. A clear caption may already do its job.
 
-In a new synthesis, pair related findings before discussing their limits. When a derived measure matters, fold its formula into the reason the inputs can or cannot be combined. Explain the arithmetic behind its name once, in words for prose. Keep the values and assumptions together so readers can repeat the calculation with new inputs.
-
-With unequal denominators, distinguish fewer events from a smaller fraction. Separate observed totals from projections at common weights. Explain reversals by naming the group gaining weight, which alternative performs better there and why its advantage now dominates.
-
-Consider these two accounts of the same observations.
-
-> We calculated the mean signed error, which was zero. We then calculated the maximum absolute error, which was 8 K (Fig. 2).
-
-> Individual temperature predictions missed by as much as 8 K (Fig. 2). Errors of opposite sign cancelled in the mean, leaving zero average bias in this sample.
-
-The second account explains how both findings can hold together. It requires the same observations and an exact zero. A rounded mean alone cannot establish exact cancellation.
+Give each source credit for what it establishes. Explain which difference in definitions, selection or conditions matters to the comparison. Make any calculation that changes the interpretation recoverable.
 
 Connect results through what remains undecided and what the next comparison adds. Independent findings can stand separately. Introduce definitions where readers need them. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
 
@@ -79,9 +61,7 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 
 ## Integrate revisions
 
-Preserve wording about a shared sequence when unambiguous. Otherwise name exactly what all specimens shared. Keep explanations answering reviewers through tightening, including why detection gaps leave delays uncertain. Leave sound prose unchanged for already answered requests or unsupported claims. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
-
-Check each revision against the source and previous draft. Retain every required quantity and unit explicitly, even when calculable. Preserve what was fixed for every observation and what was averaged. With equal positive denominators, the ratio of means equals the mean of ratios. Check edit boundaries, captions and references. Preserve sound wording. Flag other issues separately. Omit correspondence and unsupported claims.
+Preserve the author’s strongest sentences, including distinctive choices of emphasis. Repair the cause of a misunderstanding where it arises. Integrate supported changes into the paper. When shortening, preserve the reason for each material qualification, explicitly requested values and units, and the distinction between what holds for each case and what holds on average. Check the change against earlier edits. Raise any consequence outside your authority separately.
 
 ## Read back before delivery
 
