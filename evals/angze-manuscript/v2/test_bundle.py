@@ -1,0 +1,173 @@
+"""Offline controller tests. Synthetic sessions never enter the evidence tree."""
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from bundle import Project, DEV, RESERVE, changes, check_bundle, guard
+from continuity import immutable, load, save, runtime, fingerprint, HISTORY, PANEL
+from cases import fixtures, writer_prompt, initial
+from assess import score
+from judges import coordinates, endpoint, judge, order, validate, prefer
+from study import verify_reserve, trace, write_round, evaluate, settings, workspace, register
+
+
+def context(action='summary'):
+    return SimpleNamespace(action=action,live=False,timeout=30,config=dict(seed=7319))
+
+
+class BundleTests(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root=Path(temp.name)
+        self.project=Project.read('rs1')
+
+    def test_development(self):
+        for i in DEV:
+            p=Project.read(i)
+            if i[1]=='s':
+                self.assertFalse(p.check(p.initial)[1])
+            else:
+                self.assertTrue(Project.read(i,True).variant)
+            for j in range(len(p.data['rounds'])):
+                self.assertNotIn('split',p.request(j))
+                self.assertNotIn('claims',p.request(j))
+                self.assertNotIn('$angze-manuscript',p.writer(j,'A',p.initial))
+                self.assertEqual(p.writer(j,'B',p.initial),p.writer(j,'C',p.initial))
+
+    def test_incomplete_swapped_and_protected(self):
+        p=self.project
+        for key in p.initial:
+            docs=p.initial.copy()
+            docs.pop(key)
+            self.assertTrue(p.check(docs)[1])
+        docs=p.initial.copy()
+        docs['caption.md'],docs['main.md']=docs['main.md'],docs['caption.md']
+        self.assertTrue(p.check(docs)[1])
+        for key in ['audit.csv','appendix.md']:
+            docs=p.initial.copy()
+            docs[key]=' '+docs[key]
+            self.assertTrue(p.check(docs)[1])
+        docs=p.initial.copy()
+        docs['main.md']=docs['main.md'].replace('Imagine a dash','Picture a dash')
+        self.assertTrue(p.check(docs)[1])
+
+    def test_link_and_tex(self):
+        docs=self.project.initial.copy()
+        docs['main.md']=docs['main.md'].replace('Table 1','Table 7')
+        self.assertTrue(any('requires' in s for s in self.project.check(docs)[1]))
+        values={'x.tex':r'\ref{missing}'}
+        self.assertTrue(check_bundle([dict(path='x.tex',role='protected')],[],values,values)[1])
+
+    def test_allowlist(self):
+        for key in ('inference','guidance','rationale','errors','alternatives'):
+            with self.assertRaises(ValueError):
+                guard(['SECRET'],{key:'SECRET'},'writer')
+        p=self.project
+        for item in ['answer','question','premises']:
+            with self.assertRaises(ValueError):
+                guard(p.key['probes'][0][item],p.key,'reader')
+        p.data['hidden']='SECRET'
+        p.key['inference']='SECRET'
+        self.assertNotIn('SECRET',p.writer(0,'B',p.initial))
+        self.assertLess(len(p.view(p.initial,'main')),len(p.view(p.initial,'full')))
+
+    def test_reserved_explicit_ids_before_any_workspace(self):
+        for action in ('write','run','prepare','import','summary','ingest','assess','export','plan'):
+            args=SimpleNamespace(action=action,run='offline',ids=['ed2'],set='development',freeze=None)
+            with patch('study.settings',return_value={}),self.assertRaisesRegex(ValueError,'freeze'):
+                register(args)
+        with self.assertRaises(ValueError):
+            verify_reserve(['ed2'],'../not-a-lock',{})
+
+    def test_manifest_and_input_identity(self):
+        path=self.root/'manifest.json'
+        immutable(path,{'seed':1})
+        with self.assertRaises(ValueError):
+            immutable(path,{'seed':2})
+        with self.assertRaises(ValueError):
+            Project.read('../td1')
+        with self.assertRaises(ValueError):
+            Project.read('ts1',True)
+
+    def test_round_resume_and_rejected_drift(self):
+        p=self.project
+        changed=dict(p.initial)
+        changed['main.md']+='\n'
+        def local(config,path,prompt,out,timeout):
+            out.mkdir(parents=True)
+            (path/'main.md').write_text(changed['main.md'])
+            (out/'events.jsonl').write_text('')
+            return dict(status='done',response='Updated.')
+        with patch('study.run.invoke',local):
+            ctx=context('write')
+            row=write_round(ctx,self.root/'1',p,0,'A',p.initial)
+            self.assertEqual(row['files'],changed)
+            write_round(ctx,self.root/'2',p,1,'A',row['files'])
+            self.assertEqual(load(self.root/'2/input.json')['files'],changed)
+            with self.assertRaises(ValueError):
+                write_round(ctx,self.root/'2',p,1,'A',p.initial)
+        self.assertIn('main.md',changes(p.initial,changed))
+
+    def test_missing_not_failure(self):
+        def denied(config,path,prompt,out,timeout):
+            return dict(status='blocked',reason='offline')
+        with patch('study.run.invoke',denied):
+            out=self.root/'fail'
+            self.assertIsNone(write_round(context('write'),out,self.project,0,'A',self.project.initial))
+            self.assertFalse((out/'submitted.json').exists())
+            self.assertEqual(len(list(out.glob('*/record.json'))),2)
+        observed=evaluate(context(),self.root,self.project,'BC')
+        self.assertIsNone(observed['primary'])
+        self.assertEqual(observed['arms']['B']['rounds'],0)
+
+    def test_citations(self):
+        view=[dict(file='m',text='First.\nSeparate premise.'),dict(file='s',text='Line. Line.')]
+        pair=[dict(file='m',quote='First.',occurrence=1),dict(file='s',quote='Line.',occurrence=2)]
+        self.assertEqual(coordinates(view,pair)[1]['start'],6)
+        self.assertIsNone(coordinates(view,[]))
+        self.assertIsNone(coordinates(view,[dict(pair[0],quote='First. Separate')]))
+        self.assertIsNone(coordinates(view,[dict(pair[0],file='s')]))
+        self.assertIsNone(coordinates(view,[dict(pair[1],occurrence=3)]))
+        self.assertIsNone(coordinates(view,[dict(pair[0],quote='a '*61)]))
+
+    def test_primary_denominators(self):
+        ok=dict(hard=[],repairs=1,clean=True)
+        bad=dict(ok,hard=['wrong'])
+        outcomes=[endpoint(x,y) for x,y in [(ok,bad),(bad,ok),(ok,ok),(bad,bad),
+                  (ok,None),(dict(ok,clean=False),ok),(dict(ok,repairs=2),ok)]]
+        self.assertEqual(outcomes,['B','C','tie','neither',None,None,'C'])
+        self.assertEqual(len([x for x in outcomes if x]),5)
+
+    def test_order_and_nulls(self):
+        self.assertEqual(order(1,'x','BC')[::-1],order(1,'x','BC',True))
+        self.assertIsNone(judge(context(),self.root,'answer',{}))
+        with self.assertRaises(ValueError):
+            validate('answer',dict(answers=[]),dict(questions=['why']))
+        with self.assertRaises(ValueError):
+            validate('preference',dict(choice='C',why='x',left='y',right='z'),{})
+
+    def test_competitors(self):
+        event=dict(type='item.completed',item=dict(type='command_execution',
+                   command='cat foreign/SKILL.md',exit_code=0,aggregated_output='name: foreign'))
+        result=trace(json.dumps(event),'A')
+        self.assertFalse(result['clean'])
+        self.assertEqual(result['other'],['foreign'])
+
+    def test_legacy(self):
+        cases,keys=fixtures()
+        self.assertEqual(len(PANEL),37)
+        self.assertEqual(len({cases[i]['family'] for i in PANEL}),33)
+        self.assertEqual(len(cases),159)
+        self.assertEqual(len([i for i in PANEL if cases[i]['mode']=='sequence']),6)
+        for i in PANEL:
+            self.assertTrue(writer_prompt(cases[i],'treatment').endswith(writer_prompt(cases[i],'baseline')))
+        self.assertEqual(score([],None,None,False)['transfer'],'inapplicable')
+        self.assertIsNone(score([],None,None,True)['level'])
+
+
+if __name__=='__main__':
+    unittest.main()
