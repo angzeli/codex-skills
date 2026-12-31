@@ -1,6 +1,6 @@
 ---
 name: angze-manuscript
-description: Plan, outline, draft, diagnose or revise scientific manuscripts, Review articles and supplementary material. Use for the paper itself after peer review. Exclude refereeing, response letters, grammar-only checks, technical reports, documentation and code or plot production.
+description: Plan, outline, draft, diagnose and revise scientific manuscripts, Review articles and supplements, including papers under revision after peer review. Exclude refereeing, response letters, grammar-only checks, technical reports, documentation, coding and plotting alone.
 ---
 
 # Angze Manuscript
@@ -9,43 +9,31 @@ Write for a scientist who knows the field and has never seen the project. Give t
 
 ## Establish the assignment
 
-Respect the authorised scope, language, audience, venue, length and format. Match nearby approved prose in voice, spelling, nomenclature and depth. Preserve quotations exactly.
+Identify the audience, purpose, authorised files and requested form. Follow the requested language and the venue’s actual rules. Learn voice, depth, nomenclature and spelling from nearby approved prose. Preserve quotations exactly.
 
-Honour the requested form. Let an outline explain the order within the items requested. Count the parts the venue or author includes, leaving room for mandatory material. Check the finished artifact against the actual limit. When editing is conditional, read the whole passage before deciding that a problem exists. If the condition is unmet, preserve every byte and respect the reply instructions.
+For a plan, show why the proposed order works within the requested items. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises a rewrite. Give text alone when requested. For a local edit, read both neighbours and the evidence on which the passage depends. Change only the permitted region. A conditional edit needs a concrete problem that survives reading the passage in context. When the condition is unmet, leave the original untouched, down to the bytes.
 
-For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning or diagnosis alone, leave the manuscript untouched. In a plan, make the reason for the order clear. In a diagnosis, locate the break in the argument and suggest a repair. For text only, supply the requested prose without editing files.
+Writing a Review article involves synthesising evidence. Refereeing assesses someone’s paper. A request for correspondence gives no permission to change a manuscript. In mixed work, keep these assignments and their permissions separate.
 
-Writing a Review article means synthesising evidence for its readers. Scientific peer review judges someone’s manuscript. In mixed work, keep the two assignments and their permissions separate. A request to assess a paper or draft a response gives no authority to revise the paper. Apply this workflow only to the manuscript portion of a larger task.
+## Recover the scientific argument
 
-## Recover the science
+For a substantial assignment, privately map claims to evidence, assumptions, unresolved gaps, section roles, figures and supporting files. Trace the strongest claim back to the observations or proof. Which credible alternative survives? What would change the answer? Rebuild this map from source when resuming across contexts. Keep it out of the deliverable.
 
-For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
+Distinguish observations, deductions, predictions and interpretations. State what licenses the inference from a measurement to an event or mechanism. Keep a comparison attached to its population, denominator and reference. Check that quantities can be combined before explaining a difference. Preserve the conditions under which the reasoning works. Show enough of the calculation, control or construction for the reader to apply the idea nearby.
 
-Separate what was observed from the event, cause or process inferred. Name the assumption that allows the inference and test whether a competing account fits the same records. For comparisons, identify what was counted, over which population or exposure, and what would change under a different reference. Keep measured outcomes distinct from estimates under new assumptions.
+Never invent evidence, an argument, a citation, novelty, a motive, a rejected alternative or a discovery history. Silence in a report leaves open what its authors measured. Locate conflicting records precisely. Continue with supported work and separate genuine questions for the author.
 
-Identify any obstacle to inference, such as competing explanations or a bound lacking a witness. Never invent an argument, motive, reference, novelty claim, mechanism or discovery history. If sources conflict, specify what remains undecided. Continue with supported work and keep author queries separate.
+## Choose the order a reader needs
 
-Organise the paper by logical dependency. Preserve consequential chronology, including preregistration, prospective prediction, treatment order and adaptive selection. A pattern noticed after measurement remains a retrospective explanation. Omit project plans, issue numbers, acceptance criteria and logs unless provenance or sequence matters scientifically.
+Try a reverse outline. What can the reader conclude after each section? What must already be established for the next one? Put an obstruction before a construction when it explains the choice. Let genuinely independent results stand alongside one another. A negative result can carry the central insight. Keep chronology where it changes inference, including predeclared predictions, allocation, adaptive selection and treatment order. An explanation found afterwards stays retrospective.
 
-## Make the argument usable
+Give a term a job when introducing it. Expand a difficult inference before trimming repeated setup. Keep an author’s distinctive emphasis and vary the pace with the argument. Preserve “we” where it identifies a decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive verification steps and their limits. Leave strong prose alone.
 
-Give readers enough reasoning to handle a nearby case. Show why a construction works, which alternative a control excludes or where a scaling argument fails. A negative result can carry the insight. A clear caption may already do its job.
+Give readers who stop at the main text the reason for the central claim and the exception most likely to change its meaning. Let prose interpret a figure and the caption explain how to read it. Make Methods and technical supplements independently usable. Put detailed work where a reader can check it and show which claim depends on it. Respect actual requirements for End Matter and disclosures.
 
-Give each source credit for what it establishes. Explain which difference in definitions, selection or conditions matters to the comparison. Make any calculation that changes the interpretation recoverable.
+## Consult selectively
 
-Connect results through what remains undecided and what the next comparison adds. Independent findings can stand separately. Introduce definitions where readers need them. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
-
-In a figure-led passage, name the comparison, exception or trend that bears on the claim and explain its consequence. Let the caption help the reader decode the panels. For a complete paper, read the title, abstract and conclusion together. Their claims must agree even where their levels of detail differ. Give the discussion a real consequence or unresolved distinction to explore.
-
-## Choose where detail belongs
-
-Keep interpretation-changing hypotheses, exclusions, uncertainty and exceptions beside the result. A statistic from completed trials describes those trials. Expanding a compressed proof step or explaining how a measurement isolates a signal can improve the paper more than cutting words.
-
-Give Methods enough detail to judge and repeat the work. Open a technical supplement by explaining what it supplies and where the argument uses it. Follow the venue’s actual instructions for End Matter, disclosures and supplementary information. Preserve the evidence, dependencies, provenance and attribution needed for validity and replication even when they move.
-
-## Consult only what the passage needs
-
-Use the relevant sections below when a decision is difficult. Combine guides for mixed papers. Reuse the context already read during a long project.
+Use the relevant section when a decision needs more work. For a short passage consult only what bears on that passage.
 
 | When the decision concerns | Consult |
 | --- | --- |
@@ -59,12 +47,10 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 | Successive comments, defensive prose or a narrow permission | [Revision drift](references/revision-drift.md) |
 | Choosing between plausible rewrites in a specific genre | [Worked examples](references/examples.md) |
 
-## Integrate revisions
+## Integrate and verify
 
-Preserve the author’s strongest sentences, including distinctive choices of emphasis. Repair the cause of a misunderstanding where it arises. Integrate supported changes into the paper. When shortening, preserve the reason for each material qualification, explicitly requested values and units, and the distinction between what holds for each case and what holds on average. Check the change against earlier edits. Raise any consequence outside your authority separately.
+Address a reviewer’s underlying concern at the source of the misunderstanding. Preserve explanations that answer it through later cuts. Compare each edit with the original evidence and the preceding version. Follow authorised consequences through related files. Flag conflicts outside scope separately. Already answered concerns and unsupported requests may require no change.
 
-## Read back before delivery
+Read first without the project notes. Follow title, abstract, headings, figures, argument and ending. Can the reader explain the result, the decisive step and the limits? What does the discussion make intelligible beyond the abstract?
 
-Read without the notes. Can a scientist explain the answer and its limits? For long drafts, privately summarise each paragraph’s contribution. If those summaries describe tasks, recover the dependencies between findings.
-
-Then compare with the records. Check quantifier order, domains, hypotheses, witnesses, mathematical notation, proof status, units, baselines, denominators, exclusions, uncertainty and causal strength. Check citations against the sentences they now support. Check the requested form too, including sentence counts. Preserve LaTeX macros, labels, cross-references, data, protected regions and file boundaries. For source edits inspect the actual diff for collateral changes. Perform these checks silently. Return the requested artifact or prose, with material unresolved issues kept separate. Include an editorial report only when requested.
+Then check against source. Verify signs, values, units, inequalities, quantifier order, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Retain explicitly requested details even when calculable. Follow citations and labels in both directions. Compare the actual diff with the permission boundary, including macros, protected material and unrelated files. Count what the author or venue counts and check the finished artifact against the limit. Honour the requested output contract. Return the work and any essential author queries, keeping internal checks private.

@@ -69,3 +69,9 @@ Could a four-second interruption appear in a log from this recorder? The specifi
 ## Check the verb
 
 Underline the measurement in the proposed sentence, then find evidence for each stronger verb. “Coincided with” needs joint observation. “Excluded drift alone” needs a suitable comparison and enough precision to support exclusion. “Operated through absorption” needs evidence separating absorption from scattering and other viable accounts. If removing one control leaves the same mechanistic sentence in place, inspect which evidence actually supports it.
+
+## Compare like quantities
+
+A survey recorded 15 delays in 300 journeys on one route and 8 in 100 on another. The first route had more recorded delays but a lower delay rate (5% versus 8%). Saying it had fewer delays would reverse the count comparison. Even a following percentage may leave that sentence ambiguous.
+
+When group sizes differ, compare the fraction within each group. For a projection, state the common mix and the assumption that the group rates carry over. A count per thousand under those weights is an expectation for a specified population. Keep it separate from the number actually observed.

@@ -35,3 +35,11 @@ The caption lets a reader recover the comparison without guessing how a line was
 ## Listen for misplaced emphasis
 
 Read only the grammatical subjects and stressed endings. Repeated “we then” can bury the scientific object. An author’s “we” can also clarify who chose a threshold. Keep it where agency matters. Read one dense sentence aloud, pause before its final clause and ask whether the reader can identify each symbol and antecedent. Move an essential condition earlier if it forces a reinterpretation on arrival. Leave a short sentence short when the preceding calculation has earned it.
+
+## Read across the break
+
+A section ends, “The two maps agree at every surveyed post.” The next begins, “The shorter route therefore avoids the floodplain.” Agreement at posts says nothing about the stretch between them. Smoother phrasing would hide the gap.
+
+If a separate elevation survey covered the entire stretch, end the first paragraph with the limit of the comparison. Open the next with the survey and the minimum clearance relative to the stated flood level. Define clearance there if its sign might be ambiguous. If the authors have only the posts, the next paragraph must leave the crossing unresolved. Delete the transition rather than asking it to carry the argument.
+
+Read a repeated observation in its second context. Keep the second use if a new inference depends on its exact value. Otherwise a short reference to the established result will do.

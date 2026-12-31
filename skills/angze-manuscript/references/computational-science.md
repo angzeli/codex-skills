@@ -35,3 +35,9 @@ Conversely, move paths, build switches and scheduling details into reproducibili
 ## Check the proposed reach
 
 Try changing the host, batch size or input distribution in the concluding sentence. A model might predict lower gain when preparation dominates, while evidence for another accelerator requires measurements there. Label each extrapolation. Verify cold versus warm start, timing boundaries, concurrency, variability and any preprocessing included in only one total. A table whose heading says “runtime” while its entries exclude transfers invites an end-to-end claim the evidence cannot support.
+
+## Audit a derived comparison
+
+Compute the proposed quantity on one record. Which identities survive aggregation? For positive exposures, dividing mean output by mean exposure gives an exposure-weighted mean rate. Equal exposures recover the ordinary mean of rates. Varying exposures can change it. Ask whether the scientific decision concerns a typical record or a typical unit of exposure.
+
+An identity involving totals cannot certify individual assignments. A claim about paired observations needs the pairing rule, enough data to follow it and a check of feasibility. When only marginal totals survive, identify the question that can still be answered. Keep scenarios under a chosen workload separate from observed operating records.

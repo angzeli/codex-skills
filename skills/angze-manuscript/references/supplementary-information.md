@@ -12,6 +12,8 @@ Suppose the supplied Letter format allows a short technical argument in End Matt
 
 **Main text.** “A bounded rate of change limits how much signal can escape detection between readings. With samples at both endpoints and gaps of at most h, the continuous peak exceeds the largest sampled value by at most Lh/2 when the absolute slope never exceeds L. The nearest-sample argument is given in the End Matter.”
 
+**Figure 2 caption.** “Open symbols mark readings at both endpoints and within the interval. The shaded band extends Lh/2 above the highest reading. Horizontal brackets show the largest time gap h.” Use this caption only for a panel displaying these features.
+
 **Technical End Matter.** “Every time in a sampled gap is within h/2 of a reading. The slope bound therefore limits the increase from that reading to Lh/2. The derivative estimate needed for our signal model follows from its coefficient bounds (Supplementary Note S4).”
 
 **Supplementary Note S4.** “We bound the slope used in the peak estimate. For the finite sum f(t) = Σ aⱼ sin(ωⱼt + φⱼ), differentiation gives f′(t) = Σ aⱼωⱼ cos(ωⱼt + φⱼ). Since each cosine has magnitude at most one, we may take L = Σ |aⱼωⱼ|. Frequencies here are angular frequencies in radians per second.”

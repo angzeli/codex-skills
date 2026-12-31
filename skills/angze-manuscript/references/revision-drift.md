@@ -65,3 +65,9 @@ A request to insert an unsupported mechanism into an already accurate passage is
 Compare the current passage with the preceding version and the original. Track objects, scope, temporal order, exceptions and tone. A sentence that gets a new hedge on every pass may now suggest uncertainty about a directly observed event. A sentence that loses “a day later” through repeated shortening may now imply permanence. Restore the right level of confidence once.
 
 Read the preceding sentence into the changed passage and the passage into the following one. If a reader can identify the comparison, understand its limit and continue without a false implication, leave the effective wording alone. A request to reread creates no obligation to produce a different draft.
+
+## Reopen the paper after a local request
+
+A referee asks why the abstract says a filter lasts a season when the Results describe a single storm. Changing “lasts” to “lasted” fixes the tense but preserves the unsupported duration. With permission, replace the duration in the abstract, identify the storm interval in Results and correct a caption calling it seasonal coverage. Read the preceding description of site selection and the following comparison with another site. Neither inherits a longer observation period.
+
+A second request asks for seasonal replacement costs. The revised paper can state which observation a cost calculation still needs. A caption already naming the storm dates can stay verbatim. During the last cut keep the observation interval wherever a reader could otherwise infer a season. With permission for the abstract alone, fix that text and identify the other affected locations separately.

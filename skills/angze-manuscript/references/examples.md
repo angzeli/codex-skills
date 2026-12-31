@@ -135,3 +135,27 @@ The contrast explains why a turn count can fail. A further summary would repeat 
 > With demand last, the first 10 L of inflow spills from the full tank. The tank still holds 10 L when demand begins. Together with the next 10 L of inflow, that reserve again meets the entire demand, but the tank ends empty. The schedules differ in the reserve they leave for the next cycle.
 
 The extra space prevents a tempting error. Spillage need not imply unmet demand during the measured interval. The full initial tank supplies the missing term in the balance. The ending makes clear why a subsequent interval could differ without claiming to have simulated it.
+
+## Rebuild the schedules paper
+
+The draft title *Verification of tank schedules* and an abstract listing time steps would promise a numerical study. A polished shortcut, “Spillage left customers short,” would misstate the result. Start with the decision the supplied balances actually resolve.
+
+**Title**
+
+Equal delivery can leave unequal reserves
+
+**Opening**
+
+“Two ten-minute schedules deliver all 20 L requested. Only the schedule with demand first ends with a full tank. What happens to the same inflow when demand comes later?”
+
+**Results**
+
+Use the two balances above. Pair the volume traces with demand times. In the caption give starting volume, capacity and the time origin. Label the overflow separately so the drop in available water cannot be mistaken for a delivery failure.
+
+**Methods**
+
+Account for initial stock, inflow, withdrawal, overflow and final stock over each interval. Keep the time-step study with the numerical checks. Its role is to check the calculation against the balance.
+
+**Ending**
+
+“Delivery over this interval cannot distinguish the schedules. A requirement to retain water at the end can.” Without a reserve requirement the paper has no basis for ranking them overall.

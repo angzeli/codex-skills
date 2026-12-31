@@ -37,3 +37,9 @@ Suppose outward-rounded interval evaluation encloses every nodal value of a real
 Explain the coverage, arithmetic and derivative dependency in the proof. Record the exact domain, input representation, rounding guarantees, code version, verification procedure and any trusted libraries at the technical level needed to check the enclosure. If the derivative estimate is itself sampled, the proof has a gap. If the search only found an approximate maximum, label it exploratory. An exact finite enumeration needs a coverage argument even when rounding is irrelevant.
 
 Read the conclusion once with the computational step removed. The remaining gap should match the precise proposition certified. Then check that no later sentence quietly turns an upper bound into an attained maximum.
+
+## Carry the proof across sections
+
+In the sensor problem, explain why overlap might waste capacity before stating the covering bound. Give the count and a construction handling the final incomplete group together. A diagram for nine sites makes the grouping easy to see but hides the remainder. Use a nonmultiple as a check.
+
+If an implementation additionally forbids some sensor locations, separate the surviving lower bound from the construction that may fail. Name the exact admissibility condition in the theorem. An appendix can verify that a supplied layout respects it, with the input list, certificate and checking rule. Decide whether the check covers this instance, a finite class or every permitted size. Read the discussion for a switch from existence of a layout for each size to one layout that works for every size.
