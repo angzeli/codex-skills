@@ -28,6 +28,12 @@ If a proof is long, identify the lemma whose removal breaks the main argument. E
 
 State continuity and differentiability where needed. A plot suggesting smoothness cannot supply them.
 
+### Check the quantity on the right
+
+Averaging can preserve a centre while changing almost everything about distances to it. If the desired estimate concerns the original data, expand the proposed bound first. Does it still contain the original deviations? Try a nonconstant input that the operation makes constant. A term measuring only spread after smoothing then vanishes.
+
+For instance, consider two probability-weighted estimates of a function using some of the same observations. Suppose the estimates share weights of total mass \(s\), with \(0 \leq s \leq 1\). Remove exactly the shared weights from both. The residual weights on each side are nonnegative and sum to \(1-s\). For values in \([a,b]\), each residual sum lies between \((1-s)a\) and \((1-s)b\), so the estimates differ by at most \((1-s)(b-a)\). This also handles \(s=1\) without division. When a proof needs a squared bound, weighted Cauchy–Schwarz on the residual gives \((\sum r_j u_j)^2 \leq (\sum r_j)\sum r_j u_j^2\). Account for the residual mass before summing over outputs. Explain how the resulting weights compare with those in the claim.
+
 ## Connect computation
 
 Suppose outward-rounded interval evaluation encloses every nodal value of a real function below or at 0.96 on a grid including both endpoints, with maximum spacing 0.02. An independent analytic argument gives \(|f'|\leq 3\) throughout. Then the main proof can say

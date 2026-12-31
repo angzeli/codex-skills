@@ -5,23 +5,27 @@ description: Plan, outline, draft, diagnose and revise scientific manuscripts, R
 
 # Angze Manuscript
 
-Write for a scientist who knows the field and has never seen the project. Give that reader the step that makes the result intelligible. A simple observation can deserve more space than the verification that took a year.
+Write for a scientist new to the project. Give readers the decisive step. A simple observation can explain more than a year of verification.
 
 ## Establish the assignment
 
-Identify the audience, purpose, authorised files and requested form. Follow the requested language and the venue’s actual rules. Learn voice, depth, nomenclature and spelling from nearby approved prose. Preserve quotations exactly.
+Identify audience, purpose, authorised files and form. Follow the requested language, venue rules and approved voice, depth, terminology and spelling. Preserve quotations exactly.
 
-For a plan, show why the proposed order works within the requested items. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises a rewrite. When asked for a fixed set of items, put the argument inside those items and stop. Give text alone when requested. For a local edit, read both neighbours and the evidence on which the passage depends. Change only the permitted region.
+For plans, justify the order. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises rewriting. For a fixed set of items, put the argument inside them and stop. Give text alone when requested. Read both neighbours and relevant evidence before a local edit. Change only the permitted region.
 
 For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A comparison keeps its stated reference even if the next sentence describes its meaning more generally. If greater specificity would merely repeat the comparison, leave every byte untouched and give only the requested reply.
 
-Writing a Review article involves synthesising evidence. Refereeing assesses someone’s paper. A request for correspondence gives no permission to change a manuscript. In mixed work, keep these assignments and their permissions separate.
+A Review article synthesises evidence. Refereeing assesses a paper. Correspondence gives no permission to change it. Keep these permissions separate in mixed work.
 
 ## Recover the scientific argument
 
 For a substantial assignment, privately map claims to evidence, assumptions, unresolved gaps, section roles, figures and supporting files. Trace the strongest claim back to the observations or proof. Which credible alternative survives? What would change the answer? Rebuild this map from source when resuming across contexts. Keep it out of the deliverable.
 
-Distinguish observations, deductions, predictions and interpretations. State what licenses the inference from a measurement to an event or mechanism. Check which way a guarantee runs before using its converse. State the observed values that determine a bound, including any equality that makes a limiting case possible. Keep the decisive observations beside a comparison. Name the population, denominator and reference, especially where the reader could mistake what was earlier, greater or more frequent. Check that quantities can be combined before explaining a difference. Preserve the conditions under which the reasoning works. Show enough of the calculation, control or construction for the reader to apply the idea nearby.
+Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. When judging compliance, state the complete criterion, including what accumulates, over which interval, whether interruptions matter and how equality counts. Give the observed values determining each bound.
+
+Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
+
+For proofs, work backwards from the exact target. For a quantitative estimate, consult the proof guide before drafting. Check each inequality against the quantity it actually bounds. A preserved mean need not preserve dispersion. Test the decisive step on a limiting case before shortening it. Show enough of the calculation, control or construction for readers to apply it elsewhere.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
@@ -43,7 +47,7 @@ Use the relevant section when a decision needs more work. For a short passage co
 | --- | --- |
 | Scattered evidence, openings, competing findings or a Letter | [Argument architecture](references/argument-architecture.md) |
 | A missing inference, awkward pacing or a figure and caption | [Paragraph craft](references/paragraph-craft.md) |
-| Definitions, proof strategy, sharpness or a computer-assisted step | [Theory and proof](references/theory-and-proof.md) |
+| Proofs, quantitative bounds, sharpness or computational certificates | [Theory and proof](references/theory-and-proof.md) |
 | Weighting, a ranking reversal, accuracy, timing or transport | [Computational science](references/computational-science.md) |
 | Controls, detection, sampling, normalisation or mechanism | [Experimental science](references/experimental-science.md) |
 | Conflicting studies, definitions or a proposed test | [Reviews and perspectives](references/reviews-and-perspectives.md) |
@@ -53,8 +57,12 @@ Use the relevant section when a decision needs more work. For a short passage co
 
 ## Integrate and verify
 
-Address a reviewer’s underlying concern at the source of the misunderstanding. Preserve explanations that answer it through later cuts. Compare each edit with the original evidence and the preceding version. Carry forward every outstanding request, including explicit quantities even when readers could calculate them. Follow authorised consequences through related files. Flag conflicts outside scope separately. Already answered concerns and unsupported requests may require no change.
+Address a reviewer’s concern where it arose. Keep the explanation through later cuts. Already answered concerns and unsupported requests may require no change.
+
+Before each revision inventory the saved results by quantity and unit. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep the means in each reported unit. Shorten wording first. Unless superseded, verify each item against the revised file and standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
 
 Read first without the project notes. Follow title, abstract, headings, figures, argument and ending. Can the reader explain the result, the decisive step and the limits? What does the discussion make intelligible beyond the abstract?
 
-Then check against source. Verify signs, values, units, inequalities, quantifier order, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Follow citations and labels in both directions. Compare the actual diff with the permission boundary, including macros, protected material and unrelated files. When a limit binds, count the complete submission by the stipulated convention, including fixed material. Use a local counter when available. Leave room for counting uncertainty, then recount after the last edit. Honour the requested output contract. Return the work and any essential author queries, keeping internal checks private.
+Then check against source in every round. Recount each headline total from all qualifying records before comparing summary, text and captions. Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check the diff against permissions, including macros, protected material and unrelated files.
+
+When length binds, count the complete submission by the stipulated convention, including fixed material. Use a local counter when available. Allow for counting uncertainty and recount after the last edit. Return only the requested work and essential author queries.

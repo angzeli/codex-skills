@@ -44,6 +44,8 @@ When comments conflict, recover the scientific need behind each. A request to sh
 
 Before the body is locked, check what the complete file costs, including fixed text. A short heading today may need to name both the comparison and its limits tomorrow. If a requested addition restates a finding, let the more informative version replace the old one. Leave enough room without dropping a condition needed to interpret the result.
 
+When the latest request says “retain the results”, look at what the saved passage actually reports. A reduction from 80 to 60 minutes was reported as “20 minutes (25%)”. A reviewer asking for the spread across sites has added a question. Keep the paired estimate and give the site variation separately. A range cannot substitute for a mean, and the endpoints alone make the reader reconstruct the effect. Check the saved file again before a subsequent pass locks that paragraph.
+
 Before compressing an earlier result, ask which details the author explicitly requested. Suppose a report must give a total and a rate. “The survey counted 60 arrivals in 3 hours” leaves the rate to the reader. “The survey counted 60 arrivals in 3 hours (20 per hour)” meets both requirements. A later request for variation across hours still leaves that obligation in place.
 
 Keep the scope of each number intact. “Every observation lasted 15 minutes” permits converting a mean count to a mean hourly rate by multiplying by four. “Observations averaged 15 minutes” only fixes total exposure for a known sample size. If durations vary, the pooled rate need not equal the mean of the individual rates. A shorter revision that drops “every” can lose the reason the calculation works.

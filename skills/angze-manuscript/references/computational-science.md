@@ -36,6 +36,10 @@ Conversely, move paths, build switches and scheduling details into reproducibili
 
 Try changing the host, batch size or input distribution in the concluding sentence. A model might predict lower gain when preparation dominates, while evidence for another accelerator requires measurements there. Label each extrapolation. Verify cold versus warm start, timing boundaries, concurrency, variability and any preprocessing included in only one total. A table whose heading says “runtime” while its entries exclude transfers invites an end-to-end claim the evidence cannot support.
 
+## Check the scope of the headline
+
+A benchmark table includes two solvers, several data sets and repeated trials. Before saying how many data sets failed, fix the solver and failure criterion, collect the distinct qualifying data sets across the whole table and check each against the claim. Multiple failed trials may describe one data set. Two instructive failures can illustrate a larger set. Introduce them as examples if the total is irrelevant. Check the abstract independently after reordering or shortening the paper.
+
 ## Audit a derived comparison
 
 Compute the proposed quantity on one record. Which identities survive aggregation? For positive exposures, dividing mean output by mean exposure gives an exposure-weighted mean rate. Equal exposures recover the ordinary mean of rates. Varying exposures can change it. Ask whether the scientific decision concerns a typical record or a typical unit of exposure.

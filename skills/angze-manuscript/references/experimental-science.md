@@ -56,6 +56,10 @@ For a comparison, place the measured endpoints and their consequences together. 
 
 With independent pauses and no rate bound, either tank could have reached 5 cm first, or both together. If the east level increased strictly, the west tank must have reached 5 cm first. Attribute continuity to the measured quantity. Calling the filling continuous could imply that it never stopped. Keep each bound with its evidence and avoid repeating the intervals. If first detections differ, say which came first and whether an unobserved reversal could change the order. Check whether simultaneous crossings remain possible.
 
+### Preserve the decision rule
+
+A furnace specification allows up to one hour of exposure in a shift. Two separate forty-minute excursions exceed a cumulative allowance, although neither exceeds a per-excursion limit. Put the actual rule alongside the verdict. Even when the observed run passes either test, the rule tells a reader how to classify the next run. For a strict threshold, distinguish a contact at one instant from a dwell at equality. The latter removes a positive duration from the qualifying time.
+
 ## Read a guarantee in one direction
 
 Suppose a recorder logs every interruption lasting at least five seconds during continuous monitoring. Its response to shorter interruptions is unspecified. Calling five seconds the shortest recordable interruption would add a claim about the device.
