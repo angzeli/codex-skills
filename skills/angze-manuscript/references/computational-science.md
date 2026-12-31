@@ -26,6 +26,8 @@ For the five jobs, suppose each maximum absolute deviation from a double-precisi
 
 If five jobs completed out of eight and the rest ran out of memory, name the three failures and the denominator before giving timings. Compare like inputs, state how baseline failures were handled and report reliability separately. A missing trial count is an author query. Never infer a success rate from the length of a timing table. A timeout may bound time from below when the stopping rule is known.
 
+When an input changes, distinguish applying a fixed rule from rebuilding it. Trace each quantity that moves, including any change in the rule itself. For a continuity claim, explain why these changes combine continuously and state which parameters must stay fixed or away from a singular value. A smooth response to one argument alone may leave a jump in another.
+
 ## Decide when implementation belongs in Results
 
 For a sliding sum of width w, recomputing every window reads w values per output. Keeping the previous sum and adding the entering value while subtracting the departing value requires two updates after initialisation. Show that recurrence when the contribution is cost independent of w per slide. State what storage is needed to access the departing value. Floating-point drift can make occasional recomputation part of the method. A library name alone explains none of this.

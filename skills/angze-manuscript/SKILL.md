@@ -23,11 +23,11 @@ Privately map substantial papers by claim, evidence, assumption, gap, section, f
 
 Derive table summaries before choosing examples. Use tools to group qualifying rows by subject and setting. Report the verified total or label examples without numbering them. Count observations separately from explanations. Check which categories overlap. An unresolved attribute can itself be a recorded classification.
 
-Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. When judging compliance, state the complete criterion, including what accumulates, over which interval, whether interruptions matter and how equality counts. Give the observed values determining each bound.
+Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. Put the complete criterion beside the verdict. For cumulative limits, say in one sentence what adds across interruptions, over which interval, and how both momentary and sustained equality count. Give the observed values determining each bound.
 
 Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
 
-For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Keep “in an optimal solution” beside each necessity that depends on it, even after cuts. Test informal claims against a deliberately poor admissible choice.
+For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Keep “in an optimal solution” beside each necessity that depends on it, even after cuts. Test informal claims against a deliberately poor admissible choice. If growing minima rule out a uniform bound, state the required minimum and that conclusion in one sentence.
 
 Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. Explain why changing the inputs changes the bound where you first state it. Show why each limit is attainable. For sampled events, link each report time and recording rule to the bracketing observations and resulting window in one sentence. Keep the sampling interval with this reasoning through cuts. Compare windows afterwards.
 
@@ -41,7 +41,7 @@ Try a reverse outline. What can the reader conclude after each section? What mus
 
 Define terms when needed. Resolve ambiguous references. Expand difficult inferences. Preserve distinctive emphasis, strong prose and “we” where it identifies an author decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive checks and their limits.
 
-Give main readers the decisive reason and exception. Let prose interpret figures and captions explain their use. Respect venue requirements for Methods, End Matter and supplements. Make each technical comparison reproducible locally. Show one worked step with its inputs, precise source and enabling condition. Replay the printed instructions on every worked case, checking order, exceptions and outcomes against the data. Tie alternatives to the constraints each satisfies.
+Give main readers the decisive reason and exception. Let prose interpret figures and captions explain their use. Respect venue requirements for Methods, End Matter and supplements. Give each technical decision a compact worked comparison. Bring the source row, inputs, reference, enabling condition and decision rule together with the outcome. Replay the printed instructions on every worked case, checking order, exceptions and outcomes against the data. Tie alternatives to the constraints each satisfies.
 
 ## Consult selectively
 

@@ -28,6 +28,8 @@ A value in a table and a rule several pages away can both be correct while leavi
 
 This makes the rounding rule visible where it changes the answer. For a reported discrepancy, carry the reference value and the value being checked into the worked subtraction. State which is subtracted and where both values came from. When work depends on order, show the sequence and the point at which work stops. When two feasible explanations share the same summary, show why each meets the limiting constraint. Use the same names for inputs in the worked passage and its source. Give a local label or specific row reference if similar expressions recur elsewhere.
 
+For several competing choices, try one line per decision in a small table. Give shared conditions and units in its heading. In each row name the source record, show the calculation against the declared threshold and explain the consequence for the choice. If a different assumption changes the choice, put the changed step next to the original. Check that the row and heading together explain the decision without a search through the surrounding narrative.
+
 ## Give reproducibility a usable scale
 
 A compact Methods passage for a separate synthetic study could read
