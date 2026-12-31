@@ -20,6 +20,14 @@ Suppose the supplied Letter format allows a short technical argument in End Matt
 
 If the last reading precedes the end of the interval by h, the last point can be h away from a sample. The half-gap bound may fail there. Return the endpoint condition to the main claim even if S4 is impeccable. If the venue requires self-contained proofs, keep the short derivative calculation in the article too.
 
+## Let readers check a comparison in place
+
+A value in a table and a rule several pages away can both be correct while leaving the calculation hard to follow. At the point where the result matters, identify the exact inputs and work one instance.
+
+> The roll feeds 12 cm per turn. For the 86 cm strip in row F, seven turns supply just 84 cm, so the operator needs eight complete turns. With a continuously adjustable feed, the final 2 cm would suffice.
+
+This makes the rounding rule visible where it changes the answer. When work depends on order, show the sequence and the point at which work stops. When two feasible explanations share the same summary, show why each meets the limiting constraint. Use the same names for inputs in the worked passage and its source. Give a local label or specific row reference if similar expressions recur elsewhere.
+
 ## Give reproducibility a usable scale
 
 A compact Methods passage for a separate synthetic study could read

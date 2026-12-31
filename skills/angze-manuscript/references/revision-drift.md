@@ -22,6 +22,12 @@ The image of memory could work in a discussion that defines it operationally. In
 
 An accumulated version would read “We clarify that we studied eight strips. We acknowledge that some recovered. We further acknowledge that rearrangement was not measured. We reiterate that our observations end after a day.” The correspondence has displaced the observation. Delete the exchanges and reconstruct the comparison from the evidence.
 
+## Check what a shorter description rules out
+
+A catalogue records that a volume has annotations and that the annotator is unidentified. In a table with columns for annotated volumes, named annotators and unknown annotators, this volume enters both the first and last columns. “It counts only as annotated” loses a recorded fact. “Its notes remain anonymous” keeps both facts in four words. A blank attribution field alone would leave open whether anyone checked.
+
+On the last pass read each shortened example back into the table. Would a reader tick the same boxes? Check the caption and the technical explanation too. If two sources classify different properties, name the comparison before claiming an item falls into one category alone.
+
 ## Give each finding one place
 
 A reviewer asks how many fans were tested at each speed. The first edit gives a count, a summary and the measurements.

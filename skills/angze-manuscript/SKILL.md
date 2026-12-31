@@ -21,7 +21,7 @@ A Review article synthesises evidence. Refereeing assesses a paper. Corresponden
 
 Privately map substantial papers by claim, evidence, assumption, gap, section, figure and supporting file. Trace the strongest claim to its support. Which alternative survives? Rebuild the map from source when resuming across contexts.
 
-Derive table summaries before choosing illustrations. Use available tools to group matching rows by subject and list all qualifying settings. Report the verified total or introduce selected observations as examples without giving their number. Different explanations and different observations are separate counts.
+Derive table summaries before choosing examples. Use tools to group qualifying rows by subject and setting. Report the verified total or label examples without numbering them. Count observations separately from explanations. Check which categories overlap. An unresolved attribute can itself be a recorded classification.
 
 Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. When judging compliance, state the complete criterion, including what accumulates, over which interval, whether interruptions matter and how equality counts. Give the observed values determining each bound.
 
@@ -29,7 +29,7 @@ Keep observations beside comparisons. Name population, denominator and reference
 
 For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Check informal summaries too. Try a deliberately poor admissible choice before claiming equality throughout.
 
-Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. For an estimate, show what sets its limits and why both are possible. For sampled events, give each event one sentence linking its report time and recording rule to the two observations bracketing the change and hence its time window. Keep that connection intact when tightening. Compare the windows afterwards.
+Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. Explain an estimate beside its limits, including why each is attainable. For sampled events, link each report time and recording rule to the bracketing observations and resulting window in one sentence. Keep the sampling interval with this reasoning through cuts. Compare windows afterwards.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
@@ -39,9 +39,9 @@ Never invent evidence, an argument, a citation, novelty, a motive, a rejected al
 
 Try a reverse outline. What can the reader conclude after each section? What must already be established for the next one? Put an obstruction before a construction when it explains the choice. Let genuinely independent results stand alongside one another. A negative result can carry the central insight. Keep chronology where it changes inference, including predeclared predictions, allocation, adaptive selection and treatment order. An explanation found afterwards stays retrospective.
 
-Introduce terms when needed. Name ambiguous referents. Expand a difficult inference before trimming repeated setup. Keep an author’s distinctive emphasis and vary the pace with the argument. Preserve “we” for author decisions. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive verification steps and their limits. Leave strong prose alone.
+Define terms when needed. Resolve ambiguous references. Expand difficult inferences. Preserve distinctive emphasis, strong prose and “we” where it identifies an author decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive checks and their limits.
 
-Give readers who stop at the main text the reason for the central claim and the exception most likely to change its meaning. Let prose interpret a figure and the caption explain how to read it. Make Methods and technical supplements independently usable. Put detailed work where a reader can check it and show which claim depends on it. Respect actual requirements for End Matter and disclosures.
+Give main readers the decisive reason and exception. Let prose interpret figures and captions explain their use. Respect venue requirements for Methods, End Matter and supplements. Make each technical comparison reproducible locally. Show one worked step with actual inputs, their precise source and the condition licensing the inference. Tie alternatives to the constraints each satisfies.
 
 ## Consult selectively
 
@@ -63,10 +63,12 @@ Consult only the sections relevant to this decision.
 
 Address a reviewer’s concern where it arose. Keep the explanation through later cuts. Already answered concerns and unsupported requests may require no change.
 
-Inventory saved results by quantity and unit before revising. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep the means in each reported unit. Shorten wording first. Unless superseded, verify each item against the revised file and standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
+Inventory results by quantity and unit before revising. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep means in each reported unit. Shorten wording first. Check the revised files against standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
 
 Read first without the project notes. Follow title, abstract, headings, figures, argument and ending. Can the reader explain the result, the decisive step and the limits? What does the discussion make intelligible beyond the abstract?
 
-After every edit, read the actual opening against the source. Recompute each count, including numbers written as words, from the records it describes. If the table contains another qualifying case, correct the count even when the examples are accurate. Reconcile captions and text. Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check the diff against permissions, including macros, protected material and unrelated files.
+After every cut, test “only”, “alone” and other exclusions against every applicable column in the original row. Preserve simultaneous memberships and unresolved status across prose, caption and supplement. Check the opening against the records. Recompute each count, including numbers written as words, from all qualifying records.
+
+Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check permissions, macros, protected text and unrelated files in the diff.
 
 When length binds, count the complete submission by the stipulated convention, including fixed material. Use a local counter when available. Allow for counting uncertainty and recount after the last edit. Return only the requested work and essential author queries.
