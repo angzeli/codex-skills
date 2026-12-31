@@ -53,14 +53,17 @@ jobs:
       - name: Run deterministic angze-manuscript fixtures
         run: ./scripts/run_fixture_checks.sh angze-manuscript
 
+      - name: Run deterministic angze-peer-reviewer fixtures
+        run: ./scripts/run_fixture_checks.sh angze-peer-reviewer
+
       - name: Run deterministic angze-repo-structure fixtures
         run: ./scripts/run_fixture_checks.sh angze-repo-structure
 
       - name: Run deterministic angze-task-grader fixtures
         run: ./scripts/run_fixture_checks.sh angze-task-grader
 
-      - name: Test release integrity checks
-        run: python3 -m unittest discover -s scripts -p test_release_integrity.py
+      - name: Test collection commands and release integrity checks
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Verify v0.4.0 release integrity and unreleased code-style runtime
         run: >-

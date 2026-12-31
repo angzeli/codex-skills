@@ -1,25 +1,31 @@
 #!/usr/bin/env bash
 
 set -u
-
-script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-skills=$("$script_dir/list_skills.sh") || exit 1
-
-if [ -z "$skills" ]; then
-    printf 'error: no valid skill directories found\n' >&2
-    exit 1
+if [ "$#" -eq 1 ] && { [ "$1" = --help ] || [ "$1" = -h ]; }; then
+    printf 'usage: %s\n' "${0##*/}"
+    exit 0
+elif [ "$#" -ne 0 ]; then
+    printf 'usage: %s\n' "${0##*/}" >&2
+    exit 2
 fi
 
-failures=0
-for skill_name in $skills; do
-    if ! "$script_dir/check_skill.sh" "$skill_name"; then
-        failures=$((failures + 1))
-    fi
-done
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+. "$script_dir/collection.sh" || exit 1
+failed=0
+skills=$(discover skills) || exit 1
+evals=$(discover evals) || exit 1
+check_pairs "$skills" "$evals" || failed=1
 
-if [ "$failures" -ne 0 ]; then
-    printf 'error: %s skill validation(s) failed\n' "$failures" >&2
+count=0
+while IFS= read -r skill_name; do
+    [ -n "$skill_name" ] || continue
+    count=$((count + 1))
+    "$script_dir/check_skill.sh" "$skill_name" || failed=1
+done <<< "$skills"
+
+if [ "$count" -eq 0 ]; then
+    printf 'error: no skill directories found\n' >&2
     exit 1
 fi
-
-printf 'All %s skill(s) passed validation\n' "$(printf '%s\n' "$skills" | wc -l | tr -d ' ')"
+[ "$failed" -eq 0 ] || exit 1
+printf 'All %s skill(s) passed validation\n' "$count"
