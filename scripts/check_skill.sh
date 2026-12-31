@@ -30,6 +30,9 @@ valid_name "$skill_name" || fail "invalid kebab-case skill name: $skill_name"
 skill_root=$repo_root/skills/$skill_name
 skill_file=$skill_root/SKILL.md
 
+if [ -L "$skill_root" ]; then
+    fail "linked candidate: skills/$skill_name"
+fi
 if [ ! -f "$skill_file" ]; then
     fail "missing skills/$skill_name/SKILL.md"
 fi

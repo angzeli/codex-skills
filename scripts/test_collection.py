@@ -102,6 +102,18 @@ class Collection(unittest.TestCase):
         self.cli("install_all_skills", status=1)
         self.assertFalse(self.install.exists())
 
+    def test_linked_suite_cannot_be_silently_omitted(self):
+        self.package("linked")
+        suite = self.root / "evals/linked"
+        target = self.home / "linked suite"
+        suite.rename(target)
+        (target / "checks.sh").write_text("exit 9\n")
+        suite.symlink_to(target)
+        for command in ("check_all_skills", "run_fixture_checks", "install_all_skills"):
+            self.assertIn("evals/linked", self.cli(command, status=1))
+        self.assertIn("evals/linked", self.cli("run_fixture_checks", "linked", status=1))
+        self.assertFalse(self.install.exists())
+
     def test_bad_reference_and_wrong_identity(self):
         entry = self.source / "SKILL.md"
         original = entry.read_text()
