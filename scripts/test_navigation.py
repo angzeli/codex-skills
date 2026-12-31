@@ -1,10 +1,11 @@
 """Check local routes without depending on table layout or descriptive copy."""
 from pathlib import Path
 import re
+import tempfile
 import unittest
 from urllib.parse import urlsplit
 
-from check_release_integrity import validate_markdown_links
+from check_release_integrity import IntegrityError, validate_markdown_links
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,11 +26,25 @@ def headings(page):
         yield re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
 
 
+def suite_guides(root):
+    # Follow linked sub-suites without treating synthetic fixture projects as guides.
+    evals = root / "evals"
+    guides = {p for p in evals.glob("*/README.md") if not p.parent.name.startswith(".")}
+    pending = list(guides)
+    while pending:
+        for target, _ in links(pending.pop()):
+            if (target.name == "README.md" and target.is_relative_to(evals)
+                    and target.is_file() and target not in guides):
+                guides.add(target)
+                pending.append(target)
+    return sorted(guides)
+
+
 class Navigation(unittest.TestCase):
     def test_relative_targets_and_fragments(self):
         pages = [HOME, INDEX, ROOT / "GETTING_STARTED.md", ROOT / "CONTRIBUTING.md",
                  ROOT / "CHANGELOG.md", ROOT / "evals/README.md",
-                 ROOT / "evals/angze-repo-structure/README.md",
+                 *suite_guides(ROOT),
                  INDEX.parent / "angze-repo-structure-pilot.md",
                  INDEX.parent / "angze-repo-structure-collection.md"]
         validate_markdown_links(ROOT, pages)
@@ -37,6 +52,25 @@ class Navigation(unittest.TestCase):
             for target, fragment in links(page):
                 if fragment:
                     self.assertIn(fragment, set(headings(target)), f"{page} -> {target}")
+
+    def test_suite_guides_cover_examples_and_frozen_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            suite = root / "evals/demo"
+            case = suite / "example"
+            case.mkdir(parents=True)
+            (suite / "README.md").write_text(
+                "[Site](example/index.html) [Replay](example/README.md)")
+            (case / "README.md").write_text("[Record](baseline_freeze.json)")
+            assets = [case / "index.html", case / "baseline_freeze.json"]
+            for asset in assets:
+                asset.touch()
+            self.assertEqual(validate_markdown_links(root, suite_guides(root)), 3)
+            for asset in assets:
+                asset.unlink()
+                with self.assertRaises(IntegrityError):
+                    validate_markdown_links(root, suite_guides(root))
+                asset.touch()
 
     def test_catalogue_and_evidence_coverage(self):
         packages = {p.name for p in (ROOT / "skills").iterdir()

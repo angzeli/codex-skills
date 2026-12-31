@@ -20,7 +20,8 @@ experimental conditions. Every figure includes the explicitly requested
 
 ## Rerun
 
-From the repository root, using a Python environment with Matplotlib:
+From the repository root, record the [rendering environment](../README.md#rendering-environment)
+and use the same Python interpreter for the following commands.
 
 ```bash
 python_bin=${ANGZE_PLOT_STYLE_PYTHON:-python3}
@@ -39,6 +40,10 @@ Condition outputs are in `outputs/A_baseline/` and `outputs/B_skill/`; the six
 primary review copies are in `outputs/comparison/`. Outputs are ignored by Git
 but remain local. B does not import the optional Python helper or depend on the
 skill references, assets, or forensics.
+
+The [baseline freeze](baseline_freeze.json) records the shared loader, CSV,
+baseline renderers and three baseline PNGs. Follow the [replay guidance](../README.md#interpreting-a-replay)
+to distinguish numerical agreement, visual agreement and byte identity.
 
 Isolation limitation: the surrounding conversation had already exposed and
 maintained `angze-plot-style` in earlier tasks. A was nevertheless completed

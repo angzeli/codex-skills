@@ -129,23 +129,72 @@ find "$skill_root" -type f -print0 | while IFS= read -r -d '' file; do
     fi
 done || exit 1
 
+# Read the collection's Markdown link destinations and ATX heading anchors.
+# A definition is a dependency even if its label is used on another line.
+markdown_records() {
+    awk -v mode="$1" '
+        function destination(value) {
+            sub(/^[[:space:]]+/, "", value)
+            if (match(value, /^<[^>]+>/)) print substr(value, 2, RLENGTH - 2)
+            else {
+                sub(/[[:space:]]+["\047(].*$/, "", value)
+                sub(/[[:space:]]+$/, "", value)
+                if (value != "") print value
+            }
+        }
+        /^ *(```+|~~~+)/ {
+            marker = substr($1, 1, 3)
+            if (!fence) fence = marker
+            else if (marker == fence) fence = ""
+            next
+        }
+        fence { next }
+        mode == "headings" {
+            if (!sub(/^ *#+[[:space:]]+/, "")) next
+            sub(/[[:space:]]+#+[[:space:]]*$/, "")
+            sub(/[[:space:]]+$/, "")
+            gsub(/[^[:alnum:]_ -]/, "")
+            gsub(/ /, "-")
+            base = slug = tolower($0)
+            n = 0
+            while (slug in seen) slug = base "-" (++n)
+            seen[slug] = 1
+            print slug
+            next
+        }
+        {
+            gsub(/`[^`]*`/, "")
+            if (pending || sub(/^ *\[[^]]+\]:[[:space:]]*/, "")) {
+                pending = !pending && $0 == ""
+                destination($0)
+                next
+            }
+            while (match($0, /\]\([^)]+\)/)) {
+                value = substr($0, RSTART + 2, RLENGTH - 3)
+                $0 = substr($0, RSTART + RLENGTH)
+                destination(value)
+            }
+        }
+    ' "$2"
+}
+
 find "$skill_root" -type f -name '*.md' -print0 | while IFS= read -r -d '' markdown_file; do
-    links=$(grep -Eo '\]\([^)]+\)' "$markdown_file") || {
-        [ "$?" -eq 1 ] || fail "cannot inspect $markdown_file"
-        continue
-    }
-    while IFS= read -r link_match; do
-        reference=${link_match#](}
-        reference=${reference%)}
-        reference=${reference#<}
-        reference=${reference%>}
-        reference=${reference%%#*}
-        reference=${reference%%\?*}
+    links=$(markdown_records links "$markdown_file") || fail "cannot inspect $markdown_file"
+    while IFS= read -r reference; do
         case "$reference" in
-            ''|'#'*|http://*|https://*|mailto:*|skill://*|'$'*) continue ;;
+            ''|http://*|https://*|mailto:*|skill://*|'$'*) continue ;;
         esac
-        if ! package_target "${markdown_file%/*}" "$reference" >/dev/null; then
-            fail "broken or non-local reference '$reference' in ${markdown_file#"$repo_root/"}"
+        path=${reference%%#*}
+        path=${path%%\?*}
+        target=$markdown_file
+        if [ -n "$path" ]; then
+            target=$(package_target "${markdown_file%/*}" "$path") ||
+                fail "broken or non-local reference '$reference' in ${markdown_file#"$repo_root/"}"
+        fi
+        if [[ "$reference" == *#?* && "$target" == *.md ]]; then
+            if ! markdown_records headings "$target" | grep -Fx -- "${reference#*#}" >/dev/null; then
+                fail "missing heading '$reference' in ${markdown_file#"$repo_root/"}"
+            fi
         fi
     done <<< "$links"
 done || exit 1

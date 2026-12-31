@@ -177,9 +177,38 @@ class Collection(unittest.TestCase):
             self.cli("install_all_skills", status=1)
         self.assertFalse(self.install.exists())
 
+    def test_reference_definitions_use_the_same_package_boundary(self):
+        (self.root / "README.md").write_text("collection guide")
+        entry = self.source / "SKILL.md"
+        original = entry.read_text() + "\n[Shared][guide]\n\n"
+        for definition in ("[guide]: ../../README.md", "[guide]:\n  <../../README.md>",
+                           '[guide]: missing.md "Missing guide"'):
+            with self.subTest(definition=definition):
+                entry.write_text(original + definition + "\n")
+                self.assertIn("SKILL.md", self.cli("check_skill", "demo", status=1))
+        self.cli("install_skill", "demo", status=1)
+        self.assertFalse(self.install.exists())
+
+    def test_heading_fragments_in_links_and_definitions(self):
+        entry = self.source / "SKILL.md"
+        guide = self.source / "user guide.md"
+        guide.write_text("## First steps!\n## First steps!\n```\n# Sample\n```\n")
+        valid = (entry.read_text() + "\n# Getting started\n[Start](#getting-started)\n"
+                 "[Guide][read] [Again](<user guide.md#first-steps-1>)\n"
+                 '[read]: <user guide.md#first-steps> "Guide"\n'
+                 "[remote]: https://example.org/page#external\n"
+                 "`[example](#missing)`\n```md\n[example]: ../../README.md\n```\n")
+        entry.write_text(valid)
+        self.cli("check_skill", "demo")
+        for bad in ("[Bad](#missing)", "[Bad](<user guide.md#missing>)",
+                    "[bad]: <user guide.md#sample>"):
+            with self.subTest(bad=bad):
+                entry.write_text(valid + "\n" + bad + "\n")
+                self.assertIn("missing heading", self.cli("check_skill", "demo", status=1))
+
     def test_runtime_links_must_be_portable(self):
         guide = self.source / "guide.md"
-        guide.write_text("guide")
+        guide.write_text("# Example\n")
         (self.root / "outside").touch()
         link = self.source / "alias"
         for target in ("../../outside", ".", "missing", guide):
