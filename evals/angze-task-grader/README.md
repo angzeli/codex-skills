@@ -62,7 +62,18 @@ Each arm starts from a fresh fixture copy and identical committed bytes. The tre
 python3 evals/angze-task-grader/harness/eval.py route --case all
 ```
 
-The routing runner omits explicit invocation. It records a task-grader `SKILL.md` read in emitted Codex JSON commands as direct activation evidence and records when no such read is observed. This event-stream observation does not establish general production routing performance.
+The routing runner omits explicit invocation. A positive observation requires
+a successful turn and a completed, successful read of the fixture's
+`.agents/skills/angze-task-grader/SKILL.md`. The harness recognizes simple
+`cat`, `head` and `sed -n '1,Np'` commands whose output starts with the
+expected skill header. A completed turn without evidence of the skill counts
+as no observed read.
+
+Failed runs, timeouts, invalid streams and ambiguous skill references are
+`inconclusive`. They have null observations and outcomes, contribute to
+neither correct nor incorrect counts, and cause a nonzero exit after the
+summary is written. Inspect the saved events before retrying. These observations
+measure visible reads only and cannot establish production routing accuracy.
 
 ## Dual-skill composition
 

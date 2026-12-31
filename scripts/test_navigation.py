@@ -29,7 +29,11 @@ def headings(page):
 def suite_guides(root):
     # Follow linked sub-suites without treating synthetic fixture projects as guides.
     evals = root / "evals"
-    guides = {p for p in evals.glob("*/README.md") if not p.parent.name.startswith(".")}
+    guides = {p / "README.md" for p in evals.iterdir()
+              if p.is_dir() and not p.name.startswith(".")}
+    for guide in guides:
+        if not guide.is_file() or guide.is_symlink():
+            raise IntegrityError(f"missing or linked suite guide: {guide.relative_to(root)}")
     pending = list(guides)
     while pending:
         for target, _ in links(pending.pop()):
@@ -52,6 +56,15 @@ class Navigation(unittest.TestCase):
             for target, fragment in links(page):
                 if fragment:
                     self.assertIn(fragment, set(headings(target)), f"{page} -> {target}")
+
+    def test_suite_directory_requires_its_own_guide(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            nested = root / "evals/demo/example"
+            nested.mkdir(parents=True)
+            (nested / "README.md").touch()
+            with self.assertRaisesRegex(IntegrityError, "evals/demo/README.md"):
+                suite_guides(root)
 
     def test_suite_guides_cover_examples_and_frozen_records(self):
         with tempfile.TemporaryDirectory() as tmp:

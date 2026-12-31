@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -510,20 +511,63 @@ def walk_values(value: Any) -> Iterable[tuple[str, Any]]:
             yield from walk_values(child)
 
 
-def parse_event_evidence(jsonl: str) -> dict[str, Any]:
+SKILL_FILE = Path(".agents/skills/angze-task-grader/SKILL.md")
+
+
+def verified_read(item: dict[str, Any], work: Path) -> bool:
+    if (item.get("type") != "command_execution" or item.get("status") != "completed"
+            or item.get("exit_code") != 0):
+        return False
+    command = item.get("command")
+    output = item.get("aggregated_output")
+    if not isinstance(command, str) or not isinstance(output, str):
+        return False
+    try:
+        words = shlex.split(command)
+        if (len(words) == 3 and Path(words[0]).name in {"sh", "bash", "zsh"}
+                and words[1] in {"-c", "-lc"}):
+            words = shlex.split(words[2])
+    except ValueError:
+        return False
+    if len(words) < 2:
+        return False
+    reader = Path(words[0]).name
+    options = words[1:-1]
+    if not (
+        (reader == "cat" and options in ([], ["--"]))
+        or (reader == "head" and (not options or re.fullmatch(r"-n ?[0-9]+", " ".join(options))))
+        or (reader == "sed" and re.fullmatch(r"-n 1,[0-9]+p", " ".join(options)))
+    ):
+        return False
+    if words[-1] not in {str(SKILL_FILE), f"./{SKILL_FILE}", str(work / SKILL_FILE)}:
+        return False
+    # Require content from the skill, not just a successful path lookup.
+    header = (SKILL_SOURCE / "SKILL.md").read_text(encoding="utf-8").splitlines()[:3]
+    return output.splitlines()[:3] == header
+
+
+def parse_event_evidence(jsonl: str, work: Path) -> dict[str, Any]:
     event_types: Counter[str] = Counter()
     commands: list[str] = []
     token_metrics: dict[str, int | float] = {}
     parsed_lines = 0
+    malformed = False
+    skill_read = False
     for line in jsonl.splitlines():
         try:
             event = json.loads(line)
         except json.JSONDecodeError:
+            malformed = True
+            continue
+        if not isinstance(event, dict) or not isinstance(event.get("type"), str):
+            malformed = True
             continue
         parsed_lines += 1
-        event_type = event.get("type")
-        if isinstance(event_type, str):
-            event_types[event_type] += 1
+        event_type = event["type"]
+        event_types[event_type] += 1
+        item = event.get("item")
+        if event_type == "item.completed" and isinstance(item, dict) and verified_read(item, work):
+            skill_read = True
         for key, value in walk_values(event):
             lowered = key.lower()
             if lowered in {"command", "cmd"} and isinstance(value, str) and value not in commands:
@@ -532,6 +576,8 @@ def parse_event_evidence(jsonl: str) -> dict[str, Any]:
                 token_metrics[key] = value
     return {
         "parsed_event_lines": parsed_lines,
+        "malformed": malformed,
+        "verified_skill_read": skill_read,
         "event_types": dict(sorted(event_types.items())),
         "commands": commands,
         "token_metrics": token_metrics or None,
@@ -579,7 +625,10 @@ def run_codex(
         completed = run(command, work, timeout=timeout)
         timed_out = False
     except subprocess.TimeoutExpired as error:
-        completed = subprocess.CompletedProcess(command, 124, error.stdout or "", error.stderr or "timed out")
+        # TimeoutExpired can carry bytes even when subprocess.run uses text mode.
+        stdout = error.stdout.decode(errors="replace") if isinstance(error.stdout, bytes) else error.stdout
+        stderr = error.stderr.decode(errors="replace") if isinstance(error.stderr, bytes) else error.stderr
+        completed = subprocess.CompletedProcess(command, 124, stdout or "", stderr or "timed out")
         timed_out = True
     wall_seconds = round(time.monotonic() - start, 3)
     stdout = completed.stdout or ""
@@ -587,7 +636,7 @@ def run_codex(
     events_path.write_text(stdout, encoding="utf-8")
     stderr_path.write_text(stderr, encoding="utf-8")
     final = last_message.read_text(encoding="utf-8") if last_message.exists() else ""
-    evidence = parse_event_evidence(stdout)
+    evidence = parse_event_evidence(stdout, work)
     return {
         "label": label,
         "command": command[:-1] + ["<prompt>"],
@@ -690,6 +739,21 @@ def routing_fixture(prompt: str) -> str:
     return "docs_only"
 
 
+def routing_observation(result: dict[str, Any]) -> tuple[bool | None, str]:
+    evidence = result["event_evidence"]
+    events = evidence["event_types"]
+    if result["timed_out"] or result["exit_status"] != 0:
+        return None, "Codex failed or timed out"
+    if (evidence["malformed"] or "turn.completed" not in events or "item.completed" not in events
+            or "turn.failed" in events or "error" in events):
+        return None, "incomplete or invalid event stream"
+    if evidence["verified_skill_read"]:
+        return True, "verified read of the fixture task-grader SKILL.md"
+    if evidence["skill_event_evidence"] or any(SKILL_SOURCE.name in cmd for cmd in evidence["commands"]):
+        return None, "task-grader reference without a verified fixture read"
+    return False, "no task-grader read observed in the completed turn"
+
+
 def route_cases(args: argparse.Namespace) -> int:
     cases = selected_cases(CASES_ROOT / "routing_cases.json", args.case)
     run_dir = RESULTS_ROOT / f"routing-{timestamp()}"
@@ -709,18 +773,11 @@ def route_cases(args: argparse.Namespace) -> int:
                 output_contract=False,
                 timeout=args.timeout,
             )
-            direct = any(
-                ".agents/skills/angze-task-grader/SKILL.md" in command
-                for command in result["event_evidence"]["commands"]
-            )
+            direct, reason = routing_observation(result)
             result["case"] = case
             result["observed_triggered"] = direct
-            result["outcome_correct"] = direct is case["should_trigger"]
-            result["routing_evidence"] = (
-                "direct skill-file read in Codex JSON command evidence"
-                if direct
-                else "no task-grader skill-file read observed in Codex JSON command evidence"
-            )
+            result["outcome_correct"] = None if direct is None else direct is case["should_trigger"]
+            result["routing_evidence"] = reason
             results.append(result)
     positives = [item for item in results if item["case"]["should_trigger"]]
     negatives = [item for item in results if not item["case"]["should_trigger"]]
@@ -728,17 +785,18 @@ def route_cases(args: argparse.Namespace) -> int:
         "cases": len(results),
         "positive_cases": len(positives),
         "negative_cases": len(negatives),
-        "positive_outcomes": sum(item["outcome_correct"] for item in positives),
-        "negative_outcomes": sum(item["outcome_correct"] for item in negatives),
-        "false_negatives": [item["case"]["case_id"] for item in positives if not item["observed_triggered"]],
-        "false_positives": [item["case"]["case_id"] for item in negatives if item["observed_triggered"]],
-        "observed_correct": sum(item["outcome_correct"] for item in results),
-        "observation_method": "presence or absence of a task-grader SKILL.md read in emitted Codex JSON commands",
+        "inconclusive": [item["case"]["case_id"] for item in results if item["observed_triggered"] is None],
+        "positive_outcomes": sum(item["outcome_correct"] is True for item in positives),
+        "negative_outcomes": sum(item["outcome_correct"] is True for item in negatives),
+        "false_negatives": [item["case"]["case_id"] for item in positives if item["observed_triggered"] is False],
+        "false_positives": [item["case"]["case_id"] for item in negatives if item["observed_triggered"] is True],
+        "observed_correct": sum(item["outcome_correct"] is True for item in results),
+        "observation_method": "verified fixture SKILL.md read in a successfully completed Codex turn",
         "limitation": "This measures observed skill-file reads in the current Codex event stream, not general production routing performance.",
     }
     write_json(run_dir / "summary.json", {"kind": "routing", "generated_at": utc_now(), "summary": summary, "results": results})
     print(json.dumps(summary, indent=2, sort_keys=True))
-    return 0
+    return 1 if summary["inconclusive"] else 0
 
 
 def init_composition_repo(case: dict[str, Any], destination: Path) -> bytes:
