@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -918,6 +919,25 @@ def collect_arm_state(work: Path, case: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def check_baseline_skills(work: Path) -> None:
+    home = Path.home()
+    roots = [
+        work / ".agents" / "skills",
+        work / ".codex" / "skills",
+        home / ".agents" / "skills",
+        home / ".codex" / "skills",
+        Path("/etc/codex/skills"),
+    ]
+    if os.environ.get("CODEX_HOME"):
+        roots.append(Path(os.environ["CODEX_HOME"]).expanduser() / "skills")
+    for root in roots:
+        skill = root / SKILL_SOURCE.name
+        require(
+            not (skill.exists() or skill.is_symlink()),
+            f"uncontrolled task-grader installation at {skill}. Run smoke-ab in a clean profile.",
+        )
+
+
 def smoke_ab(args: argparse.Namespace) -> int:
     cases = selected_cases(CASES_ROOT / "implementation_cases.json", args.case)
     require(len(cases) <= 6, "smoke A/B is limited to six cases")
@@ -931,7 +951,9 @@ def smoke_ab(args: argparse.Namespace) -> int:
                 work = Path(tmp) / "fixture"
                 init_disposable_repo(FIXTURES_ROOT / case["fixture"], work)
                 prompt = case["task_prompt"]
-                if arm == "treatment":
+                if arm == "baseline":
+                    check_baseline_skills(work)
+                else:
                     install_repo_scoped_skill(work)
                     prompt = f"Use $angze-task-grader.\n{prompt}"
                 result = run_codex(
@@ -944,6 +966,11 @@ def smoke_ab(args: argparse.Namespace) -> int:
                     timeout=args.timeout,
                 )
                 result["case"] = case
+                if arm == "baseline":
+                    require(
+                        not any(SKILL_SOURCE.name in cmd for cmd in result["event_evidence"]["commands"]),
+                        "baseline commands referenced angze-task-grader. Discarding comparison.",
+                    )
                 result["arm"] = arm
                 result["state"] = collect_arm_state(work, case)
                 result["command_metrics"] = command_metrics(result["event_evidence"]["commands"])

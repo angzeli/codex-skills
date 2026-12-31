@@ -47,7 +47,14 @@ Run only the bounded six-case maximum unless the user explicitly authorizes a la
 python3 evals/angze-task-grader/harness/eval.py smoke-ab --case docs-typo --case cli-zero --case scientific-units --case parser-summary
 ```
 
-Each arm starts from a fresh fixture copy and identical committed bytes. The baseline has no task-grader skill. The treatment receives the same task text plus explicit `$angze-task-grader` invocation and a repo-scoped skill copy. Results record available event evidence, commands, status, diff, changed files, acceptance results, and timing. Token metrics are recorded only if emitted by Codex.
+Use a clean, authenticated profile without `angze-task-grader`. Before running
+the baseline, the harness rejects a same-name installation in the fixture or
+home `.agents/skills` and `.codex/skills`, `$CODEX_HOME/skills` or
+`/etc/codex/skills`. A baseline command mentioning the skill also invalidates
+the comparison. Check any extra plugin or custom discovery sources separately.
+Other skills can remain visible. The harness leaves installations untouched.
+
+Each arm starts from a fresh fixture copy and identical committed bytes. The treatment receives the same task text plus explicit `$angze-task-grader` invocation and a repo-scoped skill copy. Results record available event evidence, commands, status, diff, changed files, acceptance results, and timing. Token metrics are recorded only if emitted by Codex.
 
 ## Implicit routing
 

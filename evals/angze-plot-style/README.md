@@ -16,6 +16,9 @@ applied.
 
 ## Rerun
 
+Use a clean checkout. Reruns replace the local files in `outputs/`.
+The [original spectral PNGs](frozen/outputs/A_baseline/) are tracked separately.
+
 From the repository root, use a Python environment with Matplotlib. Record the
 [rendering environment](#rendering-environment) before comparing frozen files.
 
@@ -79,15 +82,24 @@ PNG metadata and compression can change bytes even when pixels agree.
 
 Resolve paths relative to the [spectral freeze](baseline_freeze.json) or the
 [resistor freeze](resistor_colour_eval/baseline_freeze.json) that lists them.
-Both records cover the baseline. Keep the original digests when a replay differs.
+For each `output_sha256` entry, prefix its path with `frozen/` to locate the
+archived original. The unprefixed path is the current replay. All six originals
+identify Matplotlib 3.8.0 in their PNG metadata. The rest of the original
+environment is unknown. Keep the original digests when a replay differs.
+
+Verify both archives from the repository root without rendering anything.
+
+```bash
+python3 -m unittest discover -s evals/angze-plot-style/fixtures -p test_frozen_baselines.py
+```
 
 - **Numerical agreement** requires checking the plotted values, units and
   series order against the CSV and the shared loader. Matching source hashes
   establish which inputs and code were used.
 - **Visual agreement** requires inspecting corresponding images at the same
   scale for clipping, labels, axis direction, colours and series identity.
-  The comparison directory pairs A and B from the current run. Comparing with
-  a historical image requires access to that image.
+  The comparison directory pairs A and B from the current run. Use the corresponding
+  archived original to compare a replay with the historical baseline.
 - **Byte identity** requires a match to each recorded `output_sha256` digest.
   A mismatch alone cannot establish a change in the data or appearance.
 

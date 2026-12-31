@@ -56,6 +56,9 @@ jobs:
       - name: Run deterministic angze-peer-reviewer fixtures
         run: ./scripts/run_fixture_checks.sh --require-checks angze-peer-reviewer
 
+      - name: Verify the six original plot baselines
+        run: python3 -m unittest discover -s evals/angze-plot-style/fixtures -p test_frozen_baselines.py
+
       - name: Run deterministic angze-repo-structure fixtures
         run: ./scripts/run_fixture_checks.sh --require-checks angze-repo-structure
 
