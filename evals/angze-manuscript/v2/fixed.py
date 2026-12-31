@@ -16,24 +16,28 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('original', type=Path)
     p.add_argument('--live', action='store_true')
-    p.add_argument('--panel', nargs='+', metavar='ID',
-                   help='Reread selected IDs from a single continuity panel arm directory.')
+    selection = p.add_mutually_exclusive_group()
+    for track in ('panel', 'remainder'):
+        selection.add_argument('--'+track, nargs='+', metavar='ID',
+                               help=f'Reread selected IDs from one continuity {track} arm directory.')
     opt = p.parse_args()
     opt.action, opt.blocked, opt.timeout = 'judge', None, 300
     out = RESULTS/'v2/fixed'
     keys = fixtures()[1]
     tasks = []
     sources = [('h90', 'final27'), ('h94', 'final27'), ('e3', 'quote27')]
-    if opt.panel:
+    ids = opt.panel or opt.remainder
+    if ids:
+        track = 'panel' if opt.panel else 'remainder'
         cfg = load(opt.original/'config.json')
         name = opt.original.resolve().parent.parent.name
         require(re.fullmatch('[a-zA-Z0-9_-]+', name) and cfg['arm'] in ('B', 'C', 'D') and
-                cfg['track'] == 'panel' and cfg['seed'] == 7319 and
-                set(opt.panel) <= set(cfg['plan']) & keys.keys() and
-                len(set(opt.panel)) == len(opt.panel),
-                'invalid panel selection')
-        sources = [(ident, '.') for ident in opt.panel]
-        out = out/'panel'/name/cfg['arm']
+                cfg['track'] == track and cfg['seed'] == 7319 and
+                set(ids) <= set(cfg['plan']) & keys.keys() and
+                len(set(ids)) == len(ids),
+                f'invalid {track} selection')
+        sources = [(ident, '.') for ident in ids]
+        out = out/track/name/cfg['arm']
     for ident, name in sources:
         labels, tokens = labels_for(7319, ident)
         token = tokens[next(k for k,v in labels.items() if v == 'treatment')]
