@@ -18,6 +18,10 @@ The counting argument is the obstruction. The arrangement supplies sufficiency. 
 
 ## Track dependence
 
+Read every claim of sharpness twice. First fix arbitrary admissible choices and prove the bound. Then exhibit a choice attaining it. Carry the quantifier into examples, captions and the informal explanation before the proof. For instance, a route from (0,0) to (2,1) by unit grid steps needs at least three steps. Two east and one north attain three. A west step followed by three east and one north takes five. Calling three “the length of any route” would turn the minimum into an invariant.
+
+When a common factor drops out of an equality test, first give the signed difference with the factor intact. If each packet contains b sheets, two orders of m and n packets differ by b(m − n) sheets. The packet counts alone settle equality when b is positive, but a reader still needs b to recover the size of a discrepancy.
+
 When a paragraph uses “choose”, note what is already fixed. A different choice for each input may be essential. For a family of maps with a common fixed point, convergence of each map under iteration says nothing by itself about alternating maps. Even the time needed by one map can depend on its initial condition. Keep the domain and permissible dependencies in the statement. Preserve an exceptional set of measure zero even if none of the examples hits it.
 
 Ask whether a displayed object is the witness for every asserted property. A cheap design and a stable design can be different. A single example establishes existence. Attraction needs control of neighbouring trajectories, global attraction needs the stated domain and typicality needs a sampling law or precise topological meaning. A local linearisation may leave neutral directions undecided.

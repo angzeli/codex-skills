@@ -5,7 +5,7 @@ description: Plan, outline, draft, diagnose and revise scientific manuscripts, R
 
 # Angze Manuscript
 
-Write for a scientist new to the project. A simple observation can explain more than a year of verification.
+Write for a scientist new to the project.
 
 ## Establish the assignment
 
@@ -21,13 +21,15 @@ A Review article synthesises evidence. Refereeing assesses a paper. Corresponden
 
 Privately map substantial papers by claim, evidence, assumption, gap, section, figure and supporting file. Trace the strongest claim to its support. Which alternative survives? Rebuild the map from source when resuming across contexts.
 
-When results come from a table, derive the summary from the data before choosing illustrations. For each outcome you discuss, use available tools to group the matching rows by subject and list all qualifying settings. Report the verified total before illustrating a subset, or introduce selected observations explicitly as examples without giving their number. Different explanations and different observations are separate counts.
+Derive table summaries before choosing illustrations. Use available tools to group matching rows by subject and list all qualifying settings. Report the verified total or introduce selected observations as examples without giving their number. Different explanations and different observations are separate counts.
 
 Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. When judging compliance, state the complete criterion, including what accumulates, over which interval, whether interruptions matter and how equality counts. Give the observed values determining each bound.
 
 Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
 
-For quantitative proofs, consult the proof guide and work backwards from the exact target. Check each inequality against the quantity it actually bounds. A preserved mean need not preserve dispersion. Test the decisive step on a limiting case before shortening it. Show enough of the calculation, control or construction for readers to apply it elsewhere.
+For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Check informal summaries too. Try a deliberately poor admissible choice before claiming equality throughout.
+
+Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. For an estimate, show what sets its limits and why both are possible. For sampled events, work back from each report through the observations to the interval they establish.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 

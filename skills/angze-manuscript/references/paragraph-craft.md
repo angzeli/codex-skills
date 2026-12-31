@@ -8,6 +8,8 @@ Consider “The pump drove the inlet above ambient pressure. This fell after clo
 
 ## Restore a missing inference
 
+If readers need a result elsewhere, give them a local reason they can reuse. “The nominal depth is halfway between the stops” describes a setting. “Both stops remain possible, so moving the setting off centre increases the larger of the two endpoint errors” explains the choice. Put that reason at the first editable explanation even if a later proof gives the algebra. In an observation sequence, connect the recording rule to the last contrary observation and the first confirming one before interpreting their order.
+
 “Both windows contained 12 events. The second rate was lower.” A reader needs the exposure. If window A lasted 3 h and B lasted 6 h, expand the text.
 
 > Each window contained 12 events. Window B was open twice as long as A (6 versus 3 h), so the observed rate fell from 4 to 2 events per hour.
