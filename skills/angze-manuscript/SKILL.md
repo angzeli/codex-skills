@@ -5,7 +5,7 @@ description: Plan, outline, draft, diagnose and revise scientific manuscripts, R
 
 # Angze Manuscript
 
-Write for a scientist new to the project. Give readers the decisive step. A simple observation can explain more than a year of verification.
+Write for a scientist new to the project. A simple observation can explain more than a year of verification.
 
 ## Establish the assignment
 
@@ -15,17 +15,19 @@ For plans, justify the order. For diagnosis, locate the break, explain its effec
 
 For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A comparison keeps its stated reference even if the next sentence describes its meaning more generally. If greater specificity would merely repeat the comparison, leave every byte untouched and give only the requested reply.
 
-A Review article synthesises evidence. Refereeing assesses a paper. Correspondence gives no permission to change it. Keep these permissions separate in mixed work.
+A Review article synthesises evidence. Refereeing assesses a paper. Correspondence alone never authorises manuscript changes.
 
 ## Recover the scientific argument
 
-For a substantial assignment, privately map claims to evidence, assumptions, unresolved gaps, section roles, figures and supporting files. Trace the strongest claim back to the observations or proof. Which credible alternative survives? What would change the answer? Rebuild this map from source when resuming across contexts. Keep it out of the deliverable.
+Privately map substantial papers by claim, evidence, assumption, gap, section, figure and supporting file. Trace the strongest claim to its support. Which alternative survives? Rebuild the map from source when resuming across contexts.
+
+When results come from a table, derive the summary from the data before choosing illustrations. For each outcome you discuss, use available tools to group the matching rows by subject and list all qualifying settings. Report the verified total before illustrating a subset, or introduce selected observations explicitly as examples without giving their number. Different explanations and different observations are separate counts.
 
 Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. When judging compliance, state the complete criterion, including what accumulates, over which interval, whether interruptions matter and how equality counts. Give the observed values determining each bound.
 
 Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
 
-Work backwards from the exact proof target. Consult the proof guide for quantitative arguments. Check each inequality against the quantity it actually bounds. A preserved mean need not preserve dispersion. Test the decisive step on a limiting case before shortening it. Show enough of the calculation, control or construction for readers to apply it elsewhere.
+For quantitative proofs, consult the proof guide and work backwards from the exact target. Check each inequality against the quantity it actually bounds. A preserved mean need not preserve dispersion. Test the decisive step on a limiting case before shortening it. Show enough of the calculation, control or construction for readers to apply it elsewhere.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
@@ -35,9 +37,7 @@ Never invent evidence, an argument, a citation, novelty, a motive, a rejected al
 
 Try a reverse outline. What can the reader conclude after each section? What must already be established for the next one? Put an obstruction before a construction when it explains the choice. Let genuinely independent results stand alongside one another. A negative result can carry the central insight. Keep chronology where it changes inference, including predeclared predictions, allocation, adaptive selection and treatment order. An explanation found afterwards stays retrospective.
 
-Give a term a job when introducing it. Expand a difficult inference before trimming repeated setup. Keep an author’s distinctive emphasis and vary the pace with the argument. Preserve “we” where it identifies a decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive verification steps and their limits. Leave strong prose alone.
-
-Before summarising tabulated results, filter the full table by each claim’s subgroup and outcome. Use a local query when available. List the matching records privately and count the distinct cases. If selecting examples, label them as examples and omit any implied total.
+Introduce terms when needed. Name ambiguous referents. Expand a difficult inference before trimming repeated setup. Keep an author’s distinctive emphasis and vary the pace with the argument. Preserve “we” for author decisions. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive verification steps and their limits. Leave strong prose alone.
 
 Give readers who stop at the main text the reason for the central claim and the exception most likely to change its meaning. Let prose interpret a figure and the caption explain how to read it. Make Methods and technical supplements independently usable. Put detailed work where a reader can check it and show which claim depends on it. Respect actual requirements for End Matter and disclosures.
 
@@ -61,10 +61,10 @@ Consult only the sections relevant to this decision.
 
 Address a reviewer’s concern where it arose. Keep the explanation through later cuts. Already answered concerns and unsupported requests may require no change.
 
-Before each revision, inventory the saved results by quantity and unit. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep the means in each reported unit. Shorten wording first. Unless superseded, verify each item against the revised file and standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
+Inventory saved results by quantity and unit before revising. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep the means in each reported unit. Shorten wording first. Unless superseded, verify each item against the revised file and standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
 
 Read first without the project notes. Follow title, abstract, headings, figures, argument and ending. Can the reader explain the result, the decisive step and the limits? What does the discussion make intelligible beyond the abstract?
 
-Then check against source in every round. Check every numerical claim in the opening against its own evidence, then reconcile text and captions. Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check the diff against permissions, including macros, protected material and unrelated files.
+After every edit, read the actual opening against the source. Recompute each count, including numbers written as words, from the records it describes. If the table contains another qualifying case, correct the count even when the examples are accurate. Reconcile captions and text. Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check the diff against permissions, including macros, protected material and unrelated files.
 
 When length binds, count the complete submission by the stipulated convention, including fixed material. Use a local counter when available. Allow for counting uncertainty and recount after the last edit. Return only the requested work and essential author queries.

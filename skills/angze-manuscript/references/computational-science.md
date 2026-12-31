@@ -38,9 +38,17 @@ Try changing the host, batch size or input distribution in the concluding senten
 
 ## Check the scope of the headline
 
-A benchmark table includes two solvers, several data sets and repeated trials. Before saying how many data sets failed, fix the solver and failure criterion, collect the distinct qualifying data sets across the whole table and check each against the claim. Multiple failed trials may describe one data set. Two instructive failures can illustrate a larger set. Introduce them as examples if the total is irrelevant.
+A solver fails on test sets H, M, Q and W. H runs out of memory. The others miss tolerance. To explain the mechanisms, a writer leads with H and W.
 
-Suppose the table contains 120 trials. Verifying the grand total and the number of disagreements between solvers leaves open how often a particular solver failed on long records. For that claim, select long records first, collect the identifiers of the failures for that solver and check the set against the opening sentence. “Two examples show why the fit failed” introduces selected cases. “The fit failed on two records” reports a count and needs the full set. Check implied totals in the first sentence as carefully as explicit fractions.
+> The solver failed on two test sets for different reasons.
+
+That sentence readily reads as a complete count. Either give the actual count or lead with the contrast.
+
+> The solver failed on four test sets. It exhausted memory on H and missed tolerance on M, Q and W.
+
+> Failures had different causes. For example, H exhausted memory, whereas W finished with an unacceptable residual.
+
+To check the revised opening, group the failure rows by solver and criterion, then list the distinct test sets. Repeated trials on H still represent one set. A check of the overall number of trials cannot validate this sentence. Reread the compressed abstract after every cut. Removing “for example” can turn a true illustration into a false tally.
 
 ## Audit a derived comparison
 
