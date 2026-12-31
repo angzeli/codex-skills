@@ -162,6 +162,9 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(len(PANEL),37)
         self.assertEqual(len({cases[i]['family'] for i in PANEL}),33)
         self.assertEqual(len(cases),159)
+        remaining={i for i,c in cases.items() if 'prompt' not in c}-set(PANEL)
+        self.assertEqual(len(remaining),82)
+        self.assertTrue(all(cases[i]['mode']=='text' for i in remaining))
         self.assertEqual(len([i for i in PANEL if cases[i]['mode']=='sequence']),6)
         for i in PANEL:
             self.assertTrue(writer_prompt(cases[i],'treatment').endswith(writer_prompt(cases[i],'baseline')))

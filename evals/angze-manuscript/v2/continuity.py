@@ -49,7 +49,7 @@ def exclusive():
 
 def options():
     p = argparse.ArgumentParser()
-    p.add_argument('track', choices=['route','panel','diagnostic'])
+    p.add_argument('track', choices=['route','panel','diagnostic','remainder'])
     p.add_argument('arm', choices='BCD')
     p.add_argument('run')
     p.add_argument('--case', nargs='+')
@@ -67,6 +67,8 @@ def main():
     ids = [i for i,c in cs.items() if 'prompt' in c] if route else PANEL
     files = [V/'design.md', Path(__file__), *HERE.glob('*.py'), *HERE.glob('*.json'),
              *RESULTS.glob('*.template.json'), HERE/'rubric.md', HERE/'protocol.md']
+    if args.track == 'remainder':
+        ids = [i for i,c in cs.items() if 'prompt' not in c and i not in PANEL]
     if args.track == 'diagnostic':
         files.append(V/'probes.json')
         probes = load(files[-1])
