@@ -121,14 +121,20 @@ def probe(ctx,root):
         out=root/'discovery'/arm
         f=out/'record.json'
         if not f.exists():
-            with tempfile.TemporaryDirectory() as d:
-                path=Path(d).resolve()
-                workspace(path,arm,{})
-                value=run.invoke(ctx.config,path,'No tools. List only available skills beginning with angze-, one per line.',out,ctx.timeout)
-            if value['status']!='done' or value['commands']:
-                save(out/'unavailable.json',value)
+            for n in (1,2):
+                attempt=out/str(n)
+                if attempt.exists():
+                    continue
+                with tempfile.TemporaryDirectory() as d:
+                    path=Path(d).resolve()
+                    workspace(path,arm,{})
+                    value=run.invoke(ctx.config,path,'No tools. List only available skills beginning with angze-, one per line.',attempt,ctx.timeout)
+                immutable(attempt/'record.json',value)
+                if value['status']=='done' and not value['commands']:
+                    immutable(f,value)
+                    break
+            else:
                 raise ValueError('probe unavailable')
-            immutable(f,value)
         catalogues[arm]=sorted(set(re.findall(r'angze-[a-z-]+',load(f)['response'])))
     require(catalogues['A'] and NAME not in catalogues['A'] and
             sorted(catalogues['A']+[NAME])==catalogues['B']==catalogues['C'],'unmatched discovery')
@@ -147,10 +153,16 @@ def trace(events,arm):
     full=bool(entry) and any(NAME in cmd and entry in body for cmd,body in outputs)
     partial=bool(entry) and any(NAME in cmd and any(line in body for line in entry.splitlines()
                                if len(line)>35) for cmd,body in outputs)
+    guides=set()
+    if arm!='A':
+        for guide in (runtime(arm)/'references').glob('*.md'):
+            lines=[s for s in guide.read_text().splitlines() if len(s)>=12]
+            if any(guide.stem in cmd and any(s in body for s in lines) for cmd,body in outputs):
+                guides.add(guide.name)
     foreign=sorted(set(reads['reads'])-{NAME})
     uncertain=any(re.search(r'(/evals/|/results/|\.\./|/\.codex/skills/|/\.agents/skills/)',c)
                   or str(HERE.parents[1]) in c or (arm=='A' and NAME in c) for c in reads['commands'])
-    return dict(full=full,partial=partial and not full,other=foreign,guides=reads['guides'],
+    return dict(full=full,partial=partial and not full,other=foreign,guides=sorted(guides),
                 clean=not foreign and not uncertain and (arm=='A' or full),uncertain=uncertain)
 
 
@@ -184,11 +196,13 @@ def write_round(ctx,out,project,j,arm,docs):
         return None
     immutable(out/'input.json',dict(input=signature,files=docs,prompt=prompt))
     request=out/'manual-request.json'
+    if ctx.action in ('run','write'):
+        require(not request.exists(),'manual workspace pending')
     if ctx.action=='prepare':
         if not request.exists():
             path=Path(tempfile.mkdtemp(prefix='paper-')).resolve()
             workspace(path,arm,docs)
-            immutable(request,dict(workspace=str(path),prompt=prompt,initial=identity(sorted(run.inventory(path)))))
+            immutable(request,dict(workspace=str(path),prompt=prompt,initial=signature))
         print(request,flush=True)
         return None
     with tempfile.TemporaryDirectory() as d:
@@ -202,7 +216,7 @@ def write_round(ctx,out,project,j,arm,docs):
             req=load(request)
             path=Path(req['workspace']).resolve()
             require(path.parent==Path(tempfile.gettempdir()).resolve() and path.name.startswith('paper-')
-                    and req['prompt']==prompt,'manual workspace mismatch')
+                    and req['prompt']==prompt and req['initial']==signature,'manual workspace mismatch')
             response=load(out/'manual.json')
             require(response['conditions'].strip() and response['response'].strip(),'manual record')
             exposure=dict(clean=False,manual=True,conditions=response['conditions'])

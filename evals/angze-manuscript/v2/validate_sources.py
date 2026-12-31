@@ -10,7 +10,7 @@ from run import invoke
 
 
 def packet(path):
-    return {str(f.relative_to(path)):f.read_text() for f in sorted(path.rglob('*')) if f.is_file()}
+    return {str(f.relative_to(path)):f.read_bytes().decode() for f in sorted(path.rglob('*')) if f.is_file()}
 
 
 def identity(data):

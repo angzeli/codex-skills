@@ -25,12 +25,12 @@ class BundleTests(unittest.TestCase):
         self.root=Path(temp.name)
         self.project=Project.read('rs1')
 
-    def test_development(self):
+    def test_packages(self):
         for i in DEV:
             p=Project.read(i)
             if i[1]=='s':
                 self.assertFalse(p.check(p.initial)[1])
-            else:
+            elif i in DEV:
                 self.assertTrue(Project.read(i,True).variant)
             for j in range(len(p.data['rounds'])):
                 self.assertNotIn('split',p.request(j))
@@ -92,6 +92,40 @@ class BundleTests(unittest.TestCase):
             Project.read('../td1')
         with self.assertRaises(ValueError):
             Project.read('ts1',True)
+
+    def test_packet_preserves_bytes(self):
+        from validate_sources import packet
+        (self.root/'data').write_bytes(b'a\r\n')
+        self.assertEqual(packet(self.root)['data'],'a\r\n')
+
+    def test_manual_protection_and_isolation(self):
+        p=self.project
+        out=self.root/'manual'
+        write_round(context('prepare'),out,p,0,'A',p.initial)
+        path=Path(load(out/'manual-request.json')['workspace'])
+        import shutil
+        self.addCleanup(shutil.rmtree,path)
+        with self.assertRaisesRegex(ValueError,'pending'):
+            write_round(context('write'),out,p,0,'A',p.initial)
+        (path/'audit.csv').write_bytes(b'altered')
+        save(out/'manual.json',dict(conditions='simulation',response='done'))
+        item=write_round(context('import'),out,p,0,'A',p.initial)
+        self.assertFalse(item['exposure']['clean'])
+        self.assertIn('audit.csv protected bytes',item['hard'])
+
+    def test_recorded_judgement(self):
+        path=self.root/'review'
+        data=dict(questions=['why'])
+        save(path/'manual.json',dict(answers=['first']))
+        result=judge(context('ingest'),path,'answer',data)
+        self.assertEqual(judge(context(),path,'answer',data),result)
+        with self.assertRaises(ValueError):
+            judge(context(),path,'answer',dict(questions=['changed']))
+
+    def test_denominators(self):
+        from metrics import outcomes
+        data={'rows':{k:dict(primary=v) for k,v in enumerate(['C','B',None,'tie','neither'])}}
+        self.assertEqual(outcomes(data),dict(planned=5,B=1,C=1,incomplete=1,tie=1,neither=1))
 
     def test_round_resume_and_rejected_drift(self):
         p=self.project
