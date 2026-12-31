@@ -1,5 +1,6 @@
 """Repeat historical questions on unchanged synthetic reader packets."""
 import argparse
+import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import sys
@@ -15,12 +16,25 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('original', type=Path)
     p.add_argument('--live', action='store_true')
+    p.add_argument('--panel', nargs='+', metavar='ID',
+                   help='Reread selected IDs from a single continuity panel arm directory.')
     opt = p.parse_args()
     opt.action, opt.blocked, opt.timeout = 'judge', None, 300
     out = RESULTS/'v2/fixed'
     keys = fixtures()[1]
     tasks = []
-    for ident, name in [('h90', 'final27'), ('h94', 'final27'), ('e3', 'quote27')]:
+    sources = [('h90', 'final27'), ('h94', 'final27'), ('e3', 'quote27')]
+    if opt.panel:
+        cfg = load(opt.original/'config.json')
+        name = opt.original.resolve().parent.parent.name
+        require(re.fullmatch('[a-zA-Z0-9_-]+', name) and cfg['arm'] in ('B', 'C', 'D') and
+                cfg['track'] == 'panel' and cfg['seed'] == 7319 and
+                set(opt.panel) <= set(cfg['plan']) & keys.keys() and
+                len(set(opt.panel)) == len(opt.panel),
+                'invalid panel selection')
+        sources = [(ident, '.') for ident in opt.panel]
+        out = out/'panel'/name/cfg['arm']
+    for ident, name in sources:
         labels, tokens = labels_for(7319, ident)
         token = tokens[next(k for k,v in labels.items() if v == 'treatment')]
         source = opt.original/name
