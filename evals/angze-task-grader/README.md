@@ -47,7 +47,14 @@ Run only the bounded six-case maximum unless the user explicitly authorizes a la
 python3 evals/angze-task-grader/harness/eval.py smoke-ab --case docs-typo --case cli-zero --case scientific-units --case parser-summary
 ```
 
-Each arm starts from a fresh fixture copy and identical committed bytes. The baseline has no task-grader skill. The treatment receives the same task text plus explicit `$angze-task-grader` invocation and a repo-scoped skill copy. Results record available event evidence, commands, status, diff, changed files, acceptance results, and timing. Token metrics are recorded only if emitted by Codex.
+Use a clean, authenticated profile without `angze-task-grader`. Before running
+the baseline, the harness rejects a same-name installation in the fixture or
+home `.agents/skills` and `.codex/skills`, `$CODEX_HOME/skills` or
+`/etc/codex/skills`. A baseline command mentioning the skill also invalidates
+the comparison. Check any extra plugin or custom discovery sources separately.
+Other skills can remain visible. The harness leaves installations untouched.
+
+Each arm starts from a fresh fixture copy and identical committed bytes. The treatment receives the same task text plus explicit `$angze-task-grader` invocation and a repo-scoped skill copy. Results record available event evidence, commands, status, diff, changed files, acceptance results, and timing. Token metrics are recorded only if emitted by Codex.
 
 ## Implicit routing
 
@@ -55,7 +62,18 @@ Each arm starts from a fresh fixture copy and identical committed bytes. The bas
 python3 evals/angze-task-grader/harness/eval.py route --case all
 ```
 
-The routing runner omits explicit invocation. It records a task-grader `SKILL.md` read in emitted Codex JSON commands as direct activation evidence and records when no such read is observed. This event-stream observation does not establish general production routing performance.
+The routing runner omits explicit invocation. A positive observation requires
+a successful turn and a completed, successful read of the fixture's
+`.agents/skills/angze-task-grader/SKILL.md`. The harness recognizes simple
+`cat`, `head` and `sed -n '1,Np'` commands whose output starts with the
+expected skill header. A completed turn without evidence of the skill counts
+as no observed read.
+
+Failed runs, timeouts, invalid streams and ambiguous skill references are
+`inconclusive`. They have null observations and outcomes, contribute to
+neither correct nor incorrect counts, and cause a nonzero exit after the
+summary is written. Inspect the saved events before retrying. These observations
+measure visible reads only and cannot establish production routing accuracy.
 
 ## Dual-skill composition
 

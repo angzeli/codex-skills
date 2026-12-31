@@ -20,6 +20,9 @@ experimental conditions. Every figure includes the explicitly requested
 
 ## Rerun
 
+Use a clean checkout. Reruns replace the local files in `outputs/`.
+The [original resistor PNGs](frozen/outputs/A_baseline/) are tracked separately.
+
 From the repository root, record the [rendering environment](../README.md#rendering-environment)
 and use the same Python interpreter for the following commands.
 
