@@ -34,7 +34,7 @@ def settings():
                 context='default model context, no clipping',show_descriptions=True,
                 runtimes={'A':None,'B':fingerprint(runtime('B')),'C':fingerprint(SKILL)},
                 controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'followup.md',V/'confirmation.md',
-                                V/'membership.md',V/'controls.json',
+                                V/'membership.md',V/'support.md',V/'controls.json',
                                 HERE/'cases.py',HERE/'run.py',HERE/'assess.py']))
 
 
@@ -156,27 +156,52 @@ def probe(ctx,root):
     immutable(root/'catalogues.json',catalogues)
 
 
+# Accept a literal round trip only after observing the assigned guide text.
+_ADDRESS = r'(?:[0-9]+|/## [A-Za-z ]+/)'
+_RANGE = rf'{_ADDRESS}(?:,{_ADDRESS})?p'
+_READ = rf"(?:cat|(?:head|tail) -[0-9]+|sed -n '{_RANGE}(?:;{_RANGE})*') [a-z-]+\.md; "
+_RETURN = re.compile(rf'(?:/bin/zsh -lc ")?cd \.agents/skills/{NAME}/references; '
+                     rf'(?P<reads>(?:{_READ})+)cd \.\./\.\./\.\./\.\.(?=; |"?$)')
+
+
+def navigation(cmd,body,guides):
+    match=_RETURN.match(cmd)
+    if not match or re.search(r'(?im)^(?:.*cd:|.*no such file|.*permission denied)',body):
+        return cmd
+    observed=set(body.splitlines())
+    for filename in re.findall(r'([a-z-]+\.md); ',match['reads']):
+        if not any(len(line)>35 and line in observed for line in guides.get(filename,())):
+            return cmd
+    # Inspect the entire remainder, including additional parent traversals.
+    return cmd[match.end():]
+
+
 def trace(events,arm):
     reads=run.evidence(events)
     entry=(runtime(arm)/'SKILL.md').read_text().strip() if arm!='A' else ''
+    lines={g.name:g.read_text().splitlines() for g in (runtime(arm)/'references').glob('*.md')} if entry else {}
     outputs=[]
+    commands=[]
     for line in events.splitlines():
         event=json.loads(line)
         item=event.get('item',{})
-        if event.get('type')=='item.completed' and item.get('type')=='command_execution' and item.get('exit_code')==0:
-            outputs.append((item.get('command',''),item.get('aggregated_output','')))
+        if event.get('type')!='item.completed' or item.get('type')!='command_execution':
+            continue
+        cmd=item.get('command','')
+        if item.get('exit_code')==0:
+            body=item.get('aggregated_output','')
+            outputs.append((cmd,body))
+            cmd=navigation(cmd,body,lines)
+        commands.append(cmd)
     full=bool(entry) and any(NAME in cmd and entry in body for cmd,body in outputs)
     partial=bool(entry) and any(NAME in cmd and any(line in body for line in entry.splitlines()
                                if len(line)>35) for cmd,body in outputs)
-    guides=set()
-    if arm!='A':
-        for guide in (runtime(arm)/'references').glob('*.md'):
-            lines=[s for s in guide.read_text().splitlines() if len(s)>=12]
-            if any(guide.stem in cmd and any(s in body for s in lines) for cmd,body in outputs):
-                guides.add(guide.name)
+    guides={name for name,content in lines.items()
+            if any(Path(name).stem in cmd and any(len(s)>=12 and s in body for s in content)
+                   for cmd,body in outputs)}
     foreign=sorted(set(reads['reads'])-{NAME})
-    uncertain=any(re.search(r'(/evals/|/results/|\.\./|/\.codex/skills/|/\.agents/skills/)',c)
-                  or str(HERE.parents[1]) in c or (arm=='A' and NAME in c) for c in reads['commands'])
+    uncertain=any(re.search(r"""(/evals/|/results/|\.\./|(?<![\w.])\.\.(?=[\s;&|"']|$)|/\.codex/skills/|/\.agents/skills/)""",c)
+                  or str(HERE.parents[1]) in c or (arm=='A' and NAME in c) for c in commands)
     return dict(full=full,partial=partial and not full,other=foreign,guides=sorted(guides),
                 clean=not foreign and not uncertain and (arm=='A' or full),uncertain=uncertain)
 

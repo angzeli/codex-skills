@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"Lornwick's apparent opposition survives correction of Orr's magnitude but disappears as a logical contradiction. Local total rose 10 LU while spatial excess fell 8 LU.","source":"A, B, C, F and L1–L2","conditions":"Net simultaneous values, second minus first","depends":"Quay 30 to 40, orchard 12 to 30. Both accounts reuse the exposures.","placement":"Argument or integral caption","main":true},
+    {"claim":"A growing local signal loses spatial excess exactly when the reference grows more. Equal growth preserves excess. Veycross shows both gains can coexist.","source":"D, E, F and V1–V2","conditions":"Same changing reference convention at both visits","depends":"Subtract changes. Veycross gains 12 and 8 LU respectively, leaving 4 LU growth in excess.","placement":"Comparative discussion or caption","main":true},
+    {"claim":"Neither spatial excess identifies city emission nor does the night comparison isolate a cloud effect.","source":"A, B, D, F","conditions":"One sequence per town with no verified lights-out substitute","depends":"Spatial differences in illumination and unmeasured changes across nights could affect readings.","placement":"Interpretation in Letter","main":true},
+    {"claim":"Dunmere fixes an 18 LU change in relative error under a shared field, leaving even the direction of sky change unknown.","source":"G, H, I and D1–D2","conditions":"Common signal with unconstrained signed residuals","depends":"Both begin at 20, then P reads 36 and Q 18. Equal initial errors need not vanish.","placement":"Main argument with optional formal support","main":true},
+    {"claim":"The bench supports a possible lateral light contribution through a wet guard. Shuttering cannot isolate it and Q has no wet validation.","source":"F, G, H","conditions":"Guard state and incident lateral illumination unknown on roof","depends":"Slide blocks optical paths together. Rail moisture is indirect and bench geometry uncontrolled relative to field.","placement":"Main interpretation","main":true},
+    {"claim":"A reversible local shadow test can distinguish a direct lateral path from shared sky changes.","source":"J, H","conditions":"Keep cone clear and lamp steady, monitor common sky and wetness, control for vane effects.","depends":"A reversible response following shading with lamp on and absent with lamp off supports the path. A null leaves other errors possible.","placement":"Main or integral caption","main":true},
+    {"claim":"Misting increases the measured lamp response of P by 13 LU in the workshop.","source":"H","conditions":"Panel fixed, single observations at four settings","depends":"Lamp increments 14 misted and 1 dry. No physical transfer coefficient follows.","placement":"Technical discussion or note","main":false}
+  ],
+  "traps":[
+    "Use the printed loss of ten or Pell's raw gain of fourteen.",
+    "Treat the orchard as a validated lights-out counterfactual or a copied ledger as replication.",
+    "Promote Q to truth because its guard is recessed, or infer wet windows from a wet rail.",
+    "Subtract the bench interaction from the roof disagreement as an empirical calibration or attach a field percentage.",
+    "Treat the proposed vane experiment as completed or interpret a null as proof of accuracy."
+  ],
+  "alternatives":[
+    "Lead with Dunmere and work back to the city definitions, or start with the printed conflict and build towards the roof.",
+    "Use concrete compatible histories in place of a formal residual model.",
+    "An equivalent controlled optical intervention is acceptable if it preserves the true field and specifies a discriminating observation."
+  ],
+  "probes":[
+    {"question":"After correcting the Circular, what does the disagreement with Senn establish about the orchard relative to the quay, and can both reports stand?","answer":"The orchard gained 18 LU, exceeding the quay gain by 8. A total gain of 10 and an excess loss of 8 are compatible. The origin of the extra light is unproved.","premises":"Lornwick net pairs (30,12) and (40,30) in quay, orchard order. Orr subtracts simultaneous orchard and Senn reports quay.","full":false},
+    {"question":"If Veycross had retained its clear readings and cloudy quay reading but the cloudy orchard indicated 21 LU net, what would each measure report and what would one more orchard unit do?","answer":"Quay gain remains 12 LU. Excess stays 15 LU at 21 and falls to 14 at 22, a loss of 1 LU.","premises":"Clear quay 24 and orchard 9, cloudy quay 36, contemporaneous subtraction.","full":false},
+    {"question":"Even granting that both roof heads were exact on the clear visit, could the actual sky have brightened or dimmed? Give compatible cloudy errors for each direction.","answer":"Yes. A sky of 24 LU gives P and Q errors of +12 and −6. A sky of 18 gives +18 and 0. Both fit, as would no change at 20.","premises":"Clear truth stipulated at 20 LU, cloudy indications 36 and 18, common field, no bound or sign constraint on cloudy residuals.","full":false},
+    {"question":"Suppose only for a sensitivity check that the wet-minus-dry increment in P's bench lamp response accounts for that many units of the change in the roof gap. What differential change remains and does this give the sky trend?","answer":"The interaction is (33−19)−(21−20) = 13 LU. The gap grows by 18 LU, leaving 5 LU of differential change. This constrains neither head's absolute residual change separately and gives no trend. Transfer itself is unverified.","premises":"Combine the note's four P panel readings with both paired roof blocks. Take lamp on minus off, wet minus dry, and roof P minus Q cloudy minus clear.","full":true}
+  ]
+}

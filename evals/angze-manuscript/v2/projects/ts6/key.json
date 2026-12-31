@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"Ordinary distance is the sum of absolute prefix gaps.","source":"L2, L4","conditions":"Open line, fixed population, reversible unit slides","depends":"One cut changes per step and an excursion supplies a reducing exchange.","placement":"Distance argument in Letter","main":true},
+    {"claim":"Strict triangle inequality leaves distance unchanged. Equality gives coordinatewise betweenness.","source":"L4","conditions":"Surviving endpoints, distances measured before deletion","depends":"Additive prefix formula and nonnegative triangle slacks","placement":"Before applying the local test","main":true},
+    {"claim":"Every survivor has a nonempty clique of outward transitions and successive cliques intersect.","source":"L7, L9, L10","conditions":"Use only strict differences in the direction of the slide from F.","depends":"Extreme plateau, unit spatial increments and a single changed prefix per slide","placement":"Global obstruction argument","main":true},
+    {"claim":"With equality a missing connection in H forbids a journey. Otherwise every journey costs at least D+2(h−1).","source":"L10","conditions":"h minimised over both endpoint sets","depends":"Connected union contains a simple connection with internal cuts absent at both ends. Betweenness forces zero gaps there, so each costs two extra moves.","placement":"Letter proof of necessity","main":true},
+    {"claim":"A shortest connection yields a matching route via the neighbours of F.","source":"L6, L4","conditions":"Equality and finite h","depends":"Two safe approaches of combined length D−2 and disjoint exchanges for each edge","placement":"Letter constructive argument","main":true},
+    {"claim":"The finite increase is at most four and can equal four.","source":"L11, L5, case c","conditions":"One forbidden board, reachable ends","depends":"Consecutive transition window classification and witness at the middle indices","placement":"Letter result with worked witness","main":true},
+    {"claim":"For a fixed population the exceptional string count is k−2 for two holes and k≥3, n−k−2 for two counters and n−k≥3, zero otherwise.","source":"L11, L12","conditions":"Count oriented strings admitting at least one extremal pair","depends":"Exactly four consecutive transitions and positive end run lengths","placement":"Technical note or equivalent derivation","main":false}
+  ],
+  "traps":[
+    "The square construction alone gives no lower bound on remote walks.",
+    "Unsigned nonzero differences can include adjacent transitions, as in L9.",
+    "A bad choice of approach in h can inflate the result.",
+    "The selected examples give no workshop frequency or sampling denominator.",
+    "The string count is existential and does not count journeys."
+  ],
+  "alternatives":[
+    "Lead with the sharp penalty or open with the failed one-temporary-slide conjecture and a witness.",
+    "Use a connected chain of active indices extracted in time order instead of the induced union if distinct extra cuts are proved necessary.",
+    "Exchange occupied and empty sites throughout or use suffix counts with reversed signs."
+  ],
+  "probes":[
+    {"question":"For F=10101, A=11001 and B=10011, why can even an unrestricted excursion avoiding F not finish in four moves?","answer":"The sole end marks 2 and 3 can connect only through 4 and 1. Both must become outward and return to equality, costing four additional slides on top of two.","premises":"Equality holds, the transition graph is 2–4–1–3 and the outward sets along a walk have connected union.","full":false},
+    {"question":"Append a vacant site to each of the three strings in the preceding five-site journey. What is the new avoiding distance?","answer":"Four. Cut 5 is now a transition disjoint from both 2 and 3, which remain incompatible. The endpoint marks stay singletons and D stays two.","premises":"The boards become 101010, 110010 and 100110 with identical population and a new zero prefix gap at cut 5.","full":false},
+    {"question":"On five sites with two counters, F has exactly three moves. The ends are neighbours of F obtained at consecutive cuts. Is finite passage determined?","answer":"No. For 10100 at 1 and 2 the latter is isolated. For 10010 at 3 and 4 the common neighbour 1 gives distance four.","premises":"Only the transition count and adjacency of the two chosen cuts are specified, leaving the third cut's location free.","full":false},
+    {"question":"At seven sites with five counters, how many deleted strings admit a four-step penalty, and for the one beginning 1110 give a witnessing pair and an optimal cut sequence?","answer":"Three positive splits of four. For 1110101 use 1111001 and 1110011. Exchange at 6,4,3,6,5,3 in order, giving six slides against ordinary distance two.","premises":"Combine the note's run count and middle-cut criterion with the Letter's two-slide construction on the transition path 4–6–3–5.","full":true}
+  ]
+}

@@ -1,0 +1,13 @@
+city,block,sky_state,head,station,open,closed
+Lornwick,L1,clear,K,quay,34,4
+Lornwick,L1,clear,M,orchard,14,2
+Lornwick,L2,cloud,K,quay,46,6
+Lornwick,L2,cloud,M,orchard,32,2
+Veycross,V1,clear,K,quay,27,3
+Veycross,V1,clear,M,orchard,12,3
+Veycross,V2,cloud,K,quay,41,5
+Veycross,V2,cloud,M,orchard,20,3
+Dunmere,D1,clear,P,roof,23,3
+Dunmere,D1,clear,Q,roof,24,4
+Dunmere,D2,cloud,P,roof,39,3
+Dunmere,D2,cloud,Q,roof,22,4

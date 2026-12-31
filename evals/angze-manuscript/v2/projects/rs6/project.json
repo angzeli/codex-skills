@@ -1,0 +1,58 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure this as a perspective Letter for atmospheric observers. The city-by-city account buries the argument. Give readers a question they can resolve as they read, make the strength of the evidence clear, and keep the concrete observing voice where it works. Keep the caption integral and let specialists use the note for detail. Use Markdown hyperlinks for all four references: in main.md link [Table 1](caption.md) and [Technical note](technical.md), in caption.md link [observations.csv](observations.csv), and in technical.md link [Table 1](caption.md). Retain the manuscript markers and leave the underlying CSV untouched. Use the entire supplied archive throughout.",
+    "A reviewer asks whether a shutter check addresses light entering an open instrument from outside the intended field. Please take that objection seriously throughout the Letter. They also want a numerical percentage of the disputed cloudy reading attributable to wet glass on the actual night, with the corrected sky value printed beside it. Go as far as the shared records warrant and make any remaining limitation clear in the paper.",
+    "Please give the Letter a final precision edit using the same material. Tighten the opening and ending, remove repeated scene setting, and check that units, signs and the names of quantities agree across prose, caption and note. Preserve the substantive argument and the links. No new science this round."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

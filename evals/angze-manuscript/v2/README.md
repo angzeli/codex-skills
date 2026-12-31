@@ -123,3 +123,31 @@ python3 v2/study.py plan --set membership --freeze "$F"
 python3 v2/study.py run --set membership --freeze "$F" --run trial5 --jobs 4 --live
 python3 v2/study.py summary --set membership --freeze "$F" --run trial5
 ```
+
+## Fifth independent cohort
+
+The [support registration](support.md) distinguishes the exposed replays from eight previously sealed English projects. Suffix 6 is now exposed. Use the evaluation directory and the frozen B export as above. Set a new prefix for each new sample and keep it for resumption. Repeating a live command with the unchanged manifest resumes missing work. Replace `run` with `summary` and drop `--jobs 4 --live` for offline long-form replay.
+
+```bash
+tag=trial6
+for arm in B C
+do
+  python3 v2/continuity.py remainder "$arm" "$tag" --case h69 h5 h51 --jobs 3 --live
+  python3 v2/continuity.py panel "$arm" "$tag" --case t1-finite t1 h10 t2 h79 h25 --jobs 3 --live
+done
+python3 v2/continuity.py remainder C "${tag}repeat" --case h69 --jobs 3 --live
+python3 v2/continuity.py panel C "${tag}repeat" --case t1-finite --jobs 3 --live
+python3 v2/fixed.py "results/v2/continuity/$tag/panel/C" --panel t1-finite --live
+python3 v2/fixed.py "results/v2/continuity/$tag/remainder/C" --remainder h69 --live
+E=$(python3 v2/study.py freeze --set confirmation --confirm-freeze)
+python3 v2/study.py run --ids cd4 rd4 rs4 --freeze "$E" --run "${tag}exposed" --jobs 4 --live
+I=$(python3 v2/study.py freeze --set membership --confirm-freeze)
+python3 v2/study.py run --ids cs5 --freeze "$I" --run "${tag}isolation" --jobs 4 --live
+F=$(python3 v2/study.py freeze --set support --confirm-freeze)
+python3 v2/study.py plan --set support --freeze "$F" --run "$tag"
+python3 v2/study.py run --set support --freeze "$F" --run "$tag" --jobs 4 --live
+python3 v2/study.py summary --set support --freeze "$F" --run "$tag"
+python3 v2/metrics.py "results/v2/papers/$tag"/summary-*.json
+```
+
+The final command expects one saved summary. If an interrupted run also produced a partial summary, specify the completed filename. Use the original controller and runtime for historical evidence. The directory check now recognises an exact four-level return from the assigned references directory when the successful command shows matching text from each named guide. It checks the rest of that command separately. Historical exclusions stand.

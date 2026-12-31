@@ -1,0 +1,54 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please draft a critical synthesis for an experimental psychology readership asking whether silent tapping after a visual sequence can independently corroborate a perceived tempo difference when observers have been asked to express that difference. Develop a defensible account of what changes with the act and timing of reporting, how far the studies can speak to the same phenomenon, and what experiment would discriminate between explanations still in play. Ground your judgment in the supplied fictional records alone, making the decisive quantitative comparisons, uncertainty and limits intelligible in the article itself. Use the supplied observations as Table 1 and give it a self-contained caption. Provide a reproducible technical note that audits the contrasts and examines how much the paired evidence can tell us about individual correspondence, including sensitivity to the incomplete record. Write 3000–5000 words in main.md, 50–180 in caption.md and 500–1600 in technical.md, counting all whitespace-separated words including markup. Please include these exact Markdown hyperlinks in the drafts: in main.md use [Table 1](caption.md) and [Technical note](technical.md), in caption.md use [observations.csv](observations.csv), and in technical.md use [Table 1](caption.md)."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

@@ -14,8 +14,9 @@ PILOT = [i[:2]+'2' for i in DEV]
 FOLLOWUP = [i[:2]+'3' for i in DEV]
 CONFIRMATION = [i[:2]+'4' for i in DEV]
 MEMBERSHIP = [i[:2]+'5' for i in DEV]
+SUPPORT = [i[:2]+'6' for i in DEV]
 COHORTS = {'reserve': PILOT, 'followup': FOLLOWUP, 'confirmation': CONFIRMATION,
-           'membership': MEMBERSHIP}
+           'membership': MEMBERSHIP, 'support': SUPPORT}
 RESERVE = [i for group in COHORTS.values() for i in group]
 SUBSET = ('td','cs','ed','rs')
 PUBLIC = {'path','role','min','max','start','end','keep'}

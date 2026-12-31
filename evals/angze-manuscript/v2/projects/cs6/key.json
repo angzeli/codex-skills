@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"A common displacement preserves the exact ordered polyline under the stated converter.","source":"D, G, H","conditions":"Exact arithmetic, same identity, preceding pose, identical subdivision rule.","depends":"Averages commute with translation and second differences cancel it. Induct through both children. A miss rebuilds.","placement":"Explain the certificate in the Letter.","main":true},
+    {"claim":"Loft alone had a prospective score prediction of 4960 versus 9600, met exactly.","source":"F, C, Loft row","conditions":"Ten warm transitions at unit charges, 48 intact high strokes per transition, late misses.","depends":"Pilot cost 15 assumed stable under flex, 2560 tests plus 2400 visits. Saving 4640 or 48.3 percent.","placement":"Connect prediction to observed result in the Letter.","main":true},
+    {"claim":"Strict benefit requires avoided visits to exceed inspection charges.","source":"H, K, G, Low and Fold rows","conditions":"Specified score excludes setup, access and output operations.","depends":"Misses pay fresh traversal costs. Low saves 1440 visits against 2560 tests. Fold avoids none.","placement":"Interpret at least one failure quantitatively in the Letter.","main":true},
+    {"claim":"The cost of the accepted strokes can reverse the decision at fixed acceptance and total fresh work.","source":"J, Silk and Wire rows","conditions":"32 strokes at each height, 320 hits each, 2560 tests each, last-control flex.","depends":"Silk avoids 4800 visits and Wire 960. Relative to 5760 they save 2240 and lose 1600 respectively.","placement":"Give the controlled inference in text with integral caption.","main":true},
+    {"claim":"Nib's smaller score follows from stopping the comparison earlier.","source":"B, C, Loft and Nib rows","conditions":"Same number of misses and same rebuilt visits.","depends":"160 failures save two tests each by failing on the second instead of fourth mark.","placement":"Explain briefly in Letter or caption.","main":true},
+    {"claim":"Exact output agreement and lower scores establish neither elapsed savings nor a cold crossover.","source":"H, K, all rows","conditions":"640 ordered list comparisons per clip, no mismatches, deterministic inputs.","depends":"No calibration, storage setup or vertex movement timings. Other drawings need not have these displacements.","placement":"Keep the scope of verification and timing limitation visible in the Letter.","main":true},
+    {"claim":"Each flex preserves the relevant depth even when reuse fails.","source":"B, D, J","conditions":"Exact midpoint splits and inclusive stop at one.","depends":"Vertical magnitude h/4^d dominates horizontal terms by child recurrence. Depths 3 and 1 give 15 and 3 visits.","placement":"Technical derivation can accompany construction details in the note.","main":false}
+  ],
+  "traps": [
+    "The value 4640 is both Loft's saving and Nib's stored score.",
+    "A failed translation check does not establish that the split pattern changed.",
+    "Only Loft was forecast. The mixed contrast was devised after Low.",
+    "Treating a node as a leaf or forgetting the seed changes the comparison.",
+    "A warm score cannot be extrapolated into a device timing or a population average."
+  ],
+  "alternatives": [
+    "Open with the matched reversal and return to the earlier forecast with clear chronology.",
+    "Lead with the prospective test and derive the decision rule from its later failures.",
+    "Use per-move costs or clip totals consistently. A verbal inequality with explicit charges is sufficient."
+  ],
+  "probes": [
+    {"question":"Why can neither overall drawing complexity measured by fresh visits nor acceptance frequency explain the opposite decisions for Silk and Wire?","answer":"Both have 5760 fresh visits, half accepted and 2560 checks. The accepted high arches remove 4800 visits in Silk, while accepted low arches remove only 960 in Wire. Only the former clears the common charge.","premises":"Same height composition, opposite flex assignments, 15 versus 3 visits, four tests per request.","full":false},
+    {"question":"If Loft charged three node units per control test with decisions unchanged, which pass would win and by how much over ten moves?","answer":"Fresh wins by 480 units. Reuse costs 2400 + 3 times 2560 = 10080 versus 9600.","premises":"Loft rebuilds 160 high arches at 15 visits and inspects four controls on all 640 requests.","full":false},
+    {"question":"At a charge making Loft's two warm scores equal, can we tell which processor finishes the ten moves sooner on a laptop even if both start initialized?","answer":"No. Even at the accounting tie of 7200/2560 node units per test, scores omit lookup and moving or storing lists and the operation weights lack timing calibration. Either ordering remains possible.","premises":"Loft avoids 7200 visits for 2560 inspections. The score is partial and the records contain no elapsed measurements.","full":false},
+    {"question":"Construct a variant of Nib with all heights 16 and otherwise identical motion. What control price in node units yields a warm tie, and why does the odd-pose perturbation leave that calculation valid?","answer":"Depth two gives seven visits since 16/4^2 equals one and horizontal terms start at most two and contract at least as fast. The 480 hits avoid 3360 visits. The other 160 requests stop after two tests so 2240 tests in total give a tie at 1.5.","premises":"Combine the note's child recurrence, coordinate perturbation and inclusive threshold with the Letter's seed charge, short circuit, hit count and accounting.","full":true}
+  ]
+}

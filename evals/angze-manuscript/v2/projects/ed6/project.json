@@ -1,0 +1,54 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please write a self-contained experimental article for surface engineers asking whether the location of stick–slip release on these printed, embossed rails is set by relief or by the surface treatment, and how far that interpretation survives changes in loading. Use source.md and the supplied Table 1 data only. Make the physical reasoning, strength of replication, exceptions and limits clear enough for readers to judge the competing explanations. Give the table an integral caption and provide a technical note that lets a colleague reproduce the measurements and audit the corrections, uncertainty and sensitivity calculations. Keep the main text within 3000–5000 words, the caption within 50–180 words and the note within 500–1600 words. Please include all four Markdown hyperlinks exactly as follows. In main.md use [Table 1](caption.md) and [Technical note](technical.md), in caption.md use [observations.csv](observations.csv), and in technical.md use [Table 1](caption.md)."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

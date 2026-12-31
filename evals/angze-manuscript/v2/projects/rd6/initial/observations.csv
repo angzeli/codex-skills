@@ -1,0 +1,7 @@
+protocol,n,tap_mean_ms,tap_sd_ms,report_mean_ms,report_sd_ms,gap_sd_ms
+judge_first,36,21,18,24,24,18
+judge_last,36,3,18,22,24,30
+tap_only,36,1,18,NA,NA,NA
+shade_first,36,4,18,NA,NA,NA
+copy_first,36,16,18,NA,NA,NA
+private_first,36,7,18,NA,NA,NA

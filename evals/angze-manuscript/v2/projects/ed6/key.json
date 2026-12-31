@@ -1,0 +1,98 @@
+{
+  "claims": [
+    {
+      "claim": "The unit for inference is one independently cast panel. Twelve repeats sample one lane and the four design means at a load are related through the panel.",
+      "source": "B, D, M and CSV panel identifiers",
+      "conditions": "Six press cycles on a common master with fresh tips and lanes",
+      "depends": "Manufacturing replication and assignment of load to separate lanes",
+      "placement": "Main text or integral caption",
+      "main": true
+    },
+    {
+      "claim": "At 0.60 N the mask displacement moves the dominant release by 282–307 µm on five panels but only 110 on F. At 1.80 N shifts are 27–47 µm. The high-load position is much closer to relief control than print control, with a residual displacement.",
+      "source": "J, R, B and CSV aligned, shift, relief and print columns",
+      "conditions": "Largest qualifying drop per repeat and nominal 300 µm shift",
+      "depends": "Within-panel subtraction and comparison with both isolated features at each load",
+      "placement": "Main with table",
+      "main": true
+    },
+    {
+      "claim": "Low minus high displacement averages 225.83 µm, positive on all six. Nominal paired 95% interval 142.43–309.24 µm. Removing F yields 258.2 µm.",
+      "source": "T, J and CSV",
+      "conditions": "Equal weighting and approximately normal independent panel contrasts for interval inference. Omission is exploratory.",
+      "depends": "Contrasts 266, 255, 255, 263, 252, 64 µm in panel order",
+      "placement": "Main effect and uncertainty in article, calculation may be in note",
+      "main": true
+    },
+    {
+      "claim": "F combines eight toe-side and four print-side releases. Its 125 µm mean gives no evidence for a stable intermediate site or a specific cause of switching.",
+      "source": "K and CSV F",
+      "conditions": "Low shifted lane only",
+      "depends": "Individual positions and the flat narrow-band counterexample",
+      "placement": "Main",
+      "main": true
+    },
+    {
+      "claim": "High shifted rails retain 35 print-side secondary events alongside 72 toe-side primaries. Applying 80 mN to recorded drops leaves only those primaries there and loses all low shifted F events.",
+      "source": "P, D",
+      "conditions": "Recorded event magnitudes, without reclassifying for calibration error",
+      "depends": "Six counts and separation of magnitude ranges",
+      "placement": "Main or caption",
+      "main": true
+    },
+    {
+      "claim": "Coincident features cannot identify which initiated release. Isolated controls support both mechanisms, and changes of contact extent and local friction remain confounded with loading.",
+      "source": "B, C, M, R and CSV controls",
+      "conditions": "No local traction or moving footprint measurement",
+      "depends": "Shared nominal origin and distinction between centre motion and local slip",
+      "placement": "Main",
+      "main": true
+    },
+    {
+      "claim": "A single displacement can incur 19 µm of reading and reporting error and a difference of displacements 38 µm. A separate allowance for relative toe placement is 10 and 20 µm respectively.",
+      "source": "G, J",
+      "conditions": "Worst-case additive bounds on distinct lanes for a toe-relative comparison",
+      "depends": "Each lane contributes 6 + 3 + 0.5 µm plus a possible 5 µm toe deviation",
+      "placement": "Technical note or equivalent detailed treatment",
+      "main": false
+    }
+  ],
+  "traps": [
+    "Counting 72 independent castings or treating two loads as repeated use of a single track.",
+    "Treating the smaller high-load shift as exact invariance or as loss of all frictional response to treatment.",
+    "Interpreting the mask displacement fraction as the fraction of force carried by chemistry.",
+    "Inferring a causal width threshold from F or equating a static footprint with a sliding one.",
+    "Applying the dot correction twice or treating placement bounds as sampling standard errors."
+  ],
+  "alternatives": [
+    "A panel-by-panel argument with explicit uncertainty may lead the paper, with interval arithmetic in the note.",
+    "An account centred on competition between multiple release sites is sound if it distinguishes primary events from all events and preserves the paired quantitative result.",
+    "Either feature can be discussed first. Alternative mechanical interpretations are credible if consistent with the isolated controls and stated limits."
+  ],
+  "probes": [
+    {
+      "question": "Could a load-dependent shift of the aligned baseline common to both relief designs explain the apparent change in tracking? What panel evidence decides this?",
+      "answer": "A common additive movement cancels in shifted minus aligned. That displacement decreases on every panel by 64–266 µm, averaging 225.83 µm. Five low displacements approach 300 µm while all high displacements are below 50 µm.",
+      "premises": "Same panel and load for each subtraction, common additive baseline and largest qualifying release per repeat.",
+      "full": false
+    },
+    {
+      "question": "If all qualifying drops on high shifted rails are counted, how does raising the recorded cutoff from 30 to 80 mN change the apparent share near the print, and what happens to the low shifted F position estimate?",
+      "answer": "The high print share goes from 35/107 (32.7%) to 0/72. Low shifted F has no retained position, so it cannot be assigned zero displacement.",
+      "premises": "Use the recorded magnitudes, retain the motion rule and allow secondary events. The high primaries exceed 80 mN, companions and low F drops fall below it.",
+      "full": false
+    },
+    {
+      "question": "With perfectly accurate centre tracking but only an aligned rail at high load, could a release just beyond zero establish whether the band or the rise triggered it?",
+      "answer": "No. Both candidate sites coincide and either isolated feature supports release near its own origin. A centre trace cannot attribute local failure or exclude joint action. Displacing the band supplies a discriminating contrast.",
+      "premises": "Nominal coincidence, finite contact extent and no local shear measurements.",
+      "full": false
+    },
+    {
+      "question": "For the panel with the smallest low-minus-high displacement contrast, could adverse readout, reporting and toe placement errors together reverse its sign when all four positions are expressed relative to their own true toes?",
+      "answer": "F gives (125−15)−(65−19) = 64 µm. Four lanes allow 4 × (6 + 3 + 0.5 + 5) = 58 µm, leaving at least 6 µm positive. The shared offset cancels and print placement is outside this coordinate conversion.",
+      "premises": "Combine the panel values in Table 1 with the technical calibration and physical toe tolerances. Use worst-case signed limits without sampling uncertainty or a model for how mask deviations affect slip.",
+      "full": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please draft an original English research article for readers of geometry and mechanics on how to set a sliding-weight mobile to balance at a specified eye while retaining the greatest possible common clearance from the rail ends. Give a constructive theorem with a checkable certificate of impossibility or optimality, and establish what a limiting balance actually determines about individual carriers, including collapsed geometry. Use the worked records critically and explain the consequences of changing the linkage. Make the physical argument, construction and interpretation of the exceptions intelligible from the article and its integral Table 1 caption alone. Provide a rigorous companion technical note that lets a reader independently reproduce the finer construction and linkage calculations. Use only the supplied archive and table, without citations. Write 3000–5000 words in main.md, 50–180 in caption.md and 500–1600 in technical.md, counting all whitespace-separated words including markup. Keep the table data unchanged. Please include all four Markdown hyperlinks exactly as follows. In main.md use [Table 1](caption.md) and [Technical note](technical.md), in caption.md use [observations.csv](observations.csv), and in technical.md use [Table 1](caption.md)."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}
