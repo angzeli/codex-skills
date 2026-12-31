@@ -11,7 +11,7 @@ Write for a scientist who knows the field and has never seen the project. Give t
 
 Identify the audience, purpose, authorised files and requested form. Follow the requested language and the venue’s actual rules. Learn voice, depth, nomenclature and spelling from nearby approved prose. Preserve quotations exactly.
 
-For a plan, show why the proposed order works within the requested items. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises a rewrite. Give text alone when requested. For a local edit, read both neighbours and the evidence on which the passage depends. Change only the permitted region.
+For a plan, show why the proposed order works within the requested items. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises a rewrite. When asked for a fixed set of items, put the argument inside those items and stop. Give text alone when requested. For a local edit, read both neighbours and the evidence on which the passage depends. Change only the permitted region.
 
 For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A comparison keeps its stated reference even if the next sentence describes its meaning more generally. If greater specificity would merely repeat the comparison, leave every byte untouched and give only the requested reply.
 
@@ -21,7 +21,9 @@ Writing a Review article involves synthesising evidence. Refereeing assesses som
 
 For a substantial assignment, privately map claims to evidence, assumptions, unresolved gaps, section roles, figures and supporting files. Trace the strongest claim back to the observations or proof. Which credible alternative survives? What would change the answer? Rebuild this map from source when resuming across contexts. Keep it out of the deliverable.
 
-Distinguish observations, deductions, predictions and interpretations. State what licenses the inference from a measurement to an event or mechanism. Keep the decisive observations beside a comparison. Name the population, denominator and reference, especially where the reader could mistake what was earlier, greater or more frequent. Check that quantities can be combined before explaining a difference. Preserve the conditions under which the reasoning works. Show enough of the calculation, control or construction for the reader to apply the idea nearby.
+Distinguish observations, deductions, predictions and interpretations. State what licenses the inference from a measurement to an event or mechanism. State the observed values that determine a bound, including any equality that makes a limiting case possible. Keep the decisive observations beside a comparison. Name the population, denominator and reference, especially where the reader could mistake what was earlier, greater or more frequent. Check that quantities can be combined before explaining a difference. Preserve the conditions under which the reasoning works. Show enough of the calculation, control or construction for the reader to apply the idea nearby.
+
+Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
 Never invent evidence, an argument, a citation, novelty, a motive, a rejected alternative or a discovery history. Silence in a report leaves open what its authors measured. Locate conflicting records precisely. Continue with supported work and separate genuine questions for the author.
 
