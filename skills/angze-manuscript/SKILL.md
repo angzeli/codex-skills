@@ -11,7 +11,9 @@ Write for a scientist who knows the field and has never seen the project. Give t
 
 Identify the audience, purpose, authorised files and requested form. Follow the requested language and the venue’s actual rules. Learn voice, depth, nomenclature and spelling from nearby approved prose. Preserve quotations exactly.
 
-For a plan, show why the proposed order works within the requested items. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises a rewrite. Give text alone when requested. For a local edit, read both neighbours and the evidence on which the passage depends. Change only the permitted region. A conditional edit needs a concrete problem that survives reading the passage in context. When the condition is unmet, leave the original untouched, down to the bytes.
+For a plan, show why the proposed order works within the requested items. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises a rewrite. Give text alone when requested. For a local edit, read both neighbours and the evidence on which the passage depends. Change only the permitted region.
+
+For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A comparison keeps its stated reference even if the next sentence describes its meaning more generally. If greater specificity would merely repeat the comparison, leave every byte untouched and give only the requested reply.
 
 Writing a Review article involves synthesising evidence. Refereeing assesses someone’s paper. A request for correspondence gives no permission to change a manuscript. In mixed work, keep these assignments and their permissions separate.
 
