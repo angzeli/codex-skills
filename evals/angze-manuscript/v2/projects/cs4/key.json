@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {"claim":"The target is local interior, boundary or exterior of the composite planted set at a point.","source":"H, K","conditions":"Closed finite footprint, exact anchor","depends":"Interior requires an open neighbourhood, edge contact alone does not suffice.","placement":"Question or geometric setup","main":true},
+    {"claim":"Pooling occupied quadrants exactly classifies the union and is invariant under subdivisions preserving it.","source":"K, F","conditions":"Finite closed axis-parallel rectangles of positive dimensions in exact coordinates","depends":"An edge-free open quarter has constant membership locally. Closure fills axes and every hit supplies a quarter.","placement":"Central argument or interpretation","main":true},
+    {"claim":"The prospective three strict losses and zero mask changes occurred at the predicted sites.","source":"B, C, G, observations.csv","conditions":"Same twelve anchors and silhouette, original reference fixed before the runs","depends":"Join, cross and stem cease to be strictly inside any one tile. Strict falls from twelve to nine agreements while mask retains twelve.","placement":"Forecast and paired results, possibly with caption","main":true},
+    {"claim":"Multiplicity alone cannot separate interior joins from boundary contacts.","source":"D, G, observations.csv","conditions":"Inclusive hits on cut drawing","depends":"Join and step have two hits but different occupied directions. Rim is also a false promotion.","placement":"Worked example or results","main":true},
+    {"claim":"No frequency or sampling interval for the future atlas follows from the deck.","source":"A, G, L","conditions":"Purposive positions reused across exports, unknown future drawing and placement","depends":"The paired contrast isolates a representation effect but supplies no population weights.","placement":"Interpretation or scope","main":true},
+    {"claim":"A zero-height feature can be invisible to the mask and diagonal occupancy cannot certify an arbitrary polygon interior.","source":"J, K","conditions":"Outside the rectangular contract","depends":"A line hit supplies no quadrant. A sloped gap can avoid all diagonal rays.","placement":"Limits or motivating failure","main":true},
+    {"claim":"A full word permits stopping for class alone.","source":"F, C","conditions":"Monotone OR, specified record order for visit counts","depends":"No later contribution clears a bit, but extra hits can still accrue.","placement":"Technical note or methods","main":false}
+  ],
+  "traps":[
+    "Treating repeated exports as independent samples or projecting the pooled error ratio.",
+    "Presenting the perfect whole strict score as independent validation despite the reference construction.",
+    "Combining permitted horizontal and vertical directions across different rectangles.",
+    "Inferring elapsed time from the number of visits or adding the edging diagnostic to the deck."
+  ],
+  "alternatives":[
+    "Lead with the pin contrast, then derive the rule and use the paired replay as a check.",
+    "Lead with invariance and reserve implementation detail for the note, retaining the forecast and matched outcomes in the Letter or caption.",
+    "Use a local cell decomposition or an equivalent open-disc proof."
+  ],
+  "probes":[
+    {"question":"Why does the cut result identify a failure of the strict criterion even though the original colours were assigned using strict bounds on the master boxes?","answer":"The master boxes meet only at a point with empty adjacent sectors, so their individual interiors exhaust the composite interior there and elsewhere. Subdivision preserves that set but removes every single-tile interior witness at three previously interior anchors.","premises":"Fixed sites, point-only master contact with gaps, preserved footprint, three paired I to B changes.","full":false},
+    {"question":"If any closed hit were enough for boundary when the word is empty, how would this change the edging diagnosis and the valid plate results?","answer":"The midpoint would become boundary because it hits the line. Neither plate changes because every positive rectangle hit contributes a quadrant.","premises":"The line midpoint has a hit with no occupied quarter. Valid tiles have positive extent on both axes.","full":false},
+    {"question":"An anonymous anchor hits exactly two cut tiles and lies strictly inside neither. Can its composite class be recovered from those facts?","answer":"Exterior is excluded. Join is interior with complementary halves, whereas step is boundary with opposite quarters. The missing information is their joint directional coverage.","premises":"Closed membership, two-hit join and contact geometries, local interior definition.","full":false},
+    {"question":"On CUT, how many visits in total would the optional colour-only scan save over complete scans for join, cross and stem together, counting misses?","answer":"Seven. Join completes after records 1 and 2, cross needs the first four, stem needs records 2, 4 and 5 and completes on visit 5. Thus 18 minus 11 visits.","premises":"Ordered lower then upper pairs of western squares followed by eastern strip and satellite, site coordinates in the table, and the Technical note's stop and charging rules.","full":true}
+  ]
+}

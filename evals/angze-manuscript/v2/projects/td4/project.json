@@ -1,0 +1,54 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write a self-contained English research article for readers of elementary geometry on recovering a triangle from its fixed base, inradius and distance of the apex from the base midpoint. Establish a sharp existence and multiplicity theorem, explain how the angle types change across the admissible family and decide how far exact construction is possible. Give readers enough reasoning to apply the geometric results independently, including at equality and when the base is rescaled. Use the worked records critically in Table 1 and give it an integral caption. Develop the algebra of the tool restriction and a reproducible comparison of two admissible examples in the technical note. Use 3000–5000 words in main.md, 50–180 in caption.md and 500–1600 in technical.md, counting whitespace-separated words including markup. Include these Markdown hyperlinks exactly as written, [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Keep the CSV unchanged."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

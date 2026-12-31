@@ -12,7 +12,9 @@ GENRES = dict(t='theory', c='computation', e='experiment', r='synthesis')
 DEV = [g+k+'1' for g in GENRES for k in 'ds']
 PILOT = [i[:2]+'2' for i in DEV]
 FOLLOWUP = [i[:2]+'3' for i in DEV]
-RESERVE = PILOT + FOLLOWUP
+CONFIRMATION = [i[:2]+'4' for i in DEV]
+COHORTS = {'reserve': PILOT, 'followup': FOLLOWUP, 'confirmation': CONFIRMATION}
+RESERVE = [i for group in COHORTS.values() for i in group]
 SUBSET = ('td','cs','ed','rs')
 PUBLIC = {'path','role','min','max','start','end','keep'}
 

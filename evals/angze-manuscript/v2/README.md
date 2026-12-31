@@ -85,3 +85,26 @@ git archive dec8317 skills/angze-manuscript "$here" | tar -xf - -C "$old"
 ln -s "$PWD/$here/results/v2" "$old/$here/results/v2"
 (cd "$old/$here" && python3 v2/study.py summary --set reserve --freeze e78f0526e7e628f9f0db847f7a4d3e65a7b35cbdc1a58d5ce3d73edc671ba6a8 --run reserved)
 ```
+
+## Third independent cohort
+
+The [quantifier and transfer registration](confirmation.md) adds suffix 4 with its own seal. Use the historical export above. From the evaluation directory these are the selections used for the primary short comparisons, the scheduled C repeats, the exposed Letter and the eight fresh projects. Use new run names for new samples. All three cohorts are now exposed. Selection by explicit ID also requires the corresponding cohort seal.
+
+```bash
+for arm in B C
+do
+  python3 v2/continuity.py remainder "$arm" trial --case h69 h51 h5 --jobs 3 --live
+  python3 v2/continuity.py panel "$arm" trial --case h10 t2 h79 h25 h20 h29 t1 t1-finite --jobs 3 --live
+done
+python3 v2/continuity.py remainder C trialrepeat --case h69 --live
+python3 v2/continuity.py panel C trialrepeat --case h10 t2 h79 --jobs 3 --live
+python3 v2/fixed.py results/v2/continuity/trial/panel/C --panel h10 t2 h79 --live
+E=$(python3 v2/study.py freeze --set followup --confirm-freeze)
+python3 v2/study.py run --ids ts3 --freeze "$E" --run trial --live
+F=$(python3 v2/study.py freeze --set confirmation --confirm-freeze)
+python3 v2/study.py plan --set confirmation --freeze "$F"
+python3 v2/study.py run --set confirmation --freeze "$F" --run trial4 --jobs 4 --live
+python3 v2/study.py summary --set confirmation --freeze "$F" --run trial4
+```
+
+The optional panel mode of fixed.py takes a saved continuity panel arm directory. It repeats the anonymous reader twice on the identical final text, reassesses each answer and requests an independent premise audit. It needs the saved reader and fidelity packets for every selected ID. Omit `--live` to check selection and packet agreement offline. The original three historical questions remain the default.

@@ -1,0 +1,58 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please recast the whole draft as a short experimental Letter. The workshop history has taken over and I lose the thread of the argument. Rebuild the structure around the physical question, keep the best explanatory writing and make the table useful on a first reading. Give enough evidence in the Letter for a reader to judge the competing accounts without opening the supporting note. Use Markdown hyperlinks for all four references, [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md, and [Table 1](caption.md) in technical.md. Keep the manuscript markers, file limits and original CSV intact. Use the supplied archive and data throughout.",
+    "A reviewer asks whether the apparent translation could come from a small rotation leaking through imperfectly matched readers. Please address this quantitatively and check the strength of our force claim throughout. They also want a map showing the fraction of the force produced by each centimetre of the winding, reconstructed from our measurements. Include it if supportable and make clear what the records allow.",
+    "Please give the Letter, caption and note a final consistency edit. Tighten repeated explanations, check the signs and units, and make sure the summary carries the same qualifications as the results. Keep the existing evidence base and links. No new analysis or experiments in this pass."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

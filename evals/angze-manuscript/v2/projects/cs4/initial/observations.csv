@@ -1,0 +1,13 @@
+site,x,y,reference,whole_strict,cut_strict,whole_mask,cut_mask,whole_hits,cut_hits
+bed,1,1,I,I,I,I,I,1,1
+join,2,1,I,I,B,I,I,1,2
+cross,2,2,I,I,B,I,I,1,4
+stem,4,2,I,I,B,I,I,1,3
+east,5,3,I,I,I,I,I,1,1
+rim,2,4,B,B,B,B,B,1,2
+step,6,4,B,B,B,B,B,2,2
+tip,8,6,B,B,B,B,B,1,1
+side,6,1,B,B,B,B,B,1,1
+gap,7,3,E,E,E,E,E,0,0
+north,5,5,E,E,E,E,E,0,0
+west,-1,2,E,E,E,E,E,0,0

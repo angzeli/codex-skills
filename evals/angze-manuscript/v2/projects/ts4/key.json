@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {"claim":"Protection excludes a deep fork directly below a deep fork on either arm.","source":"Legend from day 1","conditions":"Finite full binary trees, deep forks have two internal children.","depends":"Immediate child types in the original tree","placement":"Letter definitions","main":true},
+    {"claim":"The free maximum is min(b,floor((b+1+u)/2)).","source":"Blackboard and Queue recipe","conditions":"Positive fork count b and any nonnegative integer stem count u","depends":"Capacity obstruction and attaining family","placement":"Central result in Letter","main":true},
+    {"claim":"At least b−1−u direct fork adjacencies must fit under the unprotected parents, at most two apiece.","source":"Blackboard, day 3","conditions":"At least one fork","depends":"Suppression gives a connected fork tree and disjoint stem interiors","placement":"Main proof","main":true},
+    {"claim":"Filling sibling slots together and covering the suffix exposes only ceil(max(0,b−1−u)/2) parents.","source":"Queue recipe, day 5","conditions":"Frame may be chosen freely","depends":"Paired insertion order, cherry completion and surplus accommodation","placement":"Main construction","main":true},
+    {"claim":"A fixed frame permits exactly the largest affordable prefix of sorted costs 0, 1 and 2 as its maximum ring count.","source":"Back of card B","conditions":"All stems can be redistributed","depends":"Outgoing connection sets are disjoint and require distinct occupied arms","placement":"Letter conditional result","main":true},
+    {"claim":"An optimum can leave different numbers of direct fork adjacencies at the same budget.","source":"Margin of sheet F and spare row","conditions":"Six forks, two stems, packed frame","depends":"A partly covered double parent remains exposed","placement":"Letter or integral caption","main":true},
+    {"claim":"For an exact occupied set of r fork edges, surplus has r+b+2 eligible positions.","source":"Counting convention, loose insert","conditions":"Named frame, u at least r, indistinguishable stems and ignored leaf orientation","depends":"Cherry count and single entrance","placement":"Technical note","main":false}
+  ],
+  "traps": [
+    "Counting selected examples as independent attempts with a known denominator.",
+    "Assuming each stem eliminates a distinct exposure or that touching a fork from above disqualifies it.",
+    "Treating the free maximum as attainable on every frame or treating greedy placement as uniquely necessary."
+  ],
+  "alternatives": [
+    "Prove the bound by counting child slots of protected forks against cherry endings and stem starts, then give a valid attaining family.",
+    "Develop the fixed-frame price theorem first and optimise over feasible degree profiles with explicit realisation.",
+    "Use a diagrammatic construction with explicit parity cases instead of queue order."
+  ],
+  "probes": [
+    {"question":"With nine deep forks and two stems, can six forks qualify if the six are all to have clear first generations? Why?","answer":"Yes. At least six of eight fork connections remain direct. Three exposed parents can actually hold six, so the capacity permits equality and the packed construction attains it.","premises":"Eight connections, two possible subdivisions, paired slots and a freely chosen frame.","full":false},
+    {"question":"With nine forks and two movable stems, what is lost by requiring all forks to form a single chain after suppression?","answer":"Three rings are lost. The free maximum is six, whereas the chain has one free endpoint and only two more affordable parents.","premises":"The chain has eight single demands and one zero demand. Shape is frozen but placements are free.","full":false},
+    {"question":"At six forks and two stems an optimal drawing is reported. Can one recover the exact number of direct fork adjacencies?","answer":"Only the range three to four is forced. Among five connections at least three are direct and the two exposed parents allow at most four. On the 2,2,1,0,0,0 frame cover the single demand and put the other stem at the entrance or on one arm of a double demand.","premises":"The score is four and no record of stem positions survives.","full":false},
+    {"question":"For the spare frame, how many distinct placements in the Technical note convention achieve the free optimum with the stated budget, allowing arbitrary lengths?","answer":"Fifteen. Covering only the single demand leaves nine choices for the extra unit (that connection, seven cherry edges or entrance). Covering it and one other connection gives four more options, and covering either double demand alone gives two. The sum is fifteen.","premises":"The frame has two double demands, one single and three free parents. Four rings are required. Count exact occupied subsets on named edges with two stems.","full":true}
+  ]
+}

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 from continuity import BASE, V, HERE, SKILL, NAME, runtime, exclusive, immutable, fingerprint, pin
-from bundle import DEV, PILOT, FOLLOWUP, RESERVE, SUBSET, Project, changes, load, require
+from bundle import DEV, PILOT, COHORTS, RESERVE, SUBSET, Project, changes, load, require
 from cases import save
 from judges import judge, prefer, endpoint, reading
 from validate_sources import identity
@@ -33,16 +33,17 @@ def settings():
                 tools='workspace-write for authors, read-only assessors, no web/memory/subagents',
                 context='default model context, no clipping',show_descriptions=True,
                 runtimes={'A':None,'B':fingerprint(runtime('B')),'C':fingerprint(SKILL)},
-                controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'followup.md',V/'controls.json',
+                controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'followup.md',V/'confirmation.md',V/'controls.json',
                                 HERE/'cases.py',HERE/'run.py',HERE/'assess.py']))
 
 
 def cohort(ids):
     selected=set(ids)
-    if selected & set(FOLLOWUP):
-        require(selected<=set(FOLLOWUP),'separate cohorts')
-        return FOLLOWUP
-    return PILOT
+    for group in COHORTS.values():
+        if selected & set(group):
+            require(selected<=set(group),'separate cohorts')
+            return group
+    raise ValueError('no reserved project')
 
 
 def verify_reserve(ids,lock,config):
@@ -58,16 +59,16 @@ def register(args):
     if args.action=='freeze':
         require(args.confirm_freeze,'explicit --confirm-freeze required')
         require(not args.ids and args.set!='controls' and not args.variant,'freeze a whole cohort')
-        selection=FOLLOWUP if args.set=='followup' else PILOT
+        selection=COHORTS.get(args.set,PILOT)
         data=dict(config=config,projects=seal(selection))
         token=identity(data)
         immutable(BASE/'freezes'/(token+'.json'),data)
         print(token)
         return
     require(re.fullmatch('[a-zA-Z0-9_-]+',args.run),'run name')
-    group={'reserve':PILOT,'followup':FOLLOWUP}.get(args.set,DEV)
+    group=COHORTS.get(args.set,DEV)
     ids=args.ids or group
-    if args.set in ('reserve','followup'):
+    if args.set in COHORTS:
         require(set(ids)<=set(group),'wrong cohort')
     if args.set=='controls':
         require(not args.ids and not args.variant,'controls only')
@@ -322,7 +323,7 @@ def main():
     parser.add_argument('action',choices='plan probe prepare import write run assess export ingest summary freeze'.split())
     parser.add_argument('--run',default='pilot')
     parser.add_argument('--ids',nargs='+')
-    parser.add_argument('--set',choices=['development','reserve','followup','controls'],default='development')
+    parser.add_argument('--set',choices=['development',*COHORTS,'controls'],default='development')
     parser.add_argument('--variant',action='store_true')
     parser.add_argument('--freeze')
     parser.add_argument('--confirm-freeze',action='store_true')
