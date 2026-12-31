@@ -17,6 +17,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Kept decision rules beside worked comparisons and corrected the isolation check for verified returns from manuscript guides. The [fifth pilot](docs/evaluations/angze-manuscript-v0.2.0-support.md) found one repair win for v0.2.0 and seven ties. Only synthesis improved on required repairs. Continue calibration with v0.1.0 in use.
 - Preserved overlapping classifications and optimality conditions during manuscript revisions. The [fourth pilot](docs/evaluations/angze-manuscript-v0.2.0-membership.md) recorded two wins, five ties and one exclusion for experimental v0.2.0. Both wins came in experimental research. Continue calibration with v0.1.0 in use.
 - Distinguished optimal choices from universal guarantees and kept quantitative evidence with each inference in experimental `angze-manuscript` v0.2.0. The [third pilot](docs/evaluations/angze-manuscript-v0.2.0-confirmation.md) recorded seven ties and one loss on eight new projects. Retain v0.1.0.
 - Revised proof checks, preservation of measured effects, cumulative duration and table summaries in the experimental manuscript skill. The [eight-project follow-up](docs/evaluations/angze-manuscript-v0.2.0-followup.md) recorded two wins, one loss, four ties and one exclusion. Retain v0.1.0 after a new first-round proof error.
