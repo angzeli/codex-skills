@@ -16,12 +16,14 @@ applied.
 
 ## Rerun
 
-From the repository root, using a Python environment with Matplotlib:
+From the repository root, use a Python environment with Matplotlib. Record the
+[rendering environment](#rendering-environment) before comparing frozen files.
 
 ```bash
-MPLBACKEND=Agg python3 evals/angze-plot-style/renderers/baseline/render.py
-MPLBACKEND=Agg python3 evals/angze-plot-style/renderers/skill/render.py
-python3 evals/angze-plot-style/prepare_comparison.py
+python_bin=${ANGZE_PLOT_STYLE_PYTHON:-python3}
+MPLBACKEND=Agg "$python_bin" evals/angze-plot-style/renderers/baseline/render.py
+MPLBACKEND=Agg "$python_bin" evals/angze-plot-style/renderers/skill/render.py
+"$python_bin" evals/angze-plot-style/prepare_comparison.py
 ```
 
 Condition outputs are under `outputs/A_baseline/` and `outputs/B_skill/`; the
@@ -36,3 +38,63 @@ Isolation limitation: this evaluation was run in a conversation that had
 already exposed `angze-plot-style` during earlier skill-development tasks.
 Although A was completed and hash-frozen before `SKILL.md` was opened during
 this evaluation run, the comparison is not strictly blinded.
+
+## Rendering environment
+
+These notes apply to both comparisons. Use a clean checkout and an empty
+Matplotlib configuration directory for a fresh run. Record the checkout
+revision and run this diagnostic in the same shell as the renderers.
+
+```bash
+MPLCONFIGDIR=$(mktemp -d) || exit 1
+export MPLCONFIGDIR
+python_bin=${ANGZE_PLOT_STYLE_PYTHON:-python3}
+MPLBACKEND=Agg "$python_bin" - <<'PY'
+import platform
+from pathlib import Path
+import matplotlib as mpl
+from matplotlib import font_manager, ft2font
+import numpy
+import PIL
+
+print(platform.system(), platform.mac_ver()[0] or platform.release(), platform.machine())
+print("Python", platform.python_version(), "Matplotlib", mpl.__version__,
+      "NumPy", numpy.__version__, "Pillow", PIL.__version__)
+print("Backend", mpl.get_backend(), "FreeType", ft2font.__freetype_version__)
+for arm, settings in [("A", {}), ("B", {"font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"]})]:
+    with mpl.rc_context(settings):
+        for weight in ("normal", "bold"):
+            font = font_manager.FontProperties(weight=weight)
+            print(arm, weight, Path(font_manager.findfont(font)).name)
+PY
+```
+
+The baseline uses Matplotlib defaults. The skill renderers try Arial, Helvetica,
+Liberation Sans and DejaVu Sans in order, with STIX Sans for math text. Font
+availability and FreeType can affect glyph widths and tight bounding boxes.
+PNG metadata and compression can change bytes even when pixels agree.
+
+## Interpreting a replay
+
+Resolve paths relative to the [spectral freeze](baseline_freeze.json) or the
+[resistor freeze](resistor_colour_eval/baseline_freeze.json) that lists them.
+Both records cover the baseline. Keep the original digests when a replay differs.
+
+- **Numerical agreement** requires checking the plotted values, units and
+  series order against the CSV and the shared loader. Matching source hashes
+  establish which inputs and code were used.
+- **Visual agreement** requires inspecting corresponding images at the same
+  scale for clipping, labels, axis direction, colours and series identity.
+  The comparison directory pairs A and B from the current run. Comparing with
+  a historical image requires access to that image.
+- **Byte identity** requires a match to each recorded `output_sha256` digest.
+  A mismatch alone cannot establish a change in the data or appearance.
+
+A replay of the `4d6affc` rendering sources on macOS arm64 used Python 3.12.0,
+Matplotlib 3.11.2, NumPy 2.6.0, Pillow 13.0.0, Agg and FreeType 2.14.3.
+The diagnostic resolved DejaVu Sans for A and Arial for B. All ten recorded
+source and input hashes matched. Each suite produced six comparison PNGs.
+None of the six baseline PNGs matched the historical digests. The freezes do
+not specify the original rendering environments, so the cause remains unknown.
+Numerical and visual equivalence were not assessed in this replay.
