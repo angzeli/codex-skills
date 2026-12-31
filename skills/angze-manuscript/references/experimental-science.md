@@ -38,6 +38,8 @@ If the paper asks which stream turned turbid first, answer that question too. Ei
 
 A brief southern pulse could have cleared before the one o’clock check. That possibility explains why the comparison stops at detection. No visit established that such a pulse occurred. If both streams were known to have been clear until noon and each stayed turbid once it changed, the same reliable checks would put the northern onset first. Its exact time would still be unknown.
 
+When reporting lags differ, grouping all the reports first and all the inferences later makes readers match them twice. Follow each observation through to its implication. Suppose monthly inspections are exact, a defect persists, and a notice goes out one month after discovery. “The June notice records a May discovery, so the defect arose after the clear April inspection and by the May visit.” Compare that window with the second item only after establishing its own inspection and reporting schedule. If earlier inspections could miss a defect, withdraw the lower bound.
+
 In a survey conducted every spring, the first sighting of a plant in year three dates a survey finding. Even if every visit was exhaustive, germination could have occurred between visits. With imperfect detection, the plant might have been present even earlier. Read the first sentence alone. If it dates the event more precisely than the design allows, narrow the verb there.
 
 ## State the first crossing bounds

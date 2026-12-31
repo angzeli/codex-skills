@@ -29,7 +29,7 @@ Keep observations beside comparisons. Name population, denominator and reference
 
 For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Check informal summaries too. Try a deliberately poor admissible choice before claiming equality throughout.
 
-Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. For an estimate, show what sets its limits and why both are possible. For sampled events, work back from each report through the observations to the interval they establish.
+Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. For an estimate, show what sets its limits and why both are possible. For sampled events, give each event one sentence linking its report time and recording rule to the two observations bracketing the change and hence its time window. Keep that connection intact when tightening. Compare the windows afterwards.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
