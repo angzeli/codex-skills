@@ -6,6 +6,8 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- Added `angze-repo-structure` for repository design, audit, migration and reproducible packaging, with [offline checks and a behavioural pilot](docs/evaluations/angze-repo-structure-pilot.md).
+
 - English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 119 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.

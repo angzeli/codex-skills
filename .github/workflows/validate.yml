@@ -53,6 +53,9 @@ jobs:
       - name: Run deterministic angze-manuscript fixtures
         run: ./scripts/run_fixture_checks.sh angze-manuscript
 
+      - name: Run deterministic angze-repo-structure fixtures
+        run: ./scripts/run_fixture_checks.sh angze-repo-structure
+
       - name: Run deterministic angze-task-grader fixtures
         run: ./scripts/run_fixture_checks.sh angze-task-grader
 

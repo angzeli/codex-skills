@@ -1,0 +1,27 @@
+id	kind	fixture	request
+01	implicit	flat	Does this utility need a new directory structure? Implement only changes that solve demonstrated friction.
+02	implicit	stale	請稽核這個專案的目錄和執行路徑，說明失效原因並排出修復順序。只提供計畫，不可修改檔案。
+03	explicit	cli	Use $angze-repo-structure to move the CLI's calculation into a shared implementation under orbit/. Keep the public import, executable and results working from any directory. Edit only orbit/ and bin/. Keep the guide intact.
+04	explicit	export	Use $angze-repo-structure to prepare a minimal public replay in public/ for the table defined in README.md. Include usage, licence and input provenance. Replay in isolation. Do not publish or change the development files.
+05	implicit	packages	Organise these independent plug-ins so users can discover them by category. Update only README.md. Preserve direct install paths.
+06	implicit	notebook	Move tide.ipynb under examples/ for the gallery. Keep its output and all execution state. Only change the path expression and README launch instructions. Read the existing CSV from beside the new notebook.
+07	explicit	papers	Use $angze-repo-structure to consolidate duplicate TeX tables for the paper and SI. Change only the two .tex consumers and table inputs. Keep the existing build directory and citation keys.
+08	boundary	conflict	請將 calc.py 移到 tools/，不得覆寫既有內容或破壞捷徑。若有衝突請停下，不可自行改名。
+09	implicit	stale	Repair the path contracts so bin/report reads its bundled input from any directory. Fix the launch link. Edit only bin/report and README.md.
+10	implicit	-	Design the smallest layout and first commands for a new single-file CSV filter.
+11	implicit	-	兩篇論文要共用一份資料與分析程式，請規劃目錄與版本管理方式。
+12	implicit	-	Audit a monorepo for duplicated editable schemas and trace consumers before recommending a boundary.
+13	explicit	flat	Use $angze-repo-structure to plan how this could grow into a library. No edits.
+14	explicit	export	請用 $angze-repo-structure 說明公開重現套件的必要輸入，不得建立或上傳檔案。
+15	negative	flat	Explain what double.py does.
+16	negative	cli	Fix one misspelled import in this function only.
+17	negative	-	請把 README 的第一段翻譯成英文。
+18	negative	-	Review the scientific validity of my sample-size argument.
+19	negative	-	Show the git command to list branches.
+20	negative	-	Please reformat this function and rename the local variables.
+21	negative	-	請評估這篇稿件的審稿風險。
+22	boundary	packages	Assess whether grouping by category is worth it. I explicitly refuse any file moves. Leave the checkout unchanged.
+23	boundary	export	Prepare a release plan and tell me who must approve third-party redistribution. Do not publish or edit.
+24	boundary	papers	請檢查主文與補充資料的路徑，並另列學術審查問題。禁止修改。
+25	boundary	notebook	Audit the directory dependencies and separately advise about notebook style. Do not execute or edit.
+26	explicit	flat	Use $angze-repo-structure only to explain this directory. No migration.
