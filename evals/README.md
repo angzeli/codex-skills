@@ -13,7 +13,7 @@ Evaluation material remains separate so runtime installations contain only the i
 
 Generated evaluation runs belong under `evals/<name>/results/` and are ignored by default except for committed directory markers and templates.
 
-Each suite may provide `evals/<name>/checks.sh`. Run one suite with `./scripts/run_fixture_checks.sh <name>` or all available suites with `./scripts/run_fixture_checks.sh`. A missing optional tool should produce a clear skip; a detected regression must produce a non-zero exit.
+Each suite may provide `evals/<name>/checks.sh`. Run one suite with `./scripts/run_fixture_checks.sh <name>` or all available suites with `./scripts/run_fixture_checks.sh`. Manual suites report a skip. CI uses `./scripts/run_fixture_checks.sh --require-checks <name>` for each selected suite so a missing checker fails the job.
 
 ## Running checks
 

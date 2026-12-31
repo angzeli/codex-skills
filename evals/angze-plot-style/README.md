@@ -1,5 +1,9 @@
 # Angze plot style spectral A/B evaluation
 
+This page covers the three spectra. For category colours, consistency across
+subsets and ordered levels, see the separate [resistor colour-policy
+comparison](resistor_colour_eval/README.md) and its [rerun instructions](resistor_colour_eval/README.md#rerun).
+
 - **A**: ordinary Matplotlib with no plotting skill.
 - **B**: ordinary self-contained Matplotlib using only
   `skills/angze-plot-style/SKILL.md` as the style treatment.
