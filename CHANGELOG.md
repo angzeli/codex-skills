@@ -6,6 +6,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- Experimental `angze-manuscript` v0.2.0 and an [opt-in English evaluation](evals/angze-manuscript/v2/README.md) with sixteen original manuscript projects. The [pilot](docs/evaluations/angze-manuscript-v0.2.0.md) recorded one win, one loss and six ties against v0.1.0. Retain v0.1.0 while fidelity issues remain.
 - English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 119 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
