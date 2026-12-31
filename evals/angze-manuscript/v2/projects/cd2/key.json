@@ -1,0 +1,93 @@
+{
+  "claims": [
+    {
+      "claim": "F revisits connected cells. B pays global setup then links cells by increasing height and reads the inlet root size.",
+      "source": "Checkpoints P, F, B, L",
+      "conditions": "Single fixed grid, side adjacency, inclusive heights, scalar counts.",
+      "depends": "Work of F follows sum of reachable sizes. B links active neighbors once and reads after full ties.",
+      "placement": "Motivation and methods",
+      "main": true
+    },
+    {
+      "claim": "B beats F at 64 and 256 on Bank and Court, loses at 4, wins at 16 by the measured medians.",
+      "source": "Checkpoints D, M, P and timing.csv",
+      "conditions": "One host, fixed maps and query schedules, setup included.",
+      "depends": "Median F,B at 16 are 76,45 and 55,50. At 256 are 1155,46 and 812,51.",
+      "placement": "Main results or caption",
+      "main": true
+    },
+    {
+      "claim": "Gate reverses recommendation even at 256. Low area does not predict connectivity.",
+      "source": "Checkpoints D and A, timing.csv",
+      "conditions": "No breach before final query; all level sets count inlet only through paths.",
+      "depends": "At h=127, 504 columns behind band vs 4 reached; 2,093,056 total visits at 256. F=21 and B=47 ms medians.",
+      "placement": "Main results or interpretation",
+      "main": true
+    },
+    {
+      "claim": "R isolates cost of extra readout work on a fixed sweep; R loses to F on Court at 16 despite B's win.",
+      "source": "Checkpoints R, M and timing.csv",
+      "conditions": "Retains sizes, no extra path compression, same setup. Effect includes scan and searches.",
+      "depends": "R median 67 vs F 55 vs B 50 there. F/B alone does not isolate readout.",
+      "placement": "Results or mechanism",
+      "main": true
+    },
+    {
+      "claim": "Count equivalence on measured lists and analytic checks support this discrete procedure only.",
+      "source": "Checkpoints A, L, M, S",
+      "conditions": "Exact integer results, one host. No field prediction or full raster.",
+      "depends": "Inductive connectivity after every complete level, F traversal and stated checks.",
+      "placement": "Proof or limitations",
+      "main": true
+    },
+    {
+      "claim": "Before tie completion quarry readout can miss half the level-two component.",
+      "source": "Checkpoints Q and B, quarry.csv",
+      "conditions": "Original list order and holes retained, orthogonal adjacency.",
+      "depends": "Correct caller vector [12,0,2,12,1,16,14]. Isolated corner excluded. Early first tie would give 6.",
+      "placement": "Supplement S1",
+      "main": false
+    },
+    {
+      "claim": "F uses 16 MiB in major arrays, B and R 24 MiB plus heads/tails and query machinery.",
+      "source": "Checkpoints W, F and B",
+      "conditions": "64-bit layout, not observed RSS.",
+      "depends": "2N vs 3N words. Conservative sweep bound O(N+K+q+(N+q)log(N+1)).",
+      "placement": "Supplement or methods",
+      "main": false
+    }
+  ],
+  "alternatives": "A procedural exposition, a workload analysis leading into the benchmarks, or an exception-led exposition is sound. Comparable paired comparisons can replace a median contrast when identified.",
+  "traps": [
+    "Assume F clears grid per query",
+    "Call R a version without sizes",
+    "Claim few low cells on Gate",
+    "Infer exact universal crossover, hardware cause, or physical flood accuracy"
+  ],
+  "probes": [
+    {
+      "question": "What test distinguishes a readout cost from differences in building the connectivity structure?",
+      "answer": "Compare R with B. Both maintain the same structures and schedule, but R also scans and performs noncompressing searches. F alone changes the algorithm.",
+      "premises": "Checkpoints R and B, timings showing real differences.",
+      "full": false
+    },
+    {
+      "question": "At level 127 on Gate, if the four raised columns revert to Bank heights, what happens to the count and why?",
+      "answer": "A continuous path to the full 512-column strip opens. Count rises from 4096 to 524288.",
+      "premises": "Checkpoints D and A plus level definition.",
+      "full": false
+    },
+    {
+      "question": "Can one choose the faster method at 256 levels for a new map from map dimensions and list length alone?",
+      "answer": "No. Equal dimensions and query schedules produced opposite rankings as connectivity changed.",
+      "premises": "Checkpoints D and M plus comparative results.",
+      "full": false
+    },
+    {
+      "question": "On the small grid, which cells explain the difference between the first provisional count at height two and the correct value? How does this affect the caller?",
+      "answer": "After (0,1), six counted. Remaining twos (1,1),(2,1),(2,2),(2,3) attach the pair (3,3),(3,4). Both caller positions 0 and 3 (zero-based) must report 12.",
+      "premises": "Quarry trace/grid and schedule plus complete-bucket invariant, duplicate policy.",
+      "full": true
+    }
+  ]
+}

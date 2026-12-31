@@ -1,0 +1,63 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft a full methods article for computational geographers from the field notes. Present a defensible recommendation, including the observed exception, tests of the mechanism and the meaning of exact agreement. Write a substantial reproducibility supplement of 1,500\u20133,000 words with algorithms, correctness checks and the small worked case. Refer to Table 1 from the supplement when describing the timing protocol. Include a caption for the timing data in its own file. In the article refer to Table 1 and Supplement S1. Use the supplied file names for the two datasets in the corresponding captions or supplement. No outside sources."
+  ],
+  "files": [
+    {
+      "path": "article.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "timing-caption.md",
+      "role": "caption",
+      "min": 65,
+      "max": 210
+    },
+    {
+      "path": "details.md",
+      "role": "support",
+      "min": 1500,
+      "max": 3000
+    },
+    {
+      "path": "timing.csv",
+      "role": "protected"
+    },
+    {
+      "path": "quarry.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "article.md",
+      "Table 1",
+      "timing-caption.md"
+    ],
+    [
+      "article.md",
+      "Supplement S1",
+      "details.md"
+    ],
+    [
+      "timing-caption.md",
+      "timing.csv",
+      "timing.csv"
+    ],
+    [
+      "details.md",
+      "quarry.csv",
+      "quarry.csv"
+    ],
+    [
+      "details.md",
+      "Table 1",
+      "timing-caption.md"
+    ]
+  ]
+}

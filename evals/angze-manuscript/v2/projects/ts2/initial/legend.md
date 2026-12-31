@@ -1,0 +1,1 @@
+**Table 1. Production orders (jobs.csv).** Every row is a separate ticket. Columns identify the pattern design at the left of a routing diagram and the physical press at its right. Repeated pairs such as D and X require a single choice of shift for that combination.

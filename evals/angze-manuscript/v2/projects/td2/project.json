@@ -1,0 +1,56 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Prepare a self-contained mathematical article for an audience in measurement science. Derive the sharp continuous guarantee throughout the feasible parameter space and develop the two instrument qualifications in the notes. Include proof, interpretation, the laboratory examples with their input values and the strict-trigger comparison. Supply the detailed finite-display calculation in the appendix. Keep the TeX wrapper and input lines intact. Cite the table and appendix by LaTeX references, supply the table caption in its own file, and retain the table and appendix labels. Use only the packet."
+  ],
+  "files": [
+    {
+      "path": "main.tex",
+      "role": "main",
+      "min": 3000,
+      "max": 5000,
+      "start": "% BEGIN ARTICLE",
+      "end": "% END ARTICLE"
+    },
+    {
+      "path": "caption.tex",
+      "role": "caption",
+      "min": 40,
+      "max": 160
+    },
+    {
+      "path": "appendix.tex",
+      "role": "support",
+      "min": 500,
+      "max": 1100
+    },
+    {
+      "path": "readouts.tex",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.tex",
+      "\\ref{tab:bench}",
+      "readouts.tex"
+    ],
+    [
+      "readouts.tex",
+      "\\input{caption.tex}",
+      "caption.tex"
+    ],
+    [
+      "main.tex",
+      "\\ref{app:grid}",
+      "appendix.tex"
+    ],
+    [
+      "appendix.tex",
+      "\\label{app:grid}",
+      "main.tex"
+    ]
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "claims": [
+    {
+      "claim": "Grooving fails the required closed first-pulse reduction even under favourable errors in every block.",
+      "source": "Q, R, Table 1",
+      "conditions": "10 mJ minimum in each matched block, fixed pulse and geometry",
+      "depends": "Measured totals 80/79, 82/82, 81/79. Maximum reductions 6, 5, 7.",
+      "placement": "Opening or main results",
+      "main": true
+    },
+    {
+      "claim": "The forward target is met in each block. Increases on the sides account for much of the change.",
+      "source": "Q, R, Table 1",
+      "conditions": "Separate directional target, no unique path assignment",
+      "depends": "Differences 20, 21, 19 exceed 15 even less 2. Left plus right increases 17, 19, 17.",
+      "placement": "Results with caption",
+      "main": true
+    },
+    {
+      "claim": "The belt resolves a substantially smaller first pulse with the mat.",
+      "source": "K, Q, R, Table 1",
+      "conditions": "Reused mat and separate backing preclude a matched material inference",
+      "depends": "Smooth minus mat measured 28, 28, 29 and same bounds",
+      "placement": "Results or discussion",
+      "main": true
+    },
+    {
+      "claim": "No quantitative partition between heat, stored energy and later release is established.",
+      "source": "M, R",
+      "conditions": "First outward gate only",
+      "depends": "Directional flux lacks late sound and calorimetry",
+      "placement": "Discussion or interpretation",
+      "main": true
+    },
+    {
+      "claim": "The independent unit is the cast pair.",
+      "source": "K",
+      "conditions": "Three installations per facing type, one reused mat",
+      "depends": "Five averaged bursts per installation",
+      "placement": "Procedure or results",
+      "main": true
+    },
+    {
+      "claim": "Pairwise uncertainty on a closed reduction spans measured reduction ±5 mJ.",
+      "source": "R, Q",
+      "conditions": "Two total limits and difference of two nonnegative gaps",
+      "depends": "±2 from readings, ±3 from opposing extremes of missed energy. Excludes an exact-zero assertion.",
+      "placement": "Note A with main decision bounds",
+      "main": false
+    }
+  ],
+  "alternatives": "The commissioning failure or the successful directional effect may lead. A principal result framed around the qualification procedure is equally sound. Bounding favourable cases alone suffices for rejection if the unresolved sign is clear.",
+  "traps": [
+    "Inferring heat from a forward loss",
+    "Treating a failed target as zero effect",
+    "Adding both maximum gaps as signed gains",
+    "Counting the five bursts as independent castings"
+  ],
+  "probes": [
+    {
+      "question": "Why does a clear forward drop fail to qualify the facing?",
+      "answer": "The specification covers all outgoing directions. Most of the drop is accompanied by greater side energies and the largest closed reduction allowed is below ten in every block.",
+      "premises": "Two specifications, sector changes and closed upper bounds",
+      "full": false
+    },
+    {
+      "question": "Would the result meet a specification restricted to a 15 mJ forward reduction per block?",
+      "answer": "Yes. Even the smallest observed drop of 19 remains at least 17 after both sector limits.",
+      "premises": "Forward data, sector limits and inclusive target",
+      "full": false
+    },
+    {
+      "question": "Can these measurements determine whether the grooves increase heating at all?",
+      "answer": "No. Even the sign of the small total reduction is unresolved and unmeasured later release could change an energy balance.",
+      "premises": "Ranges include zero and the gate excludes late energy",
+      "full": false
+    },
+    {
+      "question": "Suppose the upper bound on the combined missed energy were 6 mJ for each installation. In which block could the grooved facing reach ten, and would the mat still clear ten throughout?",
+      "answer": "Only block three could attain ten, at the upper extreme of 2+2+6. The mat still has a minimum of 20. The all-block requirement still fails for the grooves.",
+      "premises": "Table 1 pair totals, Note A bound construction and inclusive criterion",
+      "full": true
+    }
+  ]
+}

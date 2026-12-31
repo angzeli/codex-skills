@@ -26,7 +26,7 @@ class BundleTests(unittest.TestCase):
         self.project=Project.read('rs1')
 
     def test_packages(self):
-        for i in DEV:
+        for i in DEV+RESERVE:
             p=Project.read(i)
             if i[1]=='s':
                 self.assertFalse(p.check(p.initial)[1])

@@ -1,0 +1,54 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write a full experimental article for an imaging journal on what limits the interpretation of point patterns recorded by this instrument. Readers should be able to decide what to investigate when handed a suspect scan. Use main.md, caption.md and notes.md, referring to Table 1 and Note A in the article. Give the table a stand-alone caption and use the note to show how a reader can reconstruct the positional tests and their limits from these records. Retain table.csv exactly. Keep proposed work distinct from observations."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 65,
+      "max": 210
+    },
+    {
+      "path": "notes.md",
+      "role": "support",
+      "min": 360,
+      "max": 900
+    },
+    {
+      "path": "table.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Note A",
+      "notes.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "table.csv"
+    ],
+    [
+      "notes.md",
+      "Note A",
+      "main.md"
+    ]
+  ]
+}

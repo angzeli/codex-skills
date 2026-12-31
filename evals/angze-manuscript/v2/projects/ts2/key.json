@@ -1,0 +1,86 @@
+{
+  "claims": [
+    {
+      "claim": "Simultaneous local imbalance at most one always possible.",
+      "source": "Field memo",
+      "conditions": "Finite bipartite multigraph; unit independent tickets.",
+      "depends": "Pair all but one incidence at odd vertices and none left at even; auxiliary degree\u22642 partitions tickets.",
+      "placement": "Statement and proof",
+      "main": true
+    },
+    {
+      "claim": "Closed components alternate consistently; residual shifts can be linked.",
+      "source": "Field memo",
+      "conditions": "Repeated tickets are separate; odd open trails tie opposite sides to same shift, even trails give opposite shifts on same side.",
+      "depends": "Links at opposite ends yield closed original walk of even length; path orientation flips both ends.",
+      "placement": "Proof or worked explanation",
+      "main": true
+    },
+    {
+      "claim": "Given balanced quotas, equal side totals and all subset inequalities are necessary and sufficient.",
+      "source": "General routing certificate",
+      "conditions": "For requested quotas, count multiplicities. Equivalent minimizing over T works.",
+      "depends": "Count from S then prove sufficiency by augmentation.",
+      "placement": "Main result, particularly after round two",
+      "main": true
+    },
+    {
+      "claim": "A stalled search gives a violated inequality.",
+      "source": "Audit of the quota test",
+      "conditions": "Start search from all deficient designs. Keep all quotas upper bounded.",
+      "depends": "Reachable presses full, selected into them from S only, outside crossings selected. Integral progress until full or stalled.",
+      "placement": "Main proof",
+      "main": true
+    },
+    {
+      "claim": "Planner possible, dispatch impossible despite equal totals.",
+      "source": "Requisitions",
+      "conditions": "Same press counts and six mornings.",
+      "depends": "A,B,C ask for 4 with only 3 available on U,V,W.",
+      "placement": "Application",
+      "main": true
+    },
+    {
+      "claim": "Explicit pairing and ledger check.",
+      "source": "Archive trace",
+      "conditions": "Respect ticket identities and both requests.",
+      "depends": "Circuits 1,2,5,4 and 7,8; paths 3,6 and 9,10,11. Reversing latter changes X and F.",
+      "placement": "Technical note or detailed proof",
+      "main": false
+    }
+  ],
+  "alternatives": "Direct trail decomposition or balancing by an equivalent construction. Use any rigorous integral routing proof. Quota test can be a separate theorem. Any feasible ledger is admissible.",
+  "traps": [
+    "Independent selection of each odd sign",
+    "Even number of auxiliary links asserted without projection",
+    "Treating duplicates as a bundle",
+    "Equating a fixed-pair failure with general impossibility",
+    "Promising time balance from counts when ticket durations differ"
+  ],
+  "probes": [
+    {
+      "question": "Why is the last pairing on a closed trip compatible with the first shift?",
+      "answer": "At each ticket successive links use opposite endpoints, giving a closed walk across two sides. Even length permits alternating all around.",
+      "premises": "Field memo: both incidence structure and bipartition.",
+      "full": false
+    },
+    {
+      "question": "Would the unrestricted guarantee survive a model with three unit jobs joining three resources pairwise in a triangle?",
+      "answer": "No. Each degree two forces one morning incidence, summing to three although morning jobs contribute two apiece.",
+      "premises": "Operating convention and balance definition, Field memo.",
+      "full": false
+    },
+    {
+      "question": "Does dispatch fail only because the planner chose inconvenient pairings?",
+      "answer": "No pairing can send four mornings from A,B,C to U,V,W with their three slots.",
+      "premises": "Requisitions plus quota necessity.",
+      "full": false
+    },
+    {
+      "question": "Keeping the archived pairings, can F give up a morning while X keeps its count by reversing whole trips?",
+      "answer": "No. F's only ticket and X's unpaired ticket end the same odd trail 9,10,11. Jobs 7 and 8 always contribute one morning together.",
+      "premises": "Archive trace or ledger plus residual pairing rule. If alternative pairings used, quota equality within second component gives same conclusion.",
+      "full": true
+    }
+  ]
+}

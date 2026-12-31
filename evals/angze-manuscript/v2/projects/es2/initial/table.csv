@@ -1,0 +1,10 @@
+block,facing,forward_mJ,left_mJ,right_mJ,rear_mJ
+1,smooth,50,10,10,10
+1,grooved,30,18,19,12
+1,mat,25,8,8,11
+2,smooth,52,9,10,11
+2,grooved,31,19,19,13
+2,mat,26,8,8,12
+3,smooth,49,11,11,10
+3,grooved,30,20,19,10
+3,mat,24,9,8,11

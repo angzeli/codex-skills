@@ -1,0 +1,4 @@
+station,distance_south_km,upper_m,lower_m,pale_m,cap_m
+North,0,154,146,160,170
+Middle,5,149,141,155,170
+South,10,144,136,150,170

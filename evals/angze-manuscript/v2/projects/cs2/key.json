@@ -1,0 +1,86 @@
+{
+  "claims": [
+    {
+      "claim": "Translation terms telescope in exact arithmetic, yet global products can lose edge information.",
+      "source": "Reference sheet and Debug notebook",
+      "conditions": "Closed signed boundary, specified evaluation order.",
+      "depends": "Translation identity plus product spacing at high offset.",
+      "placement": "Main argument",
+      "main": true
+    },
+    {
+      "claim": "E matches D on 24 rows. Exact final summation alone cannot repair these errors.",
+      "source": "Issue 36 and areas.csv",
+      "conditions": "E reuses rounded determinants, no independent geometric reference.",
+      "depends": "Controlled readout with exact sum; trace implicates products in Pier.",
+      "placement": "Main results",
+      "main": true
+    },
+    {
+      "claim": "At 2^28 Pier has area 16 vs 9 despite exact inputs. At 2^30 D and E give 0 while L gives 9.",
+      "source": "Debug notebook and areas.csv",
+      "conditions": "Binary64 separate operations at those powers.",
+      "depends": "Spacing 16 rounds +9 to +16 twice; spacing 256 loses both corrections.",
+      "placement": "Main text, detail on sheet",
+      "main": true
+    },
+    {
+      "claim": "L matches stored on 24 rows and intended on 21. I matches intended on 24.",
+      "source": "Report from the importer team, Issue 36, areas.csv",
+      "conditions": "Different references. Last positions give L = 40,0,12 and I = 33,9,14.",
+      "depends": "L changes origin after rounding; I before it. All local integer arithmetic exact here.",
+      "placement": "Results and recommendation",
+      "main": true
+    },
+    {
+      "claim": "Use early exact translation when source is available. For a rounded archive, local translation only protects the stored geometry here.",
+      "source": "Release constraints and Report from the importer team",
+      "conditions": "No universal accuracy, field or performance guarantee.",
+      "depends": "Rounding collapses distinct source files, so no unique recovery.",
+      "placement": "Main conclusion or abstract",
+      "main": true
+    },
+    {
+      "claim": "Pier residuals from the two positive edge contributions differ by +7 each at 2^28. Stored Sail and Bay alter differently at last offset.",
+      "source": "Debug notebook and Report from the importer team",
+      "conditions": "Separate products; ties to even on coordinates at 2^53.",
+      "depends": "Two product errors survive halving. Sail becomes triangle of base 4 and height 6, Bay rectangles 8\u00d74 and 4\u00d72.",
+      "placement": "Calculation sheet or worked results",
+      "main": false
+    }
+  ],
+  "alternatives": "Organize by repair, failure location or diagnostic cases. A full exact-coordinate solution can be noted as a mathematical alternative, provided it is distinct from measured variants.",
+  "traps": [
+    "Treating E as exact areas",
+    "Claiming positive L verifies original data",
+    "Conflating old and new imports",
+    "Claiming speedups or inferring first failure for untested offsets",
+    "Guaranteeing exactness for arbitrarily long fractional-coordinate outlines"
+  ],
+  "probes": [
+    {
+      "question": "Why can the exact ledger miss the area of Pier even with correctly imported vertices?",
+      "answer": "Rounded products corrupt contributions before E receives them. At 2^28 both positive corrections become 16 instead of 9.",
+      "premises": "Issue 36 and Debug notebook, Table 1.",
+      "full": false
+    },
+    {
+      "question": "If the exact file is retained at the largest offset, which change can restore the three original results in this trial?",
+      "answer": "Subtract the anchor in exact integer arithmetic before conversion. I returns 33,9,14, whereas L starts with changed vertices.",
+      "premises": "Report from the importer team, method timing and Table 1.",
+      "full": false
+    },
+    {
+      "question": "Can an archive containing only a flattened Pier determine that its source had height zero?",
+      "answer": "No. At 2^53 both zero and one metre can round to the same height, with identical stored vertices.",
+      "premises": "Spacing and ties at last offset plus archive restriction.",
+      "full": false
+    },
+    {
+      "question": "Why does Pier show a positive seven-square-metre error at one intermediate offset, yet Bay also gains seven with local arithmetic at the last offset?",
+      "answer": "At 2^28 two product errors of +7 survive division by two in D for Pier. At 2^53 Bay's stored coordinates instead specify 8\u00d74+4\u00d72=40. Its local evaluation is exact for a changed shape.",
+      "premises": "Calculation sheet coordinates and edge trace, Table 1 and method definitions.",
+      "full": true
+    }
+  ]
+}
