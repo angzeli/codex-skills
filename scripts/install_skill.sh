@@ -54,6 +54,11 @@ correct_link() {
     [ -L "$destination" ] && [ "$destination" -ef "$source_path" ]
 }
 
+if [ "$install_root" -ef "$repo_root/skills" ]; then
+    printf 'error: installation root is the runtime source directory: %s\n' "$install_root" >&2
+    exit 1
+fi
+
 if correct_link; then
     printf 'Already installed with the correct symbolic link\n'
     exit 0

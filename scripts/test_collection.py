@@ -111,6 +111,15 @@ class Collection(unittest.TestCase):
             self.cli("install_all_skills", status=1)
         self.assertFalse(self.install.exists())
 
+    def test_source_directory_is_never_backed_up(self):
+        self.install.symlink_to(self.source.parent)
+        for root in (self.install, self.source.parent):
+            self.install = root
+            self.assertIn("runtime source", self.cli("install_skill", "demo", status=1))
+            self.assertFalse(self.source.is_symlink())
+            self.assertEqual(list(root.iterdir()), [root / "demo"])
+            self.assertTrue((self.source / "SKILL.md").is_file())
+
     def test_preview_idempotence_and_relative_link(self):
         self.cli("install_skill", "--dry-run", "demo")
         self.assertFalse(self.install.exists())
