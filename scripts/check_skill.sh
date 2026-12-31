@@ -6,6 +6,14 @@ usage() {
     printf 'usage: %s <skill-name>\n' "${0##*/}" >&2
 }
 
+if [ "$#" -eq 1 ] && { [ "$1" = --help ] || [ "$1" = -h ]; }; then
+    usage 2>&1
+    exit 0
+fi
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+. "$script_dir/collection.sh" || exit 1
+
 fail() {
     printf 'error: %s\n' "$1" >&2
     exit 1
@@ -17,17 +25,14 @@ if [ "$#" -ne 1 ]; then
 fi
 
 skill_name=$1
-case "$skill_name" in
-    ''|*[!a-z0-9-]*|-*|*-|*--*)
-        fail "skill name must use lowercase kebab-case"
-        ;;
-esac
+valid_name "$skill_name" || fail "invalid kebab-case skill name: $skill_name"
 
-script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-repo_root=$(CDPATH= cd -- "$script_dir/.." && pwd)
 skill_root=$repo_root/skills/$skill_name
 skill_file=$skill_root/SKILL.md
 
+if [ -L "$skill_root" ]; then
+    fail "linked candidate: skills/$skill_name"
+fi
 if [ ! -f "$skill_file" ]; then
     fail "missing skills/$skill_name/SKILL.md"
 fi
@@ -54,10 +59,10 @@ fi
 name_count=$(printf '%s\n' "$frontmatter" | grep -c '^name:[[:space:]]*' || true)
 description_count=$(printf '%s\n' "$frontmatter" | grep -c '^description:[[:space:]]*' || true)
 if [ "$name_count" -ne 1 ]; then
-    fail "frontmatter must contain exactly one name field"
+    fail "skills/$skill_name/SKILL.md: frontmatter must contain exactly one name field"
 fi
 if [ "$description_count" -ne 1 ]; then
-    fail "frontmatter must contain exactly one description field"
+    fail "skills/$skill_name/SKILL.md: frontmatter must contain exactly one description field"
 fi
 
 declared_name=$(printf '%s\n' "$frontmatter" | sed -n 's/^name:[[:space:]]*//p')
@@ -66,7 +71,7 @@ case "$declared_name" in
     \'*\') declared_name=${declared_name#\'}; declared_name=${declared_name%\'} ;;
 esac
 if [ "$declared_name" != "$skill_name" ]; then
-    fail "frontmatter name '$declared_name' does not match directory '$skill_name'"
+    fail "skills/$skill_name/SKILL.md: frontmatter name '$declared_name' does not match directory '$skill_name'"
 fi
 
 description=$(printf '%s\n' "$frontmatter" | sed -n 's/^description:[[:space:]]*//p')
@@ -75,25 +80,31 @@ case "$description" in
     \'*\') description=${description#\'}; description=${description%\'} ;;
 esac
 if [ "${#description}" -lt 40 ]; then
-    fail "frontmatter description must be meaningful (at least 40 characters)"
+    fail "skills/$skill_name/SKILL.md: frontmatter description must be meaningful (at least 40 characters)"
 fi
 case "$description" in
-    *TODO*|*TBD*|*placeholder*) fail "frontmatter description still contains placeholder text" ;;
+    *TODO*|*TBD*|*placeholder*) fail "skills/$skill_name/SKILL.md: frontmatter description still contains placeholder text" ;;
 esac
 
-personal_matches=$(find "$skill_root" -type f -exec grep -IHnE '(/Users/[^/$[:space:]]+/|/home/[^/$[:space:]]+/|[A-Za-z]:\\Users\\[^\\]+\\)' {} + 2>/dev/null || true)
-if [ -n "$personal_matches" ]; then
-    printf '%s\n' "$personal_matches" >&2
-    fail "runtime files contain a personal absolute path"
-fi
+find "$skill_root" -type f -print0 | while IFS= read -r -d '' file; do
+    if grep -IHnE '(/Users/[^/$[:space:]]+/|/home/[^/$[:space:]]+/|[A-Za-z]:\\Users\\[^\\]+\\)' "$file" >&2; then
+        fail "runtime files contain a personal absolute path"
+    elif [ "$?" -ne 1 ]; then
+        fail "cannot inspect $file"
+    fi
+done || exit 1
 
-while IFS= read -r -d '' symlink_path; do
+find "$skill_root" -type l -print0 | while IFS= read -r -d '' symlink_path; do
     if [ ! -e "$symlink_path" ]; then
         fail "broken symbolic link in runtime skill: ${symlink_path#"$repo_root/"}"
     fi
-done < <(find "$skill_root" -type l -print0)
+done || exit 1
 
-while IFS= read -r -d '' markdown_file; do
+find "$skill_root" -type f -name '*.md' -print0 | while IFS= read -r -d '' markdown_file; do
+    links=$(grep -Eo '\]\([^)]+\)' "$markdown_file") || {
+        [ "$?" -eq 1 ] || fail "cannot inspect $markdown_file"
+        continue
+    }
     while IFS= read -r link_match; do
         reference=${link_match#](}
         reference=${reference%)}
@@ -107,7 +118,7 @@ while IFS= read -r -d '' markdown_file; do
         if [ ! -e "$(dirname -- "$markdown_file")/$reference" ]; then
             fail "broken relative reference '$reference' in ${markdown_file#"$repo_root/"}"
         fi
-    done < <(grep -Eo '\]\([^)]+\)' "$markdown_file" || true)
-done < <(find "$skill_root" -type f -name '*.md' -print0)
+    done <<< "$links"
+done || exit 1
 
 printf 'PASS %s\n' "$skill_name"

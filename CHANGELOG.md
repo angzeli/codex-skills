@@ -6,6 +6,8 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
+- Added `angze-repo-structure` for repository design, audit, migration and reproducible packaging, with [offline checks and a behavioural pilot](docs/evaluations/angze-repo-structure-pilot.md).
+
 - English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 119 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
@@ -15,6 +17,9 @@ All notable changes to this collection are documented here. No remote release ha
 - Deterministic task-grader fixture validation in repository CI.
 
 ### Changed
+
+- Collection validation checks direct package and evaluation directories in both directions. Bulk installation preflights candidates and reports backup or recovery failures. CI exercises the shell commands and peer-review fixtures.
+- The [catalogue](README.md#skill-catalogue) now points to a [versioned evidence index](docs/evaluations/README.md). Setup and short-outline troubleshooting are in [Getting started](GETTING_STARTED.md).
 
 - Clarified which premises a reader quotation must support and separated assessment versions. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-support.md).
 - Preserved delay explanations when tightening reviewer edits. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-delay.md).

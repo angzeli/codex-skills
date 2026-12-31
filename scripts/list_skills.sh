@@ -1,21 +1,17 @@
 #!/usr/bin/env bash
 
 set -u
-
-script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-repo_root=$(CDPATH= cd -- "$script_dir/.." && pwd)
-skills_root=$repo_root/skills
-
-if [ ! -d "$skills_root" ]; then
-    printf 'error: skills directory not found: %s\n' "$skills_root" >&2
-    exit 1
+if [ "$#" -eq 1 ] && { [ "$1" = --help ] || [ "$1" = -h ]; }; then
+    printf 'usage: %s\n' "${0##*/}"
+    exit 0
+elif [ "$#" -ne 0 ]; then
+    printf 'usage: %s\n' "${0##*/}" >&2
+    exit 2
 fi
 
-find "$skills_root" \
-    -mindepth 1 \
-    -maxdepth 1 \
-    -type d \
-    ! -name '.*' \
-    -exec test -f '{}/SKILL.md' ';' \
-    -exec basename '{}' ';' \
-    | LC_ALL=C sort
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+. "$script_dir/collection.sh" || exit 1
+skills=$(discover skills installable) || exit 1
+if [ -n "$skills" ]; then
+    printf '%s\n' "$skills"
+fi

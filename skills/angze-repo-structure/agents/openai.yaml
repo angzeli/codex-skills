@@ -1,0 +1,7 @@
+interface:
+  display_name: "Angze Repository Structure"
+  short_description: "Design layouts, audit dependencies and migrate safely"
+  default_prompt: "Use $angze-repo-structure to audit this repository for broken workflows and propose minimal repairs without editing files."
+
+policy:
+  allow_implicit_invocation: true

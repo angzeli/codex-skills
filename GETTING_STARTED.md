@@ -61,6 +61,28 @@ cd codex-skills
 
 The script validates the skill and links it into `$HOME/.agents/skills`. Start a new Codex task after the first installation. To update later, pull the latest repository changes; the link will continue to use the checked-out skill.
 
+To preview or install all packages, run these commands from the clone.
+
+```sh
+./scripts/install_all_skills.sh --dry-run
+./scripts/install_all_skills.sh
+```
+
+The installers require Bash and standard shell utilities. Keep the clone in place. The default destination is `$HOME/.agents/skills/`. To try a separate destination, set `CODEX_SKILLS_INSTALL_ROOT` before running the commands. Bulk installation checks every candidate before writing. A later filesystem error can still leave some packages installed.
+
+A correct link is reused. A conflicting file, directory or link moves to a timestamped backup. If linking fails, the installer attempts to restore the original when the destination is free. If recovery fails, inspect both reported paths. Keep the backup and any new object separate until you have identified them. Retry after resolving the conflict.
+
+## Short outlines
+
+For a short outline, name the skill directly.
+
+```text
+Use $angze-manuscript and read its full instructions before responding.
+Outline a Review comparing water use per farm and per tonne of produce. Give two headings and one sentence under each.
+```
+
+If `codex features list` shows `omit_skill_descriptions` enabled, you can start a single CLI session with `codex --disable omit_skill_descriptions`. This exposes descriptions alongside skill names for implicit requests and leaves saved settings unchanged. See the [English discovery comparison](docs/evaluations/angze-manuscript-v0.1.0-discovery.md).
+
 ## Troubleshooting
 
 - **The skill is not listed:** Start a new task or restart Codex after installation.
