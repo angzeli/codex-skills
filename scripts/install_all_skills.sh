@@ -35,7 +35,9 @@ fi
 # Preflight every candidate before creating the first link.
 evals=$(discover evals) || exit 1
 check_pairs "$skills" "$evals" || exit 1
+install_root=${CODEX_SKILLS_INSTALL_ROOT:-"$HOME/.agents/skills"}
 while IFS= read -r skill_name; do
+    check_install_destination "$install_root" "$skill_name" || exit 1
     "$script_dir/check_skill.sh" "$skill_name" >/dev/null || exit 1
 done <<< "$skills"
 

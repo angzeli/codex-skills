@@ -28,7 +28,7 @@ Deterministic checks cover configuration and links. Calibration includes limited
 
 ## angze-plot-style
 
-[Matplotlib suite](../../evals/angze-plot-style/) · [spectral comparison instructions](../../evals/angze-plot-style/README.md#rerun)
+[Matplotlib suite](../../evals/angze-plot-style/) · [spectral comparison instructions](../../evals/angze-plot-style/README.md#rerun) · [resistor colour-policy comparison](../../evals/angze-plot-style/resistor_colour_eval/README.md)
 
 Regression checks cover plotting behaviour. The comparison examples offer no general measure of visual preference. Matplotlib is required.
 
@@ -48,4 +48,4 @@ The decision separates original grading, rescoring and fresh execution. Syntheti
 
 [Manual suite](../../evals/angze-web-style/) · [documentation](../../evals/angze-web-style/case-1-scientific-documentation/) · [archive](../../evals/angze-web-style/case-2-personal-archive/) · [landing page](../../evals/angze-web-style/case-3-computational-landing/)
 
-These paired examples have no automated suite entry point. No measured usability improvement is claimed.
+Follow the [manual inspection guide](../../evals/angze-web-style/README.md) to compare each pair and interpret the frozen baselines. These examples have no automated checker or measured usability result.

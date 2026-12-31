@@ -54,10 +54,7 @@ correct_link() {
     [ -L "$destination" ] && [ "$destination" -ef "$source_path" ]
 }
 
-if [ "$install_root" -ef "$repo_root/skills" ]; then
-    printf 'error: installation root is the runtime source directory: %s\n' "$install_root" >&2
-    exit 1
-fi
+check_install_destination "$install_root" "$skill_name" || exit 1
 
 if correct_link; then
     printf 'Already installed with the correct symbolic link\n'
@@ -74,10 +71,6 @@ if [ "$dry_run" = true ]; then
     exit 0
 fi
 
-if [ -e "$install_root" ] && [ ! -d "$install_root" ]; then
-    printf 'error: installation root exists but is not a directory: %s\n' "$install_root" >&2
-    exit 1
-fi
 mkdir -p -- "$install_root" || exit 1
 
 backup_path=

@@ -68,7 +68,7 @@ To preview or install all packages, run these commands from the clone.
 ./scripts/install_all_skills.sh
 ```
 
-The installers require Bash and standard shell utilities. Keep the clone in place. The default destination is `$HOME/.agents/skills/`. To try a separate destination, set `CODEX_SKILLS_INSTALL_ROOT` before running the commands. Bulk installation checks every candidate before writing. A later filesystem error can still leave some packages installed.
+The installers require Bash and standard shell utilities. Keep the clone in place. The default destination is `$HOME/.agents/skills/`. To try a separate destination, set `CODEX_SKILLS_INSTALL_ROOT` to a directory outside the clone’s `skills/` and `evals/` trees. Bulk installation checks every candidate before writing. A later filesystem error can still leave some packages installed.
 
 A correct link is reused. A conflicting file, directory or link moves to a timestamped backup. If linking fails, the installer attempts to restore the original when the destination is free. If recovery fails, inspect both reported paths. Keep the backup and any new object separate until you have identified them. Retry after resolving the conflict.
 

@@ -30,12 +30,47 @@ valid_name "$skill_name" || fail "invalid kebab-case skill name: $skill_name"
 skill_root=$repo_root/skills/$skill_name
 skill_file=$skill_root/SKILL.md
 
+# Follow relative links one component at a time. Leaving the package and
+# returning via a sibling path would still break a standalone installation.
+package_target() {
+    local dir=$1 rest=$2 part target
+    case "$rest" in /*) return 1 ;; esac
+    [ -e "$dir/$rest" ] || return 1
+    while [ -n "$rest" ]; do
+        part=${rest%%/*}
+        if [ "$part" = "$rest" ]; then rest=; else rest=${rest#*/}; fi
+        case "$part" in
+            ''|.) continue ;;
+            ..)
+                [ "$dir" != "$skill_root" ] || return 1
+                dir=${dir%/*}
+                continue ;;
+        esac
+        if [ -L "$dir/$part" ]; then
+            target=$(readlink "$dir/$part") || return 1
+            case "$target" in /*) return 1 ;; esac
+            rest=$target/$rest
+        else
+            dir=$dir/$part
+        fi
+    done
+    printf '%s\n' "$dir"
+}
+
 if [ -L "$skill_root" ]; then
     fail "linked candidate: skills/$skill_name"
 fi
 if [ ! -f "$skill_file" ]; then
     fail "missing skills/$skill_name/SKILL.md"
 fi
+
+find "$skill_root" -type l -print0 | while IFS= read -r -d '' symlink_path; do
+    target=$(package_target "$skill_root" "${symlink_path#"$skill_root/"}") ||
+        fail "broken or non-local symbolic link: ${symlink_path#"$repo_root/"}"
+    case "$symlink_path" in
+        "$target"/*) fail "recursive symbolic link: ${symlink_path#"$repo_root/"}" ;;
+    esac
+done || exit 1
 
 first_line=$(sed -n '1p' "$skill_file")
 if [ "$first_line" != '---' ]; then
@@ -94,12 +129,6 @@ find "$skill_root" -type f -print0 | while IFS= read -r -d '' file; do
     fi
 done || exit 1
 
-find "$skill_root" -type l -print0 | while IFS= read -r -d '' symlink_path; do
-    if [ ! -e "$symlink_path" ]; then
-        fail "broken symbolic link in runtime skill: ${symlink_path#"$repo_root/"}"
-    fi
-done || exit 1
-
 find "$skill_root" -type f -name '*.md' -print0 | while IFS= read -r -d '' markdown_file; do
     links=$(grep -Eo '\]\([^)]+\)' "$markdown_file") || {
         [ "$?" -eq 1 ] || fail "cannot inspect $markdown_file"
@@ -115,8 +144,8 @@ find "$skill_root" -type f -name '*.md' -print0 | while IFS= read -r -d '' markd
         case "$reference" in
             ''|'#'*|http://*|https://*|mailto:*|skill://*|'$'*) continue ;;
         esac
-        if [ ! -e "$(dirname -- "$markdown_file")/$reference" ]; then
-            fail "broken relative reference '$reference' in ${markdown_file#"$repo_root/"}"
+        if ! package_target "${markdown_file%/*}" "$reference" >/dev/null; then
+            fail "broken or non-local reference '$reference' in ${markdown_file#"$repo_root/"}"
         fi
     done <<< "$links"
 done || exit 1
