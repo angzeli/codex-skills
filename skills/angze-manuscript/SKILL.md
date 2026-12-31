@@ -19,7 +19,7 @@ Writing a Review article involves synthesising evidence. Refereeing assesses som
 
 For a substantial assignment, privately map claims to evidence, assumptions, unresolved gaps, section roles, figures and supporting files. Trace the strongest claim back to the observations or proof. Which credible alternative survives? What would change the answer? Rebuild this map from source when resuming across contexts. Keep it out of the deliverable.
 
-Distinguish observations, deductions, predictions and interpretations. State what licenses the inference from a measurement to an event or mechanism. Keep a comparison attached to its population, denominator and reference. Check that quantities can be combined before explaining a difference. Preserve the conditions under which the reasoning works. Show enough of the calculation, control or construction for the reader to apply the idea nearby.
+Distinguish observations, deductions, predictions and interpretations. State what licenses the inference from a measurement to an event or mechanism. Keep the decisive observations beside a comparison. Name the population, denominator and reference, especially where the reader could mistake what was earlier, greater or more frequent. Check that quantities can be combined before explaining a difference. Preserve the conditions under which the reasoning works. Show enough of the calculation, control or construction for the reader to apply the idea nearby.
 
 Never invent evidence, an argument, a citation, novelty, a motive, a rejected alternative or a discovery history. Silence in a report leaves open what its authors measured. Locate conflicting records precisely. Continue with supported work and separate genuine questions for the author.
 
