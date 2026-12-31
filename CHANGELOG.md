@@ -17,6 +17,7 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Revised proof checks, preservation of measured effects, cumulative duration and table summaries in the experimental manuscript skill. The [eight-project follow-up](docs/evaluations/angze-manuscript-v0.2.0-followup.md) recorded two wins, one loss, four ties and one exclusion. Retain v0.1.0 after a new first-round proof error.
 - Clarified which premises a reader quotation must support and separated assessment versions. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-support.md).
 - Preserved delay explanations when tightening reviewer edits. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-delay.md).
 - Clarified counts and rates for unequal groups and distinguished observed totals from common-mixture projections. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-rates.md).
