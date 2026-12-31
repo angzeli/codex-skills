@@ -1,0 +1,5 @@
+{
+  "old": "At 680 and 1020 mm with zero yaw, alternating loaded and open-frame visits gave eight of eight accepted loaded returns at each station and zero of eight open-frame returns at each station, with open-gate maxima no higher than 9 units. The frame, wheels and clamp positions stayed in place and the fixed peak passed on every visit; opening meant lifting out only the insert.",
+  "new": "Only loaded carriage visits were recorded. The insert was never removed from the frame.",
+  "effect": "Withdraw the insert-dependence claim and every loaded versus open count. Retain tracking of the loaded assembly, reference identification, steering losses and unresolved crossings. The frame alone remains viable. Removing the entire carriage in B4 cannot distinguish its parts."
+}

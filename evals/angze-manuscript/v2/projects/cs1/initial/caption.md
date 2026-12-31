@@ -1,0 +1,1 @@
+Table 1. Measurements on the periodic line. The first three numerical columns count target bins, coincident internal boundaries and positive contributions per implementation. The remaining columns give median times in microseconds for independent evaluation, streaming and a separate ordered-loop measurement. A dash marks an omitted diagnostic.

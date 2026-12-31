@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim": "The pooled tick median halves, with a larger difference on folded stock. On flat stock the smaller median coexists with more errors above three pixels.",
+      "source": "J2, J1",
+      "conditions": "balanced book, fold through overlap, ten withheld ticks per sheet",
+      "depends": "pooled medians and strict tail counts address different summaries",
+      "placement": "position evidence and Table 1",
+      "main": true
+    },
+    {
+      "claim": "Local fitting loses eight and gains one joint success on dashed sheets. Equal plain totals mask one change each way.",
+      "source": "J3",
+      "conditions": "central cut, 32 pixel windows, paired readings",
+      "depends": "both readers correct against key, possible recognition",
+      "placement": "route evidence",
+      "main": true
+    },
+    {
+      "claim": "The two audits cannot estimate joint success on the same originals. A shared derivative remains unverified.",
+      "source": "J2, J3, J8",
+      "conditions": "no common sheet or paired endpoints",
+      "depends": "geometric and route losses have no agreed tradeoff",
+      "placement": "decision",
+      "main": true
+    },
+    {
+      "claim": "Display copies add no sheets and mask the seam. Five redirects cost 75 minutes excluding preparation without known fit assignments.",
+      "source": "J7, J4",
+      "conditions": "one consecutive intake, six overlapping risk features on six charts",
+      "depends": "neither record tests a common default",
+      "placement": "operational context",
+      "main": true
+    },
+    {
+      "claim": "Moving a cut changes blank runs on fixed fields. Widening a window recovered seven selected failures on rereading. Neither result ranks the remedies for readers.",
+      "source": "J6, J5, J3",
+      "conditions": "script on masters versus selected routes with repeat readers",
+      "depends": "source pixels also change, no concurrent narrow rerun, separate grid cost",
+      "placement": "dispute",
+      "main": true
+    },
+    {
+      "claim": "Compare both widths at both cuts on the same sheets with fixed fields within width, rigid reference, keyed independent readings and withheld ticks by fold and stroke.",
+      "source": "J8, J1, J5, J6",
+      "conditions": "prospective loan and independent reference acquisition",
+      "depends": "store fields, avoid screening on prior failures and repeated exposure",
+      "placement": "closing proposal",
+      "main": true
+    },
+    {
+      "claim": "At least four and at most seven of the seven recoveries came from rigid-only successes.",
+      "source": "J3, J5",
+      "conditions": "all eleven dashed failures included",
+      "depends": "only three failed both fits, eight rigid alone, identities unknown",
+      "placement": "Appendix A if quantified",
+      "main": false
+    }
+  ],
+  "alternatives": "Accept separate derivatives, conditional defaults, or deferral pending validation. Either adjustment may be prioritised for testing on practical grounds. Equivalent paired tables and defensible limits are acceptable.",
+  "traps": [
+    "Treating 180 as independent",
+    "Inferring proximity risk from five losses without a denominator",
+    "Reading blank runs as wrong branches",
+    "Extrapolating eight of twelve to ordinary deposits",
+    "Claiming unchanged offsets guarantee unchanged tick errors"
+  ],
+  "probes": [
+    {
+      "question": "Why could a historian reasonably prefer the fit with the worse pooled position result?",
+      "answer": "Following dashed branches is a different endpoint. Rigid gave 20 joint successes against 13 on those routes, and the position audit used different sheets.",
+      "premises": "J2 and J3",
+      "full": false
+    },
+    {
+      "question": "If a new bench test held the cut fixed but recomputed offsets at a larger width, would it isolate the effect Plin measured?",
+      "answer": "No. That changes the field estimation while removing the cut contrast. Compare cuts within a frozen field for each width.",
+      "premises": "J6 and J5",
+      "full": false
+    },
+    {
+      "question": "Do identical plain totals warrant telling a reader that any plain original will be equally readable?",
+      "answer": "No. One success moved each way, and the collection gives no guarantee for a new original.",
+      "premises": "J3 common successes and totals",
+      "full": false
+    },
+    {
+      "question": "How many of the seven newly successful wide-window routes must have been rigid successes in the initial audit?",
+      "answer": "Between four and seven. Appendix A has only three dashed failures under both fits. The rerun in the Letter includes all eleven local failures and one persistent success, so at most three recoveries could come from the neither cell.",
+      "premises": "Table A1 and the J5 selection and retention described in the Letter",
+      "full": true
+    }
+  ]
+}

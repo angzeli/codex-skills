@@ -1,0 +1,58 @@
+{
+  "genre": "experiment",
+  "split": "development",
+  "scale": "letter",
+  "rounds": [
+    "Restructure this Letter around what the sign of the weighing error can actually locate. Test the title and opening claim against all the evidence. Preserve the precise account of the reversal procedure and keep the linked material consistent.",
+    "Make the distinction between the spatial effect and the loading sequence clear enough for an instrument user to choose a correction. Bring the failed check into the argument and audit numerical claims against the records. Revise the caption and supplement where needed. A reviewer also asks us to guarantee that the same correction works for every waiting time and load. Include what the evidence supports.",
+    "Finish the submission for a measurement journal. Give a bounded practical recommendation, resolve any remaining ambiguity about replication and uncertainty, and check the cross-references and protected lines."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 80,
+      "max": 210,
+      "start": "## Figure 1",
+      "end": "<!-- End figure legend -->"
+    },
+    {
+      "path": "supplement.md",
+      "role": "support",
+      "min": 350,
+      "max": 900
+    },
+    {
+      "path": "readings.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Figure 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Table S1",
+      "supplement.md"
+    ],
+    [
+      "supplement.md",
+      "readings.csv",
+      "readings.csv"
+    ],
+    [
+      "caption.md",
+      "Table S1",
+      "supplement.md"
+    ]
+  ]
+}

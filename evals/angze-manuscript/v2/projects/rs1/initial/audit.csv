@@ -1,0 +1,4 @@
+fold,sheets,ticks,rigid_median_px,flex_median_px,rigid_over_3,flex_over_3,flex_lower_sheets
+absent,60,600,0.8,0.7,6,9,32
+present,60,600,2.6,1.0,96,24,53
+all,120,1200,1.6,0.8,102,33,85

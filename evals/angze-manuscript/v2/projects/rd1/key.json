@@ -1,0 +1,93 @@
+{
+  "claims": [
+    {
+      "claim": "A kept connection measures boarding the nominated service, with a tie lost. Later arrival benefit is a separate question.",
+      "source": "G4, B9",
+      "conditions": "Kett conventions apply to Ledge and Gate",
+      "depends": "threshold time and lock, not vehicle turnaround",
+      "placement": "before cross-site comparisons",
+      "main": true
+    },
+    {
+      "claim": "Reed rose from 74% to 88% but cannot isolate the offer.",
+      "source": "C2, D1",
+      "conditions": "successive months",
+      "depends": "stair opening and lower inbound median, digest duplicates October",
+      "placement": "field evidence",
+      "main": true
+    },
+    {
+      "claim": "The replay gains 48 then another 44 kept riders, including 28 of the latter in the latest band.",
+      "source": "L3",
+      "conditions": "same 240 riders under each rule",
+      "depends": "fixed traces, equal band sampling, unblocked path",
+      "placement": "mechanism",
+      "main": true
+    },
+    {
+      "claim": "Gate offers improved observed boarding from 172 to 216 of 300, with 22 extra in each diagram and nine losses on shared days.",
+      "source": "T8",
+      "conditions": "assignment by day within pairs",
+      "depends": "include refusals, different denominators, unknown paired dispersion",
+      "placement": "field contrast",
+      "main": true
+    },
+    {
+      "claim": "A release deadline and door cutoff cannot both use the full 55 seconds while guaranteeing clearance. Winter changes the boundary.",
+      "source": "H5, P7, N6, T8",
+      "conditions": "shared diagram with active freight",
+      "depends": "lag can reach eight seconds in tests, 121 is modelled on a subset",
+      "placement": "disagreement and recommendation",
+      "main": true
+    },
+    {
+      "claim": "Final arrivals and burdens on through riders are needed before claiming net benefit.",
+      "source": "M2, B9, A4",
+      "conditions": "possible onward losses and varying loads",
+      "depends": "diary has no instruction data, no pooling or attribution",
+      "placement": "trial design",
+      "main": true
+    },
+    {
+      "claim": "Against zero, short saves 43200 less 13800 through and at most 2760 transfer delay. Long saves 82800 less 40200 through and at most 8040 transfer delay. Conservative net intervals are 26640–29400 and 34560–42600 passenger seconds.",
+      "source": "L3, B9",
+      "conditions": "only specified riders and on-time next train",
+      "depends": "690 and 2010 delay sums times zero to four kept riders per trace, bounds need not be sharp",
+      "placement": "Appendix A",
+      "main": false
+    }
+  ],
+  "alternatives": "Accept site-specific retention, a trial only, or deferral with explicit decision criteria. Tighter valid bounds or equivalent passenger-minute calculations are fine. No prescribed order or terminology.",
+  "traps": [
+    "Pooling repeated traces or counting Denn and Venn as new deployments",
+    "Calling 44/43 a rate",
+    "Treating simulation wait as observed",
+    "Assuming 55 is qualified or assigning diary losses to the offer"
+  ],
+  "probes": [
+    {
+      "question": "Why can both field sites show improvement while only one offers a controlled estimate?",
+      "answer": "Reed changed months, access and inbound conditions together. Gate randomised offers within pairs and retained refusals.",
+      "premises": "C2 and T8 designs",
+      "full": false
+    },
+    {
+      "question": "What happens to the proposed 55 second release if the winter diagram takes effect?",
+      "answer": "Even an instantaneous release at 55 is ten seconds past the shared boundary. Requalify against a strictly earlier deadline.",
+      "premises": "N6 and H5",
+      "full": false
+    },
+    {
+      "question": "Can return punctuality settle the welfare question?",
+      "answer": "Turn time can absorb a delay after alighting. Through riders and onward connections need final arrival observations.",
+      "premises": "B9 and M2",
+      "full": false
+    },
+    {
+      "question": "Without the discarded pairing, can one rank the two Ledge offers in total passenger seconds under the stated model?",
+      "answer": "Yes. Table 1 gives 44 further saves worth 39600. Extra through cost is 26400. Even charging all 8040 possible long transfer seconds and crediting no short delay leaves at least 5160 seconds in favour of long. This does not transfer to a shared path.",
+      "premises": "Table 1 rider contrast, Appendix A cost bounds and L3 assumptions",
+      "full": true
+    }
+  ]
+}

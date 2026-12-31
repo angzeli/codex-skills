@@ -1,0 +1,86 @@
+{
+  "claims": [
+    {
+      "claim": "An odd total fails. With an even total, pair consecutive holes in increasing column order starting with the first. Every such pair must have opposite colours and this suffices.",
+      "source": "Q, F, L",
+      "conditions": "Labelled open two-row strip with at most one hole per column.",
+      "depends": "Cut capacity at holes and alternating forced row, followed by construction.",
+      "placement": "Opening or theorem, with definitions.",
+      "main": true
+    },
+    {
+      "claim": "The two outside cuts at an ordered pair carry zero crossings, even if someone tries to cover from the right.",
+      "source": "F",
+      "conditions": "Even prefix parity there and only one available endpoint, with exterior cuts fixed at zero.",
+      "depends": "Prefix area equation and capacity, without assumptions on assembly order.",
+      "placement": "Proof or figure explanation.",
+      "main": true
+    },
+    {
+      "claim": "Each good pair contributes one filling. Multiply D_m over all untouched intervals, including zero lengths, with the intact strip counted once.",
+      "source": "L, Q",
+      "conditions": "No odd total or failed pair.",
+      "depends": "No crossing at boundaries, forced switches, intact first-column decomposition.",
+      "placement": "Counting proof or construction.",
+      "main": true
+    },
+    {
+      "claim": "C and D have identical hole columns and balanced colours but only C has a covering.",
+      "source": "Q, L, data.csv",
+      "conditions": "Top index zero, paired in spatial order.",
+      "depends": "C passes both pairs. D fails at B6 when the incoming row is bottom.",
+      "placement": "Worked example or integral caption.",
+      "main": true
+    },
+    {
+      "claim": "The proof uses open ends. Joining ends can add coverings even on the intact strip of width four.",
+      "source": "E, F",
+      "conditions": "Any row join used is between matching end rows.",
+      "depends": "End-cut assumption or concrete additional covering.",
+      "placement": "Scope statement. Explicit counterexample useful by round two.",
+      "main": true
+    },
+    {
+      "claim": "Unpruned first-cell search counts each tiling once and gives six on C.",
+      "source": "E, data.csv, L",
+      "conditions": "All uncovered present neighbours, labelled positions.",
+      "depends": "Unique partner partitions the search. Formula check uses gap lengths 2,1,3.",
+      "placement": "Appendix A and table.",
+      "main": false
+    }
+  ],
+  "alternatives": "A direct frontier argument is equivalent if it excludes two crossings on the correct cuts. Either colour parity or a separation and row rule works. A counterexample or explicit limit on the cylinder request is admissible.",
+  "traps": [
+    "Global colour balance alone suffices.",
+    "All even cuts have zero crossings.",
+    "Pair every adjacent pair including holes two and three.",
+    "Treat the search as evidence of general necessity.",
+    "Count the empty interval as zero."
+  ],
+  "probes": [
+    {
+      "question": "What prevents a rectangle placed from the right from rescuing two consecutive holes in the first pair that have the same colour?",
+      "answer": "The cut after the second hole has even crossing count and room for at most one endpoint, hence no crossings. The incoming row is forced from the first hole and hits the missing cell.",
+      "premises": "Open prefix parity, endpoint capacity, alternating row.",
+      "full": false
+    },
+    {
+      "question": "For holes T2 and B4 alone on an open strip of width five, how many coverings are there?",
+      "answer": "One. Separation two requires opposite rows. The forced pair leaves two one-column intervals.",
+      "premises": "Pair rule and D_1=1.",
+      "full": false
+    },
+    {
+      "question": "Does the printed criterion settle all boards with two holes in one column?",
+      "answer": "No. The hypotheses exclude that layout. A separate decomposition at the empty column is possible.",
+      "premises": "At most one hole per column and pair proof.",
+      "full": false
+    },
+    {
+      "question": "How can one check the search total on C from the proof, and what prevents a factor of two for reversing the order of placement?",
+      "answer": "The pairs T3,T6 and B8,B9 pass, leaving lengths 2,1,3 and 2×1×3=6. The first uncovered cell has one partner per covering so placement order gives no extra branch.",
+      "premises": "Table 1 drawing, main recurrence and Appendix A search partition.",
+      "full": true
+    }
+  ]
+}

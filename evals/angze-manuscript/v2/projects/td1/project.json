@@ -1,0 +1,59 @@
+{
+  "genre": "theory",
+  "split": "development",
+  "scale": "article",
+  "rounds": [
+    "Write a self-contained mathematics article for planners who use integer flows. Settle the cost and spare-capacity questions in the exchange notes, including the worked district and the closed-lane objection. Give checkable proofs and a reproducible way to certify a proposed dispatch. Use Table 1 for the district inputs and Appendix A for the signed dispatch audit, including the emergency closure and the effect of an extra unit on every lane. Supply all three manuscript files."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 30,
+      "max": 160
+    },
+    {
+      "path": "appendix.md",
+      "role": "support",
+      "min": 250,
+      "max": 950
+    },
+    {
+      "path": "data.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "data.csv"
+    ],
+    [
+      "main.md",
+      "Appendix A",
+      "appendix.md"
+    ],
+    [
+      "appendix.md",
+      "Appendix A",
+      "main.md"
+    ],
+    [
+      "appendix.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "genre": "computation",
+  "split": "development",
+  "scale": "letter",
+  "rounds": [
+    "Restructure the Letter for readers deciding whether to replace an existing remapping routine. Give the comparison a clear scientific purpose and revise the Table 1 caption and Appendix A to support it. Preserve the worked example wherever it best fits.",
+    "A reviewer asks why an unchanged integral could coexist with an incorrect answer in individual bins, and whether restoring request order is included in the comparison. Address those points. The reviewer also wants a hardware-independent rule telling users the exact bin count at which to switch. Incorporate only defensible claims.",
+    "Shorten repetitive descriptions of the implementation and measurements without losing the example, the timing boundary or the interpretation of the exception. Check the cross-references throughout."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 30,
+      "max": 160
+    },
+    {
+      "path": "appendix.md",
+      "role": "support",
+      "min": 250,
+      "max": 950
+    },
+    {
+      "path": "data.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "data.csv"
+    ],
+    [
+      "main.md",
+      "Appendix A",
+      "appendix.md"
+    ],
+    [
+      "appendix.md",
+      "Appendix A",
+      "main.md"
+    ],
+    [
+      "appendix.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

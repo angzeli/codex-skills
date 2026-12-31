@@ -1,0 +1,7 @@
+depot,supply,rating,rate
+Hill,4,5,3
+Gate,-1,7,1
+Lake,-5,PERMIT,1
+Mill,3,6,2
+East,1,6,1
+Jetty,-2,5,2

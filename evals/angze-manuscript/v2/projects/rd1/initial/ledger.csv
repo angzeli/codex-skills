@@ -1,0 +1,6 @@
+record,site,group,unit,n,ordinary_kept,offer_kept,offer_cap_seconds
+C2,Reed,successive_months,riders_per_period,200,148,176,90
+L3,Ledge,balanced_replay,riders_per_rule,240,100,148,45
+L3,Ledge,balanced_replay,riders_per_rule,240,100,192,90
+T8,Gate,shared,riders_per_arm,180,104,126,60
+T8,Gate,clear,riders_per_arm,120,68,90,60

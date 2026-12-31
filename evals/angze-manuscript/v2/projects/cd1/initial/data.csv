@@ -1,0 +1,5 @@
+cloud,cells,candidates,hits,direct_ms,grid_ms,replay_ms
+Plain,10000,39402,19800,80,4,84
+Twin,10000,5000,5000,81,5,83
+Islands,100,495000,495000,82,8,84
+Knot,1,49995000,49995000,85,91,90

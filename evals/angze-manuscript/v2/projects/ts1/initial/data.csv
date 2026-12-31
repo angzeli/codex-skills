@@ -1,0 +1,7 @@
+drawing,columns,holes,coverings
+A,12,-,233
+B,12,T2 T3,55
+C,12,T3 T6 B8 B9,6
+D,12,T3 B6 T8 B9,0
+E,12,T2 T5 T8 T11,2
+F,12,T4,0

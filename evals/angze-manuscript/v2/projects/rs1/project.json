@@ -1,0 +1,66 @@
+{
+  "genre": "synthesis",
+  "split": "development",
+  "scale": "letter",
+  "rounds": [
+    "Restructure the Letter for the exchange committee. Open with the actual decision facing the two desks and bring the evidence for each use into conversation. Reconsider the recommendation in light of the scope of the studies. Preserve the short passage beginning ‘Imagine a dash’ verbatim and retain the source attributions.",
+    "Audit the numerical case throughout the Letter, Table 1 caption and Appendix A against the records. Make the paired changes and the selection behind the rerun understandable, and explain the limits of the display and diary evidence. Keep Table A1 within the marked reading audit. Leave the deposit statement, filing line and CSV intact. The referee also wants to treat every example in the annual bulletin as an independent confirmation. Decide how far the records justify this.",
+    "Give the committee a concrete way to decide between the two proposed adjustments. Refine the ending and title to reflect what can be recommended today and what still requires a comparison. Keep the Letter self-contained for someone who sees only Table 1 and its caption alongside it. Retain the Appendix A reference and the preserved passage."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2400,
+      "keep": [
+        "Imagine a dash ending just before the cut. The first question is where the last ink pixel lies. The second is which stroke the reader picks up after the gap. A small shift can leave the first answer nearly unchanged and put two candidates in contention for the second. A grid tick on the margin cannot tell us which candidate the reader chose."
+      ]
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 65,
+      "max": 160
+    },
+    {
+      "path": "appendix.md",
+      "role": "support",
+      "min": 390,
+      "max": 820,
+      "start": "## Reading audit begins",
+      "end": "## Reading audit ends"
+    },
+    {
+      "path": "audit.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Appendix A",
+      "appendix.md"
+    ],
+    [
+      "caption.md",
+      "audit.csv",
+      "audit.csv"
+    ],
+    [
+      "appendix.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "appendix.md",
+      "Table A1",
+      "appendix.md"
+    ]
+  ]
+}

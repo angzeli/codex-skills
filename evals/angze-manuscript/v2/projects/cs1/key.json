@@ -1,0 +1,86 @@
+{
+  "claims": [
+    {
+      "claim": "For ordered partitions the retained cursor computes the same masses without one fresh start search per bin.",
+      "source": "A, L",
+      "conditions": "Sorted source, sorted targets, common full domain, exact overlaps.",
+      "depends": "At a shared boundary advance both. Preserve the cell at an interior target cut. No earlier cell can be needed.",
+      "placement": "Procedure or comparison rationale.",
+      "main": true
+    },
+    {
+      "claim": "Equal positive overlap counts exclude fewer overlap products as an explanation.",
+      "source": "V, G, data.csv",
+      "conditions": "Both use the same overlap kernel and fixed partitions.",
+      "depends": "Union of cuts or instrumented counts. Other loop and memory costs can differ.",
+      "placement": "Comparison or results.",
+      "main": true
+    },
+    {
+      "claim": "All ordered cases are faster under the complete contract. Eight gains little. Zigzag reverses the ordering despite having the Offset geometry.",
+      "source": "W, G, data.csv",
+      "conditions": "One core, per-call block medians, caller-order output.",
+      "depends": "Compare complete paths within row. Zigzag sorting and restoration are charged.",
+      "placement": "Results or caption plus discussion.",
+      "main": true
+    },
+    {
+      "claim": "The prepared diagnostic cannot time sorting alone or predict a universal crossover.",
+      "source": "W, F, data.csv",
+      "conditions": "Diagnostic omits preparation and restoration. No component measurements.",
+      "depends": "Different output contract and hardware-specific series.",
+      "placement": "Main scope discussion.",
+      "main": true
+    },
+    {
+      "claim": "The method conserves mass under the representation. Equality of totals alone cannot certify local masses.",
+      "source": "K, V, A",
+      "conditions": "Piecewise constant source with exact calculations.",
+      "depends": "Each source cell is partitioned across targets. Individual comparisons or a compensating error demonstrate the stronger check.",
+      "placement": "Worked example and verification.",
+      "main": true
+    },
+    {
+      "claim": "A periodic primitive gives an independent answer per slot. Zigzag slot one maps to rank two with interval [33,65) of mass 80.",
+      "source": "G, V",
+      "conditions": "Zero-based ranking and supplied periodic densities.",
+      "depends": "Residue permutation, two full 16-unit periods and cumulative mass difference.",
+      "placement": "General oracle and slot map in Appendix A. Particular result may be derived.",
+      "main": false
+    }
+  ],
+  "alternatives": "One may start from the ordering reversal, the cost prediction, or the conservation example. A rigorous geometric argument can use common refinement or cursor invariants. Speed ratios or equivalent fractional time savings are acceptable.",
+  "traps": [
+    "Use diagnostic time as service latency.",
+    "Assume same total implies slotwise accuracy.",
+    "Call the timing difference an isolated measurement of sorting.",
+    "Treat different bin counts as a universal threshold.",
+    "Claim field accuracy from the representation."
+  ],
+  "probes": [
+    {
+      "question": "Why does reusing the cursor help without reducing the number of positive overlap products?",
+      "answer": "Coordinate order makes earlier cells irrelevant after they end. A continuing cursor avoids repeated start searches while both paths must process the same intersections.",
+      "premises": "Ordered partition invariant and shared overlap counts.",
+      "full": false
+    },
+    {
+      "question": "If the service can accept sorted records and return sorted masses, which Zigzag timing becomes relevant and why?",
+      "answer": "The 51 microsecond diagnostic matches that contract because no preparation or restoration is needed. It cannot price the original scrambled request.",
+      "premises": "Timing endpoints and supplied-order requirement.",
+      "full": false
+    },
+    {
+      "question": "How much of the extra elapsed time is spent specifically restoring slots?",
+      "answer": "Undetermined. Preparation, allocation, order tracking and restoration are bundled and no component timing survives.",
+      "premises": "Contract comparison and timing limitations.",
+      "full": false
+    },
+    {
+      "question": "Which interval and expected mass belong in zero-based Zigzag slot one, and why would checking the total miss a swap with slot zero?",
+      "answer": "Rank two is [33,65), spanning two full periods and carrying 80. Slot zero is [0,1) with mass 1. Swapping these values preserves the sum but violates the per-slot oracle.",
+      "premises": "Request permutation, Appendix A primitive and main verification criterion.",
+      "full": true
+    }
+  ]
+}
