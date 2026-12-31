@@ -10,7 +10,9 @@ from validate_sources import identity, packet
 
 GENRES = dict(t='theory', c='computation', e='experiment', r='synthesis')
 DEV = [g+k+'1' for g in GENRES for k in 'ds']
-RESERVE = [i[:2]+'2' for i in DEV]
+PILOT = [i[:2]+'2' for i in DEV]
+FOLLOWUP = [i[:2]+'3' for i in DEV]
+RESERVE = PILOT + FOLLOWUP
 SUBSET = ('td','cs','ed','rs')
 PUBLIC = {'path','role','min','max','start','end','keep'}
 

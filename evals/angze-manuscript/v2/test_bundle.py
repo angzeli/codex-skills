@@ -6,12 +6,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from bundle import Project, DEV, RESERVE, changes, check_bundle, guard
+from bundle import Project, DEV, PILOT, FOLLOWUP, RESERVE, changes, check_bundle, guard
 from continuity import immutable, load, save, runtime, fingerprint, HISTORY, PANEL
 from cases import fixtures, writer_prompt, initial
 from assess import score
 from judges import coordinates, endpoint, judge, order, validate, prefer
-from study import verify_reserve, trace, write_round, evaluate, settings, workspace, register
+from study import cohort, verify_reserve, trace, write_round, evaluate, settings, workspace, register
 
 
 def context(action='summary'):
@@ -76,12 +76,31 @@ class BundleTests(unittest.TestCase):
         self.assertLess(len(p.view(p.initial,'main')),len(p.view(p.initial,'full')))
 
     def test_reserved_explicit_ids_before_any_workspace(self):
-        for action in ('write','run','prepare','import','summary','ingest','assess','export','plan'):
-            args=SimpleNamespace(action=action,run='offline',ids=['ed2'],set='development',freeze=None)
-            with patch('study.settings',return_value={}),self.assertRaisesRegex(ValueError,'freeze'):
-                register(args)
+        for i in ['ed2','ed3']:
+            for action in ('write','run','prepare','import','summary','ingest','assess','export','plan'):
+                args=SimpleNamespace(action=action,run='offline',ids=[i],set='development',freeze=None)
+                with patch('study.settings',return_value={}),self.assertRaisesRegex(ValueError,'freeze'):
+                    register(args)
         with self.assertRaises(ValueError):
             verify_reserve(['ed2'],'../not-a-lock',{})
+
+    def test_distinct_reserve_locks(self):
+        from validate_sources import identity
+        from study import seal
+        self.assertEqual(cohort(['cs2']),PILOT)
+        self.assertEqual(cohort(['cs3']),FOLLOWUP)
+        self.assertEqual(len(set(RESERVE)),16)
+        with self.assertRaisesRegex(ValueError,'separate cohorts'):
+            cohort(['cs3','cs2'])
+        saved=dict(config={},projects=seal(PILOT))
+        with patch('study.load',return_value=saved):
+            verify_reserve(['cs2'],identity(saved),{})
+            with self.assertRaisesRegex(ValueError,'reserved inputs changed'):
+                verify_reserve(['cs3'],identity(saved),{})
+        for name,ident in [('reserve','cs3'),('followup','cs2')]:
+            args=SimpleNamespace(action='plan',ids=[ident],run='offline',set=name,freeze=None)
+            with patch('study.settings',return_value={}),self.assertRaisesRegex(ValueError,'wrong cohort'):
+                register(args)
 
     def test_manifest_and_input_identity(self):
         path=self.root/'manifest.json'

@@ -1,0 +1,54 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write a critical review for building acousticians deciding whether a felt liner earns its reputation as a sound absorber when fitted to a lightweight gallery partition. Judge what the conflicting reports establish about where the incident sound goes, how installation changes the claim and what evidence would settle the remaining dispute. Make the quantitative case accessible in the article and its integral Table 1 caption. Use the supplied observations as Table 1 and give a reproducible audit of the measurements, calibration and uncertainty in the Technical note. Refer to Table 1 and Technical note by those exact names in main.md, name observations.csv in caption.md and refer to Table 1 in technical.md. Work entirely from the fictional archive."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

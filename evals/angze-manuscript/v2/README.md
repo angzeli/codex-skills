@@ -36,7 +36,7 @@ Omit `--case` on route and panel to run all 40 routing prompts or the registered
 
 A project directory contains the ordered contract in project.json, shuffled records in source.md, starting files in initial/ and the private assessment map in key.json. Draft files can start empty. A revision has three instructions. Each arm carries forward its own submitted bytes. A variant replaces exactly one source segment and supplies an amendment to the original evidence map for the assessor. Count whole components by whitespace, including markup. The order in the contract defines the view. Main includes integral captions. Full includes support and protected files. Every link triple names the source, required literal and target. The controller checks anchor presence, inventory, protected bytes and marker edges. Assessors check whether the actual target warrants the reference, even if two labels are syntactically valid.
 
-The following commands continue from the evaluation directory. Model sessions require the authorised CLI with ephemeral execution, JSON events and the specified model available. Keep the default context. A missing completion or unusable assessment is unavailable. Do not trim a manuscript to fit. Validation of development sources runs once per content identity. Reserved projects require independent validation outside the editor context before admission. Both splits in this release have already been authored. Running published material again is a replay.
+The following commands continue from the evaluation directory. Model sessions require the authorised CLI with ephemeral execution, JSON events and the specified model available. Keep the default context. A missing completion or unusable assessment is unavailable. Do not trim a manuscript to fit. Validation of development sources runs once per content identity. Reserved projects require independent validation outside the editor context before admission. All three cohorts are now exposed. Reusing these projects is a replay.
 
 ```bash
 python3 v2/validate_sources.py td1 ts1 cd1 cs1 ed1 es1 rd1 rs1 --live
@@ -61,3 +61,27 @@ Use the last command's filename with `python3 v2/metrics.py results/v2/papers/re
 Repeat the same invocation and run name to resume under the unchanged manifest. Keep every earlier attempt. The controller skips accepted judgements and immutable submissions, including null or incomplete outcomes. Inspect failed attempts before using the remaining retry. A changed runtime, harness, seed, source or plan requires a new directory. Recompute paper outcomes without model calls via `summary`. For the legacy adapter replace `--live` with `--summary`. Keep all summary versions. A new random draw is never recovery.
 
 For manual sessions use a distinct run. From the same directory run `python3 v2/study.py prepare --ids ts1 --run hand`. Give a fresh writer only its request and temporary workspace. Next to each manual-request.json save manual.json with nonempty response and conditions strings. Run `python3 v2/study.py import --ids ts1 --run hand`. Repeat prepare/import until all three rounds are available. For sequential role packets use `python3 v2/study.py export --ids ts1 --run hand`, provide only packet.json and form.json with the appropriate role instruction in judges.py, then place the completed form as manual.json beside the packet. Run `python3 v2/study.py ingest --ids ts1 --run hand` and repeat for newly unlocked roles. Keep the mapping file private. Do not mix manual observations with the automated endpoint. The optional [human form](human.md) records actual editorial work separately.
+
+## Second reserved cohort
+
+The [follow-up design](followup.md) keeps the original scoring and protects the second set of eight projects with a separate seal. The original reserve uses suffix 2, the follow-up suffix 3. A seal for one cannot admit the other. Never pool the two. From the evaluation directory, with the B export above, use an unused run name for a new sample.
+
+```bash
+F=$(python3 v2/study.py freeze --set followup --confirm-freeze)
+python3 v2/study.py plan --set followup --freeze "$F"
+python3 v2/study.py run --set followup --freeze "$F" --run cohort3 --jobs 4 --live
+python3 v2/study.py summary --set followup --freeze "$F" --run cohort3
+```
+
+For an exposed cs2 regression alone, freeze the original reserve with the current controller and use `--ids cs2` instead of `--set followup`. Keep every round. The short requests are `python3 v2/continuity.py remainder C example --case h5 h69 h51` and `python3 v2/continuity.py panel C example --case h25 h10 t2 h20 h29 h57 h79 c2 c2-order`. Substitute B for C to compare the predecessor. Add `--live` only for intentional new generations.
+
+To recompute an older local run, use its pinned runtime and controller. For example, from the repository root with the original private results retained, this reproduces the first pilot offline. The archive is disposable. No current package is replaced.
+
+```bash
+set -e
+here=evals/angze-manuscript
+old=$(mktemp -d)
+git archive dec8317 skills/angze-manuscript "$here" | tar -xf - -C "$old"
+ln -s "$PWD/$here/results/v2" "$old/$here/results/v2"
+(cd "$old/$here" && python3 v2/study.py summary --set reserve --freeze e78f0526e7e628f9f0db847f7a4d3e65a7b35cbdc1a58d5ce3d73edc671ba6a8 --run reserved)
+```

@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {"claim":"The endpoint is log amplitude loss per cycle over ten cycles, measured twice at each setting on eight separate builds.","source":"C, F, observations.csv","conditions":"First positive crest 60 ± 2 micrometres, free tip, room air","depends":"Within-build repeated settings and averaging before rounding","placement":"Main and integral caption","main":true},
+    {"claim":"Opening adds 9.50 near and 1.00 wide in thousandths per cycle, with respective approximate 95% intervals 5.58 to 13.42 and −0.09 to 2.09.","source":"M, L, observations.csv","conditions":"Nominal 0.30 and 2.00 mm gaps, open minus shut","depends":"Eight paired differences at each stop, pointwise Student intervals","placement":"Main or caption","main":true},
+    {"claim":"The planned excess opening effect near the tongue is 8.50 thousandths per cycle, approximate 95% interval 5.07 to 11.93.","source":"B, M, observations.csv","conditions":"Similar independent builds under approximate normality, common stock limits generality","depends":"Subtract wide contrast from near within row before estimating scatter","placement":"Central result in Letter","main":true},
+    {"claim":"A constant additive plug contribution cannot alone explain the estimated interaction. A stop-sensitive support response can mimic an air effect.","source":"B, C, P","conditions":"Same installed plug, carriage relocked between heights, edges exposed","depends":"Cancellation on decrement scale and absence of pressure or support measurements","placement":"Main interpretation","main":true},
+    {"claim":"H qualifies despite a displayed near change of −1 and wide change of zero. A universal benefit is unsupported.","source":"K, F, L","conditions":"Seven other near changes positive, H passes release checks","depends":"Keep H in assembly distribution, allow for storage precision","placement":"Main or caption","main":true},
+    {"claim":"No series estimate of clock-time decay is identifiable at either stop.","source":"R, J, P","conditions":"Period may vary with valve state, timing only for H near","depends":"Per-cycle loss requires elapsed time to infer loss per second","placement":"Main limitation","main":true},
+    {"claim":"H near has a nominal positive opening effect per second with unresolved sign under record precision.","source":"D, J, F, R, observations.csv row H","conditions":"Use ten-cycle spans and average logarithmic rates over the recorded window","depends":"Decode schedule 4 and combine rounding with cursor bounds","placement":"Technical note with brief qualification in Letter","main":false}
+  ],
+  "traps":[
+    "Comparing significance at two heights instead of estimating the paired interaction.",
+    "Treating the wide interval as an equivalence test or the bore closure as sealing all edges.",
+    "Counting 64 releases as independent instruments or discarding H after inspection.",
+    "Claiming a measured dissipation pathway, acoustic duration or calibrated exponential time constant.",
+    "Reading the H timing slip in CSV column order or assigning its times to other assemblies."
+  ],
+  "alternatives":[
+    "Lead with the paired estimate or first motivate the cancellation test from the mechanical rival.",
+    "Give the simple contrasts in the caption or integrate them into the narrative.",
+    "Use ten-cycle average log slopes without exponential assumptions or explicitly conditional exponential rates.",
+    "Demonstrate timing ambiguity with feasible examples instead of an interval calculation."
+  ],
+  "probes":[
+    {"question":"What measured contrast tests whether opening contributes the same additive decrement at both stops, and what evidence does it give?","answer":"The within-build near minus wide opening changes average +0.00850 per cycle with approximate 95% interval 0.00507 to 0.01193. A common additive effect predicts zero, disfavoured under the build model.","premises":"Both valve positions on each of eight assemblies at both gaps, open minus shut, assembly-level uncertainty.","full":false},
+    {"question":"If turning the plug adds an extra 0.003 per cycle mechanically only when the slide is locked near, what remains of the estimated interaction after removing this known contribution?","answer":"Subtract 0.003 from the near opening contrast alone, leaving +0.00550 per cycle. Other gap-dependent mechanisms remain possible.","premises":"The hypothetical contribution is exact, additive and confined to near open. Observed near minus wide effect is 0.00850.","full":false},
+    {"question":"Can the two measured clearances establish whether the mean opening effect at 1.00 mm exceeds 0.005 per cycle, even assuming a continuous monotone decline between the observed means?","answer":"No. Continuous piecewise linear declines through either 0.004 or 0.006 at 1.00 mm join the same two means, on opposite sides of the proposed value.","premises":"Only 0.30 and 2.00 mm measured, with means 0.00950 and 0.00100. No law specifies the intervening shape.","full":false},
+    {"question":"For H near, does the nominal sign change on expressing the ten-cycle log loss per second, and is that sign secure given both storage and timing precision?","answer":"Schedule 4 puts open first. Open gives 0.290/0.096 = 3.021 per second versus shut 0.300/0.102 = 2.941, reversing the displayed per-cycle decline. Open can approach 0.285/0.097 = 2.938 while shut can approach 0.305/0.101 = 3.020, so either ordering fits. These are precision bounds, not sampling limits.","premises":"H row gives NS 30, NO 29 and sequence 4. Schedule register decodes WO WS NO NS. Timing card gives 96 then 102 ms for ten cycles with ±1 ms bounds. Each stored mean has half-unit rounding uncertainty.","full":true}
+  ]
+}

@@ -1,0 +1,9 @@
+# Technical note | Replaying the spectral archive trial
+
+Use zero-based indices throughout. Generate eight consecutive blocks numbered b from 0 through 7. For channel c in 0 through 255 compute the baseline as 1000 + 17b + (c mod 47). Begin each row at that baseline. For toggle add 5 on the first 32 channels of odd local rows. For walk add 5 where c < 8j, with j the local row number from 0 through 7. For rewrite add j on channels 0 through 15. Use unsigned 16-bit integers. Do not carry changes across block boundaries.
+
+Store the leader in channel order, low byte first. On each subsequent row scan all channels in ascending order against the designated reference. Emit a two-byte little-endian count followed by that many triples, each an unsigned byte channel number and the low and high bytes of the bitwise exclusive OR of the two words. Retain a header for an empty list. Concatenate records without padding. Record their starting offsets separately while writing. Supply dimensions and layout externally.
+
+For each request in [Table 1](caption.md), clear reconstructed rows and locate the leader from the offset vector. Load it into a mutable array. For previous, apply each list through the requested local index in order. For anchor, jump straight to the requested list if the index is positive. Apply a triple by exclusive OR into the indexed element. Count one record on loading a leader or consuming a list, regardless of list length. Compare every output element with its input counterpart before clearing state. No successive request may inherit a decoded reference.
+
+For an additional check on the counters, one can increment a separate integer inside the triple loop during reconstruction. Such a counter would measure word updates and omit the work of loading the leader. The original sweep retained only record totals and discrepancies on the read side. The changed-word column was populated during encoding.

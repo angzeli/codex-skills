@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"All four conditions give the same endpoint rise within each pour at recorded precision, respectively 50, 51, 49 and 50 units/mm across A–D. Mean apparent conductivity from the pooled slope is 2 W/(m K).","source":"Table 1 and L3","conditions":"Nominal spacing and constant series model","depends":"Use independent tiles and check middle residuals, at most two units in magnitude.","placement":"Main quantitative argument","main":true},
+    {"claim":"Dry loading reduces mean resistance by 25.75 units at both ends and 25 at centre. With oil the centre benefit is only 2.25 units. The interaction favours a change in the boundary region over a uniform core change alone.","source":"Table 1, M2, F5","conditions":"First mounts, common flux, two treated faces","depends":"Compare load contrasts within pour and gauge, allowing assembly scatter.","placement":"Main interpretation","main":true},
+    {"claim":"At 2 mm the mean savings against dry spring are 1.25 K for dry screw and 1.525 K for oiled spring. Both clear the target in each observed pour. Cleanliness and paper marking remain decision constraints.","source":"P1, Table 1, M2","conditions":"Fresh tiles at specified flux","depends":"One unit costs 0.05 K. Four pours cannot guarantee future performance.","placement":"Main practical judgement","main":true},
+    {"claim":"At low load after cycling, dry reductions are 16, 13, 14 and 3 units versus 1, -1, 2 and 1 for holds. The weak D response matters. The overnight readings cannot isolate recovery from remounting.","source":"R7 and U4","conditions":"Separate 2 mm spares, same registration until overnight","depends":"Compare changes with holds and remount scatter.","placement":"Main scope of reuse","main":true},
+    {"claim":"Single-face savings of 18 and 12 units add to 30 on C but measure substitutions, leaving absolute dry joint resistances unidentified.","source":"S6, L3","conditions":"One tile per condition and fixed orientation","depends":"Unknown residual film contacts and surface layers, no independent face drops.","placement":"Main mechanistic limits","main":true},
+    {"claim":"Common guard error rescales resistance by 8/(8.20 minus actual loss). A shared temperature offset shifts all values equally at fixed power and cancels in differences.","source":"M2, U4","conditions":"Primary series only, common errors","depends":"Area 0.0016 square metres and table unit conversion","placement":"Technical reduction or equivalent","main":false},
+    {"claim":"For a 100-unit rise the allowed end spacing 1.98–2.02 mm gives 1.98–2.02 W/(m K) from geometry alone.","source":"L3 and Table 1","conditions":"Hypothetical independent gauge errors, fixed rise and constant end terms","depends":"Conductivity equals spacing divided by area resistance change.","placement":"Technical sensitivity or equivalent","main":false}
+  ],
+  "traps":[
+    "Counting 48 observations as 48 independent manufacturing contrasts or treating gauges as repeated readings of a tile.",
+    "Concluding exact conductivity equivalence from rounded parallel endpoints.",
+    "Attributing the full extrapolated term to two identical dry joints.",
+    "Promising permanent conditioning after a registered cycle or ignoring D.",
+    "Subtracting the guard twice from the power check."
+  ],
+  "alternatives":[
+    "A blocked regression with gauge interactions and residual checks can replace endpoint arithmetic.",
+    "Either qualifying the oil trial for cleanliness or favouring dry loading subject to stock tests is defensible.",
+    "A fixed-depth altered layer or load-dependent conformity can share the apparent series change. Accept any organisation that distinguishes identification from plausibility."
+  ],
+  "probes":[
+    {"question":"Why is a uniform pressure-induced change in core conductivity alone a poor account of the dry data?","answer":"With fixed joints and nominal geometry its resistance saving scales with thickness and would triple from 1 to 3 mm. The two mean savings are both 25.75 units and each pour has equal endpoint savings.","premises":"Fresh dry endpoint load differences and the slab series law.","full":false},
+    {"question":"If the spring assembly already has both faces oiled, would adding the screw deliver another 1 K on average at 2 mm at the shop flux?","answer":"No. The mean falls from 111.25 to 109 units, just 0.1125 K at 5000 W per square metre.","premises":"Use the two fresh film conditions and the resistance unit, with no cycling.","full":false},
+    {"question":"Even granting exact additivity in the one-face trial, can the absolute hot dry joint drop be obtained from its saving?","answer":"No. The saving fixes the difference between dry and treated hot terms. An unknown treated term can trade against the opposite joint or another constant term without changing the observations.","premises":"Fixed orientation, no tile-side temperatures and no known zero-resistance treatment.","full":false},
+    {"question":"For the archived B middle slip, could the corrected unrounded resistance fall below 119.5 table units with guard uncertainty alone, and what changes if the common zero error is also allowed?","answer":"No with guard alone. The minimum is 160 times 6.05 divided by 8.08, about 119.80. With both errors it can fall below 119.5. With both the minimum is 160 times 6.01 divided by 8.08, about 119.01.","premises":"Combine M2 display values and projected area with U4 limits, taking the combination that minimises resistance and ignoring export rounding.","full":true}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft an original English research article for materials physicists deciding whether to change the pressing load or the surface preparation of a reusable heat-spreading fixture. Use the supplied synthetic experimental record alone. Establish what the thickness dependence can tell us about the origin and practical importance of thermal resistance, how secure the interpretation is under changes of treatment and loading history, and where the evidence leaves competing mechanisms open. Give readers enough quantitative evidence and uncertainty to judge the decision independently. Write main.md (3000–5000 words) referring explicitly to Table 1 and the Technical note, an integral caption.md (50–180 words) naming observations.csv as the data for Table 1, and technical.md (500–1600 words) referring to Table 1 and making the measurement reductions, assumptions and sensitivity checks reproducible. Count all whitespace-separated words including markup. Preserve the table data."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

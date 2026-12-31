@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"Reach of the last slope and inclusion of the rise between rail totals are jointly necessary and sufficient.","source":"K, notebook 11, L","conditions":"Unit lengths, fixed outer slopes and common nonnegative cap","depends":"Forward and backward bounds and convexity of the constraints","placement":"Article or integral table discussion","main":true},
+    {"claim":"A clipped maximal ramp minimizes every prefix height while a clipped constant maximizes them.","source":"Notebook 11, M","conditions":"Each parameter independently fitted to the given attainable rise","depends":"Closure under extrema, continuity and the ordered signs of deviations with zero sum","placement":"Article argument","main":true},
+    {"claim":"Half the maximum knot gap is the sharp uniform error even with feasible output required.","source":"P, K","conditions":"Exact record and polygonal targets on the known mesh","depends":"Simultaneous envelopes, indistinguishable inputs and affine interpolation","placement":"Article argument","main":true},
+    {"claim":"Relaxing the cap from 1 to 2 to 3 gives radii 0, 2 and 3 for the same seven-cell observations.","source":"L, M, R, observations.csv A–C","conditions":"Outer slopes 0 and 6, rise 21","depends":"Reach saturation and extremal gap calculations","placement":"Article or caption","main":true},
+    {"claim":"The optimal reported height is forced at a maximal gap even though the true height may vary and optimal reports elsewhere may differ.","source":"P, returned slip, M","conditions":"Positive diameter, with nonunique reports exhibited in A","depends":"Intersection of endpoint error intervals and admissible knot perturbation","placement":"Article interpretation","main":true},
+    {"claim":"Positive lengths and nonuniform caps preserve the envelope construction with cumulative caps and weighted totals.","source":"T, notebook 11","conditions":"Changes bounded per joint, including zero bounds","depends":"Weighted single sign change and correct endpoint rails","placement":"Technical discussion or equivalent derivation","main":false},
+    {"claim":"The same center minimizes integrated absolute loss at half the trapezoidal gap area.","source":"T, P","conditions":"Unnormalized integral on the prescribed mesh","depends":"Simultaneous ordering and integrated two-target inequality","placement":"Technical discussion or equivalent derivation","main":false}
+  ],
+  "traps":[
+    "Confusing a bound on slope changes with a bound on slopes.",
+    "Interpreting a flat parameter interval as multiple fitted vectors.",
+    "Treating an inconsistent record as a perfect reconstruction.",
+    "Inferring the integrated minimax value by summing independent local adversaries without proving simultaneous attainment.",
+    "Assuming every interior total permits several targets."
+  ],
+  "alternatives":[
+    "Any organization that gives a self-contained central proof and interprets the records is acceptable.",
+    "Equivalent exchange or optimization certificates can establish simultaneous extrema without the clipping notation.",
+    "A different admissible perturbation or pair of witnesses can establish the identification distinction."
+  ],
+  "probes":[
+    {"question":"Why can an output allowed to violate the jump bound still not guarantee error 1.9 in A?","answer":"The same data admit heights 1 and 5 at knot 3. No single number lies within 1.9 of both, regardless of output shape.","premises":"A has seven unit cells, outer slopes 0 and 6, rise 21 and cap 2. Both fitted extremes are possible inputs.","full":false},
+    {"question":"Holding the observations of A fixed, what happens to a guarantee of error at most 2 when the cap becomes 3, and what if it becomes 1?","answer":"At 3 the gap reaches 6 so the guarantee fails. At 1 all six increases must equal one and the rise agrees, so even exact recovery is possible.","premises":"Only the common upper jump limit changes. The end rise remains 21 and the slope difference remains 6.","full":false},
+    {"question":"At the exact optimal error budget in A, is the value at knot 3 fixed for the report, for the true curve, or for both? Can the observations distinguish which extreme occurred?","answer":"The report must give 3 because the two radius-2 intervals touch there. The target can have any height from 1 through 5 by convexity. Neither extreme can be selected from the observations.","premises":"The report must guarantee the minimax error on every compatible target. No new measurement is made.","full":false},
+    {"question":"In G lock only the joint between cells 4 and 5. What is the new minimax integrated absolute error and how much does it fall? Justify reuse of a shorter record.","answer":"Merge the two cells into a double-length fourth cell of A. Both A fits have slope 3 there, so their weighted totals become 24 without changing parameters. The expanded gaps after cells are 0,2,4,4,4,2,0,0 with area 16. Unlocked G has gaps 0,2,5,6,5,2,0,0 with area 20. The error falls from 10 to 8, a decrease of 2.","premises":"Use the A and G constructions with the positive-length extension and integrated loss theorem. All eight original cells have length one, other caps stay 2, and G retains rise 24 and outer slopes 0 and 6.","full":true}
+  ]
+}

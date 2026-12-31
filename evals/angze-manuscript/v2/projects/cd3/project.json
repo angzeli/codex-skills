@@ -1,0 +1,54 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write an original English scientific article for computational physicists deciding how to infer directional heat transport in a decorative laminate from patterned heating. Use only source.md and initial/observations.csv. Make a defensible case for what the inversion recovers, how much confidence its prospective performance deserves and where its interpretation or reuse becomes uncertain. Give readers enough quantitative evidence to judge the competing fits, experimental design in the simulation and exceptions for themselves. Treat the study as entirely synthetic. Write 3000–5000 words in main.md, an integral 50–180 word Table 1 caption in caption.md and a 1500–3000 word reproducible Technical note in technical.md. Count all whitespace-separated words including markup. Use the unchanged CSV as Table 1. Include the literal references Table 1 and Technical note in main.md, observations.csv in caption.md and Table 1 in technical.md. Keep the central scientific argument understandable with the article and caption alone. Use the note to make the calculations, checks and assumptions independently auditable. Do not add citations or external facts."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 1500,
+      "max": 3000
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

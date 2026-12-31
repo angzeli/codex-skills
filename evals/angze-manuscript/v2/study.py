@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 from continuity import BASE, V, HERE, SKILL, NAME, runtime, exclusive, immutable, fingerprint, pin
-from bundle import DEV, RESERVE, SUBSET, Project, changes, load, require
+from bundle import DEV, PILOT, FOLLOWUP, RESERVE, SUBSET, Project, changes, load, require
 from cases import save
 from judges import judge, prefer, endpoint, reading
 from validate_sources import identity
@@ -33,8 +33,16 @@ def settings():
                 tools='workspace-write for authors, read-only assessors, no web/memory/subagents',
                 context='default model context, no clipping',show_descriptions=True,
                 runtimes={'A':None,'B':fingerprint(runtime('B')),'C':fingerprint(SKILL)},
-                controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'controls.json',
+                controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'followup.md',V/'controls.json',
                                 HERE/'cases.py',HERE/'run.py',HERE/'assess.py']))
+
+
+def cohort(ids):
+    selected=set(ids)
+    if selected & set(FOLLOWUP):
+        require(selected<=set(FOLLOWUP),'separate cohorts')
+        return FOLLOWUP
+    return PILOT
 
 
 def verify_reserve(ids,lock,config):
@@ -42,20 +50,25 @@ def verify_reserve(ids,lock,config):
         require(lock and re.fullmatch('[a-f0-9]{64}',lock),'reserve requires --freeze')
         saved=load(BASE/'freezes'/(lock+'.json'))
         require(saved['config']==config and identity(saved)==lock,'freeze mismatch')
-        require(saved['projects']==seal(RESERVE),'reserved inputs changed')
+        require(saved['projects']==seal(cohort(ids)),'reserved inputs changed')
 
 
 def register(args):
     config=settings()
     if args.action=='freeze':
         require(args.confirm_freeze,'explicit --confirm-freeze required')
-        data=dict(config=config,projects=seal(RESERVE))
+        require(not args.ids and args.set!='controls' and not args.variant,'freeze a whole cohort')
+        selection=FOLLOWUP if args.set=='followup' else PILOT
+        data=dict(config=config,projects=seal(selection))
         token=identity(data)
         immutable(BASE/'freezes'/(token+'.json'),data)
         print(token)
         return
     require(re.fullmatch('[a-zA-Z0-9_-]+',args.run),'run name')
-    ids=args.ids or (RESERVE if args.set=='reserve' else DEV)
+    group={'reserve':PILOT,'followup':FOLLOWUP}.get(args.set,DEV)
+    ids=args.ids or group
+    if args.set in ('reserve','followup'):
+        require(set(ids)<=set(group),'wrong cohort')
     if args.set=='controls':
         require(not args.ids and not args.variant,'controls only')
         ids=[]
@@ -309,7 +322,7 @@ def main():
     parser.add_argument('action',choices='plan probe prepare import write run assess export ingest summary freeze'.split())
     parser.add_argument('--run',default='pilot')
     parser.add_argument('--ids',nargs='+')
-    parser.add_argument('--set',choices=['development','reserve','controls'],default='development')
+    parser.add_argument('--set',choices=['development','reserve','followup','controls'],default='development')
     parser.add_argument('--variant',action='store_true')
     parser.add_argument('--freeze')
     parser.add_argument('--confirm-freeze',action='store_true')

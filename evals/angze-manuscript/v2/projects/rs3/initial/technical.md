@@ -1,0 +1,9 @@
+## Technical note | Closing the optical account
+
+Use the stack as received, including the carrier and any coupled window. In [Table 1](caption.md) the two forward columns overlap. For a ledger with disjoint entries enter the cone once, then the skirt obtained by subtracting cone from forward, then the back reading. Subtract their sum from a hundred. On the printed figures this leaves two units in every row. Including the cone twice would yield an impossible negative remainder.
+
+For this exercise assume steady illumination without emission or lateral escape. Set aside instrument errors except for the backward port. The service slip allows that port to miss up to one point of incident flux and as little as zero. The correction may differ between stacks. Add the missed light to the backward entry before closing the account. Each stack therefore absorbs between one and two units on these assumptions. Even a perfect account of this kind would include absorption in the glass. Quay made no blank subtraction.
+
+The narrow receiver check on blank glass drifted by less than half an incident point. This check speaks to lamp stability during the readings. The blank underwent neither the contact procedure nor the intervening changes in a drying film. Individual skirt readings lay within two points of each cell mean. The ranges of changes in the caption use the repeat readings on each cast. Treating the covered and bare rows as independent sets of pots would double the number of preparations on paper.
+
+For readers accustomed to quoting haze as a fraction of transmitted light, the bare wax value would be 34 divided by 88, about 38.6 percent. The bare plain value would be 10 divided by 90, about 11.1 percent. Subtraction on that scale gives a different contrast from the guild's incident scale. Keep the incident denominator for comparisons with the mould shops.
