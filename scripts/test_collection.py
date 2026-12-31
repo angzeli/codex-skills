@@ -79,6 +79,16 @@ class Collection(unittest.TestCase):
         self.cli("install_all_skills", status=1)
         self.assertFalse(self.install.exists())
 
+    def test_required_suite_cannot_skip(self):
+        self.cli("run_fixture_checks", "--require-checks", status=2)
+        args = ("run_fixture_checks", "--require-checks", "demo")
+        self.assertIn("evals/demo/checks.sh", self.cli(*args, status=1))
+        checker = self.root / "evals/demo/checks.sh"
+        checker.write_text("exit 7\n")
+        self.assertIn("FAIL", self.cli(*args, status=1))
+        checker.write_text("echo checked\n")
+        self.assertIn("checked", self.cli(*args))
+
     def test_invalid_names_never_dispatched(self):
         for name in ("Bad", "two words", "demo*", "two\nlines", "a--b"):
             self.package(name)
@@ -131,6 +141,59 @@ class Collection(unittest.TestCase):
             self.assertFalse(self.source.is_symlink())
             self.assertEqual(list(root.iterdir()), [root / "demo"])
             self.assertTrue((self.source / "SKILL.md").is_file())
+
+    def test_install_root_cannot_displace_or_pollute_packages(self):
+        suites = self.root / "evals"
+        suite = suites / "demo"
+        alias = self.home / "suite alias"
+        alias.symlink_to(suite)
+        for root in (suites, self.source / "new/links", alias / "links"):
+            self.install = root
+            self.cli("install_skill", "--dry-run", "demo", status=1)
+            self.cli("install_skill", "demo", status=1)
+            self.cli("install_all_skills", status=1)
+            self.assertEqual(list(suites.iterdir()), [suite])
+            self.assertFalse(suite.is_symlink())
+            self.assertFalse((suite / "links").exists())
+            self.assertFalse((self.source / "new").exists())
+
+    def test_bulk_preflight_protects_checkout_before_writing(self):
+        self.package("abc")
+        self.install = self.home
+        self.root = self.root.rename(self.home / "demo")
+        self.scripts = self.root / "scripts"
+        self.cli("install_all_skills", status=1)
+        self.assertFalse((self.home / "abc").exists())
+        self.assertTrue((self.root / "skills/demo/SKILL.md").is_file())
+
+    def test_existing_reference_outside_package_is_invalid(self):
+        (self.root / "README.md").write_text("collection guide")
+        entry = self.source / "SKILL.md"
+        original = entry.read_text()
+        for ref in ("../../README.md", "../demo/SKILL.md"):
+            entry.write_text(original + f"[guide]({ref})\n")
+            self.assertIn(ref, self.cli("check_skill", "demo", status=1))
+            self.cli("check_all_skills", status=1)
+            self.cli("install_all_skills", status=1)
+        self.assertFalse(self.install.exists())
+
+    def test_runtime_links_must_be_portable(self):
+        guide = self.source / "guide.md"
+        guide.write_text("guide")
+        (self.root / "outside").touch()
+        link = self.source / "alias"
+        for target in ("../../outside", ".", "missing", guide):
+            link.symlink_to(target)
+            self.assertIn("alias", self.cli("check_skill", "demo", status=1))
+            link.unlink()
+        link.symlink_to("guide.md")
+        refs = self.source / "refs"
+        refs.mkdir()
+        (refs / "intro.md").write_text("[guide](../alias#example)")
+        isolated = self.home / "standalone"
+        self.scripts = Path(shutil.copytree(self.scripts, isolated / "scripts"))
+        shutil.copytree(self.source, isolated / "skills/demo", symlinks=True)
+        self.cli("check_skill", "demo")
 
     def test_preview_idempotence_and_relative_link(self):
         self.cli("install_skill", "--dry-run", "demo")

@@ -3,7 +3,7 @@
 set -u
 
 usage() {
-    printf 'usage: %s [skill-name]\n' "${0##*/}" >&2
+    printf 'usage: %s [skill-name | --require-checks skill-name]\n' "${0##*/}" >&2
 }
 
 if [ "$#" -eq 1 ] && { [ "$1" = --help ] || [ "$1" = -h ]; }; then
@@ -14,7 +14,11 @@ fi
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
 . "$script_dir/collection.sh" || exit 1
 
-if [ "$#" -gt 1 ]; then
+required=false
+if [ "${1:-}" = --require-checks ] && [ "$#" -eq 2 ]; then
+    required=true
+    shift
+elif [ "$#" -gt 1 ] || [ "${1:-}" = --require-checks ]; then
     usage
     exit 2
 fi
@@ -47,6 +51,10 @@ fi
 failures=0
 while IFS= read -r eval_name <&3; do
     check_script=$evals_root/$eval_name/checks.sh
+    if [ "$required" = true ] && [ ! -f "$check_script" ]; then
+        printf 'error: missing required evals/%s/checks.sh\n' "$eval_name" >&2
+        exit 1
+    fi
     if [ ! -e "$check_script" ] && [ ! -L "$check_script" ]; then
         printf 'SKIP  %s has no checks.sh\n' "$eval_name"
         continue
