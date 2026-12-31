@@ -38,7 +38,9 @@ Try changing the host, batch size or input distribution in the concluding senten
 
 ## Check the scope of the headline
 
-A benchmark table includes two solvers, several data sets and repeated trials. Before saying how many data sets failed, fix the solver and failure criterion, collect the distinct qualifying data sets across the whole table and check each against the claim. Multiple failed trials may describe one data set. Two instructive failures can illustrate a larger set. Introduce them as examples if the total is irrelevant. Check the abstract independently after reordering or shortening the paper.
+A benchmark table includes two solvers, several data sets and repeated trials. Before saying how many data sets failed, fix the solver and failure criterion, collect the distinct qualifying data sets across the whole table and check each against the claim. Multiple failed trials may describe one data set. Two instructive failures can illustrate a larger set. Introduce them as examples if the total is irrelevant.
+
+Suppose the table contains 120 trials. Verifying the grand total and the number of disagreements between solvers leaves open how often a particular solver failed on long records. For that claim, select long records first, collect the identifiers of the failures for that solver and check the set against the opening sentence. “Two examples show why the fit failed” introduces selected cases. “The fit failed on two records” reports a count and needs the full set. Check implied totals in the first sentence as carefully as explicit fractions.
 
 ## Audit a derived comparison
 

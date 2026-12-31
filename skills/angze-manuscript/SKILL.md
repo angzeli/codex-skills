@@ -25,7 +25,7 @@ Separate observations, deductions, predictions and interpretations. State what l
 
 Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
 
-For proofs, work backwards from the exact target. For a quantitative estimate, consult the proof guide before drafting. Check each inequality against the quantity it actually bounds. A preserved mean need not preserve dispersion. Test the decisive step on a limiting case before shortening it. Show enough of the calculation, control or construction for readers to apply it elsewhere.
+Work backwards from the exact proof target. Consult the proof guide for quantitative arguments. Check each inequality against the quantity it actually bounds. A preserved mean need not preserve dispersion. Test the decisive step on a limiting case before shortening it. Show enough of the calculation, control or construction for readers to apply it elsewhere.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
@@ -37,11 +37,13 @@ Try a reverse outline. What can the reader conclude after each section? What mus
 
 Give a term a job when introducing it. Expand a difficult inference before trimming repeated setup. Keep an author’s distinctive emphasis and vary the pace with the argument. Preserve “we” where it identifies a decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive verification steps and their limits. Leave strong prose alone.
 
+Before summarising tabulated results, filter the full table by each claim’s subgroup and outcome. Use a local query when available. List the matching records privately and count the distinct cases. If selecting examples, label them as examples and omit any implied total.
+
 Give readers who stop at the main text the reason for the central claim and the exception most likely to change its meaning. Let prose interpret a figure and the caption explain how to read it. Make Methods and technical supplements independently usable. Put detailed work where a reader can check it and show which claim depends on it. Respect actual requirements for End Matter and disclosures.
 
 ## Consult selectively
 
-Use the relevant section when a decision needs more work. For a short passage consult only what bears on that passage.
+Consult only the sections relevant to this decision.
 
 | When the decision concerns | Consult |
 | --- | --- |
@@ -59,10 +61,10 @@ Use the relevant section when a decision needs more work. For a short passage co
 
 Address a reviewer’s concern where it arose. Keep the explanation through later cuts. Already answered concerns and unsupported requests may require no change.
 
-Before each revision inventory the saved results by quantity and unit. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep the means in each reported unit. Shorten wording first. Unless superseded, verify each item against the revised file and standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
+Before each revision, inventory the saved results by quantity and unit. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep the means in each reported unit. Shorten wording first. Unless superseded, verify each item against the revised file and standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
 
 Read first without the project notes. Follow title, abstract, headings, figures, argument and ending. Can the reader explain the result, the decisive step and the limits? What does the discussion make intelligible beyond the abstract?
 
-Then check against source in every round. Recount each headline total from all qualifying records before comparing summary, text and captions. Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check the diff against permissions, including macros, protected material and unrelated files.
+Then check against source in every round. Check every numerical claim in the opening against its own evidence, then reconcile text and captions. Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, exclusions, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check the diff against permissions, including macros, protected material and unrelated files.
 
 When length binds, count the complete submission by the stipulated convention, including fixed material. Use a local counter when available. Allow for counting uncertainty and recount after the last edit. Return only the requested work and essential author queries.
