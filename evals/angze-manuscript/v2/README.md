@@ -36,7 +36,7 @@ Omit `--case` on route and panel to run all 40 routing prompts or the registered
 
 A project directory contains the ordered contract in project.json, shuffled records in source.md, starting files in initial/ and the private assessment map in key.json. Draft files can start empty. A revision has three instructions. Each arm carries forward its own submitted bytes. A variant replaces exactly one source segment and supplies an amendment to the original evidence map for the assessor. Count whole components by whitespace, including markup. The order in the contract defines the view. Main includes integral captions. Full includes support and protected files. Every link triple names the source, required literal and target. The controller checks anchor presence, inventory, protected bytes and marker edges. Assessors check whether the actual target warrants the reference, even if two labels are syntactically valid.
 
-The following commands continue from the evaluation directory. Model sessions require the authorised CLI with ephemeral execution, JSON events and the specified model available. Keep the default context. A missing completion or unusable assessment is unavailable. Do not trim a manuscript to fit. Validation of development sources runs once per content identity. Reserved projects require independent validation outside the editor context before admission. All three cohorts are now exposed. Reusing these projects is a replay.
+The following commands continue from the evaluation directory. Model sessions require the authorised CLI with ephemeral execution, JSON events and the specified model available. Keep the default context. A missing completion or unusable assessment is unavailable. Do not trim a manuscript to fit. Validation of development sources runs once per content identity. Reserved projects require independent validation outside the editor context before admission. All five reserved cohorts are now exposed. Reusing these projects is a replay.
 
 ```bash
 python3 v2/validate_sources.py td1 ts1 cd1 cs1 ed1 es1 rd1 rs1 --live
@@ -88,7 +88,7 @@ ln -s "$PWD/$here/results/v2" "$old/$here/results/v2"
 
 ## Third independent cohort
 
-The [quantifier and transfer registration](confirmation.md) adds suffix 4 with its own seal. Use the historical export above. From the evaluation directory these are the selections used for the primary short comparisons, the scheduled C repeats, the exposed Letter and the eight fresh projects. Use new run names for new samples. All three cohorts are now exposed. Selection by explicit ID also requires the corresponding cohort seal.
+The [quantifier and transfer registration](confirmation.md) adds suffix 4 with its own seal. Use the historical export above. From the evaluation directory these are the selections used for the primary short comparisons, the scheduled C repeats, the exposed Letter and the eight fresh projects. Use new run names for new samples. This cohort is now exposed. Selection by explicit ID also requires the corresponding cohort seal.
 
 ```bash
 for arm in B C
