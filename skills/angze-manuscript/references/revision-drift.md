@@ -28,6 +28,12 @@ A catalogue records that a volume has annotations and that the annotator is unid
 
 On the last pass read each shortened example back into the table. Would a reader tick the same boxes? Check the caption and the technical explanation too. If two sources classify different properties, name the comparison before claiming an item falls into one category alone.
 
+## Preserve the conditions on a construction
+
+An opening question can supply a condition that later sentences rely on. A paragraph beginning “Which plans use the least cable?” might conclude “Each connection must be straight.” Removing the question creates an unwarranted restriction on all feasible plans. Say “In a shortest plan each connection must be straight” when the endpoints are fixed and no obstacles intervene.
+
+Treat directions, codes and diagrams as claims. Follow the edited description literally, including each exception. If a compressed rule covers several examples, derive the instructions separately for each one before grouping them. A correct table of final values can sit beside a procedure that could never produce them.
+
 ## Give each finding one place
 
 A reviewer asks how many fans were tested at each speed. The first edit gives a count, a summary and the measurements.

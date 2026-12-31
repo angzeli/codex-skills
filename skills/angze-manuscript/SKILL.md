@@ -27,9 +27,9 @@ Separate observations, deductions, predictions and interpretations. State what l
 
 Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
 
-For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Check informal summaries too. Try a deliberately poor admissible choice before claiming equality throughout.
+For proofs, consult the proof guide. Work backwards from the target and check what each inequality actually bounds. A preserved mean need not preserve dispersion. Distinguish what every choice guarantees from what one optimal choice achieves. Keep “in an optimal solution” beside each necessity that depends on it, even after cuts. Test informal claims against a deliberately poor admissible choice.
 
-Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. Explain an estimate beside its limits, including why each is attainable. For sampled events, link each report time and recording rule to the bracketing observations and resulting window in one sentence. Keep the sampling interval with this reasoning through cuts. Compare windows afterwards.
+Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. Explain why changing the inputs changes the bound where you first state it. Show why each limit is attainable. For sampled events, link each report time and recording rule to the bracketing observations and resulting window in one sentence. Keep the sampling interval with this reasoning through cuts. Compare windows afterwards.
 
 Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
@@ -41,7 +41,7 @@ Try a reverse outline. What can the reader conclude after each section? What mus
 
 Define terms when needed. Resolve ambiguous references. Expand difficult inferences. Preserve distinctive emphasis, strong prose and “we” where it identifies an author decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive checks and their limits.
 
-Give main readers the decisive reason and exception. Let prose interpret figures and captions explain their use. Respect venue requirements for Methods, End Matter and supplements. Make each technical comparison reproducible locally. Show one worked step with actual inputs, their precise source and the condition licensing the inference. Tie alternatives to the constraints each satisfies.
+Give main readers the decisive reason and exception. Let prose interpret figures and captions explain their use. Respect venue requirements for Methods, End Matter and supplements. Make each technical comparison reproducible locally. Show one worked step with its inputs, precise source and enabling condition. Replay the printed instructions on every worked case, checking order, exceptions and outcomes against the data. Tie alternatives to the constraints each satisfies.
 
 ## Consult selectively
 
@@ -61,11 +61,11 @@ Consult only the sections relevant to this decision.
 
 ## Integrate and verify
 
-Address a reviewer’s concern where it arose. Keep the explanation through later cuts. Already answered concerns and unsupported requests may require no change.
+Address review concerns where they arise. Retain explanations through cuts. Leave settled points alone.
 
 Inventory results by quantity and unit before revising. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep means in each reported unit. Shorten wording first. Check the revised files against standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
 
-Read first without the project notes. Follow title, abstract, headings, figures, argument and ending. Can the reader explain the result, the decisive step and the limits? What does the discussion make intelligible beyond the abstract?
+Read from title through figures to ending without notes. Can readers explain the decisive inference and limits? What does the discussion add beyond the abstract?
 
 After every cut, test “only”, “alone” and other exclusions against every applicable column in the original row. Preserve simultaneous memberships and unresolved status across prose, caption and supplement. Check the opening against the records. Recompute each count, including numbers written as words, from all qualifying records.
 

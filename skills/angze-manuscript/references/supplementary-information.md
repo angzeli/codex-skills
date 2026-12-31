@@ -26,7 +26,7 @@ A value in a table and a rule several pages away can both be correct while leavi
 
 > The roll feeds 12 cm per turn. For the 86 cm strip in row F, seven turns supply just 84 cm, so the operator needs eight complete turns. With a continuously adjustable feed, the final 2 cm would suffice.
 
-This makes the rounding rule visible where it changes the answer. When work depends on order, show the sequence and the point at which work stops. When two feasible explanations share the same summary, show why each meets the limiting constraint. Use the same names for inputs in the worked passage and its source. Give a local label or specific row reference if similar expressions recur elsewhere.
+This makes the rounding rule visible where it changes the answer. For a reported discrepancy, carry the reference value and the value being checked into the worked subtraction. State which is subtracted and where both values came from. When work depends on order, show the sequence and the point at which work stops. When two feasible explanations share the same summary, show why each meets the limiting constraint. Use the same names for inputs in the worked passage and its source. Give a local label or specific row reference if similar expressions recur elsewhere.
 
 ## Give reproducibility a usable scale
 
