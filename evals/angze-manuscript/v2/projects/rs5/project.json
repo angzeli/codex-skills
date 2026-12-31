@@ -1,0 +1,58 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please reshape my draft into a Perspective Letter for textile scientists. Rebuild the argument around the interpretive dispute and give readers a reason to care about the table early on. Keep the most effective writing. Use Markdown hyperlinks in main.md from Table 1 to caption.md and from Technical note to technical.md, in caption.md from observations.csv to observations.csv, and in technical.md from Table 1 to caption.md. Keep the manuscript markers and the data file intact. Use the entire supplied archive and table throughout all three rounds.",
+    "A reviewer questions whether our account of order effects distinguishes a causal comparison from evidence for the proposed physical pathway. Please address that concern throughout the Letter. They also want a percentage of the order effect attributable to internal yarn slip for each weave. Give the strongest response the records support and make clear how you handled that request.",
+    "Give the revised Letter a final precision edit. Check the language of loss and retention, units and experimental scope against the records, align the caption and note with the prose, and remove repetition without adding new science."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

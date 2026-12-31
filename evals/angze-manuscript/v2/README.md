@@ -107,4 +107,19 @@ python3 v2/study.py run --set confirmation --freeze "$F" --run trial4 --jobs 4 -
 python3 v2/study.py summary --set confirmation --freeze "$F" --run trial4
 ```
 
-The optional panel mode of fixed.py takes a saved continuity panel arm directory. It repeats the anonymous reader twice on the identical final text, reassesses each answer and requests an independent premise audit. It needs the saved reader and fidelity packets for every selected ID. Omit `--live` to check selection and packet agreement offline. The original three historical questions remain the default.
+For fixed.py, use the saved continuity arm directory and match its track with `--panel` or `--remainder`. It repeats the anonymous reader twice on the identical final text, reassesses each answer and requests an independent premise audit. It needs the saved reader and fidelity packets for every selected ID. Omit `--live` to check selection and packet agreement offline. For example, `python3 v2/fixed.py results/v2/continuity/trial/remainder/C --remainder h69` checks a saved duration packet. The original three historical questions remain the default.
+
+## Fourth independent cohort
+
+The [membership registration](membership.md) keeps the short selections above. From the evaluation directory with the historical export, use separate run names and seals for each long-form group. The suffix 4 and ts3 replays are exposed. Suffix 5 was held back until evaluation and is now exposed too. Never pool the groups or reuse a previous run name with new inputs.
+
+```bash
+E=$(python3 v2/study.py freeze --set followup --confirm-freeze)
+python3 v2/study.py run --ids ts3 --freeze "$E" --run theorycheck --live
+R=$(python3 v2/study.py freeze --set confirmation --confirm-freeze)
+python3 v2/study.py run --ids rs4 cs4 cd4 rd4 --freeze "$R" --run classification --jobs 4 --live
+F=$(python3 v2/study.py freeze --set membership --confirm-freeze)
+python3 v2/study.py plan --set membership --freeze "$F"
+python3 v2/study.py run --set membership --freeze "$F" --run trial5 --jobs 4 --live
+python3 v2/study.py summary --set membership --freeze "$F" --run trial5
+```

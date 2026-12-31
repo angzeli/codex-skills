@@ -33,7 +33,8 @@ def settings():
                 tools='workspace-write for authors, read-only assessors, no web/memory/subagents',
                 context='default model context, no clipping',show_descriptions=True,
                 runtimes={'A':None,'B':fingerprint(runtime('B')),'C':fingerprint(SKILL)},
-                controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'followup.md',V/'confirmation.md',V/'controls.json',
+                controller=pin([*(V/f for f in ('study.py','bundle.py','judges.py','continuity.py','validate_sources.py')),V/'protocol.md',V/'design.md',V/'followup.md',V/'confirmation.md',
+                                V/'membership.md',V/'controls.json',
                                 HERE/'cases.py',HERE/'run.py',HERE/'assess.py']))
 
 

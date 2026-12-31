@@ -1,0 +1,58 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please rebuild this as a short mathematical Letter for puzzle designers who want to decide whether a proposed board can be made. The draft follows my notebook too closely. Give the argument a clear order and make the central claim and its justification readable without the supplement. Keep the useful worked prose where it earns its place and make the table part of the argument. Please use Markdown hyperlinks for all four references: Table 1 in main.md to caption.md, Technical note in main.md to technical.md, observations.csv in caption.md to observations.csv, and Table 1 in technical.md to caption.md. Keep the manuscript markers and the protected table data intact. The whole archive in source.md is available throughout.",
+    "A referee asks whether our construction loses possible boards when some lines have equal numbers of the two colours. Please address that concern rigorously and make clear what a builder can infer about individual tiles. The referee also wants us to name the colour actually used at the marked square of the original studio board and give its frequency in repeated independent studio builds. Please accommodate this as far as the shared records allow, and be candid about any limits. Keep the count derivation in the Technical note.",
+    "Please give the Letter a final tightening pass with the same source and no new results. Check that the example labels, sign conventions and claims about distinct arrangements agree across the text, caption and note. Trim repeated motivation and leave the practical decision and its limits easy to find. Retain the links and markers."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

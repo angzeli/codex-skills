@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"At switch time fast beds have shortened 2.425 mm on average against 5.35 for slow on the bridge scale. The 2.925 mm gap predates the throw.","source":"Table 1 s5, D3, G7","conditions":"Equal weighting of all fills within ramp under nominal restriction, raw travel","depends":"Common full-load offset cancels, clocks aligned at ramp completion","placement":"Main or integral caption","main":true},
+    {"claim":"During the next ten seconds opening adds 2.267 mm on average in fast beds and zero on average in slow beds. A common mechanical jolt alone fits poorly.","source":"Table 1, A6, V2","conditions":"All six blocks, vent minus sham changes at fixed ramp","depends":"Subtract s5 from s15 before comparing and retain independent block contrasts","placement":"Main evidence","main":true},
+    {"claim":"The ramp difference in opening effects spans 0.7 to 2.6 mm across days. Without day six it averages 2.58 mm. An unintended early escape is plausible but unconfirmed.","source":"K4, Table 1, A6","conditions":"Day removal is sensitivity analysis only","depends":"Low initial pressure, enlarged pre-switch travel and subsequent ferrule test","placement":"Main uncertainty discussion or caption","main":true},
+    {"claim":"Air can carry a substantial part of the top load. The measured response to drainage cannot uniquely quantify static load sharing versus rearrangement driven by flow.","source":"P5, D3, V2, Table 1","conditions":"Representative face pressure assumed for force estimates, survey fills separate","depends":"Pressure times area, sham leaves drainage unchanged, local grain motion unmeasured","placement":"Main interpretation","main":true},
+    {"claim":"Slow beds still lead by about 0.433 mm pooled at 900 seconds despite low recorded pressure. The record cannot establish permanent locking.","source":"L8, M3, Table 1","conditions":"Same time from full load, unequal prior loading, no unload","depends":"Mean slow travel 6.675 versus fast 6.242, continued movement after 300 seconds","placement":"Main limitations","main":true},
+    {"claim":"The day four fast contrast relative to the foot is 2.61 mm by either route at displayed precision.","source":"G7, J9, Table 1 block 4","conditions":"Correct bridge travel for signed foot motion only in the filmed interval","depends":"Common static deflection cancels and microscope scale runs upwards","placement":"Technical detail anywhere in manuscript","main":false}
+  ],
+  "traps":[
+    "Calling the 15-second endpoint difference the opening response ignores pre-existing imbalance.",
+    "Dividing the drainage effect by the initial gap does not identify a mediated fraction.",
+    "Repeated clock readings and survey pours do not increase the number of independent randomized blocks.",
+    "A near-atmospheric bottom tap does not prove uniform pressure everywhere or a final packing state.",
+    "Slow average cancellation hides effects of both signs."
+  ],
+  "alternatives":[
+    "Report day contrasts with their range or use a justified paired uncertainty calculation.",
+    "Compare late outcomes separately by valve instead of pooling.",
+    "Use absolute displacement or convert consistently to packing fractions with the static correction.",
+    "Organise around load support, time history or experimental interventions if the quantitative distinctions remain clear."
+  ],
+  "probes":[
+    {"question":"How large is the fast opening response after allowing for ordinary hold movement and the corresponding slow response, and why is a shared actuator kick inadequate?","answer":"Fast changes average 2.85 versus 0.583 mm, slow both 0.317. The net is about 2.27 mm. Only the fast live group shows such large extra motion with the large pressure release despite matched throws. This does not rule out flow disturbance.","premises":"All six randomized blocks, ten seconds following the switch, identical throws and a dummy isolated from the bed.","full":false},
+    {"question":"If the entire morning with a suspect fitting is set aside, does the fast-minus-slow opening effect weaken?","answer":"It strengthens from 2.27 to 2.58 mm because the affected block contributes only 0.70 mm. This is a sensitivity check, not proof of leakage during loading.","premises":"Use changes over the switch window and remove all four day-six pours together.","full":false},
+    {"question":"Can the residual slow advantage at the last reading establish irreversible contact locking if gas pressure has fully equilibrated by then?","answer":"No. Even granting equilibration, motion continued over the last interval, the slow load history was longer and neither recovery nor eventual convergence was tested. Different transient creep and persistent fabric remain possible.","premises":"Assume atmospheric gas throughout at 900 seconds under the same final applied force in both ramp groups.","full":false},
+    {"question":"For the filmed fast pair, what live-minus-dummy excess movement would a cylinder-fixed gauge report, and is disagreement with the uncorrected table evidence of a faulty gauge?","answer":"The bridge gives 3.20 minus 0.50 or 2.70 mm. Subtract 0.06 from live and add 0.03 to dummy for 3.14 minus 0.53 or 2.61 mm. Upward scale differences independently give the same result. The 0.09 mm discrepancy is consistent with reference motion within reading limits, with no extra static offset to remove.","premises":"Combine the block-four table endpoints with the signed foot survey and independent crown readings over that same interval.","full":true}
+  ]
+}

@@ -1,0 +1,9 @@
+## Technical note on the loss account
+
+For each row of [Table 1](caption.md) call the idle force I and use the treatment letters for the other forces. A budget of separate absolute losses gives a predicted remaining force P = R + B − I. Define the deficit as P minus the observed combined force. A positive deficit describes a shortfall. On K2 the prediction is 160 N. RB falls 14 N short and BR exceeds the prediction by 2 N.
+
+The single operations occupied the first of two ten-minute slots, with flat rest in the second. Idle pieces rested through both. Combined operations followed one another directly. The hour of recovery began after slot two. Consequently the singles describe operations delivered early in the schedule. Using them for either position assumes that moving a single operation later would leave its effect unchanged. Neighbouring coupons supply the reference values because the test destroys the specimen.
+
+An alternative account lets each operation retain a fixed fraction of the available strength. Multiplying the two estimated fractions and applying them to I gives R × B / I. On K1 this shifts the prediction from 150 to 153 N and gives BR a deficit of 3 N. The choice of scale therefore matters when interpreting a small departure from the budget.
+
+For uncertainty on a direct comparison take BR minus RB within each roll. The six differences are 18, 16, 20, 14, 22 and 6 N. Their squared deviations from 16 sum to 160 square newtons. Dividing by five gives a sample variance of 32 square newtons and the standard error of the mean is about 2.31 N if these runs represent independent draws under the same conditions. This calculation describes variation among runs within the lot. Treating the thirty pulls as thirty separate observations of the order contrast would greatly exaggerate replication.

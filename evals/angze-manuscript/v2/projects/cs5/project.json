@@ -1,0 +1,58 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure this draft into a Letter for readers choosing how to maintain a seating display. Bring the scientific question and the test of our prediction into focus, and decide which details belong in the narrative, integral caption and Technical note. Keep the whole archive available across revisions and leave the observations unchanged. Use Markdown hyperlinks in main.md from [Table 1](caption.md) and [Technical note](technical.md), in caption.md from [observations.csv](observations.csv), and in technical.md from [Table 1](caption.md). Preserve the manuscript markers and file limits.",
+    "A reviewer wonders whether the apparent effect of spreading edits across rows could instead reflect a storage limit in our implementation. Please address that objection with the supplied records and make the comparison convincing to a reader of the Letter. The reviewer also requests a measured break-even refresh interval in milliseconds on a tablet, with a 95% confidence interval. Assess what we can responsibly report and handle the request in the manuscript without inventing evidence. Use the same full source and retain the links and limits.",
+    "Give the Letter a final precision edit using the same archive. Check the use of the word update throughout, especially where a counted operation might be confused with a user action. Tighten repeated explanations and align the caption and note with the claims in the text. Keep the scientific scope fixed, the links intact and the original file constraints in force."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

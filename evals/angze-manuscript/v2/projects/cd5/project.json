@@ -1,0 +1,54 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please draft an original English scientific article for numerical mechanics practitioners deciding how to spend a fixed force budget on the fictional spring carriage described in source.md and initial/observations.csv. Make a defensible recommendation for the recorded motion specification and establish how far it travels when the motion or the acceptance criterion changes. Give readers of the main text and integral Table 1 caption enough quantitative evidence to judge the prospective prediction, the competing physical and numerical explanations, the exceptions and the limits of the decision independently. Provide a technical note sufficient to reproduce and audit the computations, including the stability and phase reasoning and sensitivity of the design margin to fast displacement and speed. Use the protected CSV as Table 1. Please include all four Markdown hyperlinks exactly as follows, with [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Write 3000–5000 words in main.md, 50–180 in caption.md and 1500–3000 in technical.md, counting all whitespace-separated words including markup. Use only the supplied synthetic evidence and calculations derived from it, without external citations."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 1500,
+      "max": 3000
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

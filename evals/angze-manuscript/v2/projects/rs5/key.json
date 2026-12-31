@@ -1,0 +1,89 @@
+{
+  "claims": [
+    {
+      "claim": "Trellis favours RB for outline and Glasshouse favours BR for strength. Neither tested the other's endpoint.",
+      "source": "C, A",
+      "conditions": "Kite with regulated force, BR means bending before rubbing",
+      "depends": "Pell counted projections while Olt measured force at failure after a fixed history, not endurance.",
+      "placement": "Main argument",
+      "main": true
+    },
+    {
+      "claim": "The apparent disagreement can occur within every roll of one trial. BR adds 4–7 tips and carries 6–22 N more, averaging 16 N more.",
+      "source": "G, F, observations.csv",
+      "conditions": "Larch combined arms, coded final views and destructive pulls, six independent rolls in one lot",
+      "depends": "Within-roll random assignment supports an effect of order under this protocol. The two outcomes come from each combined coupon.",
+      "placement": "Main with integral caption",
+      "main": true
+    },
+    {
+      "claim": "The 150 N absolute budget matches mean BR while RB falls 16 N short. Agreement of means cannot certify independent damage.",
+      "source": "J, G, F, observations.csv",
+      "conditions": "Absolute losses from matched neighbours, singles in slot one only",
+      "depends": "The loss scale and portability of the single-operation controls are assumptions. K2 and K3 have opposing BR residuals.",
+      "placement": "Interpretation in main, arithmetic may move to note",
+      "main": true
+    },
+    {
+      "claim": "A mediated share for yarn slip is unidentified for both weaves.",
+      "source": "B, D, G, H, A",
+      "conditions": "Fold offsets after opening bent or unused pieces, Loop appearance after R with or without B",
+      "depends": "No joint intervention or measurements separating travel from cuts or other routes. Loop lacks even the strength contrast. A smaller fringe can reflect folding or loss.",
+      "placement": "Main discussion",
+      "main": true
+    },
+    {
+      "claim": "Finch gives a contrary mean of −3 N with a positive exception. Shoe control, lot and workshop cannot be separated across studies.",
+      "source": "E, K, G",
+      "conditions": "Fixed indentation versus regulated force on Kite",
+      "depends": "Randomising order inside each study does not randomise the laboratory differences. Cross both settings with order within rolls across lots and compare the order effects.",
+      "placement": "Main scope and prospective test",
+      "main": true
+    },
+    {
+      "claim": "Changing a common row prediction moves both deficits equally, preserving paired uncertainty.",
+      "source": "J, F, observations.csv",
+      "conditions": "Same six rows and common predictor for both sequences per row",
+      "depends": "Subtract deficits before computing variance, retaining covariance. Sample variance 32 N squared.",
+      "placement": "Technical note or inferable from definitions and data",
+      "main": false
+    }
+  ],
+  "traps": [
+    "Treating visible tips as a calibrated measure of lost strength or interpreting a single pull as cycles to failure.",
+    "Reading the Finch mean as proof of a universal reversal or omitting the positive roll.",
+    "Calling a residual a measured slip contribution, including assigning zero to Loop.",
+    "Using independent-arm uncertainty for two deficits sharing the same controls."
+  ],
+  "alternatives": [
+    "Lead with the joint Larch observations or with the incompatible historical recommendations, provided the endpoint distinction governs the argument.",
+    "A proportional budget can lead if the absolute coincidence is explained and causal claims remain bounded.",
+    "Report empirical ranges instead of model-based intervals. A crossed trial with another defensible blocking scheme can serve the same purpose."
+  ],
+  "probes": [
+    {
+      "question": "Would choosing the cleaner member of each Larch sequence pair also select the stronger piece on any roll, and what does this imply for the newsletter dispute?",
+      "answer": "No. RB has fewer tips and lower breaking force on all six rolls. The two recommendations can both succeed on their own endpoints.",
+      "premises": "BR minus RB is positive for both tip count and force within every Larch roll. Pell favoured fewer projections and Olt greater force.",
+      "full": false
+    },
+    {
+      "question": "For a strength-only decision, if the available evidence changes from the regulated Larch setting to the Finch indentation setting, which order wins on the observed means and can the switch be credited to the stop?",
+      "answer": "The descriptive choice changes from BR to RB. Finch has BR lower by 3 N on average with one roll favouring BR. Lot and workshop changed too, so the stop's causal role is unresolved.",
+      "premises": "Larch BR advantage 16 N at 3 N normal force. Finch used fixed indentation in a different workshop with another lot and a negative mean contrast.",
+      "full": false
+    },
+    {
+      "question": "Even granting error-free counts at Marigold, can we decide whether the cleaner bent Loop coupons retained more yarn material or whether BR would beat RB in breaking force there?",
+      "answer": "Neither follows. Tips may lie flat or detach with the same count change. Debris was discarded and the experiment lacked both a reverse sequence and pulls.",
+      "premises": "Tor compared rubbing followed by bending against rubbing followed by rest using outline counts only. Kite differs in twist and weave.",
+      "full": false
+    },
+    {
+      "question": "Using the note's deficit sign and the table rows, what sample covariance between the two absolute-budget deficits is lost if they are analysed independently, and what happens to the paired standard error of RB deficit minus BR deficit under the fractional budget?",
+      "answer": "RB deficits are 18, 14, 22, 14, 22, 6 N and BR deficits 0, −2, 2, 0, 0, 0 N. Sample covariance is 16/5 = 3.2 N squared. Ignoring it gives variance 38.4 instead of 32 for a roll difference. Either shared prediction cancels row by row, leaving the mean's standard error at sqrt(32/6) or 2.31 N.",
+      "premises": "Use R+B−I or RB product R times B divided by I as the common prediction, subtract each observed force, pair by roll and use divisor five for sample covariance.",
+      "full": true
+    }
+  ]
+}

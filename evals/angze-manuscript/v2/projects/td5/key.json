@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"The greatest lower bound is T+2m cot(T/(2m)) below mπ and mπ otherwise.","source":"D E F","conditions":"Positive period and positive integer minimum count in either class","depends":"Signed square identity and approximating cells","placement":"Article theorem or equivalent discussion","main":true},
+    {"claim":"Backtracking cannot defeat the price estimate because the signed primitive telescopes on every chosen passage.","source":"D","conditions":"Alternating endpoint witnesses with no control of intervening motion","depends":"Chain rule with continuous square root","placement":"Article reasoning","main":true},
+    {"claim":"A short period precludes equality even in C1, although identical reflected cells admit smooth recovery after normalization.","source":"G E F","conditions":"T less than mπ","depends":"Positive terminal speed versus stationary extremum and preservation of repeated extrema","placement":"Article sharpness argument","main":true},
+    {"claim":"All C1 optimizers consist of free traversals with arbitrary endpoint waits totalling T−mπ. Only exact fit permits smooth equality.","source":"H","conditions":"T at least mπ","depends":"Separation on intermediate values and second derivative mismatch","placement":"Article equality analysis","main":true},
+    {"claim":"At fixed period an additional return raises the floor strictly, but meeting that new floor need not identify the count.","source":"C D K","conditions":"C1 ambiguity at T=3π with minimum one and action 2π","depends":"Reuse the lower count price and compare the compressed cycle with H in the sheet","placement":"Article inverse interpretation","main":true},
+    {"claim":"Balanced visit spacing is insufficient for optimality.","source":"A K","conditions":"One return in 2π, rows A and C","depends":"The two charges differ by π/4 despite equal marked half periods","placement":"Article or integral caption","main":true},
+    {"claim":"For the specified repeated-cell smoothing, the squared acceleration integral tends to 2mπ for long or exact periods and diverges for short periods.","source":"F J","conditions":"Fixed drawing, fixed scaled bump, vanishing width, affine range restoration","depends":"Continuous velocity or isolated nonzero jumps and bounded regular acceleration","placement":"Technical discussion","main":false}
+  ],
+  "traps": [
+    "Counting a cornered comparison as a differentiable minimizer.",
+    "Treating the marked visits as mandatory equal subdivisions.",
+    "Assuming a uniform approximation retains every alternating extreme without a repeated cell argument.",
+    "Using equality at a higher floor to infer a unique count.",
+    "Adding the offset before multiplying by π."
+  ],
+  "alternatives": [
+    "A passage-time convexity proof works if it treats the flat branch and reconstructs all equality profiles.",
+    "Local smooth splicing with exact extrema and controlled charge can replace convolution for sharpness.",
+    "Equivalent phase conventions and any organization preserving the scientific dependencies are acceptable."
+  ],
+  "probes": [
+    {"question":"Why does row E certify a limiting cost of π/2+2 yet exclude a smooth profile at that cost even if its visits are retimed?","answer":"The price one bound uses only total time and two oriented passages. Equality forces speed magnitude one at an extremum, impossible for a differentiable turn. The repeated corner drawing approaches the bound after smooth restoration.","premises":"One required return in π/2, full range, free visit times and the fast comparison.","full":false},
+    {"question":"For row G, how does changing the required minimum from one to two change the status of the same smooth wave?","answer":"Its charge 2π exceeds the one-return floor π but realizes the two-return floor at exact fit, where only phase is free.","premises":"Keep T=2π and the two-cycle free wave unchanged.","full":false},
+    {"question":"At the two-return floor for T=3π, what counts remain possible if only one return is guaranteed?","answer":"Both one and two. A single sine-squared cycle of length (2−√3)π with a zero hold has charge 2π, as do two free cycles with π total waiting. Three would require at least 3π.","premises":"C1 regularity, action exactly 2π and no timing or least-period information.","full":false},
+    {"question":"For rows E and K what is the ratio K to E of the leading divergent squared acceleration integrals, and what replaces divergence for the repeated pair in I?","answer":"The ratio tends to two. Each jump has magnitude two, with four jumps versus two per period. Each contributes four times the squared bump integral divided by width, with lower order corrections after restoration. I has four matched moving arcs giving 4π in the limit.","premises":"Use the same kernel and absolute smoothing width tending to zero, integrate over each entire listed period, and restore range as in the recovery proof.","full":true}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write a critical scientific article for rainfall researchers deciding whether the reported loss of a dependable wet season at Lume justifies abandoning a calendar forecast. Use Markdown hyperlinks [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Develop an independent judgment from the fictional archive and the supplied Table 1 data. Make the disputed measurements, quantitative evidence, implications of changing forecast information and limits of identification intelligible in the article and its integral caption. Give a reproducible technical note auditing the mathematics and forecast scores, including the alternative learning rule and record dispute. Use 3000–5000 words for the article, 50–180 for the caption and 500–1600 for the note, counting markup. Attribute reports by archive labels and use only this packet."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

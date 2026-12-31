@@ -1,0 +1,9 @@
+trace,capacity,frames,flips_per_frame,distinct_rows_per_frame,rows_rebuilt_total,overflow_frames,eager_total,deferred_total,mismatched_frames
+A,4,12,96,2,24,0,1152,384,0
+B,4,12,96,4,48,0,1152,768,0
+C,4,12,96,5,384,12,1152,6144,0
+D,4,12,96,6,384,12,1152,6144,0
+E,4,12,96,8,384,12,1152,6144,0
+C,8,12,96,5,60,0,1152,960,0
+D,8,12,96,6,72,0,1152,1152,0
+E,8,12,96,8,96,0,1152,1536,0

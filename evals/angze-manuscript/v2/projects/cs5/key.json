@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"The original forecast priced a frame at 16d deferred versus 96 eager and predicted parity at six distinct rows.","source":"P1, M6","conditions":"Scheduled 96 flips, unit chair contributions","depends":"Sixteen chairs per row and one XOR per flip","placement":"Main narrative as a prospective prediction","main":true},
+    {"claim":"The delivered build falsified the numerical forecast on C through E, even reversing the predicted winner on C.","source":"P1, Q2, observations.csv","conditions":"Four slots, twelve frames per trace","depends":"Compare 6144 with predicted totals 960, 1152 and 1536 and eager 1152","placement":"Main or integral caption with interpretation in narrative","main":true},
+    {"claim":"Beyond capacity deferred work is 512 per frame. At capacity duplicates remain admissible and work is 16d.","source":"I4, Q2","conditions":"Fixed 32 by 16 room and full rebuild fallback","depends":"Registration checks membership before capacity, then overflow selects all rows","placement":"Main explanation of the break","main":true},
+    {"claim":"The post hoc capacity intervention restores the forecast on repeated streams, including the irregular C. E still costs more than eager.","source":"H5, R7, G3, observations.csv","conditions":"Same streams and initial states, eight slots, only C through E repeated","depends":"No overflow and 60, 72, 96 builds respectively","placement":"Main and linked caption","main":true},
+    {"claim":"Display agreement covers frame boundaries only. Count parity cannot identify latency parity.","source":"M6, I4, S9","conditions":"Oracle comparison on complete frames, no clock observations","depends":"Intermediate stale masks permitted and operation prices unknown","placement":"Main scope and interpretation","main":true},
+    {"claim":"All five cycles visit their complete row sets in either half of each scheduled frame.","source":"G3, S9","conditions":"Split after flip 48 with unchanged stream","depends":"Each consecutive block of 48 contains at least one complete cycle","placement":"Main generator description sufficient, explicit illustration optional","main":true},
+    {"claim":"The overflow trigger does not write a mark and cleanup clears only retained entries.","source":"I4, S9","conditions":"Exclude initialisation","depends":"One mark set and one clear per successful registration","placement":"Technical note with registration order","main":false}
+  ],
+  "traps": [
+    "Pooling the successful cases across capacities obscures the prospective failure.",
+    "Relief relative to a smaller list need not imply savings over eager maintenance.",
+    "A full list alone does not trigger overflow.",
+    "The twelve deterministic frames are no sample of device timings.",
+    "Unrun combinations must remain deductions if mentioned."
+  ],
+  "alternatives": [
+    "Lead with the five-row reversal and reconstruct the chronology around it.",
+    "Start with the cost model and present a compact piecewise correction after the matched replays.",
+    "Use either per-frame or trace totals with explicit denominators and retain the table link."
+  ],
+  "probes": [
+    {"question":"Can the incomplete final cycle alone explain the high count for C, and did the first build get the predicted winner right there?","answer":"No on both counts. The same irregular C falls from 6144 to 960 when storage alone increases and overflow disappears. The original forecast favoured deferred at 960 versus 1152, whereas eager won the first replay.","premises":"C cycles through five rows for 96 flips, first and repeated totals are for twelve identical frames of edits across builds, and the forecast predates both runs.","full":false},
+    {"question":"If B is redrawn after 48 flips and again at 96 in each original frame with four slots, which method uses fewer contributions and by how many per original frame?","answer":"Eager saves 32. Each half visits all four rows without overflow, so deferred uses twice 64 versus 96 eager.","premises":"B repeats a four-row cycle, a redraw empties the list, and only an additional distinct row triggers fallback.","full":false},
+    {"question":"At six rows with eight slots what equality is established and can either method be faster on a tablet?","answer":"Both use 1152 contributions over twelve frames. Either could be faster or they could tie because XOR and folding prices and excluded overheads are unmeasured. No time crossover or confidence interval follows.","premises":"D at eight slots has no overflow, equal counts, distinct operations and no device timing data.","full":false},
+    {"question":"For C, how many extra mark writes per avoided row build does switching from four to eight slots entail over the recorded runs, excluding initialisation?","answer":"Four slots give 12 times 8 = 96 writes and eight slots give 12 times 10 = 120. The extra 24 writes avoid 384 minus 60 = 324 builds, or 2/27 extra writes per avoided build.","premises":"Table 1 supplies the two C build totals, five distinct rows and twelve frames. The note specifies that only successful entries get marked and every retained entry is cleared even on overflow.","full":true}
+  ]
+}
