@@ -18,6 +18,9 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Collection validation checks direct package and evaluation directories in both directions. Bulk installation preflights candidates and reports backup or recovery failures. CI exercises the shell commands and peer-review fixtures.
+- The [catalogue](README.md#skill-catalogue) now points to a [versioned evidence index](docs/evaluations/README.md). Setup and short-outline troubleshooting are in [Getting started](GETTING_STARTED.md).
+
 - Clarified which premises a reader quotation must support and separated assessment versions. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-support.md).
 - Preserved delay explanations when tightening reviewer edits. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-delay.md).
 - Clarified counts and rates for unequal groups and distinguished observed totals from common-mixture projections. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-rates.md).

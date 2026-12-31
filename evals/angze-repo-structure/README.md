@@ -6,6 +6,8 @@ root with Bash, Git and Python 3.11+. Two standard-library tests cover the
 for cases 01–09 across eight families. This tests the checker, not a model.
 No network, packages or existing project are required.
 
+See the [initial pilot](../../docs/evaluations/angze-repo-structure-pilot.md) for measured outcomes and unexecuted cases.
+
 ## Opt-in behavioural replay
 
 From the collection root, prepare one new writable project per run. For example:

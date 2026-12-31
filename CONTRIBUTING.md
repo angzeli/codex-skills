@@ -12,12 +12,12 @@ Keep every contribution focused on one independently installable skill or one co
 6. Add synthetic, behavior-preserving fixtures when the skill edits code or artifacts.
 7. Run `./scripts/check_skill.sh <name>`.
 8. Run `./scripts/run_fixture_checks.sh <name>` when fixtures provide executable checks.
-9. Dry-run with `./scripts/install_skill.sh --dry-run <name>`, then install with `./scripts/install_skill.sh <name>`.
-10. Update the catalogue in `README.md` and the unreleased section in `CHANGELOG.md`.
+9. Export `CODEX_SKILLS_INSTALL_ROOT` pointing at an empty temporary directory. Preview with `./scripts/install_skill.sh --dry-run <name>`, then run `./scripts/install_skill.sh <name>` twice and verify the link.
+10. Link the runtime and its evidence section from the [catalogue](README.md#skill-catalogue). Link the matching suite from the [evidence index](docs/evaluations/README.md) and update the unreleased changelog.
 11. Create coherent local commits with path-specific staging and reviewed staged diffs.
 12. Review all tracked content for secrets, personal paths, private research, and publication rights before pushing or publishing.
 
-Run `./scripts/check_all_skills.sh` and `./scripts/run_fixture_checks.sh` before sharing a collection-level change. State exactly which optional checks were unavailable.
+Run `./scripts/check_all_skills.sh`, `./scripts/run_fixture_checks.sh` and `python3 -m unittest discover -s scripts -p 'test_*.py'` before sharing a collection-level change. State exactly which optional checks were unavailable.
 
 ## Change discipline
 
