@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {"claim":"The signed diagonal gap identifies c=2. Axis-only data leave c undetermined even with both wavelengths.","source":"A, B, D and fit rows","conditions":"Same radial response at both slants, fixed handedness","depends":"The gap is 4c for unit indices. Both signs reversed reproduce one drive.","placement":"Design argument accessible in article","main":true},
+    {"claim":"The coupled estimate (h,a,b,c,g) is (4,6,3,2,10) to archive precision. Face principal coefficients are 7 and 2, major axis about 26.57 degrees.","source":"D, E, G and fit rows","conditions":"A ratio fixed, additive stress as supplied","depends":"Full rank radial columns and orthogonal angular contrasts. Multiply eigenvalues by 0.0001 for W/K.","placement":"Quantitative interpretation","main":true},
+    {"claim":"The local regression raises h by 52/21 and each diagonal coefficient by 11/7, leaving c alone. Rotating the tensor cannot fix shell curvature.","source":"E and D","conditions":"Free intercept and seven equally weighted observations","depends":"Angular averages cancel anisotropy, while the radial term projects onto constant and s.","placement":"Model comparison","main":true},
+    {"claim":"Blind MAEs are 2 local and 0.15 coupled. Only coupled clears the all-pattern temperature requirement.","source":"F, B, G and blind rows","conditions":"Locked A forecasts on s=5","depends":"Use absolute Z error divided by predicted Z for relative amplitude error. Local worst is 2.2/24.3333.","placement":"Forecast evaluation","main":true},
+    {"claim":"Fine data extend the numerical comparison retrospectively. A predictions overstate B at s=5 by 125/33 with unchanged directional gaps.","source":"H, I, D and swap rows","conditions":"Fixed backing d, halved contact g","depends":"Backing contribution goes from 25/3 to 50/11.","placement":"Transfer limits","main":true},
+    {"claim":"A distributed sink can duplicate every A surface prediction. Surface fit alone cannot establish a physical backing mechanism.","source":"J and D","conditions":"Only steady face response observed and k free","depends":"Eliminating the hidden field yields the proposed multiplier for k=g.","placement":"Interpretive boundary","main":true},
+    {"claim":"Opposed diagonal shifts increase c by 0.10 without changing residuals. The two blind slant gaps each grow by 0.8.","source":"G, D and F","conditions":"Perturb fit only by the specified signed 0.20","depends":"Shift lies exactly in interaction column space.","placement":"Sensitivity calculation","main":false},
+    {"claim":"With free ratio the normalized mean drops have ratio (1+4r)/(2+2r), observed 1.25, recovering r=1. Removing s=2 loses that identification.","source":"I, E and Table 1","conditions":"Positive d,g and exact shell means to rounding","depends":"For axial means alone d=(1+r)(1+4r)/r and mean face slope=9.5-d/(1+r), feasible near r=1.","placement":"Identifiability analysis","main":false}
+  ],
+  "traps":[
+    "Using the observed Z denominator for temperature errors.",
+    "Treating designed orthogonal perturbations as evidence of general noise immunity.",
+    "Counting post-release calculations as prospective validation.",
+    "Keeping d/g fixed when only g changes.",
+    "Calling the stripe direction the wave vector."
+  ],
+  "alternatives":[
+    "Normal equations or shell projections can audit the QR fit.",
+    "An equivalent signed angle convention with axes declared is valid.",
+    "Either a predictive or a physical interpretation can lead the article if both are evaluated."
+  ],
+  "probes":[
+    {"question":"Could a better choice of face orientation alone remove the local model's failure on axial means, and what numerical check decides this?","answer":"No. Rotation preserves the trace. The local line through 4 and 13.5 at s=0 and 1 implies 42 at four, versus 30 observed.","premises":"Uniform and paired axial means, linear local law, unchanged cooling.","full":false},
+    {"question":"If the negative slant calibration were replaced by (-1,-1), what would survive of the cross-term inference?","answer":"It duplicates (1,1). A known radial form calibrated on axes still permits estimating c from one diagonal, but cancellation of an arbitrary radial offset by slant differencing is lost.","premises":"Cosine drive, original axial design, fixed A ratio in the parametric fit.","full":false},
+    {"question":"Would infinitely many noiseless steady A surface modes distinguish the fitted backing from the proposed distributed loss?","answer":"No. Choosing k=g makes the Fourier multipliers identical at every mode including zero. An independent observable or restriction on the competing law is needed.","premises":"Only U is available, d/g=1 and the distributed model has free amplitude.","full":false},
+    {"question":"Using the A face fit and the B axial mean at s=1, tune only the amplitude of the original radial correction. What signed Z error should that repair give on B at (1,-2), and why?","answer":"B mean 71/6 minus 8.5 gives 10/3, so k=20/3. At five it adds 50/9 to 14 instead of 50/11, overpredicting by 100/99. Halving contact doubled the ratio, changing shape.","premises":"Combine the fitted face coefficients and eliminated transfer law with the swap axial rows and the unchanged backing constraint in H. Error is prediction minus observation.","full":true}
+  ]
+}

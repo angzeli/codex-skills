@@ -1,0 +1,7 @@
+# Technical note on the shift record
+
+The planner kept the row numbers of Table 1 to audit shift loads. For the first six jobs the morning list is 1, 3, 5. Design A receives two mornings and one afternoon. Design B receives one slot in each shift. Design C gets just one afternoon. The three presses U, V and W each receive a morning and an afternoon. For the remaining five jobs the morning list is 7, 9, 11. Design D receives both shifts. Design E also receives both shifts and design F has a single morning. X handles two morning jobs and one afternoon job. Y handles one job in each shift. The six morning tickets and five afternoon tickets account for every order.
+
+For a different assignment a dispatcher can exchange all the shift labels. This would assign four odd vertices their opposite imbalances. The two jobs with the same design and press remain in opposite shifts. A further check uses just the parity of the number of jobs. With eleven jobs a perfectly equal number in each shift is impossible. The board does not include a rule on the overall discrepancy. The production team asked separately whether all choices with six morning jobs and five afternoon jobs must be feasible whenever both sides of the diagram count the same six requested morning jobs. The shift record supplies an example with this property.
+
+The archived pencil marks at the designs join (1,2), (4,5), (7,8) and (9,10). The marks at the presses join (1,4), (2,5), (3,6), (7,8) and (10,11). Unlisted incidences are free.

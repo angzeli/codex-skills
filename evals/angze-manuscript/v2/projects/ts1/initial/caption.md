@@ -1,0 +1,1 @@
+Table 1. Counts from exact enumeration of the six labelled drawings. Each has twelve columns and two rows. T and B give the row of each omission and the integer gives its column. The dash denotes an intact strip. The last column counts whole coverings.

@@ -1,0 +1,29 @@
+{
+  "claims": [
+    {"claim":"For the original release C first qualifies at 1200 and V at 1800. At 900 V has smaller worst position error despite C's smaller slow error.","source":"B6, C9, base rows","conditions":"Delivered positions, listed budgets, startup excluded","depends":"Take the worse guide independently for each run and check all lower offers.","placement":"Article with integral caption","main":true},
+    {"claim":"The base pass forecasts at 1200 and 1800 hold. The replacement forecast fails at 1200 by transverse error near 0.00135.","source":"H4, L5, base and wide rows","conditions":"Original amplitude and duration","depends":"Distinguish extrapolation within a fixed system from changing the frequency in the step matrix.","placement":"Article","main":true},
+    {"claim":"The replacement gives a position tie at 1800. Adding the speed condition leaves V at 1800 and moves C to 2400.","source":"B6 and wide rows","conditions":"r=8 on replacement menu","depends":"C speed at 1800 exceeds 0.002 even though its positions pass.","placement":"Article","main":true},
+    {"claim":"At twice the nominal amplitude both methods first qualify at 1800 for positions.","source":"L5 and double rows","conditions":"Only offered double runs","depends":"The transverse error doubles while the longitudinal error is unchanged.","placement":"Article","main":true},
+    {"claim":"Energy and shutdown diagnostics cannot certify delivered position accuracy. Shared sampling retains the 900 ranking.","source":"K7, C9, base 600 and 900","conditions":"Base trajectories","depends":"At 600 V ends within both tolerances yet misses earlier. C at 900 has much smaller energy drift but larger common position error.","placement":"Article","main":true},
+    {"claim":"C's coarse growth is a fast mode instability masked by exact zero excitation. Bounded oscillations can still accumulate substantial phase error.","source":"J2, M3, F8, quiet and base","conditions":"Diagonal model, rest release","depends":"Half trace above unity creates a growing root excited by nonzero rest displacement. The 300 product has unit modulus roots.","placement":"Article with mathematical detail in support","main":true},
+    {"claim":"Delivered and common grids leave a continuous playback guarantee undetermined.","source":"B6, P4","conditions":"No interpolation law","depends":"Curves agreeing at the recorded states can differ between them.","placement":"Article","main":true},
+    {"claim":"At nominal 1200 C the joint amplitude ceiling is about 0.002077, below the position ceiling near 0.002170.","source":"D1, M3, P4 and base 1200","conditions":"Fixed grid, rest, r=6, exact linear scaling to displayed precision","depends":"Divide the two tolerances by the respective errors per unit extension and check x independently.","placement":"Technical discussion or equivalent derivation","main":false}
+  ],
+  "traps": [
+    "Comparing equal numbers of output states as equal force work.",
+    "Applying the slow coordinate order estimate through a change of dominant axis.",
+    "Treating a quiet invariant axis as a stability test or the coarse plateau as convergence.",
+    "Calling the smallest offered budget a global optimum or a wall time measurement."
+  ],
+  "alternatives": [
+    "Use a direct recurrence or a matrix power argument to explain the coarse failure.",
+    "Organise around customer tolerances or around modal errors provided the cost decisions and forecast remain auditable.",
+    "Derive amplitude margins as inequalities or report equivalent critical release factors."
+  ],
+  "probes": [
+    {"question":"If the cheaper qualifying nominal method is chosen, could its advantage at its qualifying budget be explained solely by inspecting fewer outputs?","answer":"C passes at 1200 while V still misses on the shared grid at about 0.000393 versus 0.000323 for C. Thinning V to the same outputs does not remove the advantage.","premises":"Nominal position order, identical 1200 force allowances and matched output comparison.","full":false},
+    {"question":"Which replacement-spring purchase changes when the optional speed requirement is activated?","answer":"The position tie at 1800 breaks in favour of V. C reaches about 0.002163 in speed error and needs 2400, while V stays at 1800.","premises":"Replacement frequency 8, original release, both guide checks retained, speed cap 0.002.","full":false},
+    {"question":"Does passing both delivered-state checks settle whether a smooth playback will meet the same position limits everywhere?","answer":"No. Smooth functions matching the outputs can have different interior excursions, even with endpoint velocities fixed. A reconstruction and an interior error analysis are missing.","premises":"Only completed advances are scored and the future playback rule is unspecified.","full":false},
+    {"question":"At nominal C settings with B=1200, suppose the release is 0.00212 and an initial acceleration is billed. Can a 1201-call allowance satisfy the position order and the optional speed order together?","answer":"The calls fit exactly. The factor 1.06 leaves slow error about 0.00002022 and raises fast error to about 0.00034194, both acceptable. Speed becomes about 0.00204162 so the joint order fails.","premises":"Combine the implementation's force reuse and stage count with the linear release dependence and the nominal 1200 C diagnostics in Table 1. Keep r and T fixed and start at rest.","full":true}
+  ]
+}

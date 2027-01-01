@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim": "Accepted delays track a 1000 microsecond step per 170 mm to within 20 microseconds of nominal at observed cells.",
+      "source": "C2, P9, returns.csv",
+      "conditions": "Known stations, accepted echoes only",
+      "depends": "Independent speed check and single latency correction. Windows constrain the comparison.",
+      "placement": "Range result",
+      "main": true
+    },
+    {
+      "claim": "The insert makes a detectable return possible at the two tested settings relative to the open frame.",
+      "source": "K8",
+      "conditions": "680 and 1020 mm, zero yaw, eight versus zero at each",
+      "depends": "Frame retained. Insert interactions remain possible.",
+      "placement": "Attribution",
+      "main": true
+    },
+    {
+      "claim": "The upright contributes to the stationary feature.",
+      "source": "B4",
+      "conditions": "Setup without carriage",
+      "depends": "Removing upright lowers median from 32 to 6.",
+      "placement": "Reference identification",
+      "main": true
+    },
+    {
+      "claim": "Steering sacrifices moving assignments (32, 23, 3 of 32) while the fixed feature remains detectable.",
+      "source": "B4, F3, P9",
+      "conditions": "Three detents, same room",
+      "depends": "Both transmit and receive axes turn.",
+      "placement": "Steering result",
+      "main": true
+    },
+    {
+      "claim": "High amplitude does not rescue assignment at any of three extra stations.",
+      "source": "H7, D6",
+      "conditions": "Zero yaw, 24 visits",
+      "depends": "One maximum and a two-peak rule",
+      "placement": "Resolution boundary",
+      "main": true
+    },
+    {
+      "claim": "At 20 units the audited subsets retain 5, 0 and 1 in ledger order.",
+      "source": "J5, D6",
+      "conditions": "Fixed partners eligible",
+      "depends": "Inclusive threshold, individual heights",
+      "placement": "Selection sensitivity",
+      "main": false
+    },
+    {
+      "claim": "Far-end engineering allowance is about 45 microseconds or 7.6 mm.",
+      "source": "C2",
+      "conditions": "Add worst case contributions, no waveform term",
+      "depends": "11.8 + 17.7 + 10 + 5 microseconds",
+      "placement": "Timing audit",
+      "main": false
+    }
+  ],
+  "alternatives": "Organize around identification or failure of steering. Equivalent distance calculations and a conservative rounded allowance are acceptable. A proposed discrimination experiment may address any remaining mechanism.",
+  "traps": [
+    "Treat a gated match as blind ranging",
+    "Infer an angle bias from selected medians",
+    "Count failed assignments as absent energy",
+    "Credit the smooth face alone",
+    "Subtract latency twice"
+  ],
+  "probes": [
+    {
+      "question": "Why can the moving echo be tied more closely to the insert than to the wheels?",
+      "answer": "Keeping the wheels and frame but lifting the insert eliminated qualifying returns at two settings. Interactions with the insert are still possible.",
+      "premises": "K8 paired comparison and geometry in C2",
+      "full": false
+    },
+    {
+      "question": "Would rotating just the receiver produce the measured loss?",
+      "answer": "Unknown. Both axes moved and their contributions were never separated.",
+      "premises": "C2 and F3",
+      "full": false
+    },
+    {
+      "question": "Can the bright return at 765 mm certify the partition position?",
+      "answer": "No. Both predicted times coincide and a single maximum cannot establish two sources.",
+      "premises": "H7 and B4",
+      "full": false
+    },
+    {
+      "question": "With eligible fixed partners and a 20-unit cutoff, which of the two distant 12-degree cells would still yield a delay, and can its old median be reused?",
+      "answer": "850 retains five, 1020 retains none. The five surviving delays are not individually available, so the former six-shot median cannot be assumed.",
+      "premises": "D6 inclusive rule, J5 heights and P9 conditional medians in Table S1",
+      "full": true
+    }
+  ]
+}

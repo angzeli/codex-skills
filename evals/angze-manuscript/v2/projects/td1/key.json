@@ -1,0 +1,93 @@
+{
+  "claims": [
+    {
+      "claim": "Every feasible dispatch corresponds to exactly one integer in [L,U] after the balance check.",
+      "source": "R2, R1",
+      "conditions": "Integer signed flow, symmetric hard ratings, closed cycle, total supply zero.",
+      "depends": "Node recurrence plus converse and endpoint intersection.",
+      "placement": "Statement and derivation or construction followed by converse.",
+      "main": true
+    },
+    {
+      "claim": "Disjoint extremal intervals certify infeasibility, even on a balanced cycle.",
+      "source": "R1, R8, P",
+      "conditions": "A strict endpoint inversion is needed.",
+      "depends": "Block imbalance or conflicting bounds. Closing Lake forces z=2 above Hill’s bound 1.",
+      "placement": "Obstruction or worked counterexample.",
+      "main": true
+    },
+    {
+      "claim": "All cost optima form the interval between the two clipped weighted medians.",
+      "source": "R6",
+      "conditions": "Positive rates, balanced nonempty integer interval.",
+      "depends": "Discrete slope with equality through the flat span and strict signs on either side.",
+      "placement": "Proof or equivalent exchange argument.",
+      "main": true
+    },
+    {
+      "claim": "Optimal common derating is floor((U-L)/2). The best cheap plan maximizes min(t-L,U-t) on the cheapest interval.",
+      "source": "R3, R4",
+      "conditions": "Only feasible inputs. Nonnegative ratings after derating.",
+      "depends": "Endpoint shift, width bound and distance to midpoint.",
+      "placement": "Result or corollary with ties.",
+      "main": true
+    },
+    {
+      "claim": "Ordinary endpoints are -2 and 1. Cheapest returns -2 and -1 cost 17 each. The zero-return bid costs 21. Peak load is minimized at -1. Best derating 1 at -1 or 0, also achieved by the cheap plan at -1.",
+      "source": "R8, P, data.csv, R4",
+      "conditions": "Ordinary permit only.",
+      "depends": "Centre extremes -4,2 and ordinary intersection. Fee rate total 10.",
+      "placement": "Worked result or integral caption with interpretation in main.",
+      "main": true
+    },
+    {
+      "claim": "Signed minimizers (2,1,-4,-1,0,-2) and (3,2,-3,0,1,-1) meet all bounds. Expansion to [-3,2] retains the cheapest interval and price.",
+      "source": "P, R8, data.csv",
+      "conditions": "Independent expansion from ordinary district.",
+      "depends": "Substitution and clipped median test.",
+      "placement": "Appendix A dispatch audit.",
+      "main": false
+    },
+    {
+      "claim": "A feasible candidate can be certified in linear scans by testing only available adjacent steps.",
+      "source": "R6, R1",
+      "conditions": "Unit-cost arithmetic. No step tests on a singleton.",
+      "depends": "Monotone increments and balance.",
+      "placement": "Procedure or proof.",
+      "main": true
+    }
+  ],
+  "alternatives": "Allow cut arguments, convex subgradient arguments adapted to integers, or an explicit signed-flow algorithm. Equivalent reindexing must translate signs back to the district convention.",
+  "traps": [
+    "Zero total settles the node equations alone.",
+    "Treating the first weighted median as unique loses a cheapest plan.",
+    "Changing the Lake permit also changes feasible neighbours.",
+    "A one-unit expansion need not lower the price."
+  ],
+  "probes": [
+    {
+      "question": "Under what conditions could two different return flows both be cheapest even though every rate is positive?",
+      "answer": "A unit increase can add exactly as much total fee on lanes on one side of the cut in centre order as it saves on the others. A zero increment within the feasible interval produces a tie.",
+      "premises": "Affine flow representation, weighted increment and feasibility.",
+      "full": false
+    },
+    {
+      "question": "If one unit of supply is added at Hill with no other change, can wider lanes restore a plan?",
+      "answer": "No. Summing all node equations cancels all lane flows and leaves a required total of zero.",
+      "premises": "Conservation on the closed cycle and originally balanced supplies.",
+      "full": false
+    },
+    {
+      "question": "Can the model tell which minimum-fee routing will be completed earliest?",
+      "answer": "No. It specifies net lane flows and charges without route schedules or handling times.",
+      "premises": "Plan definition and absence of timing constraints.",
+      "full": false
+    },
+    {
+      "question": "How does ordinary expansion affect the number of balanced choices and the least fee, and how does that differ from closing Lake?",
+      "answer": "The audit intervals widen from [-2,1] to [-3,2], taking four choices to six. Both contain the unconstrained cheapest pair costing 17. Closing Lake instead forces z=2, incompatible with Hill at z≤1.",
+      "premises": "Table 1 permit interpretation and appendix balances combined with the unrestricted cost proof.",
+      "full": true
+    }
+  ]
+}

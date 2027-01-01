@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim": "A plausible correction leaves two clusters at 144 and 136 m in the pinned frame. Six present heights need not be six water stages.",
+      "source": "[Steps], [Beds], [Scale], Table 1",
+      "conditions": "Horizontal pale sheet within allowance, shared local motion, no additional differential displacement from cut to sheet for the full restoration, wave origin",
+      "depends": "Subtract pale relief 10/5/0. Later cap constrains timing only conditionally.",
+      "placement": "Central synthesis or results",
+      "main": true
+    },
+    {
+      "claim": "A matched cluster neither fixes the event count nor its duration.",
+      "source": "[Level], [Steps], [Scale], [Beds]",
+      "conditions": "A level may recur and an older tilt is untested",
+      "depends": "No continuous ledge or rock cutting rate. Analogue is mud.",
+      "placement": "Interpretation",
+      "main": true
+    },
+    {
+      "claim": "A shared upper episode is possible but not established. North lower cutting is younger.",
+      "source": "[Dig], [Gate]",
+      "conditions": "Upper overlap 950–1040 before survey, high sill in place but below restored water",
+      "depends": "Bracket intersections and restored levels relative to 140–142",
+      "placement": "Main synthesis",
+      "main": true
+    },
+    {
+      "claim": "For a lower common lake the sill would need to have been cut down in time. The record permits both orderings.",
+      "source": "[Gate], [Dig], [Archive]",
+      "conditions": "No real southern lower age. Convention of [Scale].",
+      "depends": "Lower 136 below 140 but above 133. Incision between 850 and 520 spans north lower bracket.",
+      "placement": "Main comparison",
+      "main": true
+    },
+    {
+      "claim": "The south lower feature may not record standing water at all.",
+      "source": "[Break], [Steps]",
+      "conditions": "Scratches not dated relative to cutting",
+      "depends": "Contrast five shore-like sites, channel interpretation and possible overprinting",
+      "placement": "Any main discussion",
+      "main": true
+    },
+    {
+      "claim": "A discriminating investigation must separate age, sill state and landform origin.",
+      "source": "[Archive], [Break], [Gate], [Dig]",
+      "conditions": "Proposals only, distinguish republication from replication",
+      "depends": "Seek decisive contacts or independent brackets and origin tests, consider residual movement uncertainty",
+      "placement": "Discussion or opening programme",
+      "main": true
+    },
+    {
+      "claim": "Relative correction allowance is 0.4 m. Combined per-site water bounds are ±1.0 m off the reference and ±0.6 m there.",
+      "source": "[Scale], [Beds], [Steps], Table 1",
+      "conditions": "Conditional on genesis and movement model",
+      "depends": "Two 0.1 readings and 0.2 primary pair variation, then 0.6 notch. Shared reference must not manufacture independence.",
+      "placement": "Note A",
+      "main": false
+    }
+  ],
+  "alternatives": "Either a map-led or chronology-led synthesis works. A review can favour a two-level working model or decline an event count if it tests both sill states and preserves the independent origin objection.",
+  "traps": [
+    "Converting [Archive] interpolation into a date",
+    "Taking an overlap as synchrony",
+    "Assuming the cap constrains motion before the sheet",
+    "Implying that all six cuts postdate the sheet",
+    "Counting the republication as independent support"
+  ],
+  "probes": [
+    {
+      "question": "Why can a map with six different heights reasonably motivate a reconstruction with only two preferred elevations?",
+      "answer": "The younger pale bed has a corresponding northward rise. Removing that shared relief under the movement and initial-level assumptions aligns each set of notches. Event count still depends on age and origin.",
+      "premises": "Surveyed differences, marker assumptions and compatible restoration",
+      "full": false
+    },
+    {
+      "question": "If the sill were securely shown to have been lowered 810 years ago, what would change for the northern lower episode?",
+      "answer": "It would already be low by 770–680 years ago. Communication would be possible at the restored level, but neither southern timing nor shore origin would follow.",
+      "premises": "Before-survey direction, lower age, crest and water heights, southern limitations",
+      "full": false
+    },
+    {
+      "question": "Do two matching northern and southern upper heights establish one pause lasting two centuries?",
+      "answer": "No. Age brackets overlap without giving duration or identity. The width extrapolation has no rock rate and was applied in the north alone.",
+      "premises": "Dating constraints, recurrence possibility and limited analogue",
+      "full": false
+    },
+    {
+      "question": "Using the stated allowances at the middle station, how close could either reconstructed level come to the high sill? Would the uncertainty alter the connectivity test?",
+      "answer": "The middle correction is 5 ±0.4 m. Water ranges 143–145 and 135–137. Relative to 140–142 the upper clears by at least 1 m and lower falls short by at least 3 m, so neither verdict changes under the model.",
+      "premises": "Table 1 middle and south, Note A propagation and the main sill comparison",
+      "full": true
+    }
+  ]
+}

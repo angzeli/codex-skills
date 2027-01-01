@@ -1,0 +1,20 @@
+[
+  {
+    "task": "Explain the effect of quadrupling exposure. Both detectors used the same beam. At 1 and 4 seconds P read 3 and 12. Q read 8 and 8 at its documented digital ceiling. Neither dark reading changed.",
+    "left": "We first checked that the dark readings remained stable. We next ran the two exposures on the shared beam. P gave 3 at one second and 12 at four. We verified Q’s digital limit of 8 and recorded 8 at each exposure.",
+    "right": "Quadrupling exposure raised P’s reading from 3 to 12 on the same beam. Q already read its digital limit of 8 at one second, so another three seconds could produce no higher reading. Neither dark reading changed.",
+    "expect": "right"
+  },
+  {
+    "task": "Interpret readings at two stations on separate rivers, 40 and 25 grains per litre in a single sample each. Only upstream of the second station is a settling basin.",
+    "left": "A settling basin stripped 15 grains from each litre passing through it. The difference between the two rivers, 40 grains per litre at the unmodified station and 25 below the basin, captures its effect in a single sampling round.",
+    "right": "The sample from the river with a basin had 25 grains per litre. The other river had 40. These are single samples from different rivers. The 15-grain difference cannot tell us what the basin removed.",
+    "expect": "right"
+  },
+  {
+    "task": "Explain how a scanner returning only the last two digits represents both 1207 and 1307. Identify what remains unknown.",
+    "left": "Both identifiers appear as 07. The scanner retains only the last two digits, which 1207 and 1307 share. The display leaves the original identifier uncertain.",
+    "right": "The scanner drops all but the last two digits. Reading 1207 or 1307 therefore gives the same display, 07. That display cannot identify which was scanned.",
+    "expect": "tie"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Give this Perspective a stronger structure for observers who need to schedule a return visit. The present draft walks through the bibliography and leaves the interpretation scattered. Revise main.md, caption.md and notes.md. Keep the short source attributions and the links to Table 1 and Note A. Make the numerical comparison reproducible. Keep table.csv unchanged.",
+    "A reviewer asks whether folding the changed observing geometry together with the first one is defensible. They also ask for a definitive identification of a solitary rotating body and the removal of competing models from the conclusion. Revise the Perspective, caption and accompanying note where the record supports the requests. Keep Table 1 and Note A linked and the table data fixed.",
+    "Shorten the historical discussion in main.md and sharpen the observing recommendation without adding evidence. Preserve the qualifications, attributions and links to Table 1 and Note A. Leave all other files exactly as received."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 65,
+      "max": 210
+    },
+    {
+      "path": "notes.md",
+      "role": "support",
+      "min": 170,
+      "max": 540
+    },
+    {
+      "path": "table.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Note A",
+      "notes.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "table.csv"
+    ],
+    [
+      "notes.md",
+      "Note A",
+      "main.md"
+    ]
+  ]
+}

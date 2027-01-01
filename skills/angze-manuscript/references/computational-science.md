@@ -26,6 +26,10 @@ For the five jobs, suppose each maximum absolute deviation from a double-precisi
 
 If five jobs completed out of eight and the rest ran out of memory, name the three failures and the denominator before giving timings. Compare like inputs, state how baseline failures were handled and report reliability separately. A missing trial count is an author query. Never infer a success rate from the length of a timing table. A timeout may bound time from below when the stopping rule is known.
 
+When an input changes, distinguish applying a fixed rule from rebuilding it. Trace each quantity that moves, including any change in the rule itself. For a continuity claim, explain why these changes combine continuously and state which parameters must stay fixed or away from a singular value. A smooth response to one argument alone may leave a jump in another.
+
+When two settings give opposite decisions, tell the reader what must happen between them. If a continuous quantity lies on opposite sides of a fixed threshold, it must reach that threshold somewhere in between. Justify continuity over the whole interval where you make the comparison. Locating a crossing or ruling out others takes additional evidence.
+
 ## Decide when implementation belongs in Results
 
 For a sliding sum of width w, recomputing every window reads w values per output. Keeping the previous sum and adding the entering value while subtracting the departing value requires two updates after initialisation. Show that recurrence when the contribution is cost independent of w per slide. State what storage is needed to access the departing value. Floating-point drift can make occasional recomputation part of the method. A library name alone explains none of this.
@@ -35,3 +39,23 @@ Conversely, move paths, build switches and scheduling details into reproducibili
 ## Check the proposed reach
 
 Try changing the host, batch size or input distribution in the concluding sentence. A model might predict lower gain when preparation dominates, while evidence for another accelerator requires measurements there. Label each extrapolation. Verify cold versus warm start, timing boundaries, concurrency, variability and any preprocessing included in only one total. A table whose heading says “runtime” while its entries exclude transfers invites an end-to-end claim the evidence cannot support.
+
+## Check the scope of the headline
+
+A solver fails on test sets H, M, Q and W. H runs out of memory. The others miss tolerance. To explain the mechanisms, a writer leads with H and W.
+
+> The solver failed on two test sets for different reasons.
+
+That sentence readily reads as a complete count. Either give the actual count or lead with the contrast.
+
+> The solver failed on four test sets. It exhausted memory on H and missed tolerance on M, Q and W.
+
+> Failures had different causes. For example, H exhausted memory, whereas W finished with an unacceptable residual.
+
+To check the revised opening, group the failure rows by solver and criterion, then list the distinct test sets. Repeated trials on H still represent one set. A check of the overall number of trials cannot validate this sentence. Reread the compressed abstract after every cut. Removing “for example” can turn a true illustration into a false tally.
+
+## Audit a derived comparison
+
+Compute the proposed quantity on one record. Which identities survive aggregation? For positive exposures, dividing mean output by mean exposure gives an exposure-weighted mean rate. Equal exposures recover the ordinary mean of rates. Varying exposures can change it. Ask whether the scientific decision concerns a typical record or a typical unit of exposure.
+
+An identity involving totals cannot certify individual assignments. A claim about paired observations needs the pairing rule, enough data to follow it and a check of feasibility. When only marginal totals survive, identify the question that can still be answered. Keep scenarios under a chosen workload separate from observed operating records.

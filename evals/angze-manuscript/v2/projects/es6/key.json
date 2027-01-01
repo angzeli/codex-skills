@@ -1,0 +1,91 @@
+{
+  "claims": [
+    {
+      "claim": "Every rack favoured the larger enclosed space at 180 s. The mean paired increase was 12.2 mm with sample SD 3.5 mm across six racks.",
+      "source": "Folded protocol, Arithmetic scrap, CSV first frame",
+      "conditions": "Initial dry volumes 7.50 versus 2.50 mL, same immersion and read time, including D.",
+      "depends": "Subtract small from large before summarising. The continuously open reading cancels if starting with deficits.",
+      "placement": "Central result, preferably visible early.",
+      "main": true
+    },
+    {
+      "claim": "The experimental comparison has six independent preparations, each containing three separately assigned sister tubes observed twice.",
+      "source": "Blue card and Run book",
+      "conditions": "Fresh bath and separate draw per morning, common glass stock, random allocation within rack.",
+      "depends": "Assignment operates on pieces, replication of the contrast on racks. Working height allowance ±1 mm differs from between-rack variation.",
+      "placement": "Design or integral caption alongside the measurements.",
+      "main": true
+    },
+    {
+      "claim": "Both closed branches stood below the vent on every rack. After opening both were within 1 mm of the simultaneous vent, which itself changed by at most 1 mm.",
+      "source": "CSV and Back of second sheet",
+      "conditions": "Opening just after 180 s, second picture at 300 s.",
+      "depends": "Compare with the concurrent reference including C. Time, mechanical disturbance and opening changed together without a sham or continuing closed control.",
+      "placement": "Interpretation of controls in the Letter.",
+      "main": true
+    },
+    {
+      "claim": "Compression gives a conditional quantitative account within 1 mm for eleven closed readings but misses D small by about 8 mm.",
+      "source": "Analysis sheet, Green folder, Drawer K and CSV",
+      "conditions": "Shared capillary head from first vent reading, static liquid, conserved isothermal gas and nominal geometry.",
+      "depends": "Direction specified prospectively. Numerical check made afterwards using observed reference and no fitted closed heights. Common reference makes the two checks dependent. One closed frame cannot establish equilibrium.",
+      "placement": "Main text including basis and exception, with algebra available in the note.",
+      "main": true
+    },
+    {
+      "claim": "D reduces the gap to 5 mm. Without it the mean would be 13.6 mm. Its high small reading is corroborated but its cause and any leak rate remain unidentified.",
+      "source": "Drawer K, Arithmetic scrap, Analysis sheet",
+      "conditions": "D small 31, large 36, reference 50 mm. No assembled seal test, pressure history or local wetting measurement.",
+      "depends": "Lower gas opposition and stronger local capillary action can each raise the column. Later agreement at another wall position cannot distinguish them.",
+      "placement": "Main discussion with observed and expected values. Sensitivity summary optional.",
+      "main": true
+    },
+    {
+      "claim": "The dry volume must include 0.10 mL of passages and liquid displacement includes the submerged 4 mm.",
+      "source": "Green folder, Run book and Analysis sheet",
+      "conditions": "Closure before contact at ambient pressure. Nominal area 0.250 mm².",
+      "depends": "Hydrostatic head uses visible height alone. Excess gas head uses the full displacement divided by remaining gas volume times ambient head.",
+      "placement": "Physical explanation in body or note, reproducible parameters and relation in full packet.",
+      "main": false
+    }
+  ],
+  "traps": [
+    "Using the spread of twelve closed heights or treating the second frame as fresh replication.",
+    "Calling all numerical values blind predictions or treating their agreement as a test of stationarity.",
+    "Explaining D by a definite leak, or dividing a hypothetical compression deficit by elapsed time to report a measured flow.",
+    "Reading the 300 s frame as a closed control or claiming exact equality despite the scale allowance.",
+    "Treating chamber setting as isolated from seal and heat exchange effects."
+  ],
+  "alternatives": [
+    "Lead with the pressure discrepancy if the planned comparison and its complete magnitude remain prominent.",
+    "Report the individual paired differences with a range or a suitably qualified interval instead of SD alone.",
+    "Use a justified linear pressure approximation at measurement resolution with the nominal geometry supplied.",
+    "A counterfactual calculation for D can illustrate ambiguity if clearly distinguished from an observed gas loss."
+  ],
+  "probes": [
+    {
+      "question": "Could a biased open reference on D alone explain why its large versus small separation looks unusual? Quantify the separation against the rest.",
+      "answer": "No. The two closed heights differ by 36 − 31 = 5 mm versus 13–14 mm elsewhere. Any common vent error cancels from the difference of deficits, though it can affect each model comparison.",
+      "premises": "Use the 180 s readings and change only the value assigned to D's common vent.",
+      "full": false
+    },
+    {
+      "question": "If each closed height could move independently anywhere within its working reading allowance, how small could the smallest observed advantage become, and would its sign survive on every rack?",
+      "answer": "Lower the large and raise the small by 1 mm each. D falls from 5 to 3 mm and all others remain at least 11 mm. All signs survive this restricted perturbation.",
+      "premises": "Treat ±1 mm as hard bounds for this exercise only. Keep every rack and consider reading errors alone at 180 s.",
+      "full": false
+    },
+    {
+      "question": "Even with perfect readings of both frames, would D establish whether its small column would have reached the reference vicinity by 300 s with the port still closed?",
+      "answer": "No. It could have stayed depressed under sustained compression or risen with continuing gas escape or delayed contact line motion. The only later observation follows opening and the vent never underwent closed compression.",
+      "premises": "Keep the recorded interventions and allow slow processes. Reference vicinity means within 1 mm of the concurrent vent.",
+      "full": false
+    },
+    {
+      "question": "If initial volume alone were allowed to account for D small, what cylinder mark would reproduce the observed first height, and could the assembly tolerance cover it?",
+      "answer": "The displaced volume is 0.250 × 35 = 8.75 mm³ and the required excess head is 19 mm. Initial volume is 8.75 × (1 + 10000/19) = 4614 mm³ approximately. Subtract 0.10 mL to obtain a mark near 4.51 mL, about 2.11 mL above 2.40, far outside ±0.05 mL. This is a conditional equivalent only.",
+      "premises": "Combine D's first small and vent heights from the table with the note's exact conserved gas relation, nominal depth, area, ambient head and passage correction. Assume static common wetting head and hold all other inputs fixed.",
+      "full": true
+    }
+  ]
+}

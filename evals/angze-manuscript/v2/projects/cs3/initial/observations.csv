@@ -1,0 +1,7 @@
+stream,layout,blocks,raw_bytes,delta_records,changed_words,archive_bytes,row_requests,records_decoded,mismatched_words
+toggle,previous,8,4096,56,1792,9584,64,288,0
+toggle,anchor,8,4096,56,1024,7280,64,120,0
+walk,previous,8,4096,56,448,5552,64,288,0
+walk,anchor,8,4096,56,1792,9584,64,120,0
+rewrite,previous,8,4096,56,896,6896,64,288,0
+rewrite,anchor,8,4096,56,896,6896,64,120,0

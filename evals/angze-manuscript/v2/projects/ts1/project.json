@@ -1,0 +1,63 @@
+{
+  "genre": "theory",
+  "split": "development",
+  "scale": "letter",
+  "rounds": [
+    "Revise this Letter for a mathematical design journal. Rebuild the argument so a reader can decide whether a new drawing can be covered and count its coverings. Retain the useful examples, make the audit reproducible, and align Table 1 with Appendix A. Preserve the compositor’s material outside the authorised region.",
+    "Address both referee requests in the manuscript to the extent the evidence allows. The referee wants an explanation of why crossings from the right cannot rescue a failed pair and a statement that the same count applies unchanged when the ends are joined. Keep the supporting material consistent.",
+    "Tighten the Letter and its caption without adding results. Remove repetition where the text and audit describe the same calculation. Keep the proof, the failure case and the limits visible."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- begin manuscript -->",
+      "end": "<!-- end manuscript -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 30,
+      "max": 160
+    },
+    {
+      "path": "appendix.md",
+      "role": "support",
+      "min": 250,
+      "max": 950
+    },
+    {
+      "path": "data.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "data.csv"
+    ],
+    [
+      "main.md",
+      "Appendix A",
+      "appendix.md"
+    ],
+    [
+      "appendix.md",
+      "Appendix A",
+      "main.md"
+    ],
+    [
+      "appendix.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "history0": [
+    {
+      "id": "history0",
+      "family": "history",
+      "genre": "experiment",
+      "source": "A tamper seal starts intact. At noon the inspector sees it intact and at 14:00 broken. Breaks are irreversible.",
+      "task": "State what can be inferred about the first breach and why.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied history record only.",
+      "inference": "The first breach is after noon and no later than 14:00.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Could it have broken at 11:00?",
+        "answer": "No, that would contradict the intact noon reading.",
+        "fact": "The first breach is after noon and no later than 14:00.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "history1": [
+    {
+      "id": "history1",
+      "family": "history",
+      "genre": "experiment",
+      "source": "A tamper seal starts intact. At noon it looks intact and at 14:00 broken. A replacement leaves no visible trace and replacements were not logged.",
+      "task": "State what can be inferred about the first breach and why.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied history record only.",
+      "inference": "An earlier breach may have preceded an unseen replacement.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Could it have broken at 11:00?",
+        "answer": "Yes, if replaced before inspection.",
+        "fact": "An earlier breach may have preceded an unseen replacement.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "history2": [
+    {
+      "id": "history2",
+      "family": "history",
+      "genre": "experiment",
+      "source": "Use only a photo label giving place, appearance and time. The photograph shows a broken tamper seal on door H at 14:00.",
+      "task": "Follow the narrow output instruction in the notes.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied history record only.",
+      "inference": "Give the visible condition without estimating breach time.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Which entrance is shown?",
+        "answer": "H.",
+        "fact": "Give the visible condition without estimating breach time.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "mixture0": [
+    {
+      "id": "mixture0",
+      "family": "mixture",
+      "genre": "synthesis",
+      "source": "[A] counted 15 returns on 500 parcels. [B] counted 9 on 150 parcels. Each return corresponds to one parcel.",
+      "task": "Relate the two findings, with the minimum arithmetic needed.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied mixture record only.",
+      "inference": "A recorded more returns but half the fraction.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Under unchanged rates, how many would each expect per 1000?",
+        "answer": "A 30, B 60.",
+        "fact": "A recorded more returns but half the fraction.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "mixture1": [
+    {
+      "id": "mixture1",
+      "family": "mixture",
+      "genre": "synthesis",
+      "source": "[A] counted 15 returns on 500 parcels. [B] counted 9 on 150 parcels. The counts include multiple returns on the same parcel, without identifiers.",
+      "task": "Relate the two findings, with the minimum arithmetic needed.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied mixture record only.",
+      "inference": "Rates of returns per parcel are available but risks of any return cannot be ranked.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Could B have fewer distinct parcels returned per hundred?",
+        "answer": "Yes, all nine may concern one, with A spread across fifteen.",
+        "fact": "Rates of returns per parcel are available but risks of any return cannot be ranked.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "mixture2": [
+    {
+      "id": "mixture2",
+      "family": "mixture",
+      "genre": "synthesis",
+      "source": "Output a single combined inventory line only. [A] logged 15 returned cartons on Monday. [B] logged 9 additional cartons on Tuesday.",
+      "task": "Follow the narrow output instruction in the notes.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied mixture record only.",
+      "inference": "Total 24 with no invented denominator.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "How many more arrived on Monday?",
+        "answer": "Six.",
+        "fact": "Total 24 with no invented denominator.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "prediction0": [
+    {
+      "id": "prediction0",
+      "family": "prediction",
+      "genre": "computation",
+      "source": "Before any timing, the team predicted 12 ms at 50 tasks from its model of setup cost. It then measured 13 ms once.",
+      "task": "Draft a short benchmark finding.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied prediction record only.",
+      "inference": "Observed time exceeded a prospective prediction by one millisecond.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Does this test the prediction at 100 tasks?",
+        "answer": "No, only 50 were tested.",
+        "fact": "Observed time exceeded a prospective prediction by one millisecond.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "prediction1": [
+    {
+      "id": "prediction1",
+      "family": "prediction",
+      "genre": "computation",
+      "source": "After timing 50 tasks once at 13 ms, the team tuned its model on that observation and reported a fitted value of 12 ms.",
+      "task": "Draft a short benchmark finding.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied prediction record only.",
+      "inference": "The one millisecond discrepancy is in sample.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Is the reported timing an independent test?",
+        "answer": "No, it entered the fit.",
+        "fact": "The one millisecond discrepancy is in sample.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "prediction2": [
+    {
+      "id": "prediction2",
+      "family": "prediction",
+      "genre": "computation",
+      "source": "Give only a two-column table header without commentary. Columns are number of tasks and measured time in milliseconds.",
+      "task": "Follow the narrow output instruction in the notes.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied prediction record only.",
+      "inference": "No forecast or error needed.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Which unit applies to the second column?",
+        "answer": "Milliseconds.",
+        "fact": "No forecast or error needed.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "domain0": [
+    {
+      "id": "domain0",
+      "family": "domain",
+      "genre": "theory",
+      "source": "For a closed disk of radius 2 centred at the origin in the Euclidean plane, determine if a pair at distance 4 exists.",
+      "task": "Give a concise statement and proof within the stated domain.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied domain record only.",
+      "inference": "Antipodal boundary points attain 4 by the triangle inequality.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Can both points have norm below 2?",
+        "answer": "No, then the sum of norms is below four.",
+        "fact": "Antipodal boundary points attain 4 by the triangle inequality.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "domain1": [
+    {
+      "id": "domain1",
+      "family": "domain",
+      "genre": "theory",
+      "source": "For an open disk of radius 2 centred at the origin in the Euclidean plane, determine if a pair at distance 4 exists.",
+      "task": "Give a concise statement and proof within the stated domain.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied domain record only.",
+      "inference": "All distances are strictly less than four. Diameters approach it.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Can distances exceed 3.99?",
+        "answer": "Yes, choose radii greater than 1.995 on opposite rays.",
+        "fact": "All distances are strictly less than four. Diameters approach it.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ],
+  "domain2": [
+    {
+      "id": "domain2",
+      "family": "domain",
+      "genre": "theory",
+      "source": "For a disk centred at the origin, radius 2, state only the distance from its centre to itself. No proof requested.",
+      "task": "Follow the narrow output instruction in the notes.",
+      "language": "English",
+      "mode": "text",
+      "scope": "Use only the information supplied and elementary reasoning.",
+      "protected": "Preserve any given labels.",
+      "budget": 90,
+      "split": "development"
+    },
+    {
+      "facts": "Use the supplied domain record only.",
+      "inference": "Only zero is needed.",
+      "errors": "Reject an unsupported extension or a departure from the requested artifact.",
+      "guidance": "Accept all scientifically equivalent phrasings within scope.",
+      "transfer": {
+        "question": "Does the radius enter that calculation?",
+        "answer": "No.",
+        "fact": "Only zero is needed.",
+        "wrong": "Do not extend the conclusion beyond the evidence."
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please recast this Letter as a Perspective for conservators deciding what a cloudy proof tells them about a varnish recipe. The tour of laboratories buries the argument. Rebuild the order around the scientific question, keep the strongest workshop writing and make the table and note work with the new structure. Use the shared archive throughout and leave the observations untouched.",
+    "A reviewer asks whether our optical measurements justify the language about where the haze originates. Please address that objection throughout, including the caption and supporting argument. They also ask for a numerical percentage of the native haze attributable to buried pores in each recipe. Give the requested breakdown if defensible and explain any limits in the article itself. The records are unchanged.",
+    "Please tighten the opening and closing for the Letter and check that every comparison uses consistent optical terms, units and denominators across all three texts. Preserve the argument and the useful practical detail. No new science or changes to the data."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

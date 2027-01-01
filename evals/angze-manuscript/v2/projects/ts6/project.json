@@ -1,0 +1,58 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure the complete draft as a short scientific Letter for readers of elementary graph theory. Give the central question and its resolution a clearer place in the argument, make the evidence for optimality convincing, and keep the best explanatory prose where it works. Revise the integral caption and Technical note alongside it. Use Markdown hyperlinks for all four references, from main.md with Table 1 to caption.md and Technical note to technical.md, from caption.md with observations.csv to observations.csv, and from technical.md with Table 1 to caption.md. Keep the manuscript markers and file limits, and leave the CSV intact. The entire source archive is available throughout.",
+    "A reviewer wonders whether the argument covers routes that wander well outside the configurations used in the construction, especially when a distant endpoint offers several approaches. Please address that concern in the Letter. They also want a numerical estimate of the proportion of actual play sessions in our workshop that incurred the largest finite penalty. Include what the records warrant and flag any limits clearly. Use the same full archive and preserve the packet constraints.",
+    "Please make a final precision edit across the Letter, caption and note. Tighten repeated explanations, check the exceptional cases and the wording of the count against its assumptions, and make the table notation easy to follow. Keep the science and scope fixed. The full archive remains available and all original file and link constraints still apply."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

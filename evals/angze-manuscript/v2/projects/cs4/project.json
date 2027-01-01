@@ -1,0 +1,58 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure this Letter around the scientific question and the strength of the evidence. The current order follows our workshop sessions and I am losing the argument. Keep the useful geometric exposition, revise the caption and Technical note with the text, and leave the data intact. Use Markdown hyperlinks for all four references, linking Table 1 in main.md to caption.md, Technical note in main.md to technical.md, observations.csv in caption.md to observations.csv, and Table 1 in technical.md to caption.md. Preserve the manuscript delimiters. The entire archive and table are available throughout revision.",
+    "A reviewer asks whether the apparent advantage depends on how we cut up the same map and whether a demonstration assembled from difficult sites can support our recommendation. Please address both concerns in the Letter. They also want a numerical estimate with a 95% confidence interval for the fraction of labels that would change across next year's city garden atlas. Respond as far as our records warrant, using the same full archive.",
+    "Please give the revised files a final economical edit. Check that the opening claim, the table language and the closing recommendation agree about what was actually classified. Tighten repeated procedural material and check the edge cases against the same complete record. Keep the existing scientific scope."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

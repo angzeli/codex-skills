@@ -1,0 +1,54 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft an original English theory article for approximation researchers on how accurately a convex polygonal curve can be recovered from its end values and two outermost segment slopes under a bound on successive slope increases. Establish a sharp, attainable worst-case uniform guarantee for each admissible record and explain what the observations can and cannot identify, including marginal cases and the effect of changing the bound. Make the central argument and the interpretation of Table 1 accessible in the article itself. Use the supplied table unchanged with a self-contained caption. Give a rigorous technical treatment of unequal segment lengths, individual jump limits including locked joints, and integrated absolute loss, with a worked comparison to the uniform grid. Connect the article, caption and Technical note through the specified literal references, including observations.csv in the caption. Respect the file word limits and use only the supplied synthetic material and mathematical deductions."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

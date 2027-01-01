@@ -1,0 +1,5 @@
+{
+  "old": "The Lake lane can carry at most four crates in either direction.",
+  "new": "The Lake lane can carry at most one crate in either direction.",
+  "effect": "Keep the general proofs, centres, rates and closure obstruction. Ordinary L=U=1. The unique vector (5,4,-1,2,3,1) costs 29, has peak 5 and no common slack. Neither zero return nor the free median pair is feasible. Expansion gives [0,2], three choices with unique minimum 21 at zero. Revise all corresponding examples, audit rows, table interpretation and the deep answer. A general assertion that expansion always helps still fails by taking large nonbinding ratings. The general tie mechanism remains valid without an ordinary tie."
+}

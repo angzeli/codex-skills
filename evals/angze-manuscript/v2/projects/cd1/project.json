@@ -1,0 +1,59 @@
+{
+  "genre": "computation",
+  "split": "development",
+  "scale": "article",
+  "rounds": [
+    "Write a methods article for an audience deciding how to count close pairs on a plane. Explain the algorithm well enough to implement, assess the timing and correctness comparisons, and give an evidence-based recommendation for a new workload. Supply the Table 1 caption. Include the enumeration ledger, a signed-coordinate test and reproducible timing calculations in Appendix A."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 30,
+      "max": 160
+    },
+    {
+      "path": "appendix.md",
+      "role": "support",
+      "min": 400,
+      "max": 1100
+    },
+    {
+      "path": "data.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "data.csv"
+    ],
+    [
+      "main.md",
+      "Appendix A",
+      "appendix.md"
+    ],
+    [
+      "appendix.md",
+      "Appendix A",
+      "main.md"
+    ],
+    [
+      "appendix.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

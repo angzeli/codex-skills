@@ -1,0 +1,12 @@
+id,family,T_pi,m,k,zero_pi,one_pi,action_pi,offset,class
+A,free,2,1,1,1/2,1/2,1,0,C1
+B,free,2,1,1,1,0,1,0,C1
+C,stretch,2,1,1,0,0,5/4,0,smooth
+D,free,1,1,1,0,0,1,0,smooth
+E,fast,1/2,1,1,0,0,1/2,2,continuous
+F,stretch,1/2,1,1,0,0,5/4,0,smooth
+G,free,2,1,2,0,0,2,0,smooth
+H,free,3,1,2,1/2,1/2,2,0,C1
+I,free,3,2,2,1/2,1/2,2,0,C1
+J,stretch,3,1,1,0,0,5/3,0,smooth
+K,fast,1,2,2,0,0,1,4,continuous

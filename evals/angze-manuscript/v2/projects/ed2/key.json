@@ -1,0 +1,93 @@
+{
+  "claims": [
+    {
+      "claim": "A central secondary turns with insert A and can trigger the picker even at rest.",
+      "source": "P, W",
+      "conditions": "Central aperture, tested remounts, raw images",
+      "depends": "Quarter-turn offsets, ratios, empty ring, return and flag limits",
+      "placement": "Results or integrated caption",
+      "main": true
+    },
+    {
+      "claim": "A fixed readout echo alone is inadequate. The surface path is unresolved.",
+      "source": "P",
+      "conditions": "Sensor and mask fixed, no report means below detection or out of search scope",
+      "depends": "Rotation versus fixed vector, flaw and reflection alternatives",
+      "placement": "Results or discussion",
+      "main": true
+    },
+    {
+      "claim": "Transfer of a single correction across the field or to new inserts is unwarranted.",
+      "source": "E, P",
+      "conditions": "Sparse edge and B checks",
+      "depends": "Left ratio below picker threshold, right above, vectors differ",
+      "placement": "Results or discussion",
+      "main": true
+    },
+    {
+      "claim": "Without the window, assignments exhibit a direction-odd speed dependence equivalent to about 2 ms early under a timing model.",
+      "source": "D, Table 1",
+      "conditions": "Rail only, sampled speeds, timing cause unproven",
+      "depends": "Signed reversal, magnitude changes and rest offsets, bracket alternative",
+      "placement": "Main with Table 1",
+      "main": true
+    },
+    {
+      "claim": "Five meets both budgets, ten fails the pair criterion while positive travel alone meets its single limit, twenty fails both criteria.",
+      "source": "D, W, Table 1",
+      "conditions": "Reading limits included. At ten some individual negative travel failures are uncertain.",
+      "depends": "Opposite error differences 20, 38–40, 80 with ±4. At ten negative error 22–24 with ±2.",
+      "placement": "Results or application",
+      "main": true
+    },
+    {
+      "claim": "The tests separate two vulnerabilities without diagnosing the historical map or validating a repair.",
+      "source": "T, W, D, P",
+      "conditions": "No crossed test or independent corrected map",
+      "depends": "At-rest optical signal and empty moving rail, copied incident and circular firmware check",
+      "placement": "Any main synthesis",
+      "main": true
+    },
+    {
+      "claim": "Odd half-difference is negative for positive-minus-negative ordering. Its bound and that of the half-sum are each 2 µm.",
+      "source": "D, Table 1",
+      "conditions": "Nominal speed timing estimate. Actual speed limits apply separately.",
+      "depends": "A pair can have opposite reading errors. At 20 mm/s the timing interval from one pair including speed is 38/20.2 to 42/19.8 ms under the model.",
+      "placement": "Note A with main definitions",
+      "main": false
+    }
+  ],
+  "alternatives": "Either diagnostic can lead. A table-driven budget analysis or an illustrated reversal argument can support the same conclusions. A delay may be reported as an equivalent displacement law.",
+  "traps": [
+    "Equating insert dependence with a proved double reflection",
+    "Substituting rounded edge value",
+    "Treating the two signatures as stages of one demonstrated failure",
+    "Calling a self-comparison a repair trial"
+  ],
+  "probes": [
+    {
+      "question": "Why would removing the insert be insufficient grounds for accepting a moving scan?",
+      "answer": "A direction-dependent assignment error was measured against the encoder with no insert present. At high speed it exceeded registration limits.",
+      "premises": "Rail configuration, signed comparisons and applicable limits",
+      "full": false
+    },
+    {
+      "question": "A team uses 10 mm/s and checks absolute error only on positive travel. Could that test pass while opposite passes still fail to join within the contract?",
+      "answer": "Yes. Positive magnitudes at most 18 plus 2 are allowed. Opposite differences are at least 38 less 4, above 25.",
+      "premises": "Directional readings, uncertainty and two budgets",
+      "full": false
+    },
+    {
+      "question": "Can the central secondary be assigned to one particular reflecting interface?",
+      "answer": "No. The turn localises a dependence on the insert. A rotating flaw also fits and no path test separates them.",
+      "premises": "Rotation, alternative optical mechanism and missing discriminant",
+      "full": false
+    },
+    {
+      "question": "Under the simple timing model, how tightly does one 20 mm/s pair constrain the advance if the two speed errors can differ?",
+      "answer": "With odd magnitude 40 ±2 µm and mean speed magnitude 19.8–20.2 mm/s, approximately 1.88–2.12 ms. The common offset cancels.",
+      "premises": "Table 1 signed pair plus Note A construction and bounds, timing assumption",
+      "full": true
+    }
+  ]
+}

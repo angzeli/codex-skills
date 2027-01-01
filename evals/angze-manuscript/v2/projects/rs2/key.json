@@ -1,0 +1,85 @@
+{
+  "claims": [
+    {
+      "claim": "The white recurrence is observable within resolution. The one-dip inference adds an assumption.",
+      "source": "[White]",
+      "conditions": "Visit I only, nominal four hours, 2% limit",
+      "depends": "Consecutive minima and indistinguishable depths",
+      "placement": "Opening or synthesis",
+      "main": true
+    },
+    {
+      "claim": "Alternating colours exclude an exact four-hour full return in the stable fixed-geometry model.",
+      "source": "[White], [Split], [Wheel], Table 1",
+      "conditions": "Contemporaneous minima, visit I, stationary state, reliable calibration",
+      "depends": "Separate ratios survive uncertainty and head exchange. Eight hours is compatible at minima.",
+      "placement": "Main argument or caption plus discussion",
+      "main": true
+    },
+    {
+      "claim": "A solitary eight-hour spin is not identified.",
+      "source": "[Arc], [Pair], [Wheel]",
+      "conditions": "Unresolved imaging and missing phases",
+      "depends": "Unequal components can alternate, 16-hour symmetry survives. Identical-colour version fails. No specific mineral identification.",
+      "placement": "Comparison or conclusion",
+      "main": true
+    },
+    {
+      "claim": "Visit II lacks resolved alternation without overturning visit I.",
+      "source": "[Turn], [Split]",
+      "conditions": "Different geometry and unknown cycle count",
+      "depends": "New aspects and loss of phase connection. Pooled replot is dependent.",
+      "placement": "Scope discussion",
+      "main": true
+    },
+    {
+      "claim": "A useful test targets physical identity.",
+      "source": "[Pair], [Wheel]",
+      "conditions": "Proposal only, acknowledge resolution or visibility limits",
+      "depends": "Resolve centres or track unique marker, more identical minima may not help",
+      "placement": "Any recommendation",
+      "main": true
+    },
+    {
+      "claim": "First pair ratio intervals are [44/51,46/49] and [54/51,56/49]. Maximum even upper limit is 47/50 and minimum odd lower limit is 55/52.",
+      "source": "[Split], Table 1",
+      "conditions": "Hard unit errors, positive fluxes",
+      "depends": "Monotonic quotient with opposite errors. Both classes in each camera assignment.",
+      "placement": "Note A",
+      "main": false
+    }
+  ],
+  "alternatives": "A schedule-led account and an argument from the symmetry of the light curve are both suitable. Either a precise conditional exclusion or a direct comparison of all candidate models can anchor the review.",
+  "traps": [
+    "Declaring eight hours a unique spin",
+    "Treating lack of detection at visit II as a surface change",
+    "Using the white flux as the sum of two calibrated bands",
+    "Crediting the sketch or combined plot as independent observations"
+  ],
+  "probes": [
+    {
+      "question": "What breaks the inference from the white-light fold to a full return every four hours?",
+      "answer": "The aligned minima have alternating colour ratios separated beyond measurement error. A stable state returning in the same geometry must reproduce colour as well as white brightness.",
+      "premises": "Common minima, error separation and fixed-state prediction",
+      "full": false
+    },
+    {
+      "question": "If two orbiting components were forced to have identical colours and identical occultation properties, could that model still account for visit I?",
+      "answer": "No. It predicts the same colour at both types of minimum, unlike the unequal-mixture version.",
+      "premises": "[Pair] predictions and observed alternating classes",
+      "full": false
+    },
+    {
+      "question": "Does visit II show that the object lost a coloured patch?",
+      "answer": "No. Geometry changed, phase connection is absent and the patch interpretation itself is unproved. The later visit only limits the visible contrast there.",
+      "premises": "Two aspect conditions, nondetection limit and candidate status",
+      "full": false
+    },
+    {
+      "question": "How small can the gap between the two colour classes be under the stated errors, and could a constant bias between the two camera heads alone produce that ordering?",
+      "answer": "55/52 minus 47/50, about 0.118 in ratio units. Both classes occur under each head assignment and the ordering persists after the swap. A constant head bias alone cannot alternate them.",
+      "premises": "Table 1 extreme samples, Note A quotient calculation and exchange assignments in relation to class sequence",
+      "full": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Reshape the existing technical Letter for survey software developers. The team wants a useful explanation of failures in the area routine and a recommendation it can implement. Reorganize the manuscript and its supporting material as needed. Keep the contractual notice and results file unchanged.",
+    "A reviewer objects that agreement with a stored reference does not settle whether the original survey survives. Incorporate the importer trial, make the rival proposals testable and show the decisive arithmetic for Pier. The reviewer also asks for a guarantee of exact area on every long boundary with fractional coordinates using the new importer. Respond in the manuscript as the evidence warrants.",
+    "Edit the package for publication as a concise Letter. Check whether a reader seeing just the paper and its caption would understand what the recommendation protects. Keep the hand checks in a usable form for developers."
+  ],
+  "files": [
+    {
+      "path": "paper.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- begin paper -->",
+      "end": "<!-- end paper -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 175
+    },
+    {
+      "path": "audit.md",
+      "role": "support",
+      "min": 240,
+      "max": 850
+    },
+    {
+      "path": "areas.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "paper.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "caption.md",
+      "areas.csv",
+      "areas.csv"
+    ],
+    [
+      "paper.md",
+      "Calculation sheet",
+      "audit.md"
+    ],
+    [
+      "audit.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

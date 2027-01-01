@@ -38,6 +38,8 @@ If the paper asks which stream turned turbid first, answer that question too. Ei
 
 A brief southern pulse could have cleared before the one o’clock check. That possibility explains why the comparison stops at detection. No visit established that such a pulse occurred. If both streams were known to have been clear until noon and each stayed turbid once it changed, the same reliable checks would put the northern onset first. Its exact time would still be unknown.
 
+When reporting lags differ, grouping all the reports first and all the inferences later makes readers match them twice. Follow each observation through to its implication. Suppose monthly inspections are exact, a defect persists, and a notice goes out one month after discovery. “The June notice records a May discovery, so the defect arose after the clear April inspection and by the May visit.” Compare that window with the second item only after establishing its own inspection and reporting schedule. If earlier inspections could miss a defect, withdraw the lower bound.
+
 In a survey conducted every spring, the first sighting of a plant in year three dates a survey finding. Even if every visit was exhaustive, germination could have occurred between visits. With imperfect detection, the plant might have been present even earlier. Read the first sentence alone. If it dates the event more precisely than the design allows, narrow the verb there.
 
 ## State the first crossing bounds
@@ -56,6 +58,10 @@ For a comparison, place the measured endpoints and their consequences together. 
 
 With independent pauses and no rate bound, either tank could have reached 5 cm first, or both together. If the east level increased strictly, the west tank must have reached 5 cm first. Attribute continuity to the measured quantity. Calling the filling continuous could imply that it never stopped. Keep each bound with its evidence and avoid repeating the intervals. If first detections differ, say which came first and whether an unobserved reversal could change the order. Check whether simultaneous crossings remain possible.
 
+### Preserve the decision rule
+
+A furnace specification allows up to one hour of exposure in a shift. Two separate forty-minute excursions exceed a cumulative allowance, although neither exceeds a per-excursion limit. Put the actual rule alongside the verdict. Even when the observed run passes either test, the rule tells a reader how to classify the next run. For a strict threshold, distinguish a contact at one instant from a dwell at equality. The latter removes a positive duration from the qualifying time.
+
 ## Read a guarantee in one direction
 
 Suppose a recorder logs every interruption lasting at least five seconds during continuous monitoring. Its response to shorter interruptions is unspecified. Calling five seconds the shortest recordable interruption would add a claim about the device.
@@ -69,3 +75,9 @@ Could a four-second interruption appear in a log from this recorder? The specifi
 ## Check the verb
 
 Underline the measurement in the proposed sentence, then find evidence for each stronger verb. “Coincided with” needs joint observation. “Excluded drift alone” needs a suitable comparison and enough precision to support exclusion. “Operated through absorption” needs evidence separating absorption from scattering and other viable accounts. If removing one control leaves the same mechanistic sentence in place, inspect which evidence actually supports it.
+
+## Compare like quantities
+
+A survey recorded 15 delays in 300 journeys on one route and 8 in 100 on another. The first route had more recorded delays but a lower delay rate (5% versus 8%). Saying it had fewer delays would reverse the count comparison. Even a following percentage may leave that sentence ambiguous.
+
+When group sizes differ, compare the fraction within each group. For a projection, state the common mix and the assumption that the group rates carry over. A count per thousand under those weights is an expectation for a specified population. Keep it separate from the number actually observed.

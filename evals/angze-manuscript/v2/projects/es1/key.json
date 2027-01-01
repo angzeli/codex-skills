@@ -1,0 +1,87 @@
+{
+  "claims": [
+    {
+      "claim": "The sign follows base orientation in all four configurations. Mean east minus west is +0.60 g facing north and −0.60 g facing south for either tray direction.",
+      "source": "V1, A3, readings.csv",
+      "conditions": "One assembly at three marks, 500 g nominal, five seconds",
+      "depends": "Compare independent turns in bench coordinates. Whole rotation alone confounds parts.",
+      "placement": "Opening and Figure 1",
+      "main": true
+    },
+    {
+      "claim": "The data disfavor a pure room or tray directional bias but cannot locate the cause inside the base or justify machining.",
+      "source": "A3, G8, V1",
+      "conditions": "Contacts and cable attachment accompany base",
+      "depends": "No direct deformation or component isolation",
+      "placement": "Interpretation",
+      "main": true
+    },
+    {
+      "claim": "The bench correction doubled mean discrepancy from −0.60 to −1.20 g. A base-indexed reversal of the allowance is a prediction.",
+      "source": "R2, V1",
+      "conditions": "Both south in the check",
+      "depends": "Subtract 0.60 from signed difference. Tray-only turn breaks tray indexing.",
+      "placement": "Practical result",
+      "main": true
+    },
+    {
+      "claim": "Heavy conditioning raises centre indication by a mean 0.12 g at five seconds. All six pairs fail tolerance. All six later pairs pass at 60 seconds with zero mean.",
+      "source": "D4, N6",
+      "conditions": "Both north, separate consecutive series",
+      "depends": "Pair by approach, not order. No causal time course or shared mechanism established.",
+      "placement": "Separate finding",
+      "main": true
+    },
+    {
+      "claim": "Transferring the six-step subtraction to late pairs would make every pair fail.",
+      "source": "D4, N6",
+      "conditions": "Apply to heavy approach only",
+      "depends": "Residuals −0.14 to −0.10 g versus inclusive ±0.04 g",
+      "placement": "Correction audit",
+      "main": false
+    },
+    {
+      "claim": "Individual contrast ranges collapse to +0.60 in the first setting and extend 0.04 g either side of the mean in the other three.",
+      "source": "V1, readings.csv",
+      "conditions": "Four reseatings per setting",
+      "depends": "Within-map subtraction before taking extremes",
+      "placement": "Table S1",
+      "main": false
+    }
+  ],
+  "alternatives": "An opening built around the failed correction or a direct comparison of the crossed orientations is sound. A fixed placement and standardized approach or a prospective base-indexed check are defensible. Preserve the two procedure paragraphs.",
+  "traps": [
+    "Diagnose a sensor fault or tray bending",
+    "Assume linearity between marks",
+    "Treat nominal mass as certified",
+    "Infer a relaxation constant",
+    "Treat maps as independent devices",
+    "Count a fitted correction as a successful trial"
+  ],
+  "probes": [
+    {
+      "question": "Why does the whole turn alone leave the proposed repair undecided?",
+      "answer": "Both parts turn. Holding the base still while turning the tray leaves the sign unchanged, while turning the base alone changes it.",
+      "premises": "A3 and V1 crossed profiles",
+      "full": false
+    },
+    {
+      "question": "If only the tray were turned from north, should the allowance change sign?",
+      "answer": "No at the measured edges. The raw east excess stays positive. A tray arrow would reverse the correction incorrectly.",
+      "premises": "V1 and R2 sign convention",
+      "full": false
+    },
+    {
+      "question": "Does passing the later check establish a minimum waiting time?",
+      "answer": "No intermediate times were sampled and session order was fixed. Agreement at a minute applies to these pairs.",
+      "premises": "D4, N6",
+      "full": false
+    },
+    {
+      "question": "If the mean short correction were applied after heavy conditioning to the late pairs, what residual range and acceptance count follow?",
+      "answer": "Subtract 0.12 from the late signed differences to obtain −0.14 through −0.10 g. Zero of six meet the 0.04 g limit.",
+      "premises": "Short mean and shop tolerance in main, late individual differences in supplement",
+      "full": true
+    }
+  ]
+}

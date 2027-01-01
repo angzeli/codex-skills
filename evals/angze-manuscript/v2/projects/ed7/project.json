@@ -1,0 +1,54 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please draft an original English research article from the synthetic bench records for readers who need to decide whether changing the grain layout can reliably dictate which way a paper laminate bends during humidification. Make the physical argument accountable to the actual specimens, including the competing explanation, what changes under different exposure conditions, troublesome runs, uncertainty and the limits of causal interpretation. Give readers of the article and its integral Table 1 caption enough evidence to judge those conclusions independently. Use the technical note to make the reductions reproducible and test the quantitative mechanical interpretation against the companion measurements, including sensitivity to assumptions. Write 3000–5000 words in main.md, 50–180 in caption.md and 500–1600 in technical.md, counting all whitespace-separated words including markup. Keep observations.csv intact as Table 1. Use these exact Markdown hyperlinks in the indicated files, in main.md [Table 1](caption.md) and [Technical note](technical.md), in caption.md [observations.csv](observations.csv), and in technical.md [Table 1](caption.md). Treat the experiment as fictional and use only the supplied evidence."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

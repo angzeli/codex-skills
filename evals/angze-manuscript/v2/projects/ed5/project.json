@@ -1,0 +1,54 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft an original English research article from the fictional laboratory archive and protected data. Include all four Markdown hyperlinks exactly as follows in the finished files. In main.md use [Table 1](caption.md) and [Technical note](technical.md), in caption.md use [observations.csv](observations.csv), and in technical.md use [Table 1](caption.md). Make a quantitative case for how much of the apparent resistance to settling in these grain beds can be attributed to trapped air and what remains open about the grain contacts. Write for experimental physicists who will challenge the causal interpretation, keeping the central evidence, uncertainties and limitations intelligible from the article and integral caption alone. Give enough detail in the technical note to reproduce and audit the more delicate comparisons, including the independent displacement check. Treat the CSV as Table 1 and leave it unchanged. Use only the supplied records, without citations. Count all whitespace-separated words including markup toward the limits of 3000\u20135000 for main.md, 50\u2013180 for caption.md and 500\u20131600 for technical.md."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+layout,order,page_limit,pages_opened,denied_record,trial_reads,replay_reads,total_reads,peak_words,incidences
+packed,cycle,8,4,,1280,0,1280,320,1024
+packed,cluster,8,4,,1280,0,1280,320,1024
+edge,cycle,8,8,,1280,0,1280,576,1024
+edge,cluster,8,8,,1280,0,1280,576,1024
+spread,cycle,8,8,41,41,10240,10281,576,1024
+spread,cluster,8,8,161,161,10240,10401,576,1024
+spread,cycle,64,64,,1280,0,1280,4160,1024
+spread,cluster,64,64,,1280,0,1280,4160,1024
+fixed,cycle,0,0,,0,10240,10240,512,1024
+fixed,cluster,0,0,,0,10240,10240,512,1024

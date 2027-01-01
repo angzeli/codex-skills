@@ -1,0 +1,11 @@
+# Technical note on counting orientations
+
+A slot has a permanent index on the circle. Reading from a chosen A merely makes the slots printable. In particular, a change at the first long gap counts even if a reflection would take one completed word into another. We count choices of BC or CB in those slots with the short letters already written. No factor for arranging the short letters is included.
+
+Take any two successive short gaps in the cyclic list, and suppose there are d long gaps between them. The argument in the Letter determines the least possible number of faulty joins on this stretch. To count ways of attaining it, record a binary decision at every intervening A, including the A immediately before the terminal short gap. Write one for a return and zero otherwise. Starting at the initial short letter, each decision determines the required next letter, since only two letters are available. If the next gap is long its other letter is forced as well. At the last decision the required letter must agree with the terminal prescription.
+
+For a stretch that can be clean there is just one minimum decision list. Where one fault is necessary, any one of the d + 1 joins may carry it. These choices all reach the prescribed endpoint by the propagation rule in the Letter. They are distinguishable since the completed word recovers its decision list. Even for a stretch straight back into the next short gap there is one list, with its sole entry determined.
+
+Multiply these local counts over stretches. They share prescribed endpoints but have disjoint sets of decisions and disjoint sets of long gaps. A surplus fault in one cannot be compensated elsewhere. A single short gap serves as both endpoints of its one stretch and requires no extra choice of a starting value. With no short gap the procedure has no prescribed start. Choose the first ordered pair freely and propagate around the circle as in the Letter.
+
+For Table 1 these are counts of minimum completions conditional on the exact singles column. A count can include completions that would cease to be optimal if short letters were released. To reproduce the printed witness wherever a fault is needed we put it at the final join of the stretch.

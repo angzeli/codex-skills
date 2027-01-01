@@ -7,7 +7,7 @@ Choose a focused workflow for Codex. Each skill installs independently and carri
 | Skill | Use it for | Evidence |
 | --- | --- | --- |
 | [angze-code-style](skills/angze-code-style/SKILL.md) | Review scientific code and notebooks while preserving behaviour and stored state. | [Experimental](docs/evaluations/README.md#angze-code-style) |
-| [angze-manuscript](skills/angze-manuscript/SKILL.md) | Draft or revise papers, Reviews and supplements. Evidence covers short passages. | [Experimental](docs/evaluations/README.md#angze-manuscript) |
+| [angze-manuscript](skills/angze-manuscript/SKILL.md) | Draft or revise papers, Reviews and linked supplements with v0.2.0. | [Experimental](docs/evaluations/README.md#angze-manuscript) |
 | [angze-peer-reviewer](skills/angze-peer-reviewer/SKILL.md) | Stress-test a submission or audit revisions. Reviewer realism remains unverified. | [Experimental](docs/evaluations/README.md#angze-peer-reviewer) |
 | [angze-plot-style](skills/angze-plot-style/SKILL.md) | Create and export scientific figures with Matplotlib. | [Fixtures](docs/evaluations/README.md#angze-plot-style) |
 | [angze-repo-structure](skills/angze-repo-structure/SKILL.md) | Design layouts, trace dependencies, migrate files or prepare a reproducible export. | [Pilot](docs/evaluations/README.md#angze-repo-structure) |

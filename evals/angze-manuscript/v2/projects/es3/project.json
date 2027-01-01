@@ -1,0 +1,58 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please rebuild this as a Letter for readers who study vibration in small instruments. The workshop history has taken over. Give the paper a clear experimental question and organise the argument around what the tests discriminate. Keep the strongest physical writing. Revise the caption and Technical note with the paper so a reader can follow the central argument without leaving the Letter and still audit the measurements. Use the complete archive and protected table throughout.",
+    "A reviewer objects that our use of faster is ambiguous when the valve might change the period. Please address this in the Letter and supporting material. They also want an eight-specimen estimate and confidence interval for the change in decay rate per second at each spacing, with a statement about whether the exceptional specimen still goes the other way. Use the same complete records. Explain any limits on what we can report in the manuscript itself.",
+    "Please give the whole Letter package a final tightening pass using the same archive. Check that the title, opening and final paragraph promise the same result, remove repeated procedural detail and make the table headings intelligible from the caption. Correct any remaining unit or sign slips. Keep the scope fixed and add no new science."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

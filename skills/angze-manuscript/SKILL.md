@@ -1,75 +1,57 @@
 ---
 name: angze-manuscript
-description: Use for scientific manuscripts, including short requests to sketch a Review article, plan a section or propose headings. Read the planning guidance before outlining. Put the comparison in the requested items and stop at the last one unless more prose is requested. Also use for drafting, diagnosing flow, supplementary information and revising papers after review. Exclude refereeing alone, grammar-only edits, response letters alone, technical reports, software documentation and code or plotting tasks.
+description: Plan, outline, draft, diagnose and revise scientific manuscripts, Review articles and supplements, including papers under revision after peer review. Exclude refereeing, response letters, grammar-only checks, technical reports, documentation, coding and plotting alone.
 ---
 
 # Angze Manuscript
 
-Write for a scientist who knows the field and has never seen the project. Give that reader the step that makes the result intelligible. A simple observation can deserve more space than the verification that took a year.
+Write for a scientist new to the project.
 
 ## Establish the assignment
 
-Respect the authorised scope, language, audience, venue, length and format. Match nearby approved prose in voice, spelling, nomenclature and depth. Preserve quotations exactly.
+Identify audience, purpose, authorised files and form. Follow the requested language, venue rules and approved voice, depth, terminology and spelling. Preserve quotations exactly.
 
-In an outline, start with the first requested item and stop at the last. Let the final item carry any synthesis the reader needs. Include separate framing only when requested.
+For plans, justify the order. For diagnosis, locate the break, explain its effect and suggest a repair. Neither authorises rewriting. For a fixed set of items, put the argument inside them and stop. Give text alone when requested. Read both neighbours and relevant evidence before a local edit. Change only the permitted region.
 
-For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A relative measurement keeps its stated reference even if a later sentence describes its meaning more generally. If greater specificity would merely repeat that comparison, leave every byte untouched, give only the requested reply and stop.
+For a conditional final pass, edit only for a concrete error or two materially different readings that survive the whole paragraph. Read a brief interpretation with the detail it explains. A comparison keeps its stated reference even if the next sentence describes its meaning more generally. If greater specificity would merely repeat the comparison, leave every byte untouched and give only the requested reply.
 
-Count the entire manuscript including headings and captions unless excluded. For a whole paper or successive edits, aim ten percent below the limit while the body is editable. Preserve required values first. Verify the final word count locally in memory. If unavailable, leave extra space.
+A Review article synthesises evidence. Refereeing assesses a paper. Correspondence alone never authorises manuscript changes.
 
-For a local edit, read the context on both sides and the evidence the passage relies on. Edit only the authorised region. For planning or diagnosis alone, leave the manuscript untouched. In a plan, make the reason for the order clear. In a diagnosis, locate the break in the argument and suggest a repair. For text only, supply the requested prose without editing files.
+## Recover the scientific argument
 
-Writing a Review article means synthesising evidence for its readers. Scientific peer review judges someone’s manuscript. In mixed work, keep the two assignments and their permissions separate. A request to assess a paper or draft a response gives no authority to revise the paper. Apply this workflow only to the manuscript portion of a larger task.
+Privately map substantial papers by claim, evidence, assumption, gap, section, figure and supporting file. Trace the strongest claim to its support. Which alternative survives? Rebuild the map from source when resuming across contexts.
 
-## Recover the science
+Derive table summaries before choosing examples. Use tools to group qualifying rows by subject and setting. Report the verified total or label examples without numbering them. Count observations separately from explanations. Check which categories overlap. An unresolved attribute can itself be a recorded classification.
 
-For long papers, privately group evidence by claim. Identify the reader’s question, the strongest supported answer, the decisive reason, its limits and the remaining uncertainty. Trace each step to its source. Distinguish observations, deductions, interpretations and predictions. Keep proposed tests separate from completed ones. If a report gives no value, leave open whether investigators measured it.
+Separate observations, deductions, predictions and interpretations. State what licenses inferring an event or mechanism. Check the direction of guarantees. Put the complete criterion beside the verdict. For cumulative limits, say in one sentence what adds across interruptions, over which interval, and how both momentary and sustained equality count. Give the observed values determining each bound.
 
-Distinguish first detection from onset. Give sampling times and state any persistence or irreversibility needed to bound onset. Then explain what follows about order and delay.
+Keep observations beside comparisons. Name population, denominator and reference, especially when “earlier” or “greater” could be ambiguous. Check compatibility before combining quantities.
 
-Give first-attainment intervals and distinguish detection order from crossing order. Contrast paired readings in one sentence. Equality may permit an earlier plateau. Continuity from below forces attainment before a higher reading. A low snapshot excludes that instant and, for nondecreasing signals, earlier times. A low running maximum excludes its whole record. Report its value without dating the peak.
+For proofs, consult the proof guide. Recheck inherited deductions even when draft and notes agree. Before inferring equality, try unequal values satisfying the cited inequalities. Check what they bound and use the weakest sufficient claim. Distinguish what every choice guarantees from what one optimal choice achieves. Keep “in an optimal solution” beside each necessity that depends on it, even after cuts. Test informal claims against a deliberately poor admissible choice. If growing minima rule out a uniform bound, state the required minimum and that conclusion in one sentence.
 
-Report each detection once alongside the instrument’s guarantee. Weaker signals may register or go unseen. Keep exact inequalities, times and units.
+Write the quantitative relation in full before cancelling factors. Keep the scale needed for differences. Connect observations, calculation and conclusion in one compact passage. Explain why changing the inputs changes the bound where you first state it. Show how to attain each sharp limit. Distinguish hypothetical values in a construction from actual measurements. Compatibility with observations need not imply deterministic prediction. For sampled events, link each report time and recording rule to the bracketing observations and resulting window in one sentence. Keep the sampling interval with this reasoning through cuts. Compare windows afterwards.
 
-Identify any obstacle to inference, such as competing explanations or a bound lacking a witness. Never invent an argument, motive, reference, novelty claim, mechanism or discovery history. If sources conflict, specify what remains undecided. Continue with supported work and keep author queries separate.
+Before claiming that a result cannot be determined, try to construct two outcomes consistent with every constraint. Missing records may be recoverable from the rules that produced them. Distinguish a sufficient bound from a range of attainable values.
 
-Organise the paper by logical dependency. Preserve consequential chronology, including preregistration, prospective prediction, treatment order and adaptive selection. A pattern noticed after measurement remains a retrospective explanation. Omit project plans, issue numbers, acceptance criteria and logs unless provenance or sequence matters scientifically.
+Never invent evidence, an argument, a citation, novelty, a motive, a rejected alternative or a discovery history. Silence in a report leaves open what its authors measured. Locate conflicting records precisely. Continue with supported work and separate genuine questions for the author.
 
-## Make the argument usable
+## Choose the order a reader needs
 
-Give readers enough reasoning to handle a nearby case. Show why a construction works, which alternative a control excludes or where a scaling argument fails. A negative result can carry the insight. A clear caption may already do its job.
+Try a reverse outline. What can the reader conclude after each section? What must already be established for the next one? Put an obstruction before a construction when it explains the choice. Let genuinely independent results stand alongside one another. A negative result can carry the central insight. Keep chronology where it changes inference, including predeclared predictions, allocation, adaptive selection and treatment order. An explanation found afterwards stays retrospective.
 
-In a new synthesis, pair related findings before discussing their limits. When a derived measure matters, fold its formula into the reason the inputs can or cannot be combined. Explain the arithmetic behind its name once, in words for prose. Keep the values and assumptions together so readers can repeat the calculation with new inputs.
+Define terms when needed. Resolve ambiguous references. Expand difficult inferences. Preserve distinctive emphasis, strong prose and “we” where it identifies an author decision. Remove lab chronology, repeated assurances and anticipatory replies that obscure the science. Keep decisive checks and their limits.
 
-With unequal denominators, distinguish fewer events from a smaller fraction. Separate observed totals from projections at common weights. Explain reversals by naming the group gaining weight, which alternative performs better there and why its advantage now dominates.
+Give main readers the decisive reason and exception. Let prose interpret figures and captions explain their use. Respect venue requirements for Methods, End Matter and supplements. For technical decisions, work through the source row, inputs, reference, conditions, rule and outcome together. Replay the printed instructions on every worked case, checking order, exceptions and outcomes against the data. Recall why a reused result applies. Show what excludes each rival. Show how competing explanations fit even the least obvious observation. When extending an explanation to another setting, give the control that supports the analogy and its limit.
 
-Consider these two accounts of the same observations.
+## Consult selectively
 
-> We calculated the mean signed error, which was zero. We then calculated the maximum absolute error, which was 8 K (Fig. 2).
-
-> Individual temperature predictions missed by as much as 8 K (Fig. 2). Errors of opposite sign cancelled in the mean, leaving zero average bias in this sample.
-
-The second account explains how both findings can hold together. It requires the same observations and an exact zero. A rounded mean alone cannot establish exact cancellation.
-
-Connect results through what remains undecided and what the next comparison adds. Independent findings can stand separately. Introduce definitions where readers need them. Vary sentence length and paragraph shape with the difficulty of the reasoning. Avoid obligatory summaries, rhetorical questions, stock openings, phrase bans and uniform compression.
-
-In a figure-led passage, name the comparison, exception or trend that bears on the claim and explain its consequence. Let the caption help the reader decode the panels. For a complete paper, read the title, abstract and conclusion together. Their claims must agree even where their levels of detail differ. Give the discussion a real consequence or unresolved distinction to explore.
-
-## Choose where detail belongs
-
-Keep interpretation-changing hypotheses, exclusions, uncertainty and exceptions beside the result. A statistic from completed trials describes those trials. Expanding a compressed proof step or explaining how a measurement isolates a signal can improve the paper more than cutting words.
-
-Give Methods enough detail to judge and repeat the work. Open a technical supplement by explaining what it supplies and where the argument uses it. Follow the venue’s actual instructions for End Matter, disclosures and supplementary information. Preserve the evidence, dependencies, provenance and attribution needed for validity and replication even when they move.
-
-## Consult only what the passage needs
-
-Use the relevant sections below when a decision is difficult. Combine guides for mixed papers. Reuse the context already read during a long project.
+Consult only the sections relevant to this decision.
 
 | When the decision concerns | Consult |
 | --- | --- |
 | Scattered evidence, openings, competing findings or a Letter | [Argument architecture](references/argument-architecture.md) |
 | A missing inference, awkward pacing or a figure and caption | [Paragraph craft](references/paragraph-craft.md) |
-| Definitions, proof strategy, sharpness or a computer-assisted step | [Theory and proof](references/theory-and-proof.md) |
+| Proofs, quantitative bounds, sharpness or computational certificates | [Theory and proof](references/theory-and-proof.md) |
 | Weighting, a ranking reversal, accuracy, timing or transport | [Computational science](references/computational-science.md) |
 | Controls, detection, sampling, normalisation or mechanism | [Experimental science](references/experimental-science.md) |
 | Conflicting studies, definitions or a proposed test | [Reviews and perspectives](references/reviews-and-perspectives.md) |
@@ -77,14 +59,16 @@ Use the relevant sections below when a decision is difficult. Combine guides for
 | Successive comments, defensive prose or a narrow permission | [Revision drift](references/revision-drift.md) |
 | Choosing between plausible rewrites in a specific genre | [Worked examples](references/examples.md) |
 
-## Integrate revisions
+## Integrate and verify
 
-Preserve wording about a shared sequence when unambiguous. Otherwise name exactly what all specimens shared. Keep explanations answering reviewers through tightening, including why detection gaps leave delays uncertain. Leave sound prose unchanged for already answered requests or unsupported claims. Keep “we” for choices the authors made. Let the measurements or changing conditions lead where they carry the result. Read the sentence openings together for rhythm.
+Address review concerns locally. Through cuts, keep definitions beside applications and the reason a count is exhaustive beside the count. Leave settled points alone.
 
-Check each revision against the source and previous draft. Retain every required quantity and unit explicitly, even when calculable. Preserve what was fixed for every observation and what was averaged. With equal positive denominators, the ratio of means equals the mean of ratios. Check edit boundaries, captions and references. Preserve sound wording. Flag other issues separately. Omit correspondence and unsupported claims.
+Inventory results by quantity and unit before revising. A request to retain a comparison keeps every reported form, including absolute and relative changes together. When adding ranges, keep means in each reported unit. Shorten wording first. Check the revised files against standing requests. Propagate only authorised changes. Flag conflicts outside scope separately.
 
-## Read back before delivery
+Read from title through figures to ending without notes. Can readers explain the decisive inference and limits? What does the discussion add beyond the abstract?
 
-Read without the notes. Can a scientist explain the answer and its limits? For long drafts, privately summarise each paragraph’s contribution. If those summaries describe tasks, recover the dependencies between findings.
+After every cut, test “only”, “alone” and other exclusions against every applicable column in the original row. Preserve simultaneous memberships and unresolved status across prose, caption and supplement. Check the opening against the records. Recompute each count, including numbers written as words, from all qualifying records.
 
-Then compare with the records. Check quantifier order, domains, hypotheses, witnesses, mathematical notation, proof status, units, baselines, denominators, exclusions, uncertainty and causal strength. Check citations against the sentences they now support. Check the requested form too, including sentence counts. Preserve LaTeX macros, labels, cross-references, data, protected regions and file boundaries. For source edits inspect the actual diff for collateral changes. Perform these checks silently. Return the requested artifact or prose, with material unresolved issues kept separate. Include an editorial report only when requested.
+Verify signs, units, inequalities, quantifiers, hypotheses, proof status, witnesses, uncertainty, attribution, chronology and causal strength. Trace citations and labels both ways. Check permissions, macros, protected text and unrelated files in the diff.
+
+When length binds, count the complete submission by the stipulated convention, including fixed material. Use a local counter when available. Allow for counting uncertainty and recount after the last edit. Return only the requested work and essential author queries.

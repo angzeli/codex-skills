@@ -1,0 +1,54 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write a critical scientific review in English for walking researchers deciding when a town can promise a short unaided walk to its reading room. Reconcile the conflicting town reports, quantify which promises survive changes in what walkers can recognise, and judge what the field records can establish about the remaining disagreement and how to test it. Make the main argument independently intelligible with its integral Table 1 caption and supply a reproducible technical note for the quantitative reasoning, including the workshop proposal under both buyers’ terms. Use only the fictional archive and the protected table, identifying records by their local names. Write 3000–5000 words in main.md, 50–180 in caption.md and 500–1600 in technical.md, counting all whitespace-separated words including markup. Include these Markdown hyperlinks exactly in the indicated files. In main.md use [Table 1](caption.md) and [Technical note](technical.md), in caption.md use [observations.csv](observations.csv), and in technical.md use [Table 1](caption.md)."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

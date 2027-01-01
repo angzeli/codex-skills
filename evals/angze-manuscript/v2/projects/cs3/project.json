@@ -1,0 +1,58 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please rebuild this Letter around the scientific question a reader choosing an archive format would ask. The current order follows our development work and buries the argument. Keep the strongest prose where it earns its place, coordinate Table 1 and the Technical note with the Letter, and use the supplied archive throughout. Preserve the marked boundaries and leave the observations unchanged.",
+    "A reviewer asks whether the apparent space advantage comes from the way we chose the starting spectrum and whether our retrieval measure supports the claims we make for readers. Address both points in the manuscript. They also request the 95th percentile cold-cache retrieval time in milliseconds for each layout on the archive workstation. Give the most informative response the records allow, without inventing results. Keep the same files and remit.",
+    "Please give the revised Letter a final consistency edit. Tighten repeated explanations, check the units and comparison language against the original records, and make sure the title, closing claim, caption and Technical note agree. Retain the qualifications developed in review. No new analyses or experiments."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

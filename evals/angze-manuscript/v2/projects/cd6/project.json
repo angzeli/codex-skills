@@ -1,0 +1,54 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write an original English scientific article for numerical astronomers asking when retaining only half the fitted fourth-degree correction improves prediction of missing brightness readings across a masked nebular slit. Use Markdown hyperlinks [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Give readers enough evidence in the article and its integral Table 1 caption to judge the forecast, the effect of widening the mask, disagreements between individual and expected scores, and what the visible slit can establish about hidden structure. Use the supplied table unchanged. Provide a reproducible technical note accounting for the numerical comparisons and examining how shared calibration errors, including the proposed inner pair test, affect the decision. Treat the archive as a wholly simulated study and use no outside references. Write 3000–5000 words of main text, 50–180 words of caption and 1500–3000 words of technical note, counting whitespace-separated words including markup."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 1500,
+      "max": 3000
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

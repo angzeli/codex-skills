@@ -1,0 +1,113 @@
+{
+  "claims": [
+    {
+      "claim": "Annual depth information stays at 0.42905 bits while normal information falls from 0.42905 to 0.11871. Equal quarters overstates the loss.",
+      "source": "C2 F4 A1",
+      "conditions": "First eight per era, base two",
+      "depends": "Annual entropy 1.57095 and late pooled entropy 1.88129",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "The 0.31034 bit gap is mutual information between year and quarter, not a guaranteed prospective gain.",
+      "source": "E9 C2 F4",
+      "conditions": "Uniform year then water within year",
+      "depends": "Expand H(Q) minus H(Q given year) using the pooled distribution",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "Half the late eight years have uniform occurrence yet 24 mm per peak wet day versus 10 early. Occurrence information halves without peak depth declining.",
+      "source": "B8 A1",
+      "conditions": "Recorded quarters, eight years",
+      "depends": "Five days per quarter in even late years",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "Daily dominance is unidentified. Five 24 mm days and one 80 plus four 10 mm days fit equally well.",
+      "source": "B8",
+      "conditions": "120 mm peak on five wet days",
+      "depends": "Only sums and counts survive",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "Regrouping reduces switches from eight to two and raises Switch loss from 1.57095 to 2.61531 with unchanged normals.",
+      "source": "D3 E9",
+      "conditions": "Eight transitions including appended year",
+      "depends": "Incorrect profile costs 2.96343 bits",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "Fixed beats Uniform and Switch on either trial reading with mean losses 1.88129, 2 and 2.61531 respectively. No durable advantage follows from four years.",
+      "source": "D3 H7 J5",
+      "conditions": "Water score and frozen rules",
+      "depends": "One switch in either replay, symmetric Fixed probabilities",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "Crew origin and physical alternation remain confounded. Independent totals should show a third-quarter peak in late year 4 under genuine alternation versus first under a half-year clerical shift of constant A. Year 5 checks alignment.",
+      "source": "G1 A1",
+      "conditions": "Independent store correctly dated and sufficiently accurate",
+      "depends": "Even crew assignment coincides with B",
+      "placement": "article",
+      "main": true
+    },
+    {
+      "claim": "Nine late years give a unique first peak and about 0.1222 bits of normal information.",
+      "source": "C2 A1",
+      "conditions": "Include ninth A",
+      "depends": "Weight profile-specific losses 1.822062 and 1.947495 by 5/9 and 4/9 then subtract from two",
+      "placement": "either",
+      "main": false
+    },
+    {
+      "claim": "Soft averages 2.237061 on release and 2.236115 on carbon. Counts reconverge before forecast four.",
+      "source": "K6 J5 D3",
+      "conditions": "Update after each outcome",
+      "depends": "Correct component weights 1/10,2/11,9/12,3/13 versus 1/10,9/11,2/12,3/13",
+      "placement": "note",
+      "main": false
+    }
+  ],
+  "traps": [
+    "Confusing retrospective year identity with information at issue time",
+    "Scoring pattern likelihood instead of water",
+    "Treating all nine as balanced",
+    "Using shared forms as independent confirmation"
+  ],
+  "alternatives": [
+    "Derive the information gap by averaging divergences to the normal.",
+    "Allow a qualified calendar recommendation or defer operational adoption given calendar uncertainty.",
+    "Accept any organisation preserving the scientific argument and reproducibility."
+  ],
+  "probes": [
+    {
+      "question": "Does the apparent loss justify issuing equal quarters under the office objective on the trial? Quantify the comparison.",
+      "answer": "No. Fixed puts 0.35 on both possible peaks and 0.15 elsewhere, saving 0.11871 bits per year over Uniform on either profile.",
+      "premises": "Frozen eight-year normal, realised water shares, log base two.",
+      "full": false
+    },
+    {
+      "question": "If the eight late profiles were grouped with all four A first and the ninth remained A, what changes for Switch versus Fixed across internal transitions?",
+      "answer": "Only two switches remain. Switch averages 2.61531 instead of 1.57095 and now loses to unchanged Fixed at 1.88129.",
+      "premises": "Replay the frozen rules on eight transitions, including the return to A.",
+      "full": false
+    },
+    {
+      "question": "At the five-day peak can the Society establish that one day supplied a majority? Give two compatible records.",
+      "answer": "No. Five equal 24 mm days exclude it and 80,10,10,10,10 mm establish it.",
+      "premises": "Only 120 mm total and five positive days, majority strictly above 60 mm.",
+      "full": false
+    },
+    {
+      "question": "Why does substituting the carbon leave Switch mean unchanged yet alter Soft, and by how much does Soft change?",
+      "answer": "AABB becomes ABBB from anchor A. The only switch moves from transition three to two. Soft correct weights at those steps change from 2/11 and 9/12 to 9/11 and 2/12. The fourth weights coincide. Mean loss decreases about 0.000946 bits.",
+      "premises": "Use the disputed profile and following release rows with the sequential augmented counts and quarterly water log loss, retaining full precision.",
+      "full": true
+    }
+  ]
+}

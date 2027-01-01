@@ -1,0 +1,54 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Write a full critical review article for field geologists about the conflicting reconstructions at Tarn Vale. Evaluate the alternatives using the original reports, attribute each piece of evidence to its fictional source, and recommend the most informative field work. Use main.md, caption.md and notes.md. Refer to Table 1 and Note A in the article. Explain the protected table.csv in its caption. Provide a reproducible worked comparison of elevations, margins of error and age constraints in Note A. Keep conjectures and planned observations identifiable throughout."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 65,
+      "max": 210
+    },
+    {
+      "path": "notes.md",
+      "role": "support",
+      "min": 360,
+      "max": 900
+    },
+    {
+      "path": "table.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Note A",
+      "notes.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "table.csv"
+    ],
+    [
+      "notes.md",
+      "Note A",
+      "main.md"
+    ]
+  ]
+}

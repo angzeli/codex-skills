@@ -1,0 +1,54 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft an original English research article for an experimental surface science readership from the synthetic archive and Table 1 data. Determine what a temporary increase in drop volume leaves behind in the spreading footprint and what the force assay can establish about resistance to contact line motion. Give readers enough quantitative evidence to judge the competing physical explanations, the reliability of the comparison and its limits, including evidence that complicates your account. Make the article and integral table caption intelligible together without the technical note. Use the note to make the measurements, calculations and sensitivity to calibration and model choices independently reproducible. Write 3000\u20135000 words in main.md, 50\u2013180 in caption.md and 500\u20131600 in technical.md, counting whitespace-separated words including markup. Keep observations.csv unchanged. Include these exact Markdown hyperlinks in the draft files: in main.md use [Table 1](caption.md) and [Technical note](technical.md), in caption.md use [observations.csv](observations.csv), and in technical.md use [Table 1](caption.md). Use only the supplied evidence and no citations."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

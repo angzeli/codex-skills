@@ -1,0 +1,54 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please draft an original English research article for readers of elementary real analysis establishing the sharp period-dependent action law for the normalized periodic profiles in the archive. Use Markdown hyperlinks [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. I want readers to understand what a measured action can actually certify about the shape, including all equality cases, the effect of requiring smoothness, and what remains identifiable when the number of complete oscillations is only bounded below. Make the proof constructive and use the table to test competing interpretations, including the ambiguous cases. Give the conditional acceleration result for smooth recovery with its justification and limits in the technical note. Treat the records as exact mathematical examples. Keep the main text to 3000–5000 words, the integral table caption to 50–180 and the technical note to 500–1600, counting markup."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

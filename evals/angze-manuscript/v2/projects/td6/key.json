@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {"claim":"The eye fixes a two-component load demand relative to the weighted rail centres. Equilibrium requires and suffices that the dial sum reproduce it.","source":"A2, D4","conditions":"Vertical loads, no applied couple, locked positions","depends":"Torque cancellation and total tension","placement":"Main physical rationale","main":true},
+    {"claim":"The least peak dial magnitude is the largest absolute support ratio over distinct rail normals. A ratio above unity certifies failure, as at S.","source":"B9, D4, E1","conditions":"Independent full strokes spanning the plane","depends":"Cube scaling, side characterization and polygon intersection","placement":"Main theorem and obstruction","main":true},
+    {"claim":"Fix the signs at the optimal scale off the exposed direction and fill the remaining projected capacities to recover actual settings.","source":"E1, B9","conditions":"Positive attainable scale, nonzero strokes","depends":"Equality of the support sum and membership on the selected side","placement":"Main constructive argument","main":true},
+    {"claim":"At positive optimum only a side interior with multiple parallel carriers admits different optimal settings. Zero demand has one optimum.","source":"F7, F8, E1","conditions":"Planar independent rig with nonzero generators","depends":"Endpoint saturation or a small exchange between interior contributions","placement":"Main interpretation of H, J, R and T/U","main":true},
+    {"claim":"Collinear travel requires exact transverse compatibility followed by a longitudinal capacity test. O can retain 3/8 clearance.","source":"C5, CSV M–O","conditions":"All six line guides as specified","depends":"Total longitudinal capacity eight and equality at minimum scale","placement":"Main degeneracy discussion","main":true},
+    {"claim":"P and Q balance without optimizing. Their best common clearance is 3/8. K loses all clearance under reversal.","source":"D4, F8, H2, G3, CSV","conditions":"Same demand (3,2), gear only for K","depends":"Active sum constraint in free rig and horizontal constraint in linked rig","placement":"Main worked comparison or integral caption","main":true},
+    {"claim":"Reversal preserves the peak objective under elimination and reduces the four supports to 3,5,6,6. Ordered filling gives at most one unsaturated independent variable.","source":"G3, E1, B9","conditions":"Exact full-stroke reversal, optimal positive scale","depends":"Combined generator, equal absolute readings and one-dimensional capacity exhaustion","placement":"Technical derivation with reproducible settings","main":false}
+  ],
+  "traps": [
+    "Taking a recorded peak as a certificate of optimality, especially the incompatible lower-bound argument on F8.",
+    "Reading NA as proof of impossibility or using the two coordinate tests alone.",
+    "Dividing by zero support after flattening or retaining the original diagonal lengths.",
+    "Inferring uniqueness from one tight inequality or confusing optimal saturation with physical end contact."
+  ],
+  "alternatives": [
+    "A proof by tracing the polygon vertices and interpolating signed dial vectors is sufficient if it handles repeated directions.",
+    "A direct convex feasibility argument with dual certificates and explicit primal recovery is equally valid.",
+    "Either normalized half travel or clearly converted full travel may be used. Examples and proofs can be interwoven or grouped."
+  ],
+  "probes": [
+    {"question":"Why can neither free candidate at (3,2) be optimal, and which dial escapes saturation at the best setting?","answer":"The sum requires a peak of at least 5/8. Setting a through e to 5/8 and f to 1/2 attains it. P peaks at 4/5 and Q at one. Only f is below the optimal peak.","premises":"Free support for X+Y is eight, f cancels in the sum, and the other five positive contributions must attain equality.","full":false},
+    {"question":"Keeping the eye of K fixed, what clearance is recovered by releasing the reversing gear, and why does the linked setting have none?","answer":"Release restores 3/8 of half travel. With reversal the east capacity is three, exactly the demand, and K witnesses feasibility.","premises":"K uses (3,2), the same eye as P and Q. Reversal replaces 2a+b by a.","full":false},
+    {"question":"At H, if all that survives is the eye location and assurance of optimal balance, can one tell whether c touched its positive stop?","answer":"No. The horizontal condition forces a,b,e,f to one and leaves 2c+d=1. Both (c,d)=(0,1) and (1,-1) work, with every c between zero and one possible.","premises":"The free demand is (5,1), the east support is five and both vertical strokes are independent.","full":false},
+    {"question":"Change the shared demand of P and K to (2,3). How does reversal change the sign and value of f at optimum, and can different filling orders avoid this change?","answer":"Free peak is 5/8, giving base (5/2,5/2) and f=-1/2. Linked peak is 5/6, giving base (5/3,10/3) and f=1/3. Both sum constraints dominate strictly, leaving only f to absorb the residual, so the sign change is compulsory.","premises":"Combine the main exposed-side construction with the technical reduction b=-a and its support values. The unsummed diagonal contributes (f,-f) in both rigs.","full":true}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure our Letter for readers who know capillarity but have never seen this apparatus. The present order follows my workshop notebook and the argument gets lost. Rework the title, body, integral caption and Technical note as needed so the evidence and its limits are clear on a first reading. Use the whole shared archive throughout and leave the data file untouched. Please use Markdown hyperlinks from Table 1 in main.md to caption.md, from Technical note in main.md to technical.md, from observations.csv in caption.md to observations.csv, and from Table 1 in technical.md to caption.md. Retain the manuscript markers and length limits throughout.",
+    "Our reviewer questions whether the comparison with the pressure calculation is independent of the measurements used to set it up, especially given the odd result on the fourth rack. Please address that objection in the Letter. They also want a numerical leak rate in microlitres per minute for that particular closure, with an uncertainty interval. Go as far as our existing records warrant and make any remaining limitation clear to readers. Keep the same files and links.",
+    "Please give the Letter a final tightening pass. Check every use of equilibrium and recovery against what we actually observed, reconcile the units and precision across the caption, text and note, and cut repeated explanations. Keep the scientific scope and the existing file and link requirements unchanged."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

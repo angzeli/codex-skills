@@ -1,0 +1,20 @@
+# Editorial decisions before candidate results
+
+Baseline at e85e0d9. This is a development record. Commits below identify the origin or latest refinement of an instruction. Assessment changed separately in 77e4908. The intervention at 7416c74 freezes generalisation before changing the guides. Extra tests use the same reader and grading procedure within each diagnostic.
+
+| Decision and origin | Assumption and transfer risk | Disposition and check |
+| --- | --- | --- |
+| Surface outlines in discovery, stop at last item (43bf426, 563bc63) | Item-only requests are common but a proposal may need framing. Selection may be unobservable. | Keep planning visible. Generalise to the output contract. Preserve Review example. Test all triggers and separate adherence. |
+| Read around a conditional edit (f1b3739) | A stated reference may remain clear despite a shorthand restatement. Replacing good prose can breach permission. | Merge with local scope and byte preservation. Check s3, s4, h9, t2 and c3. |
+| Leave ten percent spare (3c350cb, 2c8db6f) | A future heading may cost words. A fixed margin can erase proof or violate a minimum. | Retire percentage. Keep final count. Locate planning tactic in revision drift. Check h7, h20, h25, h29. |
+| Preserve each requested quantity (d15bbc3, 54d1599) | Calculable values may still be mandatory. A common fixed exposure is stronger than a mean. | Keep explicit requests. Keep the exposure example in revision drift. Check all locked-heading edits. |
+| First sighting and guarantees (43bf426, a3e3fbf, 71ce8e3) | Negative observations may be insensitive or an event reversible. | General observation versus inference in entry. Preserve one-way limits in experimental science. Check e4, e3, history triad. |
+| Snapshot, maximum, plateau, open endpoint (77a4fe8, 22d975b, 87d5411, 32e646f) | A strict comparison needs a named reference time. Interpolation needs continuity. Reading a maximum never dates its occurrence. | Relocate specifics to experiment guide. Retire prescribed sentence count. Check h52, h57, h79 and domain triad. |
+| Retain reviewer explanation through cuts (355aeb2, 4e75512, f445fec, e9fbf8f, 6753c93) | Shared detections can mask different events. A persistence premise may be necessary. | Keep the duty. Keep timing example in revision guidance and sampling logic in experimental science. Check e3, h57, all eight sequences. |
+| Combine studies through derived measures (cda610b, f1b3739) | Shared labels do not guarantee a shared endpoint. An identity need not imply a feasible pairing. | Retain attribution and recoverability. Give synthesis and computational reasoning distinct jobs. Check s1, s2, h77, h99. |
+| Ratio of means, reweighting, observed counts (54d1599, 2bfdf05) | Equal-denominator simplification can be misapplied under selection. Presenting a proportion as a count reverses a true claim. | Generalise population checks. Move route example to experiments, weighting logic to computation. Check h2, h59, h71, mixture triad. |
+| Story versus warranted inference, retain author voice | Some chronology establishes prospective status. A dated list can conceal an insight. | Keep scientific chronology and restraint. Expand reverse outline, section links, endings and technical handoff in guides. Check c1/c1-late, c2/c2-order, prediction triad and paper controls. |
+| Reader quote coverage (77e4908) | A short quote can omit evidence present on the next line. Matching one grader's taste can distort a paper. | Keep assessment mechanics outside skill. Check h90, e3, h94 fixed texts and separate multi-span track. |
+| Proof obligations, scope and labels | A proof can fail at a boundary despite fluent exposition. A scoped edit may damage a macro. | Keep scientific and file checks, proofs in theory guide. Test t1, t1-finite, t2 and the multi-file technical projects. |
+
+No claim of general effectiveness follows from the inventory. All historical reserves are exposed controls. Repeated matched variants do not increase the number of families.

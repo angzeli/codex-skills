@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim": "Each unordered qualifying pair is admitted exactly once, with exact testing needed even for adjacent cells.",
+      "source": "B, D, G",
+      "conditions": "Floor cells of width four, closed radius four, distinct labels, no wrapping.",
+      "depends": "Strict lower bound on coordinate distance beyond neighbours, orientation and internal triangle, diagonal counterexample.",
+      "placement": "Algorithm or geometry proof.",
+      "main": true
+    },
+    {
+      "claim": "The cost includes ordering and directory work plus C tests. Bounded occupancy keeps C linear, but Knot reaches the full 49,995,000.",
+      "source": "D, G, C",
+      "conditions": "Fixed-size arithmetic, compact sorted directory, per-call indexing.",
+      "depends": "Run counts and at most four forward neighbours.",
+      "placement": "Cost model or procedure.",
+      "main": true
+    },
+    {
+      "claim": "The forecast applies to Plain, Twin and Islands and all beat Direct on median time. Knot takes longer.",
+      "source": "T, N, data.csv",
+      "conditions": "One machine, four fixed clouds, ratios of medians.",
+      "depends": "Fractions 39402, 5000 and 495000 divided by 49995000 below 2 percent, Knot at 100 percent.",
+      "placement": "Results or integral table with interpretation.",
+      "main": true
+    },
+    {
+      "claim": "Replay retains construction and ordering but scans all pairs. Its timings do not explain the sparse wins by sorting alone.",
+      "source": "T, C, data.csv",
+      "conditions": "Enumeration order and lookup work differ too.",
+      "depends": "Each of the three low-fraction cases beats Replay. No cache counters.",
+      "placement": "Comparison or limitations.",
+      "main": true
+    },
+    {
+      "claim": "Same-cell enumeration misses all Twin hits at the default origin but recovers them after shifting. The full grid is correct at both.",
+      "source": "V, G",
+      "conditions": "Untimed origin shift, complete stencil fixed.",
+      "depends": "Paired points at x=3,5 modulo 16 and correct floor rule.",
+      "placement": "Validation or method counterexample.",
+      "main": true
+    },
+    {
+      "claim": "Exact per-cloud ledger and signed floor test are reproducible. Plain contributes 19,800 axial hits and 19,602 rejected diagonals.",
+      "source": "D, G, V, T",
+      "conditions": "Origin zero, no duplicate label elimination.",
+      "depends": "Two sets of 100×99 axial neighbours and two sets of 99² diagonals, signed check with two hits.",
+      "placement": "Appendix A with ratios.",
+      "main": false
+    },
+    {
+      "claim": "The tests establish neither a crossover nor an n-only performance rule.",
+      "source": "M, T, N",
+      "conditions": "No raw variation, no intervening occupancy series.",
+      "depends": "Opposite outcomes at identical n and measured fractions far from a fitted threshold.",
+      "placement": "Discussion or recommendation.",
+      "main": true
+    }
+  ],
+  "alternatives": "A geometry-first algorithm exposition, forecast-led test, or Twin failure opening all work. Report elapsed differences or consistently directed ratios with the requested calculations in support. Avoid requiring any particular directory alternative.",
+  "traps": [
+    "Infer speed from candidate counts alone.",
+    "Delete the diagonal stencil because diagonals fail on Plain.",
+    "Call the origin shift a timed repeat.",
+    "Infer caching from Replay.",
+    "Deduplicate coincident labels."
+  ],
+  "probes": [
+    {
+      "question": "Why does the grid need only four neighbouring offsets yet still need a distance test?",
+      "answer": "Every adjacent cell pair has one orientation on the list, and cells farther away cannot have hits. Nearby cells can still contain points too far apart, as for Plain diagonals.",
+      "premises": "Half-open width, pair symmetry and final radius test.",
+      "full": false
+    },
+    {
+      "question": "What happens to the completeness argument if the cutoff becomes five with the old grid?",
+      "answer": "It fails. Points (3,0) and (8,0) lie two cells apart but are now a hit.",
+      "premises": "Stencil reaches only adjacent cells and the radius comparison is inclusive.",
+      "full": false
+    },
+    {
+      "question": "Is a new 10,000-point image guaranteed to benefit if no coordinate is negative?",
+      "answer": "No. All four timed examples have nonnegative coordinates and opposite timing outcomes. Occupancy matters.",
+      "premises": "Generator and complete median comparisons.",
+      "full": false
+    },
+    {
+      "question": "For Plain, which tests account for all nonhits and what timing contrast checks the suggestion that reordering alone explains the win?",
+      "answer": "Two sets of 99² diagonal pairs give 19,602 failures, leaving 19,800 axial hits. Replay shares the sorted records and directory but takes 84 ms against 4 ms with neighbourhood enumeration. This compares whole enumeration strategies.",
+      "premises": "Appendix A ledger, Table 1 Plain row and the named implementation controls.",
+      "full": true
+    }
+  ]
+}

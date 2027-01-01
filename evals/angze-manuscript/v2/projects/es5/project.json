@@ -1,0 +1,58 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure our draft as a short scientific Letter for readers outside visual psychophysics. Give the experiment a clear argument and reconsider what belongs in the opening, the integral caption and the supporting note. Preserve the useful physical description and keep the data file intact. Please use Markdown hyperlinks for all four references, [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Keep the manuscript markers and length limits throughout.",
+    "A reviewer asks whether the apparent effect across eyes could come from observers occasionally losing the surround during binocular viewing. Please address the strength of the evidence for a shared visual mechanism. They also want the effect recalculated using only trials with uninterrupted binocular visibility, with the percentage excluded for each observer. Use the same archive and be candid about any limits on the revision.",
+    "Please give the Letter a final consistency edit. Check the sign of every perceptual statement against the dial convention, make the units and sample sizes unambiguous wherever a reader enters the paper, and trim repeated qualifications. Keep the scientific scope and links unchanged."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

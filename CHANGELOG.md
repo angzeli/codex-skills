@@ -18,6 +18,8 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
+- Adopted `angze-manuscript` v0.2.0 for drafting and revising whole papers and linked supplements. See the [evaluation evidence and limitations](docs/evaluations/README.md#angze-manuscript).
+
 - Collection validation checks direct package and evaluation directories in both directions. Bulk installation preflights candidates and reports backup or recovery failures. CI exercises the shell commands and peer-review fixtures.
 - The [catalogue](README.md#skill-catalogue) now points to a [versioned evidence index](docs/evaluations/README.md). Setup and short-outline troubleshooting are in [Getting started](GETTING_STARTED.md).
 

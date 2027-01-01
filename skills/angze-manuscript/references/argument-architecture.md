@@ -46,3 +46,17 @@ Recast the paper as follows.
 ## Check the shape
 
 For a Letter keep the pair, the identity and the altered measurement together. Cut the simulation tour first. In a longer article, a separate analysis of clock jitter could earn a section if supported by evidence. Read the headings and figure captions in isolation, then compare the scope a reader would infer with the title and conclusion. An inviting broad title is too broad if its most natural interpretation fails for a case the paper excludes.
+
+## Test the new order
+
+Reverse the sampling paper above at section scale before polishing a paragraph.
+
+| Draft order and job | Revised order and reason for the move |
+| --- | --- |
+| 1. Equipment development promises improved resolution. | 1. Ask whether a second frequency could have produced the same record. This gives resolution a precise meaning. |
+| 2. Calibration establishes small amplitude errors. | 2. Pair the two curves with the identity. Even zero error cannot separate them. The late sketch now precedes the long computation. |
+| 3. A hundred simulated cases suggest ambiguity. | 3. Derive the half-tick prediction, then show the test. This comparison depends on the ambiguity result. |
+| 4. A sketch hints at a remedy. | 4. Return to calibration to ask whether the predicted difference exceeds the instrument uncertainty. This needs an uncertainty estimate. Leave the physical question open without one. |
+| 5. More measurements are proposed. | 5. State which sampling change resolves the pair. Archive the simulation grid with the computational method. |
+
+The ideal identity and the calibration can be checked independently. Only the claim about instrument performance needs both. If the extra sample inspired the calculation, present the calculation as an explanation of that observation. Reordering sections cannot create a prospective prediction.

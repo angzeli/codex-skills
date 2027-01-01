@@ -1,0 +1,58 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please rebuild this as a short scientific Letter for readers deciding how to compute catalogue statistics on a limited workspace. Give the argument a clear centre and reorganise the draft around the evidence for it. Keep the useful explanation of what is being counted. Make the Letter and its caption intelligible together, with reproducible detail in the Technical note. Use Markdown hyperlinks for all four references, linking Table 1 in main.md to caption.md, Technical note in main.md to technical.md, observations.csv in caption.md to observations.csv, and Table 1 in technical.md to caption.md. Preserve the manuscript markers and the data file. Use the entire shared source.md and the supplied table for this and both subsequent revisions.",
+    "A reviewer asks whether the two implementations actually had equal space available and whether the work comparison survives a fair allowance. Please address this objection in the Letter using the shared archive. The reviewer also wants a numerical estimate of the extra elapsed milliseconds a museum would pay on a desktop for each failed run. Give this request a direct response in the paper as far as the evidence permits. Keep the links, markers and table intact.",
+    "For the final pass, tighten the opening and closing and check the vocabulary for work, allocation and unsuccessful attempts across all three texts. Remove repeated qualifications where one precise statement will do. Check every comparison against the same source and table. Keep the scientific scope fixed and retain all four links, the markers and the unchanged data."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

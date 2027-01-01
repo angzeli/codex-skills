@@ -35,12 +35,6 @@ These invented source labels represent only the records below. Retain the actual
 
 Here the observations belong to their records. The conversion and comparison belong to the review author. Identical observed yields do not establish equal underlying probabilities. Saying that B never counted recoveries would require evidence about what its investigators did. Say instead that the report gives no recovery count. If the records use incompatible follow-up periods, retain that further boundary close to the comparison.
 
-## Compare like quantities
-
-A survey recorded 15 delays in 300 journeys on one route and 8 in 100 on another. The first route had more recorded delays but a lower delay rate (5% versus 8%). Saying it had fewer delays would reverse the count comparison. Even a following percentage may leave that sentence ambiguous.
-
-When group sizes differ, compare the fraction within each group. For a projection, state the common mix and the assumption that the group rates carry over. A count per thousand under those weights is an expectation for a specified population. Keep it separate from the number actually observed.
-
 ## Let a definition explain the limit
 
 Suppose two spray studies use the same definition of droplet span. “Neither report gives enough information to calculate the span” leaves readers guessing which measurement would help.
@@ -62,3 +56,17 @@ A proposed test belongs to the author. Do not let a trailing citation imply that
 In a narrative Review, qualify claims to the sources examined and explain consequential choices. In a systematic review, retain the search dates, eligibility rules, screening counts, dependencies between reports, risk-of-bias assessment and prespecified analysis decisions where available. Flag missing information. Do not upgrade an illustrative set to an exhaustive search. In a Perspective, signal when the author moves from evidence to a preferred interpretation.
 
 Read each comparative sentence with the citations temporarily replaced by the underlying definitions. If “larger” changes meaning, restore the denominator or split the sentence. Then return every citation to the proposition it actually supports. A framework earns its space only when it exposes a distinction readers would otherwise miss.
+
+## Sustain the comparison across a Review
+
+If a later section changes a condition, revisit the records that decided the earlier comparison. Give the limiting value for each excluded option and show why the surviving option meets every requirement. A compact table can put the changed condition and the binding measurements together. Readers should be able to check the new decision without reconstructing the original survey.
+
+When different records constrain the same event, put the link between them in the sentence that gives the alternatives. Move digressions about provenance away from that step. If the technical note checks the alternatives independently, include the link there too.
+
+> Because the register counts a tag as returned whenever its number is legible, a broken tag can still count as a return. The two damaged tags could both be among the eight returns if their numbers survived, or both among the two losses if the numbers were obliterated.
+
+This example assumes ten tags, two known to be damaged, eight recorded returns and no individual links. Only the damage tally and return tally survive. Without the legibility rule readers cannot check whether both histories really fit.
+
+Let the first section ask which reports can inform a field deployment. Use the tag studies above to establish the common yield. A second section can then ask whether this yield isolates damage. Losing a tag removes it from the inspection pool. A study collecting damaged tags preferentially could depress the apparent condition of those inspected without altering durability at deployment.
+
+The next section needs evidence about selection, perhaps a study tracking tags independently of legibility. Check whether its recovery method and follow-up support transfer to either lake. If the needed evidence is absent, finish with the missing comparison and the decision it would change. A recommendation about tag durability still requires evidence beyond equal yields. Keep the review author's proposed comparison distinct from published findings.

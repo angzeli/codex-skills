@@ -22,6 +22,18 @@ The image of memory could work in a discussion that defines it operationally. In
 
 An accumulated version would read “We clarify that we studied eight strips. We acknowledge that some recovered. We further acknowledge that rearrangement was not measured. We reiterate that our observations end after a day.” The correspondence has displaced the observation. Delete the exchanges and reconstruct the comparison from the evidence.
 
+## Check what a shorter description rules out
+
+A catalogue records that a volume has annotations and that the annotator is unidentified. In a table with columns for annotated volumes, named annotators and unknown annotators, this volume enters both the first and last columns. “It counts only as annotated” loses a recorded fact. “Its notes remain anonymous” keeps both facts in four words. A blank attribution field alone would leave open whether anyone checked.
+
+On the last pass read each shortened example back into the table. Would a reader tick the same boxes? Check the caption and the technical explanation too. If two sources classify different properties, name the comparison before claiming an item falls into one category alone.
+
+## Preserve the conditions on a construction
+
+An opening question can supply a condition that later sentences rely on. A paragraph beginning “Which plans use the least cable?” might conclude “Each connection must be straight.” Removing the question creates an unwarranted restriction on all feasible plans. Say “In a shortest plan each connection must be straight” when the endpoints are fixed and no obstacles intervene.
+
+Treat directions, codes and diagrams as claims. Follow the edited description literally, including each exception. If a compressed rule covers several examples, derive the instructions separately for each one before grouping them. A correct table of final values can sit beside a procedure that could never produce them.
+
 ## Give each finding one place
 
 A reviewer asks how many fans were tested at each speed. The first edit gives a count, a summary and the measurements.
@@ -44,6 +56,8 @@ When comments conflict, recover the scientific need behind each. A request to sh
 
 Before the body is locked, check what the complete file costs, including fixed text. A short heading today may need to name both the comparison and its limits tomorrow. If a requested addition restates a finding, let the more informative version replace the old one. Leave enough room without dropping a condition needed to interpret the result.
 
+When the latest request says “retain the results”, look at what the saved passage actually reports. A reduction from 80 to 60 minutes was reported as “20 minutes (25%)”. A reviewer asking for the spread across sites has added a question. Keep the paired estimate and give the site variation separately. A range cannot substitute for a mean, and the endpoints alone make the reader reconstruct the effect. Check the saved file again before a subsequent pass locks that paragraph.
+
 Before compressing an earlier result, ask which details the author explicitly requested. Suppose a report must give a total and a rate. “The survey counted 60 arrivals in 3 hours” leaves the rate to the reader. “The survey counted 60 arrivals in 3 hours (20 per hour)” meets both requirements. A later request for variation across hours still leaves that obligation in place.
 
 Keep the scope of each number intact. “Every observation lasted 15 minutes” permits converting a mean count to a mean hourly rate by multiplying by four. “Observations averaged 15 minutes” only fixes total exposure for a known sample size. If durations vary, the pooled rate need not equal the mean of the individual rates. A shorter revision that drops “every” can lose the reason the calculation works.
@@ -65,3 +79,9 @@ A request to insert an unsupported mechanism into an already accurate passage is
 Compare the current passage with the preceding version and the original. Track objects, scope, temporal order, exceptions and tone. A sentence that gets a new hedge on every pass may now suggest uncertainty about a directly observed event. A sentence that loses “a day later” through repeated shortening may now imply permanence. Restore the right level of confidence once.
 
 Read the preceding sentence into the changed passage and the passage into the following one. If a reader can identify the comparison, understand its limit and continue without a false implication, leave the effective wording alone. A request to reread creates no obligation to produce a different draft.
+
+## Reopen the paper after a local request
+
+A referee asks why the abstract says a filter lasts a season when the Results describe a single storm. Changing “lasts” to “lasted” fixes the tense but preserves the unsupported duration. With permission, replace the duration in the abstract, identify the storm interval in Results and correct a caption calling it seasonal coverage. Read the preceding description of site selection and the following comparison with another site. Neither inherits a longer observation period.
+
+A second request asks for seasonal replacement costs. The revised paper can state which observation a cost calculation still needs. A caption already naming the storm dates can stay verbatim. During the last cut keep the observation interval wherever a reader could otherwise infer a season. With permission for the abstract alone, fix that text and identify the other affected locations separately.

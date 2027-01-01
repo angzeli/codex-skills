@@ -1,0 +1,54 @@
+{
+  "genre": "synthesis",
+  "split": "development",
+  "scale": "article",
+  "rounds": [
+    "Write a critical review for the timetable forum that makes a defensible recommendation about protecting branch connections. Give readers enough of the studies to see why their recommendations differ and what a winter trial could decide. Attribute the fictional sources by author and title or record code. Discuss Table 1 and Appendix A in the article. Write the Table 1 caption for ledger.csv and an Appendix A that checks the passenger accounting, including what can be bounded from the replay and what the dispatch clock allows. Keep the ledger intact."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 4600
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 75,
+      "max": 180
+    },
+    {
+      "path": "appendix.md",
+      "role": "support",
+      "min": 550,
+      "max": 1100
+    },
+    {
+      "path": "ledger.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Appendix A",
+      "appendix.md"
+    ],
+    [
+      "caption.md",
+      "ledger.csv",
+      "ledger.csv"
+    ],
+    [
+      "appendix.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

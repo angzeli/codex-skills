@@ -1,0 +1,54 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft an original English scientific article for mechanical design analysts deciding how to evaluate the compliance gradient of the fictional Larch drawing arm under a fixed sampling budget. Use only source.md and the protected observations as evidence. Make the main paper and integral Table 1 caption sufficient to judge the prospective claim, the choice for each design use and the limits of that choice, including what a check against the computed compliance can establish. Give the numerical reasoning and reproducible mathematical detail real depth in the technical note, including the independent reduction and the implications of the legacy interface. Distinguish synthetic calculations from physical evidence. Respect the specified word ranges and leave the CSV intact. Use Markdown hyperlinks [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 1500,
+      "max": 3000
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

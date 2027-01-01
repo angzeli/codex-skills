@@ -1,0 +1,6 @@
+request,targets,shared_cuts,overlaps,independent_us,streaming_us,prepared_us
+Fine,32768,8191,32768,1280,175,-
+Offset,1025,0,9216,138,51,-
+Zigzag,1025,0,9216,142,203,51
+Eight,8,7,8192,44,42,-
+Aligned,1024,1023,8192,130,48,-

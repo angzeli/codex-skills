@@ -1,0 +1,56 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Restructure this experimental Letter for a reader deciding whether to specify the patterned lining. The present story follows the development programme and the abstract overstates what survived testing. Revise main.md, caption.md and notes.md together. Keep Table 1 and Note A linked, retain the measurement procedure in enough detail to repeat the comparison, and preserve table.csv.",
+    "A referee asks whether closing the receiver belt mathematically would change the decision and wants the argument checked against the calibration trial. They also ask us to announce that all the missing forward energy has been reflected towards the source. Address both points to the extent warranted, keeping the Letter, Table 1 caption and Note A consistent. Leave table.csv untouched.",
+    "Tighten the opening and ending of main.md so the decision is apparent without a lengthy recap. Preserve all quantitative qualifications, internal references to Table 1 and Note A, and the substance of the experimental argument. Leave the other files unchanged."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 65,
+      "max": 210
+    },
+    {
+      "path": "notes.md",
+      "role": "support",
+      "min": 170,
+      "max": 540
+    },
+    {
+      "path": "table.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Note A",
+      "notes.md"
+    ],
+    [
+      "caption.md",
+      "Table 1",
+      "table.csv"
+    ],
+    [
+      "notes.md",
+      "Note A",
+      "main.md"
+    ]
+  ]
+}

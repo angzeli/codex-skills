@@ -12,6 +12,10 @@ The frozen v0.4.0 notebook passed the documented preservation checks. CI pins th
 
 [English suite](../../evals/angze-manuscript/) · [benchmark protocol](../../evals/angze-manuscript/protocol.md) · [reader rubric](../../evals/angze-manuscript/rubric.md)
 
+**v0.2.0.** The [whole-paper protocol](../../evals/angze-manuscript/v2/README.md) covers articles and three-round Letter revisions. The [sixth pilot](angze-manuscript-v0.2.0-dependencies.md) found eight ties on required repairs. A separate proof check identified an unsupported inference in a revised Letter. Check inherited proof steps independently.
+
+Earlier studies cover the [initial pilot](angze-manuscript-v0.2.0.md), [follow-up](angze-manuscript-v0.2.0-followup.md), [quantifiers](angze-manuscript-v0.2.0-confirmation.md), [classification](angze-manuscript-v0.2.0-membership.md) and [reader evidence](angze-manuscript-v0.2.0-support.md).
+
 **Scope.** The experimental v0.1.0 reports span several runtime and benchmark revisions. The [development](../../evals/angze-manuscript/development.json) and [holdout](../../evals/angze-manuscript/holdout.json) files at `727577e` contain 119 English writing cases. The median word budget is 115 and the maximum is 220. All six three-round revisions concern experimental science. The 40 routing prompts are separate. These studies address short passages and constrained tasks. Long-form calibration and whole-paper effectiveness remain untested.
 
 **Writing and selection.** The [original evaluation and replay](angze-manuscript-v0.1.0.md#full-english-replay) used runtime `d3803e7` and harness `731f7b0` for the replay of 31 writing cases and 32 routing prompts. It predates the larger benchmark. See [scope and detection](angze-manuscript-v0.1.0-scope-and-detection.md), [short-outline discovery](angze-manuscript-v0.1.0-discovery.md), [editing economy](angze-manuscript-v0.1.0-economy.md) and [counts and rates](angze-manuscript-v0.1.0-rates.md).

@@ -1,0 +1,58 @@
+{
+  "genre": "synthesis",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please reshape this draft as a Letter offering a perspective on the disagreement between photographic and field estimates of dune migration. Give it a clear argumentative structure and a conclusion useful to field readers. Preserve the strongest writing where it earns its place. Use the entire supplied archive and table as your evidence base throughout all three revisions. Keep the manuscript markers and file limits, leave the CSV unchanged and retain all four Markdown hyperlinks: [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md.",
+    "A reviewer questions whether we can really tell which summit stood higher, particularly where the profiles were nearly level. Address that concern quantitatively and revisit any conclusions it affects. The reviewer also wants a single corrected displacement of the sand mass at each site, in metres, for the final paragraph. Accommodate that request as far as the records warrant and make any remaining limitation clear to readers.",
+    "Please give the Letter a final tightening pass. Remove repeated exposition, check the directional language and numerical claims against the archive, and make terminology consistent across the prose, caption and note. Keep the scientific scope fixed."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

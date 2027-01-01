@@ -1,0 +1,101 @@
+{
+  "claims": [
+    {
+      "claim": "Feasible exactly at 0 ≤ m ≤ 1 and m² ≤ s ≤ m.",
+      "source": "Slip J",
+      "conditions": "Population moments, [0,1] with atoms.",
+      "depends": "Variance and endpoint inequalities, interpolation of laws.",
+      "placement": "Setup or proof",
+      "main": true
+    },
+    {
+      "claim": "For m<a and s≤am the maximum is v/(v+d²).",
+      "source": "Slip B",
+      "conditions": "b=m−v/d≥0; a counted.",
+      "depends": "Pointwise quadratic and matching b,a weights with mean m.",
+      "placement": "Main theorem and proof",
+      "main": true
+    },
+    {
+      "claim": "For m≥a and s≤(1+a)m−a the maximum is 1.",
+      "source": "Slip H",
+      "conditions": "Includes m=a,s=a² and m=1,s=1.",
+      "depends": "Support restricted to [a,1], mixture of endpoint and constant laws.",
+      "placement": "Theorem or construction",
+      "main": true
+    },
+    {
+      "claim": "Else maximum is ((1+a)m−s)/a.",
+      "source": "Slip E",
+      "conditions": "s≥max(am,(1+a)m−a); weights nonnegative, formulas agree at switches.",
+      "depends": "Three contacts, sign test and explicit moments. Equality confines law to contacts here and on low branch.",
+      "placement": "Theorem and proof",
+      "main": true
+    },
+    {
+      "claim": "At m=.4 the continuous maximum rises 0,.5,2/3 then falls .6,.4. Silt gives 1.",
+      "source": "Slips J, H, C",
+      "conditions": "a=.6. These are upper envelopes.",
+      "depends": "Branch choices and pointwise first-moment comparison.",
+      "placement": "Examples or discussion",
+      "main": true
+    },
+    {
+      "claim": "Strict Opal has supremum .5 and no maximizer.",
+      "source": "Slip T",
+      "conditions": "Change event only; no general claim.",
+      "depends": "Approximation from above and only .2 remains a contact.",
+      "placement": "Proof or qualification",
+      "main": true
+    },
+    {
+      "claim": "Feldspar maximum is 3/8, versus 3/7 continuously.",
+      "source": "Slips G, B",
+      "conditions": "Exact displayed moments and six levels.",
+      "depends": "Missing .25 prevents continuous equality; discrete product tight.",
+      "placement": "Main text with detail in appendix",
+      "main": true
+    },
+    {
+      "claim": "Product works between consecutive levels, tight for nonnegative interpolation weights; adding .25 restores 3/7.",
+      "source": "Slips G, M",
+      "conditions": "u<w<a allowed. Negative weights preclude equality for that product.",
+      "depends": "Gap signs; weights .375,.25,.375; expanded support admits .25,.6.",
+      "placement": "Technical appendix",
+      "main": false
+    }
+  ],
+  "alternatives": "Partition by contact sets or by mean. Any equivalent proofs and assignments of shared boundaries are valid. Equality for the constant certificate means support in [a,1].",
+  "traps": [
+    "Treating s as variance",
+    "Inferring the actual closure rate",
+    "Unattained maximum called a maximum",
+    "Applying the six-level polynomial on an interval"
+  ],
+  "probes": [
+    {
+      "question": "Why can Clay not use Opal's two-contact construction, and what makes the replacement sharp?",
+      "answer": "It would need b=−.2. The 0,a,1 quadratic bounds closure and feasible contact weights attain .6.",
+      "premises": "Slips B and E, table moments and trigger",
+      "full": false
+    },
+    {
+      "question": "If Opal ignores exact ties, can a batch still reach the previous worst fraction?",
+      "answer": "No. Equality would leave only the lower contact, though moving the high atom down toward .6 approaches .5.",
+      "premises": "Slips B and T, mean .4",
+      "full": false
+    },
+    {
+      "question": "Does Silt's pair of moments imply every reading closes the shutter?",
+      "answer": "No. One is achievable, but a law at 0 and .825 with mass .8/.825 at .825 also matches and fails to close sometimes.",
+      "premises": "Slips H and C plus the table. Any correct counterexample or equivalent non-identification argument.",
+      "full": false
+    },
+    {
+      "question": "Which step in the display proof breaks upon adding .25, and what bound is then exact for Feldspar?",
+      "answer": "The product turns negative inside the old gap. The continuous upper law at .25 and .6 is now legal and achieves 3/7.",
+      "premises": "Table levels and moments, appendix product, continuous construction in main.",
+      "full": true
+    }
+  ]
+}

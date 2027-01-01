@@ -1,0 +1,7 @@
+site,plate_open_m,plate_close_m,west_open_m,west_close_m,east_open_m,east_close_m,gap_open_cm,gap_close_cm,field_open_m,field_close_m
+Briar,38,29,26,29,38,41,22,-18,38,41
+Chalk,55,48,46,48,55,57,16,-12,55,57
+Flax,71,64,61,64,71,74,9,-2,71,74
+Larch,85,87,75,77,85,87,18,11,85,87
+Reed,32,35,32,35,44,47,-15,-10,32,35
+Sedge,60,56,NA,NA,NA,NA,NA,NA,60,62

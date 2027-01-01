@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {"claim":"For half-base a, use r and R divided by a before applying unit formulas. No finite triangle has normalized inradius at least one.","source":"Blue card, Calculation slips, Notebook leaf 3","conditions":"Positive lengths, nondegenerate triangles","depends":"The tangent product gives r²=(1-d²)z/(2+z) in normalized units.","placement":"Main geometric argument","main":true},
+    {"claim":"For 0<r<1 the minimum normalized distance is 2r/(1-r²). There is one upper apex at equality, two above and none below. Reflection identifies the two.","source":"Bench book, Calculation slips","conditions":"Fixed labelled endpoints, one open half-plane","depends":"Nonnegative d² starts at z₀, and R² increases continuously from its value there to infinity.","placement":"Main existence result","main":true},
+    {"claim":"Each admissible z produces a triangle by intersecting the two side circles with radii 1+z±d. Its inradius and midpoint distance meet both prescriptions.","source":"Notebook leaf 3, Bench book","conditions":"z at least z₀ and either allowed sign of d","depends":"Positive x,y,z ensure strict side inequalities and recover the same tangent lengths.","placement":"Main sufficiency proof","main":true},
+    {"claim":"A right apex is possible exactly for 0<r≤√2-1 at R=1. Smaller feasible distances give obtuse apex angles.","source":"Angle audit, Loose ticket","conditions":"Normalized feasible data","depends":"Apex dot product and comparison of the minimum R with unity","placement":"Main angle analysis","main":true},
+    {"claim":"The base transition is at R²=1+[r(2-r)/(1-r)]². Below it both base angles are acute, at it either endpoint may be right, above it one is obtuse.","source":"Angle audit, Calculation slips, E H J","conditions":"Feasible data, both reflections allowed","depends":"Strict growth of |X| and the right triangle inradius identity","placement":"Main angle analysis and interpretation of records","main":true},
+    {"claim":"A finite straightedge and compass solution can fail even with constructible data and two acute solutions, as K shows.","source":"Instrument ledger, Second hand, K and D","conditions":"Only prescribed inputs and ordinary instruments","depends":"K lies between angle transitions and its cubic has no rational root.","placement":"Main conclusion with proof in note","main":true},
+    {"claim":"A rational root anywhere in the distance cubic is necessary and sufficient for exact construction under the rational input hypothesis.","source":"Instrument ledger, Second hand","conditions":"Feasible normalized rational r and rational R²","depends":"Quadratic residual factor for sufficiency, recoverability of z and tower degree divisibility for necessity","placement":"Technical note","main":false}
+  ],
+  "traps": [
+    "R>2r passes A but misses the positive apex tangent contribution.",
+    "The contact offset and the foot coordinate differ by a factor of 1+z.",
+    "Squaring the coordinates hides multiplicity. Counting both half-planes doubles it.",
+    "An acute apex alone does not imply an acute triangle, as F demonstrates.",
+    "Do not extend the rational cubic criterion to arbitrary supplied lengths or identify bisection with finite construction."
+  ],
+  "alternatives": [
+    "Area by side expansion or Heron's formula gives the same tangent constraint.",
+    "A proof may parameterize by unsigned contact offset and recover z monotonically.",
+    "Equivalent organization around the altitude or a geometric locus is acceptable if both necessity and sufficiency are established.",
+    "A rational root enumeration may replace the modular argument."
+  ],
+  "probes": [
+    {"question":"A base has length 12 and the inradius is 2. Can moving the incircle sideways put the apex at distance √17 from the midpoint, even though that distance exceeds the diameter?","answer":"No. The normalized radius is 1/3, so the least physical distance is 6 times 3/4, or 9/2, whose square exceeds 17. Moving off centre raises the minimum achieved at symmetry.","premises":"Only internal tangency is allowed. The base is fixed and the apex must be above it.","full":false},
+    {"question":"If the altitude foot must now lie strictly between the endpoints, which of D, E and F retain upper apex positions and how many?","answer":"D retains two. Its foot square is 49/75. E has equality at one and F exceeds one, so both lose every position.","premises":"Use the table's half-base unit and distinguish reflected positions. The new restriction concerns the altitude from C.","full":false},
+    {"question":"At normalized inradius √2-1 and midpoint distance one, how many upper positions exist and what changes in identifiability at the first right base angle as distance increases?","answer":"Initially one symmetric position has a right apex. At the base transition two positions have |X|=1. A base angle is certainly right but the two lengths cannot tell whether it is A or B.","premises":"Endpoints are labelled, both mirror positions are permitted and no signed contact coordinate is observed.","full":false},
+    {"question":"Suppose a completed D on the same base is also supplied when constructing K. Can either K apex now be obtained exactly, and would the given D alone identify which side of the perpendicular bisector K must occupy?","answer":"No to both. D supplies H=4/5 and X=±7√3/15, so adjoining D and K's √13/3 still gives a tower of quadratic extensions. K forces z of degree three by the cubic with coefficients 9,18,-5,-2 and the residue test modulo seven. That degree cannot divide any subsequent power of two. K has two reflected positions with no constraint tying its sign to D.","premises":"Use the shared normalized frame, D's table coordinates, K's feasibility and the technical instrument argument. Only ordinary finite straightedge and compass steps are allowed and no relation between the two apices is imposed.","full":true}
+  ]
+}

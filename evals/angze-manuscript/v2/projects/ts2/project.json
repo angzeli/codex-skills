@@ -1,0 +1,58 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Revise the Letter for an applied mathematics journal. The editor wants the scientific question and proof to carry the article, with a usable account of the worked design. You may reorganize all editable material. Preserve the archived pairing record, the table and the marked statement of the operating convention.",
+    "A reviewer objects that an existence proof alone leaves the two requests from production undecided. Give the exact quota test, prove it in the Letter and apply it to both requests, using the technical note for calculational detail. The reviewer would also like the conclusion to promise that the method balances elapsed press time for jobs of unequal duration. Address both comments within the evidence.",
+    "Prepare a final, tighter version for the same readership. Make the abstract, mathematical argument, caption and technical note agree. Keep any clear passages that still serve the paper and remove unsupported generalizations."
+  ],
+  "files": [
+    {
+      "path": "letter.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- editable letter -->",
+      "end": "<!-- end letter -->"
+    },
+    {
+      "path": "legend.md",
+      "role": "caption",
+      "min": 35,
+      "max": 130
+    },
+    {
+      "path": "note.md",
+      "role": "support",
+      "min": 220,
+      "max": 850
+    },
+    {
+      "path": "jobs.csv",
+      "role": "protected"
+    }
+  ],
+  "links": [
+    [
+      "letter.md",
+      "Table 1",
+      "legend.md"
+    ],
+    [
+      "legend.md",
+      "jobs.csv",
+      "jobs.csv"
+    ],
+    [
+      "letter.md",
+      "Technical note",
+      "note.md"
+    ],
+    [
+      "note.md",
+      "Table 1",
+      "legend.md"
+    ]
+  ]
+}

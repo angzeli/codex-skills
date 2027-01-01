@@ -1,0 +1,54 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Please write a scientific article for illustrators developing rendering software, with an integral Table 1 caption and a reproducible technical note, assessing whether we can commit to the proposed shadow shortcut for the paper theatre edition. Use Markdown hyperlinks in all four places, [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md, and [Table 1](caption.md) in technical.md. Make the prospective accuracy and cost decision intelligible on its own to readers of the article and caption, including what the later checks change, which mechanism the controls support and where the evidence leaves a new illustration undecided. Give implementers enough detail to reconstruct and challenge the calculations, including the alternative execution and lighting cases. Treat the supplied synthetic records as the entire evidence base."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 1500,
+      "max": 3000
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

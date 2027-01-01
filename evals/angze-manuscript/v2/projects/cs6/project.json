@@ -1,0 +1,58 @@
+{
+  "genre": "computation",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure our Letter for readers deciding whether to use the shortcut in an animation processor. The draft follows our development diary and I think the scientific question gets lost. Rebuild the argument around the prediction and the evidence, keeping the best explanatory writing. Revise the integral caption and Technical note with it. Please use Markdown hyperlinks throughout for these four references: [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Keep the manuscript markers on their own lines and leave the supplied data untouched.",
+    "A reviewer asks whether our evidence really separates the frequency of reuse from the work associated with the strokes we reuse. Please address that challenge in the Letter and check the supporting material for consistency. They also want the minimum clip length at which the cache pays for itself in elapsed time on a laptop, including its initial construction. Please respond to that request as far as the shared records permit and make any remaining limitation clear in the paper.",
+    "Please give the whole Letter a final tightening pass. Check the scope of the title and closing claim, the chronology of predictions, and the consistency of units and denominators across prose, caption and note. Cut repetition where it obscures the argument. Keep the same science, links, boundaries and data."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}
