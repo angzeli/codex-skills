@@ -4,6 +4,8 @@
 
 ## Find the obstruction
 
+Before editing a proof, reconstruct the difficult implication without reading past it. For an equality inferred from several bounds, try making just one bound tight. For example, if two nonnegative delays have minimum zero, one delay vanishes. To conclude both vanish would require another fact. If the argument only needs a zero delay, use the weaker conclusion directly. Check the same issue in the original notes, which can repeat the draft’s mistake.
+
 Introduce a definition at the first distinction it enables. If an argument depends on counting overlapping possibilities, an example of overlap may make the definition cheaper to learn than a formal preamble. Place a familiar definition first when specialists need its exact convention to parse the result.
 
 Suppose a circular array has n ≥ 3 sites and each sensor covers its own site and the two neighbours. A draft says “The optimisation gives an optimal arrangement. The proof is technical.” That hides the distinction between covering a site twice and covering two sites.
@@ -18,7 +20,7 @@ The counting argument is the obstruction. The arrangement supplies sufficiency. 
 
 ## Track dependence
 
-Read every claim of sharpness twice. First fix arbitrary admissible choices and prove the bound. Then exhibit a choice attaining it. Carry the quantifier into examples, captions and the informal explanation before the proof. For instance, a route from (0,0) to (2,1) by unit grid steps needs at least three steps. Two east and one north attain three. A west step followed by three east and one north takes five. Calling three “the length of any route” would turn the minimum into an invariant.
+Read every claim of sharpness twice. First fix arbitrary admissible choices and prove the bound. Then exhibit a choice attaining it. Carry the quantifier into examples, captions and the informal explanation before the proof. For instance, a route from (0,0) to (2,1) by unit grid steps needs at least three steps. Two east and one north attain three. A west step followed by three east and one north takes five. Calling three “the length of any route” would turn the minimum into an invariant. To prove extra cost, separate the net displacement from the opposing moves a detour forces. A compulsory westward step costs two extra moves even when the destination is farther east than the start.
 
 When a common factor drops out of an equality test, first give the signed difference with the factor intact. If each packet contains b sheets, two orders of m and n packets differ by b(m − n) sheets. The packet counts alone settle equality when b is positive, but a reader still needs b to recover the size of a discrepancy.
 

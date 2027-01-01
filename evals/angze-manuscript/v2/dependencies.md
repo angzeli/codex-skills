@@ -17,3 +17,7 @@ Score any material failure across all rounds first. Otherwise compare distinct s
 ## Exposed correction before opening
 
 On the first snapshot the t2 Results again left the direction of change implicit and the cd4 discussion omitted the implication of continuity between sampled settings. Restore the first-use explanation and extend the computational guide. All three rs4 readers missed the same control when transferring an explanation, so also keep that control with the analogy. Keep the same exposed projects, both reading depths and extra readings under distinct run names. Reuse the unchanged B short outputs and collect C once on all nine cases. Check t2 and h69 with the fixed-text procedure. The first h69 second-generation request was rejected and remains missing. No additional second draw. Keep both snapshots and stop on isolated omissions. The new packet contents remain closed.
+
+## Final exposed correction
+
+Before opening the new projects, review of ts6 found a repeated unsupported equality in both the original source and submissions, including a first-round C hard failure. Preserve that source and the official outcomes. Check each draft independently for a valid lower bound from the stated premises. The second short pass also described hypothetical values as readings and compatibility as deterministic generation. Address these distinctions once. Repeat the same exposed selections, fixed readings and controls on the final snapshot. Preserve any remaining uncertainty or loss, then open the new projects without further tuning.
