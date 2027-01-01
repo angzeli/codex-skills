@@ -1,0 +1,58 @@
+{
+  "genre": "experiment",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure this Letter around the experimental question and the strength of the evidence. The present tour of the apparatus makes the result hard to find. Give a reader of the Letter and its caption enough to judge the argument, use the note for technical depth and retain the useful physical explanation. Please use Markdown hyperlinks for all four references, linking Table 1 in main.md to caption.md, Technical note in main.md to technical.md, observations.csv in caption.md to observations.csv and Table 1 in technical.md to caption.md. Keep the manuscript markers and the original data intact.",
+    "A reviewer asks whether the apparent effect of the cover on the treatment comparison survives variation between runs and whether our account of evaporation is warranted. Please address both points in the Letter. They also want a percentage of the change in cooling attributable specifically to heat passing through the metal into the plate, with a confidence interval. Meet that request as far as the records allow and explain any limitation to readers. Keep the linked files consistent.",
+    "Please give the revised Letter a final precision edit. Check the sign and units of each contrast, make the caption readable on its own and remove repetition between the opening and close. Keep the same evidence and scope, preserve the links and leave the observations unchanged."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

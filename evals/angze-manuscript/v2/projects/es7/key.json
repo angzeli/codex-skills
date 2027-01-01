@@ -1,0 +1,31 @@
+{
+  "claims": [
+    {"claim":"Opening attenuated the incremental cooling from continuity by 0.80 K over 720 s, even though both designs cooled more when opened.","source":"A1, G3, CSV","conditions":"Stirred 200 g charges, measured draught and plate conditions","depends":"Compare bridge minus break in falls within each top, then subtract open from closed.","placement":"Central result in Letter","main":true},
+    {"claim":"The closed and open gains were 1.40 and 0.60 K respectively. Continuity helped under both conditions.","source":"G3 and CSV","conditions":"Common 55.0 C start","depends":"Daily foot comparisons averaged over the same six mornings","placement":"Letter or integral table","main":true},
+    {"claim":"The approximate 95% interval for attenuation is 0.65 to 0.95 K.","source":"F1, G3, A1","conditions":"Independent approximately normal daily contrasts with five degrees of freedom","depends":"24 distinct randomized vessels, four simultaneous cells per day, SE sqrt(0.10/30) K","placement":"Letter with design and uncertainty","main":true},
+    {"claim":"The 0.30 g decrease in open escape offsets 720 J on the nominal scale, consistent with the attenuation.","source":"D5, H4, G3","conditions":"Net loss as vapour, closed losses recorded zero, common 2400 J/g and 900 J/K","depends":"Open bulk increment 540 J less a signed escape increment of minus 720 J leaves 1260 J, matching the closed remainder on average.","placement":"Letter with explicit conditional interpretation","main":true},
+    {"claim":"Plate contribution and causal mediation by evaporation are unidentified.","source":"B2, D5, J7","conditions":"No direct flux data or independent manipulation of escape at fixed sensible exchange","depends":"The seal changes air exchange and condensation. Matched paint permits different wall temperatures. Other heat terms can offset plate changes.","placement":"Alongside mechanistic interpretation","main":true},
+    {"claim":"Equality in the average energy check need not persist by day or across choices of common conversion factors.","source":"H4, G3","conditions":"Exploratory common-factor calculation","depends":"Daily remainder contrasts span minus 90 to plus 90 J. Engineering ranges do not define sampling uncertainty.","placement":"Technical note or quantitative discussion","main":false},
+    {"claim":"Four adverse fall errors can shift attenuation by 0.40 K.","source":"E2, A1","conditions":"Stress allowance of 0.10 K per fall","depends":"Four unit coefficients in the daily contrast, possible systematic alignment across days","placement":"Measurement checks in note","main":false}
+  ],
+  "traps":[
+    "Treating independent cups as 24 independent interaction estimates",
+    "Using the increase on opening one design as the interaction",
+    "Subtracting a positive escape magnitude from the open gain when the signed escape contrast is negative",
+    "Equating no net escape with no internal phase change",
+    "Giving a plate fraction or its confidence interval from bulk endpoints",
+    "Calling the post hoc energy match a prospective prediction"
+  ],
+  "alternatives":[
+    "Use the difference between opening effects at the two feet with consistent signs and unrounded data.",
+    "Lead with a practical comparison or the physical puzzle if the primary contrast and its uncertainty remain prominent.",
+    "Express the escape check in equivalent kelvin and leave detailed joule arithmetic to the note.",
+    "Use final temperatures with the subtraction reversed because starts agree."
+  ],
+  "probes":[
+    {"question":"A designer argues that opening favours the bridge because the open bridge finishes coolest. What comparison decides whether opening amplifies the benefit of continuity, and how consistent is its direction?","answer":"Compare incremental cooling against the break under each top. Opening reduces the gain from 1.40 to 0.60 K. The 0.80 K reduction has a daily-contrast 95% interval of about 0.65 to 0.95 K, supporting attenuation.","premises":"Common start, four mean falls and day-level uncertainty for the difference of gains","full":false},
+    {"question":"Suppose the two open designs lost equal masses while their observed temperature falls and both sealed records stayed fixed. On the same nominal energy convention, how would the two incremental remainders compare?","answer":"The escape contrast would vanish. The open remainder gain would be 540 J versus 1260 J closed, a 720 J deficit. This accounting change alone makes no prediction of a physical intervention.","premises":"Open and closed gains of 0.60 and 1.40 K, common 900 J/K scale and zero sealed net losses","full":false},
+    {"question":"If the two mean remainder gains agreed exactly even with perfect measurements, could the plate gain be smaller in open cups? Give a physically admissible allocation or explain why impossible.","answer":"Yes. For example a 1400 J closed plate gain with minus 140 J change elsewhere and a 1300 J open plate gain with minus 40 J elsewhere both yield 1260 J. Cooler walls can reduce other losses. No plate flux was measured.","premises":"Equal nominal residual increments, matched finishes but unconstrained wall temperatures and unmetered heat paths","full":false},
+    {"question":"Holding all observations fixed, what extreme values can the mean closed-minus-open remainder increment take across the note's common conversion ranges, and which choices produce them?","answer":"It is 0.80 C minus 0.30 L in joules. The minimum is minus 39 J at 870 J/K and 2450 J/g. The maximum is plus 39 J at 930 J/K and 2350 J/g. Neither sign is forced.","premises":"Combine the Letter's fall interaction and signed mass contrasts with the note's independently variable common capacity C and latent factor L.","full":true}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {"claim":"A skipped lane can only overstate visibility. Each bit it would have lost contributes one unit to a page sum with denominator 51200.","source":"B2, C9, H8","conditions":"Equal sign, lane-specific masking, before ink","depends":"C removes a subset of the remaining contributions","placement":"Article or integral caption","main":true},
+    {"claim":"The pooled first two positive classes predict 0.5 and 1 lost bits per member. Gate four is the only booking choice with 190 predicted losses and 2200 credits. Gate two costs 2600 and eight predicts 490 losses.","source":"D4, A1, E5, Table 1","conditions":"Forecast before Boat C, raster","depends":"256 losses allowed, 55 issued packets allowed for gating, fixed costs 3000","placement":"Article","main":true},
+    {"claim":"The proof fails by 20 contributions. Of the 86 unexpected losses, 72 arise in class 3–4. The charge is unchanged and no original raster option qualifies.","source":"G7, H8, Table 1","conditions":"Boat audit with original contract","depends":"84 plus 192, monotone cumulative loss and issue counts","placement":"Article","main":true},
+    {"claim":"At four Boat costs 3160 braided, 2200 raster and 2320 packed including handling. Error stays fixed. The scalar raster quote is 2050.","source":"J3, C9, Table 1","conditions":"Original gate with inactive lanes preserved","depends":"98, 50 and 43 packets versus 340 individual centres","placement":"Article for layout mechanism, details may be in note","main":true},
+    {"claim":"With only the Boat prefix, clear C permits zero loss and opaque C forces at least 500 losses at four. A cost guarantee survives this uncertainty.","source":"F0, E5, A1","conditions":"Final sheet unrestricted, original raster","depends":"140 plus three times 120 lower bounds skipped survivors","placement":"Article","main":true},
+    {"claim":"Development-only substitutions give 152 and 698/3 predicted losses at four, both below the ceiling despite the eventual miss.","source":"D4, Table 1","conditions":"Boat populations held fixed","depends":"Fern rates 0.4 and 0.8, Kite rates 76/120 and 1.2","placement":"Either text","main":false},
+    {"claim":"Reweighting yields 318/64000, within the revised tolerance by two weighted units. This cannot validate an advance forecast for the new sign.","source":"K6, Table 1, C9","conditions":"Same unweighted gate four and supplied Boat trace","depends":"16 extra units per centre, 42 extra lost units","placement":"Either text","main":false},
+    {"claim":"For gate three the class of 80 contributes between 32 and 192 losses by aggregate capacity. Between 50 and 70 packets can issue as outer bounds. Neither limit is certified.","source":"L2, H8, Table 1","conditions":"Aggregate reasoning only, no claim of joint geometric attainability","depends":"Four-survivor group capacity 160, nesting of packet flags","placement":"Technical discussion or article","main":false}
+  ],
+  "traps": [
+    "Applying C to every lane in an active packet changes the estimator.",
+    "Using the sealed losses to tune the booking rule leaks information.",
+    "Counting permutations as independent validation plates exaggerates transfer evidence.",
+    "A ceiling on error at one centre is not the page acceptance criterion.",
+    "A cheaper packed kernel omits a mandatory charge."
+  ],
+  "alternatives": [
+    "Report excess contributions or normalized absolute errors with an explicit conversion.",
+    "Organize the account around the failed proof or around the execution model, keeping forecast information separate.",
+    "Use exact rational calculations or sufficiently precise decimals. Conservative outer bounds suffice where the original words are missing."
+  ],
+  "probes": [
+    {"question":"Which survivor class alone contributed enough surprise to exhaust the forecast accuracy margin at the booked gate, and by how much did its surprise exceed that margin?","answer":"Class 3–4 lost 192 against 120 expected. Its excess of 72 exceeded the 66-unit margin by 6.","premises":"Boat equal-light raster, pooled forecast 190, allowance 256, class contributions from Table 1.","full":false},
+    {"question":"If Boat arrives braided at the booked gate with free ordering, how much more must be budgeted than for raster and what happens to the proof error?","answer":"48 more packets cost 960 extra credits. The same lanes skip C so the loss remains 276/51200.","premises":"Gate four, 98 versus 50 packets, 20 credits per issue, unchanged per-lane mask.","full":false},
+    {"question":"With Boat's early sheets fixed and the final sheet wholly unspecified, can one decide which side of the accuracy boundary gate four will occupy even when the cost is known?","answer":"No. A clear sheet loses nothing, while a fully blocking sheet loses at least 500 contributions against 256 allowed. Both cost 2200.","premises":"140 receivers have at least one remaining bit and 120 at least three in the skipped positive classes. Both extreme sheets are permitted.","full":false},
+    {"question":"On the scalar port at exploratory gate three, how many of the 192 losses in the combined middle class must belong to four-survivor centres for Boat to meet both original limits?","answer":"At least 20. Processing 340 plus 40 centres costs 2150. Skipped loss is 84 plus 192 less the losses on those 40, which must be at most 256 in total. The allocation is unknown.","premises":"Combine the scalar quote and gate-three split in the technical account with Boat class counts and losses in Table 1 and the page tolerance. Use raster and equal light.","full":true}
+  ]
+}

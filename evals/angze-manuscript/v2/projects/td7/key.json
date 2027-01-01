@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {"claim":"Each possible direction has horizontal component u satisfying u²=1−d², where d is the assigned rise divided by ten. Tangency merges the two choices.","source":"Blackboard B, Envelope C, Elm and Fir","conditions":"Rigid reflection of both labelled points","depends":"Initial directed separation (10,0)","placement":"Article reasoning","main":true},
+    {"claim":"Except at u=−1 the direction and mean height k determine a unique mirror with equation (1+u)y=dx+k. Constructing the perpendicular bisector to the computed A image realizes it for admissible data.","source":"Blackboard B and Envelope C","conditions":"Real direction and nonzero A displacement for the bisector","depends":"Orientation reversal, translation constraint and normal displacement","placement":"Article construction","main":true},
+    {"claim":"For each regular candidate require ab>0 and |k|<12(1+u)+24|d|. Count survivors once each.","source":"Blue card, Scrap H, Envelope C and Red slip","conditions":"Open moving side and interior crease, unlimited guides","depends":"Signed displacement and extrema on stock","placement":"Article criterion","main":true},
+    {"claim":"At equal nonzero heights only a horizontal crease is possible, with |k|<24. At zero heights all and only vertical cuts with 5<|c|<24 qualify.","source":"Folded memo","conditions":"Both dots actually move","depends":"Separate westward direction and horizontal mirror","placement":"Article degeneracy","main":true},
+    {"claim":"An area allowance of 760 retains Ash alone for heights 3 and 9, despite two feasible mirrors without the allowance.","source":"Drawer F and ledger","conditions":"Count the full turned material","depends":"736 versus 816 and completeness of directions","placement":"Article with table evidence","main":true},
+    {"claim":"Lower depths must be clipped at both stock edges before integration, and upper flaps require subtraction from 1152. At zero guides a ceiling must exceed 696 to admit a fold.","source":"Reverse of F and Folded memo","conditions":"Area ceiling inclusive, hinge contact forbidden for marks","depends":"Section lengths and strict range of vertical offsets","placement":"Technical discussion or equivalent derivation","main":false}
+  ],
+  "traps": [
+    "A full-plane isometry can fit both guides while its moving side omits a dot.",
+    "A high intercept alone cannot exclude a steep crease.",
+    "A tangent to the direction circle and a supporting line of the sheet have different admissibility consequences.",
+    "A table row can represent only one of many folds. NA is not zero.",
+    "Dividing by 1+u prematurely erases the vertical family."
+  ],
+  "alternatives": [
+    "An angle-bisector construction with an independent offset proof can replace matrix algebra.",
+    "Polygon decomposition or direct integration gives equivalent material areas.",
+    "Accept any organisation that makes the unconditional argument independently readable and supplies the conditional calculations."
+  ],
+  "probes": [
+    {"question":"With heights 14 and 20, how many folds survive and what rules out the missing direction despite common travel signs?","answer":"One. The two reaches are 36 and 16.8 at d=0.6. The mean 17 exceeds the negative-root reach, so its line misses the paper.","premises":"Original rectangle, unrestricted landing, strict movement and no area ceiling.","full":false},
+    {"question":"For Cedar alone, how does allowing A on the hinge while still requiring B to move change the count?","answer":"Zero becomes two. A must be fixed because B changes height. Both directions ±0.8 give lines through interior A with B strictly on one side.","premises":"Heights 0 and 6, A may move or lie on the hinge, other rules unchanged, no area restriction.","full":false},
+    {"question":"If both requested heights vanish and both dots moved, can the lifted edge or hinge position be recovered? Give the complete ambiguity.","answer":"Neither is unique. Vertical offsets in (−24,−5) lift the right edge and those in (5,24) lift the left. A horizontal hinge would fix both marks.","premises":"Only the two ordinates are observed. One interior cut, no handling limit.","full":false},
+    {"question":"Which of the two trials at heights 4 and 12 meets an inclusive ceiling of 800, and by what area margin does each pass or fail?","answer":"Larch passes by 9. Its depth 17+x/2 saturates at x=14, removing a triangle of area 25 from 816 to give 791. Kauri fails by 16. Its line y=2x+20 gives widths 40 and 28 at the bottom and top, hence 816.","premises":"Use the Kauri and Larch directions in Table 1 and the technical convention for total lifted stock, including overhang, on the original sheet.","full":true}
+  ]
+}

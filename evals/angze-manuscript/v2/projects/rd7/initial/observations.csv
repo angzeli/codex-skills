@@ -1,0 +1,9 @@
+report,access,cards,complete_visitors,same_trials,different_trials,same_calls_on_same,same_calls_on_different,mean_correct_pct,sd_correct_pct
+Ledger,open,code,40,800,800,560,160,75,12
+Ledger,open,name,40,800,800,704,304,75,11
+North,open,code,36,720,720,540,180,75,10
+North,open,name,36,720,720,612,252,75,11
+North,closed,code,36,720,720,504,216,70,12
+North,closed,name,36,720,720,576,360,65,13
+Annex,closed,code,49,980,980,686,294,70,11
+Annex,closed,name,49,980,980,833,343,75,12

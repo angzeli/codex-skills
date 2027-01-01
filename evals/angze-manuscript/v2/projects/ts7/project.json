@@ -1,0 +1,58 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "letter",
+  "rounds": [
+    "Please restructure this Letter for readers of finite combinatorics. The workshop narrative has buried the mathematical contribution. Give the argument a clear direction, make the scope of sharpness easy to judge, and keep the physical explanation where it helps. Decide what belongs in the Letter and what can stay in the note. Use Markdown hyperlinks for all four references, [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md and [Table 1](caption.md) in technical.md. Use the entire shared archive and protected table throughout all three rounds. Keep the manuscript markers and file limits.",
+    "A referee asks whether our account of equality actually follows from the count, especially when the number of blue flags in use is unspecified. Please address that objection with enough reasoning in the Letter to let readers check it. The referee also wants an exact census of inequivalent optimal displays for every order in the table, up to renaming flags within colours and reordering displays. Give only what our shared materials justify and make any limitation clear in the paper. Retain the links and file constraints.",
+    "Please give the revised Letter, caption and note a final consistency edit against the same complete record. Tighten repeated arguments, check the endpoints and the language about failed constructions, and make sure the table headings can be understood from the caption. Preserve the mathematical scope, links, markers and lengths. No new results or data."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 1500,
+      "max": 2500,
+      "start": "<!-- manuscript begins -->",
+      "end": "<!-- manuscript ends -->"
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 240,
+      "max": 900
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

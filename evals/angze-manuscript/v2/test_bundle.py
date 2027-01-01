@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from bundle import Project, DEV, PILOT, FOLLOWUP, CONFIRMATION, MEMBERSHIP, SUPPORT, RESERVE, changes, check_bundle, guard
+from bundle import Project, DEV, PILOT, FOLLOWUP, CONFIRMATION, MEMBERSHIP, SUPPORT, DEPENDENCIES, RESERVE, changes, check_bundle, guard
 from continuity import immutable, load, save, runtime, fingerprint, HISTORY, PANEL
 from cases import fixtures, writer_prompt, initial
 from assess import score
@@ -76,7 +76,7 @@ class BundleTests(unittest.TestCase):
         self.assertLess(len(p.view(p.initial,'main')),len(p.view(p.initial,'full')))
 
     def test_reserved_explicit_ids_before_any_workspace(self):
-        for i in ['ed2','ed3','ed4','ed5','ed6']:
+        for i in ['ed2','ed3','ed4','ed5','ed6','ed7']:
             for action in ('write','run','prepare','import','summary','ingest','assess','export','plan'):
                 args=SimpleNamespace(action=action,run='offline',ids=[i],set='development',freeze=None)
                 with patch('study.settings',return_value={}),self.assertRaisesRegex(ValueError,'freeze'):
@@ -92,7 +92,8 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(cohort(['cs4']),CONFIRMATION)
         self.assertEqual(cohort(['cs5']),MEMBERSHIP)
         self.assertEqual(cohort(['cs6']),SUPPORT)
-        self.assertEqual(len(set(RESERVE)),40)
+        self.assertEqual(cohort(['cs7']),DEPENDENCIES)
+        self.assertEqual(len(set(RESERVE)),48)
         with self.assertRaisesRegex(ValueError,'separate cohorts'):
             cohort(['rs4','cs5'])
         with self.assertRaisesRegex(ValueError,'separate cohorts'):
@@ -110,9 +111,12 @@ class BundleTests(unittest.TestCase):
                 verify_reserve(['cs5'],identity(saved),{})
             with self.assertRaisesRegex(ValueError,'reserved inputs changed'):
                 verify_reserve(['cs6'],identity(saved),{})
+            with self.assertRaisesRegex(ValueError,'reserved inputs changed'):
+                verify_reserve(['cs7'],identity(saved),{})
         for name,ident in [('reserve','cs3'),('followup','cs2'),('followup','cs4'),
                            ('confirmation','cs3'),('confirmation','cs5'),('membership','cs4'),
-                           ('support','cs5'),('membership','cs6')]:
+                           ('support','cs5'),('membership','cs6'),
+                           ('dependencies','cs6'),('support','cs7')]:
             args=SimpleNamespace(action='plan',ids=[ident],run='offline',set=name,freeze=None)
             with patch('study.settings',return_value={}),self.assertRaisesRegex(ValueError,'wrong cohort'):
                 register(args)

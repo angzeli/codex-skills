@@ -1,0 +1,54 @@
+{
+  "genre": "theory",
+  "split": "reserve",
+  "scale": "article",
+  "rounds": [
+    "Draft an original English mathematical article for readers familiar with plane geometry on how to find and count all single straight folds that register two labelled marks on assigned horizontal guides. Establish when registration fails, what equal or extreme guide separations leave undetermined, and how a limit on moving paper changes the design choice. Make the geometric reasoning and worked evidence intelligible in the article and integral Table 1 caption, with a reproducible technical note on the conditional area calculation and its limits. Use only the supplied archive and table. Write 3000–5000 words in main.md, 50–180 in caption.md and 500–1600 in technical.md, counting all whitespace-separated words including markup. Please use these exact Markdown hyperlinks in the initial manuscript files you draft: [Table 1](caption.md) and [Technical note](technical.md) in main.md, [observations.csv](observations.csv) in caption.md, and [Table 1](caption.md) in technical.md. Leave the CSV unchanged."
+  ],
+  "files": [
+    {
+      "path": "main.md",
+      "role": "main",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "path": "caption.md",
+      "role": "caption",
+      "min": 50,
+      "max": 180
+    },
+    {
+      "path": "technical.md",
+      "role": "support",
+      "min": 500,
+      "max": 1600
+    },
+    {
+      "role": "protected",
+      "path": "observations.csv"
+    }
+  ],
+  "links": [
+    [
+      "main.md",
+      "Table 1",
+      "caption.md"
+    ],
+    [
+      "main.md",
+      "Technical note",
+      "technical.md"
+    ],
+    [
+      "caption.md",
+      "observations.csv",
+      "observations.csv"
+    ],
+    [
+      "technical.md",
+      "Table 1",
+      "caption.md"
+    ]
+  ]
+}

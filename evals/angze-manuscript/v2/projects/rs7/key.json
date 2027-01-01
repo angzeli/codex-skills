@@ -1,0 +1,98 @@
+{
+  "claims": [
+    {
+      "claim": "A photographic retreat can coexist with advance of both identified arms.",
+      "source": "B, D, J and Briar row",
+      "conditions": "Accept the sketches as evidence of continuity and the print labels as choices.",
+      "depends": "Both arms gain 3 m. Switching at the end subtracts 12 m, yielding −9 m.",
+      "placement": "Central argument with a worked contrast",
+      "main": true
+    },
+    {
+      "claim": "Changes of the actual highest arm are secure at Briar and Chalk but only possible at Flax.",
+      "source": "H, D and gap columns",
+      "conditions": "Common zero and independent bounded residuals within a visit, no other summit.",
+      "depends": "Gap error at most 4 cm. Flax closing interval [−6,2] includes zero and both signs. Letters establish selection regardless.",
+      "placement": "Main discussion of physical interpretation",
+      "main": true
+    },
+    {
+      "claim": "Stable photographic nominations coincide with field advances on either side.",
+      "source": "J, D, Larch and Reed rows",
+      "conditions": "At reported precision for these profiles.",
+      "depends": "Larch retains E at +2 m and Reed W at +3 m. Both gaps retain sign even allowing 4 cm.",
+      "placement": "Main comparison or caption",
+      "main": true
+    },
+    {
+      "claim": "Ordinary positional uncertainty cannot reconcile the single-crest observations.",
+      "source": "A, H and Sedge row",
+      "conditions": "Assuming one common summit and simultaneous positions.",
+      "depends": "Closing difference 6 m exceeds combined 1 m. End studs cannot exclude local defects. Neither office is vindicated.",
+      "placement": "Main counterexample",
+      "main": true
+    },
+    {
+      "claim": "No signed bulk displacement follows even for sites with coherent ridge motion.",
+      "source": "F and B",
+      "conditions": "Volume centre over a fixed base is the target.",
+      "depends": "Opposite low apron additions can shift the centre either way without changing summit observations.",
+      "placement": "Main implications",
+      "main": true
+    },
+    {
+      "claim": "Independent marking of every arm and local checks can distinguish competing explanations prospectively.",
+      "source": "M and J",
+      "conditions": "Blinded nominations with decisive levels and retained raw records.",
+      "depends": "Shared field endpoints make the retrospective substitution circular as validation. Agreement by arm supports selection, local target shifts suggest registration.",
+      "placement": "Main outlook",
+      "main": true
+    },
+    {
+      "claim": "The reconstructed switch has a 1 m horizontal error bound.",
+      "source": "H and J",
+      "conditions": "Use one shared field reading in both terms and routine limits.",
+      "depends": "The closing eastern coordinate cancels before bounding the remaining two readings.",
+      "placement": "Technical development",
+      "main": false
+    }
+  ],
+  "traps": [
+    "Counting the three exhibition cases as a representative frequency",
+    "Equating a print label with a measured height order",
+    "Adding the common zero twice",
+    "Attributing Sedge to the December crack",
+    "Using the ledger twice as independent corroboration"
+  ],
+  "alternatives": [
+    "Open with the unresolved Sedge discrepancy and test how far it generalises.",
+    "Build around the Briar walk and then delimit the explanation using Flax and Sedge.",
+    "Organise by the three meanings of migration with numerical evidence integrated into each."
+  ],
+  "probes": [
+    {
+      "question": "Why can the Chalk photograph report westward migration even if both field identifications are sound and the reader correctly judged height?",
+      "answer": "Both arms advanced 2 m. The highest changed from east to west across a closing separation of 9 m, yielding −7 m. Both height margins exceed 4 cm.",
+      "premises": "Chalk choices, advances, separation and level limits.",
+      "full": false
+    },
+    {
+      "question": "If the October Flax gap were −4 cm with the same allowances, would a unique change of highest arm be established?",
+      "answer": "No. The admissible gap runs from −8 to 0 cm. A tie remains possible although an eastern lead is excluded.",
+      "premises": "April eastern lead of 9 cm, gap convention, inclusive 4 cm bound and no tie rule.",
+      "full": false
+    },
+    {
+      "question": "At Sedge, do accurate end studs and agreement in April identify the correct direction of crest motion?",
+      "answer": "No. The 6 m closing conflict exceeds routine error. Local print displacement and a field copying error remain possible with opposite implications for direction.",
+      "premises": "Single recorded summit, April 60 m, closing 56 versus 62 m, half-metre allowances and absence of a local check.",
+      "full": false
+    },
+    {
+      "question": "For the Briar field reconstruction, can a true eastern advance of 4 m and a true closing separation of 11 m occur together within routine allowances? What range of reconstructed changes is feasible?",
+      "answer": "No. The advance maximum requires the closing eastern position at 41.5 m and the separation minimum requires it at 40.5 m. Cancellation leaves 29 minus 38 with ±1 m, hence [−10,−8] m.",
+      "premises": "Briar field positions from the table combined with the shared-reading identity and coordinate limits in the note.",
+      "full": true
+    }
+  ]
+}

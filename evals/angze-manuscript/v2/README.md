@@ -36,7 +36,7 @@ Omit `--case` on route and panel to run all 40 routing prompts or the registered
 
 A project directory contains the ordered contract in project.json, shuffled records in source.md, starting files in initial/ and the private assessment map in key.json. Draft files can start empty. A revision has three instructions. Each arm carries forward its own submitted bytes. A variant replaces exactly one source segment and supplies an amendment to the original evidence map for the assessor. Count whole components by whitespace, including markup. The order in the contract defines the view. Main includes integral captions. Full includes support and protected files. Every link triple names the source, required literal and target. The controller checks anchor presence, inventory, protected bytes and marker edges. Assessors check whether the actual target warrants the reference, even if two labels are syntactically valid.
 
-The following commands continue from the evaluation directory. Model sessions require the authorised CLI with ephemeral execution, JSON events and the specified model available. Keep the default context. A missing completion or unusable assessment is unavailable. Do not trim a manuscript to fit. Validation of development sources runs once per content identity. Reserved projects require independent validation outside the editor context before admission. All five reserved cohorts are now exposed. Reusing these projects is a replay.
+The following commands continue from the evaluation directory. Model sessions require the authorised CLI with ephemeral execution, JSON events and the specified model available. Keep the default context. A missing completion or unusable assessment is unavailable. Do not trim a manuscript to fit. Validation of development sources runs once per content identity. Reserved projects require independent validation outside the editor context before admission. All six reserved cohorts are now exposed. Reusing these projects is a replay.
 
 ```bash
 python3 v2/validate_sources.py td1 ts1 cd1 cs1 ed1 es1 rd1 rs1 --live
@@ -151,3 +151,68 @@ python3 v2/metrics.py "results/v2/papers/$tag"/summary-*.json
 ```
 
 The final command expects one saved summary. If an interrupted run also produced a partial summary, specify the completed filename. Use the original controller and runtime for historical evidence. The directory check now recognises an exact four-level return from the assigned references directory when the successful command shows matching text from each named guide. It checks the rest of that command separately. Historical exclusions stand.
+
+## Sixth independent cohort
+
+See the [registration and exposure sequence](dependencies.md). The suffix 7 packets are now exposed. The first three snapshots predate the final runtime and registration addenda. Use the controller files from this study with the matching runtime and registration for those historical runs. Do not overwrite saved results. Commands start in the evaluation directory with the B export in place. For a new sample choose unused names. Resume with unchanged names and seals. The short checks were last run before the final Review guide edit. A fixed reading requires an actual saved manuscript. Skip it for missing generations, including h69 on the third snapshot. The first three long-form passes used `--ids rd4 cd4 rs4` with the confirmation seal and `--ids ts3` with a separate followup seal as well as `--ids ts6` with the support seal.
+
+```bash
+for arm in B C
+do
+  python3 v2/continuity.py remainder "$arm" trial7 --case h69 h5 h51 --jobs 3 --live
+  python3 v2/continuity.py panel "$arm" trial7 --case t1-finite t1 h10 t2 h79 h25 --jobs 3 --live
+done
+python3 v2/fixed.py results/v2/continuity/trial7/remainder/C --remainder h69 --live
+python3 v2/fixed.py results/v2/continuity/trial7/panel/C --panel t2 --live
+R=$(python3 v2/study.py freeze --set confirmation --confirm-freeze)
+T=$(python3 v2/study.py freeze --set support --confirm-freeze)
+python3 v2/study.py run --ids rd4 rs4 --freeze "$R" --run decisions4 --jobs 4 --live
+python3 v2/study.py run --ids ts6 --freeze "$T" --run exhaustive4 --jobs 4 --live
+F=$(python3 v2/study.py freeze --set dependencies --confirm-freeze)
+python3 v2/study.py plan --set dependencies --freeze "$F" --run trial7
+python3 v2/study.py run --set dependencies --freeze "$F" --run trial7 --jobs 4 --live
+python3 v2/study.py summary --set dependencies --freeze "$F" --run trial7
+python3 v2/metrics.py results/v2/papers/trial7/summary-*.json
+```
+
+For the additional independent readings of the two exposed C manuscripts, use the same saved projects and original source reviews. This replay is separate from the primary summaries. The following runs offline on the final recorded directories. To generate new readings, change the two input run names and output directory together, then use `--live` instead of `--summary`. Run from the evaluation directory.
+
+```bash
+(
+cd v2
+python3 - --summary <<'PY'
+from study import *
+from types import SimpleNamespace
+import sys
+
+assert sys.argv[1:]==['--live'] or sys.argv[1:]==['--summary']
+live=sys.argv[1]=='--live'
+def repeat(item):
+    run_id,i,depth=item
+    src=STUDY/run_id
+    manifest=load(src/'manifest.json')
+    config=settings()
+    require(config==manifest['config'],'changed settings')
+    verify_reserve([i],manifest['freeze'],config)
+    p=Project.read(i)
+    require(p.fingerprint==manifest['projects'][i],'wrong project')
+    article=src/'runs'/i/'C'
+    records=[load(article/str(j+1)/'submitted.json')['record'] for j in range(len(p.data['rounds']))]
+    review=load(article/'review/accepted.json')['result']
+    require(all(r['exposure']['clean'] for r in records),'exposure')
+    level=0 if any(r['hard'] for r in records+review['rounds']) else review['level']
+    docs=records[-1]['files']
+    folder=BASE/'dependencies/repeats4'/i/depth
+    immutable(folder/'manifest.json',dict(run=run_id,config=config,freeze=manifest['freeze'],
+                                        draft=identity(docs),level=level,depth=depth))
+    ctx=SimpleNamespace(config=config,action='assess' if live else 'summary',live=live,timeout=900)
+    result=reading(ctx,folder,p,docs,depth,level)
+    if result:
+        immutable(folder/'result.json',result)
+    print(i,depth,result and result['level'],flush=True)
+with ThreadPoolExecutor(4) as pool:
+    list(pool.map(repeat,[(tag,i,k) for tag,i in [('decisions4','rd4'),('exhaustive4','ts6')]
+                          for k in ('main','full')]))
+PY
+)
+```
