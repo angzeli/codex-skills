@@ -28,6 +28,8 @@ If five jobs completed out of eight and the rest ran out of memory, name the thr
 
 When an input changes, distinguish applying a fixed rule from rebuilding it. Trace each quantity that moves, including any change in the rule itself. For a continuity claim, explain why these changes combine continuously and state which parameters must stay fixed or away from a singular value. A smooth response to one argument alone may leave a jump in another.
 
+When two settings give opposite decisions, tell the reader what must happen between them. If a continuous quantity lies on opposite sides of a fixed threshold, it must reach that threshold somewhere in between. Justify continuity over the whole interval where you make the comparison. Locating a crossing or ruling out others takes additional evidence.
+
 ## Decide when implementation belongs in Results
 
 For a sliding sum of width w, recomputing every window reads w values per output. Keeping the previous sum and adding the entering value while subtracting the departing value requires two updates after initialisation. Show that recurrence when the contribution is cost independent of w per slide. State what storage is needed to access the departing value. Floating-point drift can make occasional recomputation part of the method. A library name alone explains none of this.
