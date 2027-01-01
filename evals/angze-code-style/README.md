@@ -4,9 +4,9 @@ This suite tests whether the skill improves documentation and readability withou
 
 ## Evaluation layers
 
-1. Run collection structural validation to check frontmatter, naming, references, and portable runtime content.
+1. Run the [local checks](#local-checks) to validate package structure and establish the fixture baseline.
 2. Use `prompts.yaml` to test explicit invocation, positive implicit triggering, false triggers, and boundary decisions in fresh sessions.
-3. Run `./scripts/run_fixture_checks.sh angze-code-style` before and after each fixture edit. Notebook candidates must also pass their fixture-specific contract file.
+3. Repeat the fixture checks after each edit. Notebook candidates must also pass their fixture-specific contract file.
 4. Compare baseline and skill-assisted diffs from identical starting commits using the same model and prompt.
 5. Score both outputs with `rubric.md`; preserve raw diffs and command logs under `results/`.
 6. Exercise adversarial and notebook fixtures to confirm that unknown meaning is not invented and generated, review-only, or protected notebook state remains untouched.
@@ -15,7 +15,30 @@ This suite tests whether the skill improves documentation and readability withou
 
 Structural success is necessary but does not establish trigger accuracy or effectiveness. Record those claims only after the full prompt matrix and controlled comparisons have been completed.
 
+## Local checks
+
+From the collection root, use the [evaluation guide](../README.md#running-checks)
+for prerequisites and Ghostscript troubleshooting. Run each command separately.
+
+```sh
+./scripts/check_skill.sh angze-code-style
+./scripts/run_fixture_checks.sh --require-checks angze-code-style
+```
+
+For the editable notebook, keep the original fixture intact. Set `candidate`
+to the path of the trusted synthetic candidate and compare it with the original.
+
+```sh
+fixtures=evals/angze-code-style/fixtures/notebook
+python3 -B "$fixtures/validate_notebook_contract.py" \
+    --original "$fixtures/editable_scientific.ipynb" \
+    --candidate "$candidate" \
+    --contract "$fixtures/editable_scientific.contract.json"
+```
+
 ## Fixtures
+
+The following directories are under [fixtures/](fixtures/).
 
 - `python/`: a numerical spectrum transformation with mixed calculation and presentation concerns, unclear units, and protected output tests.
 - `html/`: an intentionally over-nested report with weak names, inline styling, and an unlabeled control; the validator checks syntax and preserves the intended challenge.
@@ -38,8 +61,6 @@ Baseline fixtures are intentionally imperfect. A good edit may change their styl
 - Record the model, date, commit, fixture, trigger result, scores, validation outcome, strengths, regressions, and follow-up work.
 
 Notebook candidates are invalid before qualitative scoring if any protected field, output, attachment, execution count, non-allowlisted source, or byte outside an allowlisted source value changes. Validator errors and ambiguous comparisons also fail closed. The deterministic fixture probe executes only selected trusted synthetic code cells in isolated Python processes. It does not run a notebook, provide a security sandbox, or prove general notebook equivalence.
-
-Exact repository-specific commands are maintained in the root `README.md` after the shared scripts and commits exist.
 
 ## Real-repository acceptance
 

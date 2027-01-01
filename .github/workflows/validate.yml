@@ -48,16 +48,25 @@ jobs:
         run: ./scripts/check_all_skills.sh
 
       - name: Run deterministic angze-code-style fixtures
-        run: ./scripts/run_fixture_checks.sh angze-code-style
+        run: ./scripts/run_fixture_checks.sh --require-checks angze-code-style
 
       - name: Run deterministic angze-manuscript fixtures
-        run: ./scripts/run_fixture_checks.sh angze-manuscript
+        run: ./scripts/run_fixture_checks.sh --require-checks angze-manuscript
+
+      - name: Run deterministic angze-peer-reviewer fixtures
+        run: ./scripts/run_fixture_checks.sh --require-checks angze-peer-reviewer
+
+      - name: Verify the six original plot baselines
+        run: python3 -m unittest discover -s evals/angze-plot-style/fixtures -p test_frozen_baselines.py
+
+      - name: Run deterministic angze-repo-structure fixtures
+        run: ./scripts/run_fixture_checks.sh --require-checks angze-repo-structure
 
       - name: Run deterministic angze-task-grader fixtures
-        run: ./scripts/run_fixture_checks.sh angze-task-grader
+        run: ./scripts/run_fixture_checks.sh --require-checks angze-task-grader
 
-      - name: Test release integrity checks
-        run: python3 -m unittest discover -s scripts -p test_release_integrity.py
+      - name: Test collection commands and release integrity checks
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Verify v0.4.0 release integrity and unreleased code-style runtime
         run: >-

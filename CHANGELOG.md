@@ -6,7 +6,8 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Added
 
-- Experimental `angze-manuscript` v0.2.0 and an [opt-in English evaluation](evals/angze-manuscript/v2/README.md) with sixteen original manuscript projects. The [pilot](docs/evaluations/angze-manuscript-v0.2.0.md) recorded one win, one loss and six ties against v0.1.0. Retain v0.1.0 while fidelity issues remain.
+- Added `angze-repo-structure` for repository design, audit, migration and reproducible packaging, with [offline checks and a behavioural pilot](docs/evaluations/angze-repo-structure-pilot.md).
+
 - English manuscript [evaluation suite](evals/angze-manuscript/) with 40 discovery prompts, 119 writing cases, blinded reader and comparison packets, manual imports and offline CI checks.
 - Experimental `angze-manuscript` v0.1.0 with nine guides for drafting and revising scientific arguments, figures, proofs and supplementary material.
 - Experimental `angze-peer-reviewer` v0.1.0 instruction-first package with five independent settings, six overridable presets, review/revision-audit/panel modes, grounded fairness checks, stable issue tracking, and budget-aware report templates.
@@ -17,13 +18,11 @@ All notable changes to this collection are documented here. No remote release ha
 
 ### Changed
 
-- Adopted `angze-manuscript` v0.2.0 for local use by author choice.
+- Adopted `angze-manuscript` v0.2.0 for drafting and revising whole papers and linked supplements. See the [evaluation evidence and limitations](docs/evaluations/README.md#angze-manuscript).
 
-- Revised proof and comparison guidance in experimental `angze-manuscript` v0.2.0. The [sixth pilot](docs/evaluations/angze-manuscript-v0.2.0-dependencies.md) recorded eight ties on required repairs. An inherited proof gap recurred in an exposed Letter. Retain v0.1.0.
-- Kept decision rules beside worked comparisons and corrected the isolation check for verified returns from manuscript guides. The [fifth pilot](docs/evaluations/angze-manuscript-v0.2.0-support.md) found one repair win for v0.2.0 and seven ties. Only synthesis improved on required repairs. Continue calibration with v0.1.0 in use.
-- Preserved overlapping classifications and optimality conditions during manuscript revisions. The [fourth pilot](docs/evaluations/angze-manuscript-v0.2.0-membership.md) recorded two wins, five ties and one exclusion for experimental v0.2.0. Both wins came in experimental research. Continue calibration with v0.1.0 in use.
-- Distinguished optimal choices from universal guarantees and kept quantitative evidence with each inference in experimental `angze-manuscript` v0.2.0. The [third pilot](docs/evaluations/angze-manuscript-v0.2.0-confirmation.md) recorded seven ties and one loss on eight new projects. Retain v0.1.0.
-- Revised proof checks, preservation of measured effects, cumulative duration and table summaries in the experimental manuscript skill. The [eight-project follow-up](docs/evaluations/angze-manuscript-v0.2.0-followup.md) recorded two wins, one loss, four ties and one exclusion. Retain v0.1.0 after a new first-round proof error.
+- Collection validation checks direct package and evaluation directories in both directions. Bulk installation preflights candidates and reports backup or recovery failures. CI exercises the shell commands and peer-review fixtures.
+- The [catalogue](README.md#skill-catalogue) now points to a [versioned evidence index](docs/evaluations/README.md). Setup and short-outline troubleshooting are in [Getting started](GETTING_STARTED.md).
+
 - Clarified which premises a reader quotation must support and separated assessment versions. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-support.md).
 - Preserved delay explanations when tightening reviewer edits. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-delay.md).
 - Clarified counts and rates for unequal groups and distinguished observed totals from common-mixture projections. See the [English evaluation](docs/evaluations/angze-manuscript-v0.1.0-rates.md).
