@@ -59,6 +59,10 @@ Read each comparative sentence with the citations temporarily replaced by the un
 
 ## Sustain the comparison across a Review
 
+If a later section changes a condition, revisit the records that decided the earlier comparison. Give the limiting value for each excluded option and show why the surviving option meets every requirement. A compact table can put the changed condition and the binding measurements together. Readers should be able to check the new decision without reconstructing the original survey.
+
+When two histories fit the same reported totals, show the link between the underlying event and what each source would have recorded. For example, a broken tag can count as recovered if its number remains legible. Explain that rule where you assign broken tags to alternative histories. Otherwise agreement with the totals may look accidental.
+
 Let the first section ask which reports can inform a field deployment. Use the tag studies above to establish the common yield. A second section can then ask whether this yield isolates damage. Losing a tag removes it from the inspection pool. A study collecting damaged tags preferentially could depress the apparent condition of those inspected without altering durability at deployment.
 
 The next section needs evidence about selection, perhaps a study tracking tags independently of legibility. Check whether its recovery method and follow-up support transfer to either lake. If the needed evidence is absent, finish with the missing comparison and the decision it would change. A recommendation about tag durability still requires evidence beyond equal yields. Keep the review author's proposed comparison distinct from published findings.

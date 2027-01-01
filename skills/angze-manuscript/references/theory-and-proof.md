@@ -50,6 +50,10 @@ Read the conclusion once with the computational step removed. The remaining gap 
 
 ## Carry the proof across sections
 
+For a rule readers will apply to new instances, give the definition and the effect of one allowed operation together at the worked example. Which part changes and which part must stay fixed? A symbol defined several pages earlier saves space but can hide the reason the rule still applies.
+
+When a proof leads to an enumeration, open the calculation with a short necessary and sufficient condition. Explain why it excludes all other cases before splitting into subcases. For instance, if a chain of six links can hold three nonadjacent marks, counting triples that fit proves little until we know why there cannot be four. Pairing consecutive links gives three disjoint pairs with at most one mark each. Marking alternate links attains three. To count maximum placements, each pair must therefore supply exactly one mark, and adjacent pairs must still respect the boundary between them.
+
 In the sensor problem, explain why overlap might waste capacity before stating the covering bound. Give the count and a construction handling the final incomplete group together. A diagram for nine sites makes the grouping easy to see but hides the remainder. Use a nonmultiple as a check.
 
 If an implementation additionally forbids some sensor locations, separate the surviving lower bound from the construction that may fail. Name the exact admissibility condition in the theorem. An appendix can verify that a supplied layout respects it, with the input list, certificate and checking rule. Decide whether the check covers this instance, a finite class or every permitted size. Read the discussion for a switch from existence of a layout for each size to one layout that works for every size.
