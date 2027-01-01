@@ -21,3 +21,7 @@ On the first snapshot the t2 Results again left the direction of change implicit
 ## Final exposed correction
 
 Before opening the new projects, review of ts6 found a repeated unsupported equality in both the original source and submissions, including a first-round C hard failure. Preserve that source and the official outcomes. Check each draft independently for a valid lower bound from the stated premises. The second short pass also described hypothetical values as readings and compatibility as deterministic generation. Address these distinctions once. Repeat the same exposed selections, fixed readings and controls on the final snapshot. Preserve any remaining uncertainty or loss, then open the new projects without further tuning.
+
+## Additional Review check before opening
+
+Deviation from the planned stop after the third snapshot. Two independent readers at different depths again omitted the same implication on rd4, with a provenance paragraph separating it from the alternatives. Replace the Review guide example with one that keeps the link at the point of use. No entry or other guide changes. Run rd4 and ts6 at the exact new fingerprint, repeat both reading depths and include rs4 as a second synthesis control. Retain the earlier controls separately. No completed short control or other exposed target used that guide. Do not retry the rejected h69 generation. Seal the new cohort on this snapshot and allow no further tuning.

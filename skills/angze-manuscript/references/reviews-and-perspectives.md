@@ -61,7 +61,11 @@ Read each comparative sentence with the citations temporarily replaced by the un
 
 If a later section changes a condition, revisit the records that decided the earlier comparison. Give the limiting value for each excluded option and show why the surviving option meets every requirement. A compact table can put the changed condition and the binding measurements together. Readers should be able to check the new decision without reconstructing the original survey.
 
-When two histories fit the same reported totals, show the link between the underlying event and what each source would have recorded. For example, a broken tag can count as recovered if its number remains legible. Explain that rule where you assign broken tags to alternative histories. Otherwise agreement with the totals may look accidental.
+When different records constrain the same event, put the link between them in the sentence that gives the alternatives. Move digressions about provenance away from that step. If the technical note checks the alternatives independently, include the link there too.
+
+> Because the register counts a tag as returned whenever its number is legible, a broken tag can still count as a return. The two damaged tags could both be among the eight returns if their numbers survived, or both among the two losses if the numbers were obliterated.
+
+This example assumes ten tags, two known to be damaged, eight recorded returns and no individual links. Only the damage tally and return tally survive. Without the legibility rule readers cannot check whether both histories really fit.
 
 Let the first section ask which reports can inform a field deployment. Use the tag studies above to establish the common yield. A second section can then ask whether this yield isolates damage. Losing a tag removes it from the inspection pool. A study collecting damaged tags preferentially could depress the apparent condition of those inspected without altering durability at deployment.
 
